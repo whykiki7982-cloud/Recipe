@@ -449,7 +449,7 @@ body.big .bubble{max-width:94%}
   function gotoPanel(i, smooth){
     var el = panels[Math.max(0, Math.min(i, panels.length - 1))];
     if (!el) return;
-    var y = el.getBoundingClientRect().top + window.scrollY - 58;
+    var y = el.getBoundingClientRect().top + window.scrollY - 78;
     window.scrollTo({ top: y, behavior: smooth === false ? 'auto' : 'smooth' });
   }
 
