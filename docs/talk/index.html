@@ -1059,7 +1059,12 @@ function myUnreadCount() {
   return n;
 }
 
-/* 앱 아이콘 배지 + 탭 제목의 (2) 표시 */
+/* 앱 아이콘 배지 + 탭 제목의 (2) 표시
+   · PC 크롬·엣지: navigator.setAppBadge 로 숫자 배지가 떠요.
+   · 안드로이드 크롬·삼성 인터넷: setAppBadge 자체가 없어요(미지원).
+     대신 알림창에 알림이 남아 있는 동안 홈화면 아이콘에 점이 붙어요
+     → 그래서 다 읽으면 알림을 지워서 점도 지웁니다(clearNotifications). */
+const badgeSupported = () => { try { return typeof navigator.setAppBadge === 'function'; } catch (e) { return false; } };
 let _lastBadge = -1;
 function updateBadge() {
   const n = myUnreadCount();
@@ -1067,9 +1072,9 @@ function updateBadge() {
   _lastBadge = n;
   try { document.title = n > 0 ? `(${n}) ${BASE_TITLE}` : BASE_TITLE; } catch (e) { }
   try {
-    if ('setAppBadge' in navigator) {
+    if (badgeSupported()) {
       if (n > 0) { const p = navigator.setAppBadge(n); if (p && p.catch) p.catch(() => { }); }
-      else if ('clearAppBadge' in navigator) { const p = navigator.clearAppBadge(); if (p && p.catch) p.catch(() => { }); }
+      else if (typeof navigator.clearAppBadge === 'function') { const p = navigator.clearAppBadge(); if (p && p.catch) p.catch(() => { }); }
     }
   } catch (e) { }
 }
@@ -1099,6 +1104,8 @@ function markRead(force) {
   saveReads();
   paintUnread();
   updateBadge();
+  /* 다 읽었으면 알림창의 가족 톡 알림도 정리 (안드로이드 아이콘 점이 사라져요) */
+  if (!document.hidden && myUnreadCount() === 0) clearNotifications();
   if (state.mode !== 'cloud' || !cfg.db) return;
   const now = Date.now();
   if (force || now - _lastReadWrite > 900) {
@@ -1697,6 +1704,7 @@ function enterChat() {
   renderMessages(true);
   startSync();
   markRead(true);
+  if (!document.hidden) clearNotifications();
   setTimeout(() => { scrollBottom(true); autoGrow(); updateSendBtn(); updateNotiBar(); }, 60);
 }
 
@@ -1916,8 +1924,7 @@ function addMessage(msg, opts = {}) {
   if (opts.mine) {
     ding('send');
   } else if (msg.sender !== state.me) {
-    ding('in');
-    if (document.hidden) notifyBrowser(msg); else toastMsg(msg);
+    handleIncoming(msg);
   }
   if (!opts.mine && msg.sender !== state.me && !document.hidden && state.view === 'chat') markRead();
   updateBadge();
@@ -2057,41 +2064,164 @@ function closeViewer() {
   $('#viewerImg').src = '';
 }
 
-/* 서비스 워커가 준비될 때까지 잠깐 기다려요 (안 되면 null) */
-function swReady(timeout) {
-  if (!('serviceWorker' in navigator)) return Promise.resolve(null);
-  return Promise.race([
-    navigator.serviceWorker.ready.catch(() => null),
-    new Promise(res => setTimeout(() => res(null), timeout || 2200))
-  ]).catch(() => null);
+/* =========================================================
+   알림 — 안드로이드 크롬 · 삼성 인터넷 · 홈화면 PWA
+
+   · 안드로이드에서는 new Notification() 이 아예 예외를 던져요.
+     그래서 팝업은 반드시 서비스 워커(reg.showNotification)로 띄웁니다.
+   · 팝업이 "상단에" 뜨려면 폰 설정에서 이 사이트(앱) 알림이
+     '소리/팝업 표시'로 되어 있어야 해요.
+   · 아이콘 배지: 안드로이드는 숫자 배지 API(navigator.setAppBadge)가
+     없어서, 알림이 알림창에 남아 있는 동안에만 점(배지)이 붙어요.
+     그래서 읽기 전에는 알림을 지우지 않고, 다 읽으면 지웁니다.
+   ========================================================= */
+const NOTI_TAG = 'ft-msg-';
+const NOTI_TEST_TAG = 'ft-test-';
+let _ftReg = null;
+
+function notifPermission() {
+  try { return ('Notification' in window) ? Notification.permission : 'unsupported'; }
+  catch (e) { return 'unsupported'; }
+}
+function notifSupported() { return ('Notification' in window) && ('serviceWorker' in navigator); }
+const isAndroid = () => /Android/i.test(navigator.userAgent || '');
+
+/* 서비스 워커 등록을 확실히 잡아요 (없으면 지금 등록하고, 활성화될 때까지 기다려요) */
+async function swRegistration(timeout) {
+  if (!('serviceWorker' in navigator)) return null;
+  if (_ftReg && _ftReg.active) return _ftReg;
+  try {
+    let reg = await navigator.serviceWorker.getRegistration().catch(() => null);
+    if (!reg && document.querySelector('link[rel="manifest"]')) {
+      /* 홈화면 앱(매니페스트가 있는 배포본)에서만 직접 등록을 시도해요.
+         그냥 웹으로 열어 본 경우엔 sw.js 가 없어서 404 만 나요. */
+      try { reg = await navigator.serviceWorker.register('sw.js', { scope: './' }); }
+      catch (e) { reg = null; }
+    }
+    if (reg && !reg.active) {
+      reg = (await Promise.race([
+        navigator.serviceWorker.ready.catch(() => null),
+        new Promise(res => setTimeout(() => res(null), timeout || 2500))
+      ])) || reg;
+      if (!reg.active) reg = await navigator.serviceWorker.getRegistration().catch(() => null);
+    }
+    if (reg && reg.active) _ftReg = reg;
+    return (reg && reg.active) ? reg : null;
+  } catch (e) { return null; }
+}
+/* 예전 이름 그대로도 쓸 수 있게 */
+function swReady(timeout) { return swRegistration(timeout); }
+
+/* 알림 하나 띄우기 → { ok, how, why } */
+async function showSystemNotification(title, opts) {
+  const reg = await swRegistration(2800);
+  if (reg && typeof reg.showNotification === 'function') {
+    try { await reg.showNotification(title, opts); return { ok: true, how: 'sw' }; }
+    catch (e) { /* 아래 페이지 알림으로 한 번 더 시도 */ }
+  }
+  /* 마지막 수단 — 안드로이드에서는 대개 여기서 실패해요 */
+  try {
+    const n = new Notification(title, { body: opts.body, icon: opts.icon, tag: opts.tag });
+    n.onclick = () => { try { window.focus(); } catch (e) { } n.close(); };
+    return { ok: true, how: 'page' };
+  } catch (e2) {
+    return { ok: false, why: reg ? 'show-failed' : 'no-sw' };
+  }
 }
 
-/* 안드로이드 크롬·삼성 인터넷·PWA 에서도 뜨는 알림 팝업
-   → new Notification 은 안드로이드에서 조용히 실패하므로 서비스 워커로 띄워요 */
+/* 새 톡 → 상단 알림 팝업 (실패하면 false) */
 async function notifyBrowser(msg) {
+  if (!notifSupported() || notifPermission() !== 'granted') return false;
+  const mem = memberOf(msg.sender);
+  const n = myUnreadCount();
+  const body = [previewOf(msg) || '새 메시지가 도착했어요'];
+  if (n > 1) body.push(`안 읽은 톡 ${n}개`);
+  const r = await showSystemNotification(`💬 ${mem.name}`, {
+    body: body.join('\n'),
+    icon: 'icon-192.png',
+    badge: 'icon-192.png',
+    tag: NOTI_TAG + (msg.id || Date.now()),
+    renotify: true,
+    silent: false,
+    vibrate: [90, 50, 90],
+    timestamp: msg.ts || Date.now(),
+    data: { id: msg.id, sender: msg.sender, url: location.href }
+  });
+  try { window.__ftLastNotify = r; } catch (e) { }
+  return r.ok;
+}
+
+/* 종 버튼·설정에서 "지금 한 번 띄워 보기" */
+async function sendTestNotification() {
+  const perm = notifPermission();
+  if (perm === 'unsupported') { toast('이 브라우저는 알림을 지원하지 않아요'); return false; }
+  if (perm === 'denied') {
+    updateBell(); updateNotiBar();
+    toast('알림이 차단돼 있어요 · 주소창 옆 자물쇠 → 알림 → 허용', { ms: 3600 });
+    return false;
+  }
+  if (perm !== 'granted') {
+    const p = await requestNotifications();
+    if (p !== 'granted') { toast('알림을 허용해야 팝업이 떠요', { ms: 3000 }); return false; }
+  }
+  const r = await showSystemNotification('🔔 가족 톡 알림 테스트', {
+    body: '이 알림이 보이면 알림 설정이 잘 된 거예요! 새 톡이 오면 이렇게 알려 드릴게요.',
+    icon: 'icon-192.png',
+    badge: 'icon-192.png',
+    tag: NOTI_TEST_TAG + Date.now(),
+    renotify: true,
+    silent: false,
+    vibrate: [90, 50, 90],
+    requireInteraction: true,
+    data: { test: true, url: location.href }
+  });
+  try { window.__ftLastNotify = r; } catch (e) { }
+  if (r.ok) toast('테스트 알림을 보냈어요 · 위쪽 알림창을 확인해 주세요 🔔', { ms: 3400 });
+  else if (r.why === 'no-sw') toast('서비스 워커가 아직 준비 중이에요 · 잠시 뒤 다시 눌러 주세요', { ms: 3200 });
+  else toast('알림을 띄우지 못했어요 · 폰 설정에서 이 앱 알림을 허용해 주세요', { ms: 3600 });
+  return r.ok;
+}
+
+/* 읽은 알림은 알림창에서 정리 (= 안드로이드 아이콘 점도 사라져요) */
+let _lastNotiClear = 0;
+async function clearNotifications() {
+  if (Date.now() - _lastNotiClear < 1200) return;
+  _lastNotiClear = Date.now();
   try {
-    if (!('Notification' in window) || Notification.permission !== 'granted') return false;
-    const mem = memberOf(msg.sender);
-    const title = `💬 ${mem.name}`;
-    const opts = {
-      body: previewOf(msg) || '새 메시지가 도착했어요',
-      icon: 'icon-192.png',
-      badge: 'icon-192.png',
-      tag: 'family-talk-msg',
-      renotify: true,
-      silent: false,
-      vibrate: [80, 40, 80],
-      timestamp: msg.ts || Date.now(),
-      data: { id: msg.id, sender: msg.sender, url: location.href }
-    };
-    const reg = await swReady(2200);
-    if (reg && typeof reg.showNotification === 'function') {
-      try { await reg.showNotification(title, opts); return true; } catch (e) { }
-    }
-    const n = new Notification(title, { body: opts.body, icon: opts.icon, tag: opts.tag, silent: false });
-    n.onclick = () => { try { window.focus(); } catch (e) { } n.close(); };
-    return true;
-  } catch (e) { return false; }
+    const reg = await swRegistration(1200);
+    if (!reg || typeof reg.getNotifications !== 'function') return;
+    const list = await reg.getNotifications();
+    list.forEach(n => {
+      const t = n.tag || '';
+      if (t.indexOf(NOTI_TAG) === 0 || t.indexOf(NOTI_TEST_TAG) === 0) { try { n.close(); } catch (e) { } }
+    });
+  } catch (e) { }
+}
+
+/* 채팅방을 보고 있을 때도 팝업을 원하는지 (설정에서 켜고 끄기) */
+function alwaysNotify() {
+  try { return localStorage.getItem('ft.v1.notifyAlways') === '1'; } catch (e) { return false; }
+}
+function setAlwaysNotify(on) {
+  try { localStorage.setItem('ft.v1.notifyAlways', on ? '1' : '0'); } catch (e) { }
+}
+
+/* 알림을 띄워야 하는 순간인지 */
+function notifWanted() {
+  if (document.hidden) return true;          /* 앱이 화면에 없을 때 */
+  if (state.view !== 'chat') return true;    /* 앱은 켜져 있지만 대화 화면이 아닐 때 */
+  return alwaysNotify();                     /* 대화를 보는 중 — 설정에서 켠 경우만 */
+}
+
+/* 가족 메시지가 도착했을 때 한 곳에서 처리 */
+function handleIncoming(msg) {
+  if (!msg || msg.sender === state.me) return;
+  ding('in');
+  if (notifWanted()) {
+    notifyBrowser(msg).then(ok => { if (!ok) toastMsg(msg); });
+  } else {
+    toastMsg(msg);
+  }
 }
 
 /* ---------------- 이벤트 연결 ---------------- */
@@ -2187,7 +2317,13 @@ function bindChat() {
   $('#replyCancel').addEventListener('click', clearReply);
   $('#btnSettings').addEventListener('click', openSettings);
   $('#btnMyAvatar').addEventListener('click', openSwitchProfile);
-  $('#btnBell').addEventListener('click', requestNotifications);
+  /* 종 버튼 — 아직 허용 전이면 허용 요청, 이미 허용돼 있으면 바로 테스트 팝업 */
+  $('#btnBell').addEventListener('click', async () => {
+    const p = await requestNotifications();
+    if (p === 'granted') await sendTestNotification();
+    updateBell();
+    updateNotiBar();
+  });
 
   const nb = $('#notiBtn');
   if (nb) nb.addEventListener('click', async () => {
@@ -2195,7 +2331,8 @@ function bindChat() {
       toast('주소창 옆 자물쇠 → 알림 → 허용 으로 바꾸면 돼요', { ms: 3400 });
       return;
     }
-    await requestNotifications();
+    const p = await requestNotifications();
+    if (p === 'granted') await sendTestNotification();
     updateNotiBar();
     updateBell();
   });
@@ -2213,7 +2350,7 @@ function bindChat() {
   $('#fileAny').addEventListener('change', onPickFile);
 
   window.addEventListener('resize', () => { scrollBottom(); closeActions(); setPlaceholder(); });
-  window.addEventListener('focus', () => { if (state.view === 'chat') markRead(); updateNotiBar(); });
+  window.addEventListener('focus', () => { if (state.view === 'chat') { markRead(); clearNotifications(); } updateNotiBar(); });
   setPlaceholder();
 }
 
@@ -2514,32 +2651,31 @@ function startDictation() {
 }
 
 /* ---------------- 알림 ---------------- */
+/* 권한 상태를 돌려줘요: 'granted' | 'denied' | 'default' | 'unsupported' */
 async function requestNotifications() {
-  if (!('Notification' in window)) { toast('이 브라우저는 알림을 지원하지 않아요'); return; }
+  if (!('Notification' in window)) { toast('이 브라우저는 알림을 지원하지 않아요'); return 'unsupported'; }
   try {
     if (Notification.permission === 'granted') {
       updateBell();
       updateNotiBar();
-      toast('알림이 이미 켜져 있어요 🔔');
-      return;
+      return 'granted';
     }
     if (Notification.permission === 'denied') {
       updateBell();
       updateNotiBar();
       toast('브라우저 설정에서 알림을 허용해 주세요 · 주소창 옆 자물쇠 → 알림', { ms: 3200 });
-      return;
+      return 'denied';
     }
     const p = await Notification.requestPermission();
     updateBell();
     updateNotiBar();
     if (p === 'granted') {
       toast('새 메시지 알림을 켰어요 🔔', { ms: 2400 });
-      /* 바로 한 번 보여 줘서 "정말 뜨는지" 확인할 수 있게 */
-      notifyBrowser({ id: 'hello-noti', sender: state.me === 'mom' ? 'dad' : 'mom', type: 'text', text: '이제 새 메시지가 오면 이렇게 알려 드릴게요!', ts: Date.now() });
-    } else {
+    } else if (p === 'denied') {
       toast('알림이 꺼져 있어요. 브라우저 설정에서 허용할 수 있어요', { ms: 2600 });
     }
-  } catch (e) { }
+    return p;
+  } catch (e) { return Notification.permission || 'default'; }
 }
 
 
@@ -2703,7 +2839,7 @@ function openStream() {
       setConn('on');
     } catch (e) { }
   });
-  es.onopen = () => { Sync.lastOk = Date.now(); setConn('on'); };
+  es.onopen = () => { Sync.lastOk = Date.now(); setConn('on'); Sync.flush(); };
   es.onerror = () => {
     /* 잠깐 끊긴 것뿐이면 화면을 놀라게 하지 않아요 (자동 재연결) */
     if (!Sync.lastOk || Date.now() - Sync.lastOk > 12000) setConn('retry');
@@ -2715,20 +2851,27 @@ function openStream() {
 
 function startPolling() {
   if (Sync.pollTimer) clearInterval(Sync.pollTimer);
-  Sync.pollTimer = setInterval(async () => {
-    if (!cfg.db) return;
-    try {
-      const r = await fetch(fbRoom(''), { cache: 'no-store' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const data = await r.json();
-      mergeRemote(data, true);
-      Sync.lastOk = Date.now();
-      setConn('on');
-    } catch (e) {
-      if (!Sync.lastOk || Date.now() - Sync.lastOk > 20000) setConn('retry');
-    }
-  }, 10000);
+  Sync.pollTimer = setInterval(() => { Sync.checkNow(); }, 10000);
 }
+
+/* 지금 바로 서버를 한 번 확인해요 (앱으로 돌아왔을 때 / 인터넷이 돌아왔을 때) */
+async function checkNow() {
+  if (!cfg.db) return;
+  try {
+    const r = await fetch(fbRoom(''), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    /* 앱을 보고 있을 때는 조용히 반영하고(화면에 바로 보여요),
+       앱이 화면에 없을 때는 알림까지 띄워요 */
+    mergeRemote(data, document.hidden ? !Sync.ready : true);
+    Sync.lastOk = Date.now();
+    setConn('on');
+    Sync.flush();
+  } catch (e) {
+    if (!Sync.lastOk || Date.now() - Sync.lastOk > 20000) setConn('retry');
+  }
+}
+Sync.checkNow = checkNow;
 
 /* ---------------- 서버 → 화면 ---------------- */
 function applyPut(p) {
@@ -2788,8 +2931,7 @@ function upsertRemote(m, silent) {
   saveMsgs();
   renderMessages();
   if (!silent && Sync.ready && m.sender !== state.me) {
-    ding('in');
-    if (document.hidden) notifyBrowser(m); else toastMsg(m);
+    handleIncoming(m);
     if (!document.hidden && state.view === 'chat') markRead();
   }
   updateBadge();
@@ -2815,8 +2957,7 @@ function mergeRemote(d, silent) {
       state.messages.push(m);
       changed = true;
       if (!silent && Sync.ready && m.sender !== state.me) {
-        ding('in');
-        if (document.hidden) notifyBrowser(m); else toastMsg(m);
+        handleIncoming(m);
         if (!document.hidden && state.view === 'chat') markRead();
       }
     } else if (JSON.stringify(state.messages[i]) !== JSON.stringify(m)) {
@@ -2954,9 +3095,14 @@ function openSettings() {
 
     <div class="sect-title">🔔 알림</div>
     <div class="rowline">
-      <div class="rlabel"><b>새 메시지 알림</b><span>앱을 보고 있지 않을 때도 알려 줘요</span></div>
-      <button class="btn ghost sm" data-act="noti">켜기</button>
+      <div class="rlabel"><b>새 메시지 알림</b><span>${notiStatusText()}</span></div>
+      <button class="btn ghost sm" data-act="noti">${notifPermission() === 'granted' ? '테스트' : '켜기'}</button>
     </div>
+    <div class="rowline">
+      <div class="rlabel"><b>대화방을 볼 때도 팝업</b><span>끄면 대화방 안에서는 알림띠·소리만 나와요</span></div>
+      <button class="btn ghost sm" data-act="noti-always">${alwaysNotify() ? '켜짐' : '꺼짐'}</button>
+    </div>
+    <p class="note">${notiHelpText()}</p>
 
     <div class="sect-title">🧪 체험용 대화</div>
     <div class="rowline">
@@ -2996,7 +3142,22 @@ function shortUrl(u) {
   } catch (e) { return u.slice(0, 32); }
 }
 
-function onSettingsClick(e) {
+/* 설정 화면의 알림 상태 줄 */
+function notiStatusText() {
+  const perm = notifPermission();
+  if (perm === 'unsupported') return '이 브라우저는 알림을 지원하지 않아요';
+  if (perm === 'granted') return '<span style="color:#1FA97A;font-weight:800">● 켜짐</span> · 새 톡이 오면 위쪽에 알림 팝업이 떠요';
+  if (perm === 'denied') return '<span style="color:#D9614F;font-weight:800">● 차단됨</span> · 주소창 옆 자물쇠 → 알림 → 허용';
+  return '<span style="color:#D89A2B;font-weight:800">● 아직 꺼짐</span> · 옆 버튼을 눌러 켜 주세요';
+}
+function notiHelpText() {
+  const badge = badgeSupported()
+    ? '앱 아이콘에 안 읽은 숫자도 함께 표시돼요.'
+    : '안드로이드는 숫자 배지가 아직 안 돼서, 알림이 알림창에 남아 있는 동안 홈화면 아이콘에 <b>점</b>으로만 보여요.';
+  return '알림은 앱이 화면에 있거나 최근에 켜 둔 때 와요. 폰에서 앱을 완전히 닫으면 오지 않아요(서버 푸시가 필요해요). ' + badge;
+}
+
+async function onSettingsClick(e) {
   const mid = e.target.closest('[data-mid]');
   if (mid) { editMember(mid.dataset.mid); return; }
   const btn = e.target.closest('[data-act]');
@@ -3019,7 +3180,16 @@ function onSettingsClick(e) {
     toast('우리 가족 방으로 연결할게요 ☁️', { ms: 1600 });
     openSettings();
   }
-  else if (a === 'noti') requestNotifications();
+  else if (a === 'noti') {
+    const p = await requestNotifications();
+    if (p === 'granted') await sendTestNotification();
+    openSettings();
+  }
+  else if (a === 'noti-always') {
+    setAlwaysNotify(!alwaysNotify());
+    toast(alwaysNotify() ? '대화방을 볼 때도 팝업으로 알려 드릴게요' : '대화방 안에서는 알림띠로만 알려 드릴게요');
+    openSettings();
+  }
   else if (a === 'seed') { seedDemo(true); closeSheet(); }
   else if (a === 'clear') confirmClear();
   else if (a === 'switch') { closeSheet(); openSwitchProfile(); }
@@ -3406,8 +3576,7 @@ function boot() {
         renderMessages();
         const last = sortedMsgs().slice(-1)[0];
         if (state.messages.length > before && last && last.sender !== state.me) {
-          ding('in');
-          if (document.hidden) notifyBrowser(last); else toastMsg(last);
+          handleIncoming(last);
         }
       } catch (err) { }
     } else if (e.key === LS.cfg) {
@@ -3428,9 +3597,19 @@ function boot() {
       updateBell();
       updateNotiBar();
       if (state.view === 'chat') { scrollBottom(); markRead(); }
+      /* 폰에서 앱으로 돌아오면 놓친 톡이 없는지 바로 확인해요 */
+      if (state.mode === 'cloud') Sync.checkNow();
+      if (state.view === 'chat' && myUnreadCount() === 0) clearNotifications();
     } else {
       updateBadge();
     }
+  });
+
+  /* 인터넷이 다시 불아오거나, 앱이 화면에 다시 나타날 때도 바로 확인 */
+  window.addEventListener('online', () => { if (state.mode === 'cloud') Sync.checkNow(); });
+  window.addEventListener('pageshow', () => {
+    if (!document.hidden && state.mode === 'cloud') Sync.checkNow();
+    updateBell(); updateNotiBar(); updateBadge();
   });
 
   window.addEventListener('beforeunload', () => {
@@ -3449,10 +3628,26 @@ else boot();
 </script>
 
 <script>
-/* PWA: 오프라인에서도 열리도록 서비스 워커 등록 */
+/* PWA: 오프라인에서도 열리고, 알림 팝업을 띄울 수 있도록 서비스 워커를 등록 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
+      window.__ftSWReg = reg;
+      try { reg.update(); } catch (e) {}
+    }).catch(function () {});
+  });
+  /* 앱으로 돌아올 때마다 새 버전이 있는지 살짝 확인해요 (예전 파일에 묶이지 않게) */
+  var _swChecked = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    if (Date.now() - _swChecked < 60000) return;
+    _swChecked = Date.now();
+    navigator.serviceWorker.getRegistration().then(function (r) { if (r) { try { r.update(); } catch (e) {} } }).catch(function () {});
+  });
+  /* 알림을 눌러 들어오면 대화방을 바로 열어요 */
+  navigator.serviceWorker.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'ft-open-chat' && typeof enterChat === 'function' && state.me) { try { enterChat(); } catch (err) {} }
   });
 }
 </script>
