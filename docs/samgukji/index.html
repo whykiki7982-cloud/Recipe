@@ -423,7 +423,7 @@ body.big .bubble{max-width:94%}
     ticking = true;
     requestAnimationFrame(function(){
       ticking = false;
-      var vh = window.innerHeight, best = 0, bestTop = -1;
+      var vh = window.innerHeight, best = 0, bestTop = -1e9;
       panels.forEach(function(el, i){
         var r = el.getBoundingClientRect();
         if (r.top < vh * 0.55 && r.top > bestTop) { bestTop = r.top; best = i; }
