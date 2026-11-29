@@ -1,6 +1,6 @@
 /* 우리 가족 톡 — 앱 캐시 + 알림 팝업(안드로이드 크롬·삼성 인터넷)
    캐시 버전을 올리면 폰이 새 파일을 받아 갱신해요. */
-var CACHE = 'minjeong-familytalk-pwa-2026-11-29-1';
+var CACHE = 'minjeong-familytalk-pwa-2026-11-29-2';
 var ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './icon.svg'];
 
 self.addEventListener('install', function (e) {

@@ -611,7 +611,7 @@ input,textarea{font:inherit;color:inherit}
 .pop .pitem:active{background:#EDF8FF}
 .pop .pitem.del{color:#D9614F}
 .toast-wrap{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 12px 0;pointer-events:none;transition:padding-top .2s}
-body.inchat .toast-wrap{padding-top:calc(60px + env(safe-area-inset-top))}
+body.inchat .toast-wrap{padding-top:calc(112px + env(safe-area-inset-top))}
 .toast{
   pointer-events:auto;display:flex;align-items:center;gap:9px;max-width:420px;width:100%;
   background:rgba(255,255,255,.98);border:1.5px solid #CFECFB;border-radius:18px;
@@ -3302,8 +3302,6 @@ function renderShop() {
   if (pend.length) {
     html += `<div class="shop-group"><span>🛒 장볼 것 ${pend.length}</span><i class="sg-line"></i></div>`;
     html += pend.map(shopRowHTML).join('');
-  } else {
-    html += `<div class="shop-group"><span>🎉 다 샀어요</span><i class="sg-line"></i></div>`;
   }
   if (done.length) {
     html += `<div class="shop-group"><span>✅ 산 것 ${done.length}</span><i class="sg-line"></i>
