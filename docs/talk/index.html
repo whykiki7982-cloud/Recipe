@@ -184,10 +184,11 @@ input,textarea{font:inherit;color:inherit}
 .room-name{font-size:15.5px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:5px}
 .room-name .em{font-size:14px}
 .room-sub{font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#statusText{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .sdot{width:6px;height:6px;border-radius:50%;background:#BCD3E4;flex:none;transition:background .2s}
 .sdot.on{background:#3FCB96;box-shadow:0 0 0 3px rgba(63,203,150,.16)}
 .sdot.retry{background:#F0B457;box-shadow:0 0 0 3px rgba(240,180,87,.18)}
-.avatars-inline{display:flex;align-items:center;margin-left:2px}
+.avatars-inline{display:flex;align-items:center;margin-left:2px;flex:none}
 .avatars-inline .ai{width:19px;height:19px;border-radius:50%;background:#fff;border:1.5px solid #fff;overflow:hidden;margin-left:-6px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .avatars-inline .ai svg{width:100%;height:100%;display:block}
 
@@ -403,6 +404,122 @@ input,textarea{font:inherit;color:inherit}
 .rec-btn.cancel{background:#E4F2FA;color:#5C8AA6}
 .rec-btn.ok{background:linear-gradient(150deg,#7DD3FC,#0EA5E9);color:#fff;box-shadow:0 4px 10px rgba(14,165,233,.3)}
 
+/* ================= 탭 · 장보기 ================= */
+.pane{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.room-tabs{
+  flex:none;z-index:5;display:flex;gap:6px;padding:7px 10px 8px;
+  background:rgba(245,251,255,.93);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(214,235,249,.95);
+}
+.rtab{
+  flex:1;min-width:0;height:38px;display:flex;align-items:center;justify-content:center;gap:5px;
+  border:1.5px solid #DCEDFA;border-radius:14px;background:#fff;cursor:pointer;
+  font-size:13px;font-weight:800;color:var(--ink2);letter-spacing:-.3px;
+  box-shadow:0 2px 8px rgba(56,140,196,.06);
+  transition:background .16s,color .16s,border-color .16s,transform .1s;
+}
+.rtab:active{transform:scale(.975)}
+.rtab.active{
+  background:linear-gradient(155deg,#CFEFFF 0%,#A8DFFA 100%);
+  border-color:#93D6F4;color:#0E4F6E;box-shadow:0 4px 12px rgba(56,150,200,.20);
+}
+.rtab-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:17px;height:17px;padding:0 5px;border-radius:9px;
+  background:linear-gradient(150deg,#FFC24D,#F59E0B);color:#fff;
+  font-size:10.5px;font-weight:800;line-height:1;letter-spacing:0;
+  font-variant-numeric:tabular-nums;box-shadow:0 2px 5px rgba(245,158,11,.35);
+  animation:pop .24s ease;
+}
+
+.shop-pane{
+  background:
+    radial-gradient(180px 160px at 8% 6%, rgba(255,255,255,.95), transparent 72%),
+    radial-gradient(220px 190px at 98% 60%, rgba(216,204,255,.20), transparent 72%),
+    linear-gradient(180deg,#F7FCFF 0%,#EDF8FF 55%,#E8F4FE 100%);
+}
+.shop-head{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px 5px}
+.shop-sum{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.4}
+.shop-sum b{font-size:14px;font-weight:800;color:var(--skydeep);font-variant-numeric:tabular-nums}
+.shop-share{
+  flex:none;border:1.4px solid #D3EAF9;background:#fff;border-radius:12px;padding:6px 9px;
+  font-size:11px;font-weight:800;color:#1679A8;cursor:pointer;letter-spacing:-.2px;
+  box-shadow:0 2px 8px rgba(56,140,196,.08);transition:transform .1s,background .14s;
+}
+.shop-share:active{transform:scale(.95);background:#EDF8FF}
+.shop-list{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;padding:2px 12px 10px;
+  display:flex;flex-direction:column;gap:7px;
+}
+.shop-group{display:flex;align-items:center;gap:7px;margin:9px 2px 2px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.1px}
+.shop-group .sg-line{flex:1;height:1px;background:#DCEEFA;border-radius:1px}
+.shop-clear{
+  flex:none;border:1.2px solid #DCEDFA;background:#fff;border-radius:9px;padding:4px 8px;
+  font-size:10.5px;font-weight:800;color:#7C97AC;cursor:pointer;
+}
+.shop-clear:active{background:#EDF8FF;color:#1679A8}
+.shop-item{
+  display:flex;align-items:center;gap:9px;background:#fff;border:1.4px solid #E1F0FB;
+  border-radius:16px;padding:9px 10px 9px 9px;box-shadow:0 3px 10px rgba(56,140,196,.07);
+  animation:fade .18s ease;transition:opacity .18s,background .18s;
+}
+.shop-item.done{background:#F6FBFF;border-color:#E8F3FB;box-shadow:none;opacity:.78}
+.schk{
+  width:27px;height:27px;flex:none;border-radius:50%;border:2px solid #BFE4FA;background:#fff;
+  color:#D3E9F8;font-size:13px;font-weight:800;line-height:1;cursor:pointer;
+  display:grid;place-items:center;padding:0;transition:transform .1s,background .16s,border-color .16s,color .16s;
+}
+.schk:active{transform:scale(.88)}
+.shop-item.done .schk{background:linear-gradient(150deg,#A7E8D3,#4FC9A6);border-color:#4FC9A6;color:#fff}
+.shop-item .sb{flex:1;min-width:0}
+.shop-item .stx{font-size:14.5px;font-weight:700;letter-spacing:-.2px;line-height:1.35;word-break:break-word;color:var(--ink)}
+.shop-item.done .stx{text-decoration:line-through;text-decoration-color:#9EC2D8;font-weight:600;color:#93AFC4}
+.shop-item .smeta{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:10.5px;color:var(--muted);line-height:1.3}
+.shop-item .sav{width:16px;height:16px;flex:none;border-radius:50%;overflow:hidden;background:#EFF9FF;border:1px solid #fff;box-shadow:0 1px 3px rgba(56,140,196,.10)}
+.shop-item .sav svg{width:100%;height:100%;display:block}
+.sdel{
+  flex:none;width:28px;height:28px;border:0;background:transparent;border-radius:9px;
+  color:#B7CCDA;font-size:12.5px;cursor:pointer;display:grid;place-items:center;padding:0;
+}
+.sdel:active{background:#F1FAFF;color:#E4637A}
+.shop-empty{margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 18px;text-align:center;animation:fade .45s ease}
+.shop-empty .se-em{font-size:44px;line-height:1;letter-spacing:4px}
+.shop-empty h3{margin:2px 0 0;font-size:15px;font-weight:800;letter-spacing:-.3px}
+.shop-empty p{margin:0;font-size:12px;color:var(--muted);line-height:1.6}
+.shop-composer{
+  flex:none;z-index:6;padding:6px 12px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(248,252,255,.96);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(216,236,249,.95);
+}
+.shop-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:none}
+.shop-chips::-webkit-scrollbar{display:none;height:0}
+.shop-chip{
+  flex:none;border:1.4px solid #DCEDFA;background:#fff;border-radius:12px;padding:5px 10px;
+  font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer;letter-spacing:-.2px;
+  box-shadow:0 2px 6px rgba(56,140,196,.06);transition:transform .1s,background .14s;
+}
+.shop-chip:active{transform:scale(.94);background:#EDF8FF}
+.scbar{
+  display:flex;align-items:center;gap:5px;background:#fff;
+  border:1.6px solid #DCEDFA;border-radius:24px;padding:4px 4px 4px 8px;
+  box-shadow:0 5px 16px rgba(56,140,196,.10);transition:border-color .2s;
+}
+.scbar:focus-within{border-color:#8FD6F6}
+.shop-in{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;
+  font-size:15px;line-height:1.4;padding:8px 2px;color:var(--ink);letter-spacing:-.2px;
+}
+.shop-in::placeholder{color:#AEC4D4}
+.scbar .sendbtn{width:38px;height:38px;font-size:17px}
+@media (max-width:360px){
+  .rtab{font-size:12px;height:36px}
+  .shop-head{padding:8px 9px 4px}
+  .shop-list{padding:2px 9px 8px}
+  .shop-composer{padding:5px 9px calc(7px + env(safe-area-inset-bottom))}
+  .shop-item .stx{font-size:14px}
+}
+
 /* ================= 시트 ================= */
 .sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(24,52,74,.34);backdrop-filter:blur(2px);animation:fade .18s ease}
 .sheet-inner{
@@ -574,7 +691,7 @@ body.inchat .toast-wrap{padding-top:calc(60px + env(safe-area-inset-top))}
     </div>
   </section>
 
-  <!-- ============ 채팅방 ============ -->
+  <!-- ============ 채팅방 · 장보기 ============ -->
   <section id="view-chat" class="view">
     <header class="chat-head">
       <button class="hbtn myav" id="btnMyAvatar" aria-label="내 프로필 바꾸기"></button>
@@ -590,34 +707,62 @@ body.inchat .toast-wrap{padding-top:calc(60px + env(safe-area-inset-top))}
       <button class="hbtn" id="btnSettings" aria-label="가족 방 설정">⚙️</button>
     </header>
 
-    <!-- 알림 팝업 켜기 안내 (권한이 없을 때만) -->
-    <div class="noti-bar hidden" id="notiBar">
-      <span class="nb-ic" aria-hidden="true">🔔</span>
-      <div class="nb-tx" id="notiText">새 메시지가 오면 <b>알림 팝업</b>으로 알려 드릴까요?</div>
-      <button class="nb-btn" id="notiBtn" data-act="ask">🔔 켜기</button>
-      <button class="nb-x" id="notiClose" aria-label="알림 안내 닫기">✕</button>
+    <!-- 💬 가족 톡 ↔ 🛒 장보기 -->
+    <nav class="room-tabs" id="roomTabs" role="tablist" aria-label="가족 톡과 장보기">
+      <button class="rtab active" id="tabChat" data-tab="chat" role="tab" aria-selected="true" aria-controls="paneChat">💬 가족 톡</button>
+      <button class="rtab" id="tabShop" data-tab="shop" role="tab" aria-selected="false" aria-controls="paneShop">🛒 장보기<span class="rtab-badge hidden" id="tabShopBadge">0</span></button>
+    </nav>
+
+    <!-- ===== 대화 ===== -->
+    <div class="pane chat-pane" id="paneChat">
+      <!-- 알림 팝업 켜기 안내 (권한이 없을 때만) -->
+      <div class="noti-bar hidden" id="notiBar">
+        <span class="nb-ic" aria-hidden="true">🔔</span>
+        <div class="nb-tx" id="notiText">새 메시지가 오면 <b>알림 팝업</b>으로 알려 드릴까요?</div>
+        <button class="nb-btn" id="notiBtn" data-act="ask">🔔 켜기</button>
+        <button class="nb-x" id="notiClose" aria-label="알림 안내 닫기">✕</button>
+      </div>
+
+      <main class="msgs" id="msgList" aria-live="polite"></main>
+
+      <div class="composer">
+        <div class="reply-bar hidden" id="replyBar">
+          <div class="rq"><b id="replyName"></b><span id="replyText"></span></div>
+          <button id="replyCancel" aria-label="답장 취소">✕</button>
+        </div>
+        <div class="cbar" id="cbar">
+          <button class="iconbtn" id="btnSticker" aria-label="스티커">🙂</button>
+          <button class="iconbtn" id="btnAttach" aria-label="사진·영상·파일">＋</button>
+          <button class="iconbtn" id="btnDictate" aria-label="말로 쓰기">🗣️</button>
+          <textarea class="cin" id="cin" rows="1" placeholder="메시지를 입력하세요" enterkeyhint="send" autocomplete="off"></textarea>
+          <button class="sendbtn" id="btnSend" aria-label="보내기">➤</button>
+        </div>
+        <div class="rec-bar hidden" id="recBar">
+          <span class="rec-dot"></span>
+          <span class="rec-time" id="recTime">0:00</span>
+          <canvas class="rec-wave" id="recWave" width="300" height="60"></canvas>
+          <button class="rec-btn cancel" id="recCancel">취소</button>
+          <button class="rec-btn ok" id="recSend">보내기</button>
+        </div>
+      </div>
     </div>
 
-    <main class="msgs" id="msgList" aria-live="polite"></main>
+    <!-- ===== 장보기 ===== -->
+    <div class="pane shop-pane hidden" id="paneShop">
+      <div class="shop-head">
+        <div class="shop-sum" id="shopSummary">아직 장볼 것이 없어요</div>
+        <button class="shop-share" id="btnShopShare">💬 톡에 알리기</button>
+      </div>
 
-    <div class="composer">
-      <div class="reply-bar hidden" id="replyBar">
-        <div class="rq"><b id="replyName"></b><span id="replyText"></span></div>
-        <button id="replyCancel" aria-label="답장 취소">✕</button>
-      </div>
-      <div class="cbar" id="cbar">
-        <button class="iconbtn" id="btnSticker" aria-label="스티커">🙂</button>
-        <button class="iconbtn" id="btnAttach" aria-label="사진·영상·파일">＋</button>
-        <button class="iconbtn" id="btnDictate" aria-label="말로 쓰기">🗣️</button>
-        <textarea class="cin" id="cin" rows="1" placeholder="메시지를 입력하세요" enterkeyhint="send" autocomplete="off"></textarea>
-        <button class="sendbtn" id="btnSend" aria-label="보내기">➤</button>
-      </div>
-      <div class="rec-bar hidden" id="recBar">
-        <span class="rec-dot"></span>
-        <span class="rec-time" id="recTime">0:00</span>
-        <canvas class="rec-wave" id="recWave" width="300" height="60"></canvas>
-        <button class="rec-btn cancel" id="recCancel">취소</button>
-        <button class="rec-btn ok" id="recSend">보내기</button>
+      <main class="shop-list" id="shopList" aria-live="polite"></main>
+
+      <div class="shop-composer">
+        <div class="shop-chips" id="shopChips"></div>
+        <div class="scbar">
+          <input class="shop-in" id="shopIn" placeholder="살 것을 적어 주세요" enterkeyhint="done" autocomplete="off">
+          <button class="iconbtn" id="btnShopMic" aria-label="말로 쓰기">🗣️</button>
+          <button class="sendbtn" id="btnShopAdd" aria-label="장보기에 넣기">＋</button>
+        </div>
       </div>
     </div>
   </section>
@@ -891,7 +1036,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const LS = {
   cfg: 'ft.v1.cfg', msgs: 'ft.v1.msgs', me: 'ft.v1.me', unlock: 'ft.v1.unlock',
-  reads: 'ft.v1.reads'
+  reads: 'ft.v1.reads', shop: 'ft.v1.shopping'
 };
 const BASE_TITLE = '우리 가족 톡 💬';
 
@@ -932,6 +1077,8 @@ const state = {
   me: null,
   messages: [],
   reads: {},          /* 멤버별 마지막으로 읽은 시각 (ms) */
+  shopping: {},       /* 장보기 품목: id → { id, text, by, ts, done, doneBy, doneTs } */
+  tab: 'chat',        /* 채팅 화면 안의 탭: chat | shop */
   reply: null,
   mode: 'local',
   conn: 'off',
@@ -1010,6 +1157,36 @@ function saveMsgs() {
       list = list.slice(Math.ceil(list.length / 2));
     }
   }
+}
+
+/* ---------------- 장보기 (이 기기에도 저장해 두었다가 서버와 맞춰요) ---------------- */
+function normShopItem(id, it) {
+  if (!it || typeof it !== 'object') return null;
+  const text = (typeof it.text === 'string') ? it.text.trim() : '';
+  if (!text) return null;
+  const o = {
+    id: String(id), text: text.slice(0, 60),
+    by: MEMBER_IDS.indexOf(it.by) >= 0 ? it.by : (it.by === 'pudding' ? 'pudding' : 'mom'),
+    ts: Number(it.ts) || Date.now(), done: !!it.done
+  };
+  if (o.done) {
+    o.doneBy = MEMBER_IDS.indexOf(it.doneBy) >= 0 ? it.doneBy : '';
+    o.doneTs = Number(it.doneTs) || 0;
+  }
+  return o;
+}
+function loadShopping() {
+  const out = {};
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS.shop) || '{}');
+    if (raw && typeof raw === 'object') {
+      Object.keys(raw).forEach(k => { const it = normShopItem(k, raw[k]); if (it) out[k] = it; });
+    }
+  } catch (e) { }
+  state.shopping = out;
+}
+function saveShopping() {
+  try { localStorage.setItem(LS.shop, JSON.stringify(state.shopping || {})); } catch (e) { }
 }
 
 /* ---------------- 읽음 표시 (카톡식 안 읽은 수) ---------------- */
@@ -1702,6 +1879,8 @@ function enterChat() {
   renderHeader();
   showView('chat');
   renderMessages(true);
+  setRoomTab('chat');
+  updateShopBadge();
   startSync();
   markRead(true);
   if (!document.hidden) clearNotifications();
@@ -2749,6 +2928,20 @@ const Sync = {
     this.write('messages/' + msg.id + '/reactions', Object.keys(r).length ? r : null);
   },
   removeMessage(id) { this.write('messages/' + id, null); },
+  /* ---- 장보기 ---- */
+  putShopItem(it) {
+    if (!it || !it.id) return;
+    this.write('shopping/' + it.id, it);
+  },
+  removeShopItem(id) {
+    if (!id) return;
+    this.write('shopping/' + id, null);
+  },
+  putShopAll(map) {
+    const out = {};
+    Object.keys(map || {}).forEach(k => { if (map[k]) out[k] = map[k]; });
+    this.write('shopping', Object.keys(out).length ? out : null);
+  },
   putCfg() {
     this.write('cfg', { code: cfg.code, members: cfg.members, roomName: cfg.roomName, updatedAt: Date.now() });
   }
@@ -2784,6 +2977,8 @@ async function connectCloud() {
     const r = await fetch(fbRoom(''), { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
+    /* 장보기 목록도 같이 받아요 (대화가 아직 없어도 목록은 보여야 하니까) */
+    if (data && data.shopping) applyRemoteShopping(data.shopping, true);
     const serverMsgs = (data && data.messages) ? Object.values(data.messages).filter(m => m && m.id) : [];
     if (!serverMsgs.length) {
       /* 가족 방이 아직 비었어요. 샘플 대화는 올리지 않고, 진짜 대화가 있으면 올리거나 푸딩의 인사로 시작해요 */
@@ -2802,7 +2997,7 @@ async function connectCloud() {
         await Sync.putCfg();
       }
     } else {
-      mergeRemote(data, true);
+      mergeRemote(data, true, true);
       if (!data.cfg) Sync.putCfg();
     }
     setConn('on');
@@ -2863,7 +3058,7 @@ async function checkNow() {
     const data = await r.json();
     /* 앱을 보고 있을 때는 조용히 반영하고(화면에 바로 보여요),
        앱이 화면에 없을 때는 알림까지 띄워요 */
-    mergeRemote(data, document.hidden ? !Sync.ready : true);
+    mergeRemote(data, document.hidden ? !Sync.ready : true, true);
     Sync.lastOk = Date.now();
     setConn('on');
     Sync.flush();
@@ -2877,7 +3072,7 @@ Sync.checkNow = checkNow;
 function applyPut(p) {
   if (!p) return;
   const path = p.path || '/';
-  if (path === '/' || path === '') { mergeRemote(p.data, false); return; }
+  if (path === '/' || path === '') { mergeRemote(p.data, false, true); return; }
   const parts = path.split('/').filter(Boolean);
   if (parts[0] === 'messages') {
     const id = parts[1];
@@ -2898,6 +3093,14 @@ function applyPut(p) {
   if (parts[0] === 'cfg' && parts.length === 2 && p.data) {
     mergeRemote({ cfg: p.data }, true);
   }
+  if (parts[0] === 'shopping') {
+    if (parts.length === 1) applyRemoteShopping(p.data, false);
+    else if (parts.length === 2) {
+      if (p.data) applyShopPut(parts[1], p.data);
+      else applyShopRemove(parts[1]);
+    }
+    return;
+  }
   if (parts[0] === 'reads' && parts.length === 2) {
     if (p.data) applyRemoteReads({ [parts[1]]: p.data });
     return;
@@ -2907,6 +3110,16 @@ function applyPut(p) {
 function applyPatch(p) {
   if (!p || !p.path) return;
   const parts = p.path.split('/').filter(Boolean);
+  if (parts[0] === 'shopping') {
+    if (parts.length === 1 && p.data && typeof p.data === 'object') {
+      Object.keys(p.data).forEach(k => {
+        if (p.data[k]) applyShopPut(k, p.data[k]); else applyShopRemove(k);
+      });
+    } else if (parts.length === 2) {
+      if (p.data) applyShopPut(parts[1], p.data); else applyShopRemove(parts[1]);
+    }
+    return;
+  }
   if (parts[0] === 'messages' && parts[1]) {
     const cur = state.messages.find(m => m.id === parts[1]);
     if (cur && p.data && typeof p.data === 'object') {
@@ -2943,10 +3156,11 @@ function removeRemote(id) {
   if (state.messages.length !== before) { saveMsgs(); renderMessages(); }
 }
 
-function mergeRemote(d, silent) {
+function mergeRemote(d, silent, full) {
   if (!d) return;
   if (d.cfg) applyRemoteCfg(d.cfg);
   if (d.reads) applyRemoteReads(d.reads);
+  if (full || Object.prototype.hasOwnProperty.call(d, 'shopping')) applyRemoteShopping(d.shopping, !!silent);
   if (!d.messages) return;
   const remote = Object.values(d.messages).filter(m => m && m.id && m.ts);
   const ids = new Set(remote.map(m => m.id));
@@ -2998,6 +3212,344 @@ function applyRemoteCfg(rc) {
 /* ---------------- 시작 ---- */
 function startSync() { Sync.start(); }
 function stopSync() { Sync.stop(); }
+
+
+/* ===========================================================
+   🛒 장보기 — 가족이 함께 쓰는 실시간 장보기 목록
+   rooms/{roomId}/shopping 아래에 품목 하나씩 저장돼요.
+   가족 누구든 적거나 체크하면 모두의 폰에 바로 보여요.
+   =========================================================== */
+const SHOP_QUICK = ['우유', '계란', '과일', '간식', '휴지', '채소', '생수', '빵'];
+const SHOP_LIMIT = 60;
+
+const shopAll = () => Object.values(state.shopping || {}).filter(it => it && it.text);
+const shopPending = () => shopAll().filter(it => !it.done).sort((a, b) => (a.ts - b.ts) || (a.id < b.id ? -1 : 1));
+const shopDone = () => shopAll().filter(it => it.done).sort((a, b) => ((b.doneTs || b.ts) - (a.doneTs || a.ts)));
+const shopItem = id => (state.shopping || {})[id];
+
+/* ---------------- 탭 전환 ---------------- */
+function setRoomTab(tab) {
+  state.tab = (tab === 'shop') ? 'shop' : 'chat';
+  const chat = $('#paneChat'), shop = $('#paneShop');
+  if (!chat || !shop) return;
+  const isShop = state.tab === 'shop';
+  chat.classList.toggle('hidden', isShop);
+  shop.classList.toggle('hidden', !isShop);
+  $$('#roomTabs .rtab').forEach(b => {
+    const on = b.dataset.tab === state.tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if (isShop) {
+    renderShop();
+    updateShopBadge();
+  } else {
+    setTimeout(() => { scrollBottom(true); autoGrow(); updateSendBtn(); }, 40);
+  }
+}
+
+/* ---------------- 배지 · 요약 ---------------- */
+function updateShopBadge() {
+  const pend = shopPending().length;
+  const done = shopDone().length;
+  const badge = $('#tabShopBadge');
+  if (badge) {
+    badge.textContent = String(pend);
+    badge.classList.toggle('hidden', pend <= 0);
+  }
+  const tab = $('#tabShop');
+  if (tab) tab.setAttribute('aria-label', pend > 0 ? `장보기, 남은 품목 ${pend}개` : '장보기');
+  const sum = $('#shopSummary');
+  if (sum) {
+    if (pend > 0) sum.innerHTML = `남은 장볼 것 <b>${pend}</b>개` + (done ? ` · 산 것 ${done}개` : '');
+    else if (done > 0) sum.innerHTML = `장보기 완료! 🎉 <b>${done}</b>개 샀어요`;
+    else sum.textContent = '아직 장볼 것이 없어요';
+  }
+}
+
+/* ---------------- 그리기 ---------------- */
+function shopRowHTML(it) {
+  const mem = memberOf(it.by);
+  const doneMem = (it.done && it.doneBy) ? memberOf(it.doneBy) : null;
+  const when = it.done
+    ? (doneMem ? `${esc(doneMem.name)}가 샀어요` : '샀어요')
+    : fmtTime(it.ts);
+  return `<div class="shop-item${it.done ? ' done' : ''}" data-shop="${esc(it.id)}">
+    <button class="schk" data-shop-toggle="${esc(it.id)}" aria-label="${it.done ? '사지 않은 것으로 되돌리기' : '샀어요로 표시'}" aria-pressed="${it.done ? 'true' : 'false'}">✓</button>
+    <div class="sb">
+      <div class="stx">${esc(it.text)}</div>
+      <div class="smeta"><span class="sav">${charSVG(mem.avatar)}</span><span>${esc(mem.name)} 올림 · ${when}</span></div>
+    </div>
+    <button class="sdel" data-shop-del="${esc(it.id)}" aria-label="${esc(it.text)} 지우기">✕</button>
+  </div>`;
+}
+
+function renderShop() {
+  updateShopBadge();
+  const list = $('#shopList');
+  if (!list) return;
+  const keepScroll = list.scrollTop;
+  const pend = shopPending(), done = shopDone();
+  if (!pend.length && !done.length) {
+    list.innerHTML = `<div class="shop-empty">
+      <div class="se-em">🛒🐹</div>
+      <h3>장볼 것을 적어 보세요</h3>
+      <p>가족 누구든 적으면 모두의 폰에<br>바로 보여요. 아래 칩을 눌러도 돼요!</p>
+    </div>`;
+    return;
+  }
+  let html = '';
+  if (pend.length) {
+    html += `<div class="shop-group"><span>🛒 장볼 것 ${pend.length}</span><i class="sg-line"></i></div>`;
+    html += pend.map(shopRowHTML).join('');
+  } else {
+    html += `<div class="shop-group"><span>🎉 다 샀어요</span><i class="sg-line"></i></div>`;
+  }
+  if (done.length) {
+    html += `<div class="shop-group"><span>✅ 산 것 ${done.length}</span><i class="sg-line"></i>
+      <button class="shop-clear" data-shop-clear="1">완료 항목 비우기</button></div>`;
+    html += done.map(shopRowHTML).join('');
+  }
+  list.innerHTML = html;
+  list.scrollTop = keepScroll;
+}
+
+/* ---------------- 추가 · 체크 · 지우기 ---------------- */
+function addShoppingItem(text, opts) {
+  text = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  if (!text) return null;
+  if (text.length > 60) text = text.slice(0, 60);
+  const pend = shopPending();
+  if (pend.some(it => it.text.toLowerCase() === text.toLowerCase())) {
+    toast('이미 장보기에 있어요 🛒', { ms: 1600 });
+    return null;
+  }
+  if (shopAll().length >= SHOP_LIMIT) {
+    toast('장보기 목록이 너무 길어요 · 산 것을 비워 주세요', { ms: 2400 });
+    return null;
+  }
+  const it = { id: 'shop-' + uid(), text: text, by: state.me || 'mom', ts: Date.now(), done: false };
+  state.shopping[it.id] = it;
+  saveShopping();
+  renderShop();
+  if (state.mode === 'cloud' && cfg.db) Sync.putShopItem(it);
+  ding('send');
+  if (!opts || !opts.quiet) toast(`"${text}" 넣었어요 🛒`, { ms: 1400 });
+  return it;
+}
+
+function toggleShoppingItem(id) {
+  const it = shopItem(id);
+  if (!it) return;
+  it.done = !it.done;
+  if (it.done) {
+    it.doneBy = state.me || 'mom';
+    it.doneTs = Date.now();
+  } else {
+    delete it.doneBy; delete it.doneTs;
+  }
+  saveShopping();
+  renderShop();
+  if (state.mode === 'cloud' && cfg.db) Sync.putShopItem(it);
+  if (it.done) {
+    ding('send');
+    if (!shopPending().length) toast('장보기 완료! 다 샀어요 🎉', { ms: 2000 });
+  }
+}
+
+function deleteShoppingItem(id) {
+  const it = shopItem(id);
+  if (!it) return;
+  delete state.shopping[id];
+  saveShopping();
+  renderShop();
+  if (state.mode === 'cloud' && cfg.db) Sync.removeShopItem(id);
+  toast('장보기에서 지웠어요');
+}
+
+function clearDoneShopping() {
+  const done = shopDone();
+  if (!done.length) return;
+  done.forEach(it => { delete state.shopping[it.id]; });
+  saveShopping();
+  renderShop();
+  if (state.mode === 'cloud' && cfg.db) Sync.putShopAll(state.shopping);
+  toast(`산 것 ${done.length}개를 비웠어요 ✅`);
+}
+
+/* ---------------- 톡으로 알리기 (버튼을 눌렀을 때만) ---------------- */
+function shareShoppingToChat() {
+  const pend = shopPending(), done = shopDone();
+  if (!shopAll().length) { toast('장보기 목록이 비어 있어요'); return; }
+  let text;
+  if (!pend.length) {
+    text = `🛒 장보기 완료! ${done.length}개 다 샀어요 🎉`;
+  } else {
+    const lines = pend.slice(0, 15).map(it => '· ' + it.text);
+    if (pend.length > 15) lines.push(`… ${pend.length - 15}개 더 있어요`);
+    text = '🛒 장볼 것 올렸어요!\n' + lines.join('\n');
+  }
+  pushMessage({ type: 'text', text: text });
+  setRoomTab('chat');
+  setTimeout(() => { scrollBottom(true); }, 60);
+  toast('톡에 알렸어요 💬', { ms: 1600 });
+}
+
+/* ---------------- 서버에서 온 변화 반영 ---------------- */
+function shopIncomingToast(it) {
+  if (!it || it.by === state.me) return;
+  if (state.view === 'chat' && state.tab !== 'shop') {
+    const mem = memberOf(it.by);
+    toast(`🛒 ${mem.name} · "${it.text}" 올렸어요`, { ms: 2400 });
+    ding('in');
+  }
+}
+
+function applyShopPut(id, data) {
+  const it = normShopItem(id, data);
+  if (!it) { applyShopRemove(id); return; }
+  const isNew = !state.shopping[id];
+  state.shopping[id] = it;
+  saveShopping();
+  renderShop();
+  if (isNew) shopIncomingToast(it);
+}
+
+function applyShopRemove(id) {
+  if (!state.shopping[id]) return;
+  delete state.shopping[id];
+  saveShopping();
+  renderShop();
+}
+
+function applyRemoteShopping(remote, silent) {
+  const r = (remote && typeof remote === 'object') ? remote : {};
+  const next = {};
+  Object.keys(r).forEach(k => { const it = normShopItem(k, r[k]); if (it) next[k] = it; });
+  const beforeMap = state.shopping || {};
+  /* 아직 서버에 못 올린 품목(연결이 잠깐 끊겼을 때 적은 것)은 지우지 않고 기다려요 */
+  const pending = new Set();
+  (Sync.queue || []).forEach(w => {
+    const m = /^shopping\/([^/]+)$/.exec(w.path || '');
+    if (!m) return;
+    if (w.data) pending.add(m[1]); else pending.delete(m[1]);
+  });
+  pending.forEach(id => { if (!next[id] && beforeMap[id]) next[id] = beforeMap[id]; });
+  const added = Object.keys(next).filter(k => !beforeMap[k]);
+  const changed = JSON.stringify(Object.keys(next).sort().map(k => next[k])) !==
+    JSON.stringify(Object.keys(beforeMap).sort().map(k => beforeMap[k]));
+  state.shopping = next;
+  saveShopping();
+  if (changed) {
+    renderShop();
+    if (!silent && added.length) {
+      const newest = added.map(k => next[k]).sort((a, b) => a.ts - b.ts).pop();
+      shopIncomingToast(newest);
+    }
+  }
+}
+
+/* ---------------- 말로 쓰기 ---------------- */
+function startShopDictation() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = $('#btnShopMic');
+  if (!SR) {
+    toast('이 브라우저는 말로 쓰기를 지원하지 않아요. 키보드의 🎤 버튼을 눌러 보세요!', { ms: 3600 });
+    return;
+  }
+  if (state.shopRec) { try { state.shopRec.stop(); } catch (e) { } return; }
+  let rec;
+  try { rec = new SR(); } catch (e) { toast('말로 쓰기를 켤 수 없어요 😢'); return; }
+  rec.lang = 'ko-KR';
+  rec.interimResults = true;
+  rec.continuous = false;
+  rec.maxAlternatives = 1;
+  const inp = $('#shopIn');
+  const base = inp.value ? inp.value + ' ' : '';
+  let fin = '';
+  state.shopRec = rec;
+  if (btn) btn.classList.add('on');
+  toast('말해 보세요. 듣고 있어요 🎧', { ms: 1600 });
+  rec.onresult = ev => {
+    let f = '', mid = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const r = ev.results[i];
+      if (r.isFinal) f += r[0].transcript; else mid += r[0].transcript;
+    }
+    if (f) fin += f;
+    inp.value = (base + fin + mid).replace(/^\s+/, '');
+  };
+  rec.onerror = ev => {
+    const err = ev && ev.error;
+    if (err === 'not-allowed' || err === 'service-not-allowed') {
+      toast('마이크 사용을 허용해 주세요', { ms: 3000 });
+    } else if (err === 'no-speech') {
+      toast('잘 안 들렸어요. 다시 한 번 말해 볼까요?', { ms: 2200 });
+    } else if (err !== 'aborted') {
+      toast('말로 쓰기가 안 돼요 · 키보드의 🎤 로 해 보세요', { ms: 3000 });
+    }
+  };
+  rec.onend = () => {
+    state.shopRec = null;
+    if (btn) btn.classList.remove('on');
+    const v = inp.value.trim();
+    if (v) { inp.value = ''; addShoppingItem(v); }
+  };
+  try { rec.start(); } catch (e) {
+    state.shopRec = null;
+    if (btn) btn.classList.remove('on');
+    toast('말로 쓰기를 시작하지 못했어요 😢');
+  }
+}
+
+/* ---------------- 이벤트 연결 ---------------- */
+function bindShop() {
+  const tabs = $('#roomTabs');
+  if (tabs) tabs.addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]');
+    if (b) setRoomTab(b.dataset.tab);
+  });
+
+  const list = $('#shopList');
+  if (list) list.addEventListener('click', e => {
+    const t = e.target.closest('[data-shop-toggle]');
+    if (t) { toggleShoppingItem(t.dataset.shopToggle); return; }
+    const d = e.target.closest('[data-shop-del]');
+    if (d) { deleteShoppingItem(d.dataset.shopDel); return; }
+    const c = e.target.closest('[data-shop-clear]');
+    if (c) clearDoneShopping();
+  });
+
+  const chips = $('#shopChips');
+  if (chips) {
+    chips.innerHTML = SHOP_QUICK.map(t => `<button class="shop-chip" type="button" data-chip="${esc(t)}">${esc(t)}</button>`).join('');
+    chips.addEventListener('click', e => {
+      const c = e.target.closest('[data-chip]');
+      if (!c) return;
+      addShoppingItem(c.dataset.chip);
+    });
+  }
+
+  const inp = $('#shopIn');
+  const add = () => {
+    if (!inp) return;
+    const v = inp.value.trim();
+    if (!v) { inp.focus(); return; }
+    if (addShoppingItem(v)) inp.value = '';
+    inp.focus();
+  };
+  if (inp) inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); add(); }
+  });
+  const bAdd = $('#btnShopAdd');
+  if (bAdd) bAdd.addEventListener('click', add);
+  const bMic = $('#btnShopMic');
+  if (bMic) bMic.addEventListener('click', startShopDictation);
+  const bShare = $('#btnShopShare');
+  if (bShare) bShare.addEventListener('click', shareShoppingToChat);
+
+  renderShop();
+}
 
 
 /* ===========================================================
@@ -3530,11 +4082,13 @@ function boot() {
   loadCfg();
   loadMsgs();
   loadReads();
+  loadShopping();
   parseInvite();
 
   renderLogin();
   bindLogin();
   bindChat();
+  bindShop();
   paintCodeHint();
 
   /* 시트 바깥을 누르면 닫기 */
@@ -3589,6 +4143,8 @@ function boot() {
         const raw = JSON.parse(e.newValue || '{}');
         if (raw && typeof raw === 'object') applyRemoteReads(raw);
       } catch (err) { }
+    } else if (e.key === LS.shop) {
+      try { loadShopping(); renderShop(); } catch (err) { }
     }
   });
 
