@@ -583,6 +583,146 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
   .bubble { top: 17%; }
   .tab { font-size: 8.5px; padding: 4px 0 3px; }
 }
+/* ============================================================
+   v2 확장 — 미션 · 미니게임 연습장 · 옷장 카테고리 · 새 미니게임
+   ============================================================ */
+.tab .dot {
+  position: absolute; top: 1px; right: 8px; min-width: 13px; height: 13px;
+  border-radius: 8px; background: #e8607f; color: #fff; font-size: 8px;
+  line-height: 13px; text-align: center; padding: 0 3px;
+  box-shadow: 0 1px 3px rgba(180, 40, 70, .4);
+  font-family: 'GowunDodum', sans-serif;
+}
+.tab { position: relative; }
+
+/* 옷장 카테고리 칩 */
+.wchips { display: flex; gap: 4px; padding: 2px 0 6px; overflow-x: auto; scrollbar-width: none; }
+.wchips::-webkit-scrollbar { display: none; }
+.wchip {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 3px;
+  padding: 4px 8px; border-radius: 11px; font-size: 9.5px; color: var(--ink3);
+  border: 1.5px solid var(--line); background: linear-gradient(180deg, #fffefb, #fff3e6);
+  box-shadow: 0 2px 0 rgba(210, 175, 145, .25); white-space: nowrap;
+}
+.wchip.on {
+  color: #8a2f4c; border-color: rgba(232, 96, 127, .5);
+  background: linear-gradient(180deg, #fff, #ffdde8);
+  font-family: 'Jua', sans-serif; font-size: 10.5px;
+  box-shadow: 0 2px 0 rgba(232, 96, 127, .35), inset 0 1px 0 #fff;
+}
+.wcard.locked {
+  opacity: .62; filter: saturate(.45);
+  background: linear-gradient(180deg, #f6f0e9, #efe6dc);
+  box-shadow: none;
+}
+.wcard.locked canvas { filter: grayscale(.5) brightness(.9); }
+.wcard .lockline {
+  font-size: 8px; color: #9b7f6c; text-align: center; line-height: 1.2;
+  margin-top: 1px; word-break: keep-all;
+}
+.wcard .price { font-size: 8.5px; color: #b0832a; font-family: 'Jua', sans-serif; }
+.wcard .badge-new { position: absolute; top: 3px; left: 3px; font-size: 8px; }
+
+/* 미션 */
+.miss-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 2px 2px 6px; }
+.miss-head .mt { font-family: 'Jua', sans-serif; font-size: 12px; color: #9a6a4a; }
+.miss-head .cnt { font-size: 10px; color: var(--ink3); }
+.miss-list { display: flex; flex-direction: column; gap: 6px; }
+.miss-row {
+  display: flex; gap: 8px; align-items: center; padding: 7px 9px;
+  border: 1.5px solid var(--line); border-radius: 14px;
+  background: linear-gradient(180deg, #fffefb, #fff4e9);
+  box-shadow: 0 2px 0 rgba(210, 175, 145, .22), inset 0 1px 0 #fff;
+}
+.miss-row.done { background: linear-gradient(180deg, #f6fffb, #e2f8ef); border-color: #a9e0cd; }
+.miss-row.claim { border-color: var(--roseD); background: linear-gradient(180deg, #fff7fa, #ffe2ec); box-shadow: 0 2px 0 rgba(232, 96, 127, .35); }
+.miss-row .ic { flex: 0 0 auto; }
+.miss-row .info { flex: 1; min-width: 0; }
+.miss-row .nm { font-size: 10.8px; font-family: 'Jua', sans-serif; color: var(--ink); line-height: 1.2; }
+.miss-row .ds { font-size: 8.5px; color: var(--ink3); line-height: 1.3; word-break: keep-all; }
+.miss-row .rw { font-size: 8.5px; color: #b0832a; margin-top: 1px; }
+.miss-prog { height: 5px; border-radius: 4px; background: #f1e2d3; overflow: hidden; margin: 3px 0 2px; }
+.miss-prog i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #ffd08a, #f7a86a); }
+.miss-row.done .miss-prog i { background: linear-gradient(90deg, #a9e3d5, #6cc4ae); }
+.miss-claim {
+  flex: 0 0 auto; padding: 7px 9px; border-radius: 11px; font-size: 10px;
+  font-family: 'Jua', sans-serif; color: #6b2438;
+  background: linear-gradient(180deg, #ffc3d4, #ff9dba); border: 1.5px solid #e0708f;
+  box-shadow: 0 2px 0 #c95a78;
+}
+.miss-claim:active { transform: translateY(2px); box-shadow: none; }
+.miss-claim.wait { background: #f0e7dd; border-color: #ddd0c2; color: #a08d80; box-shadow: none; }
+.miss-claim.got { background: #e9f7f1; border-color: #a9e0cd; color: #4a9b86; box-shadow: none; }
+.miss-reward-item { display: inline-flex; align-items: center; gap: 2px; }
+
+/* 미니게임 연습장 */
+.gym-list { display: flex; flex-direction: column; gap: 6px; }
+.gym-row {
+  display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+  border: 1.5px solid var(--line); border-radius: 14px;
+  background: linear-gradient(180deg, #fffefb, #fff4e9);
+  box-shadow: 0 2px 0 rgba(210, 175, 145, .25);
+  text-align: left;
+}
+.gym-row:active { transform: translateY(2px); box-shadow: none; }
+.gym-row .info { flex: 1; min-width: 0; }
+.gym-row .nm { font-size: 11.5px; font-family: 'Jua', sans-serif; }
+.gym-row .ds { font-size: 8.5px; color: var(--ink3); }
+.gym-row .theme {
+  display: inline-block; margin-top: 2px;
+  font-size: 8px; padding: 1px 6px; border-radius: 8px; background: #eef6ff;
+  color: #5f8db8; border: 1px solid #cfe3f7; white-space: nowrap;
+}
+.gym-row .stars { font-size: 9px; color: #d9a63e; letter-spacing: -1px; }
+
+/* 진상품 골라내기 */
+.tribute-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%;
+}
+.plate {
+  position: relative; aspect-ratio: 1; border-radius: 14px;
+  border: 1.5px solid #e8d6bf;
+  background: radial-gradient(70% 70% at 50% 40%, #fffdf6, #f6e6d2);
+  box-shadow: inset 0 2px 4px rgba(180, 140, 110, .18), 0 2px 0 rgba(200, 165, 135, .3);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.plate .item {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  animation: itemPop .16s cubic-bezier(.2, 1.5, .4, 1);
+}
+.plate .item span.lb { font-size: 8.5px; color: var(--ink2); font-family: 'Jua', sans-serif; }
+.plate.hit { background: radial-gradient(70% 70% at 50% 40%, #f2fff9, #d6f5e9); border-color: var(--jadeD); }
+.plate.bad { background: radial-gradient(70% 70% at 50% 40%, #fff5f5, #ffdada); border-color: #e08a8a; }
+@keyframes itemPop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* OX 퀴즈 */
+.ox-q { font-size: 12px; line-height: 1.5; color: var(--ink); text-align: center; word-break: keep-all; padding: 2px 4px; min-height: 46px; display: flex; align-items: center; justify-content: center; }
+.ox-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.ox-btn {
+  padding: 14px 0; border-radius: 16px; font-family: 'Jua', sans-serif; font-size: 22px;
+  border: 2px solid #e0b9c8; background: linear-gradient(180deg, #fff, #ffe7ef);
+  color: #c9527a; box-shadow: 0 3px 0 rgba(200, 90, 125, .35);
+}
+.ox-btn.x { border-color: #b9cfe0; background: linear-gradient(180deg, #fff, #e7f2fb); color: #4f7fa8; box-shadow: 0 3px 0 rgba(90, 130, 170, .3); }
+.ox-btn.ok { border-color: var(--jadeD); background: linear-gradient(180deg, #f2fff9, #d6f5e9); color: #2f7a66; }
+.ox-btn.no { border-color: #e08a8a; background: linear-gradient(180deg, #fff5f5, #ffdede); color: #b05050; }
+.ox-fb { font-size: 10px; text-align: center; color: var(--ink3); min-height: 30px; line-height: 1.45; word-break: keep-all; }
+
+/* 장구 리듬 · 활쏘기 등 캔버스형 */
+#mgCanvas2 { width: 100%; max-width: 320px; height: auto; border-radius: 16px; background: #fffaf2; touch-action: none; box-shadow: 0 3px 10px rgba(150, 110, 90, .15); }
+.mg-timer { height: 6px; width: 100%; max-width: 320px; border-radius: 4px; background: #f1e2d3; overflow: hidden; }
+.mg-timer i { display: block; height: 100%; background: linear-gradient(90deg, #a9e3d5, #5fb8a0); border-radius: 4px; }
+.mg-timer.low i { background: linear-gradient(90deg, #ffb0a0, #e8607f); }
+.mg-stars { font-size: 15px; letter-spacing: 1px; color: #ffd76a; text-shadow: 0 1px 0 #fff; }
+.mg-hold-btn {
+  width: 100%; max-width: 320px; padding: 16px; border-radius: 18px;
+  font-family: 'Jua', sans-serif; font-size: 16px; color: #6b2438;
+  background: linear-gradient(180deg, #ffc3d4, #ff9dba);
+  border: 2px solid #e0708f; box-shadow: 0 4px 0 #c95a78;
+  touch-action: none;
+}
+.mg-hold-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #c95a78; }
+#tabBody.tall { max-height: 226px; }
 </style>
 </head>
 <body>
@@ -1593,19 +1733,19 @@ window.DATA = (function () {
 
   const ACTIONS = {
     train: [
-      { id: 'etiquette', name: '궁중 예법', icon: 'scroll', gain: '기품 +10', gains: { grace: 10, charm: 3 }, stress: 8, mg: 'aim', mgName: '절도 맞추기', line: '허리를 곱게 숙여 봐요' },
-      { id: 'study', name: '경서·서예', icon: 'brush', gain: '학문 +10', gains: { study: 10, grace: 3 }, stress: 8, mg: 'match', mgName: '글자 짝맞추기', line: '붓끝에 마음을 담아요' },
-      { id: 'sewing', name: '침선·자수', icon: 'needle', gain: '풍류 +9', gains: { art: 9, charm: 4 }, stress: 7, mg: 'match', mgName: '문양 수놓기', line: '한 땀 한 땀 정성을' },
-      { id: 'geomungo', name: '가야금', icon: 'geomungo', gain: '풍류 +10', gains: { art: 10, charm: 3 }, stress: 8, mg: 'melody', mgName: '가락 따라하기', line: '열두 줄이 노래해요' },
-      { id: 'archery', name: '궁시 활쏘기', icon: 'bow', gain: '무예 +10', gains: { martial: 10, heart: 2 }, stress: 9, mg: 'aim', mgName: '과녁 맞추기', line: '숨을 고르고 쏘아요' },
-      { id: 'yakseon', name: '약선 수업', icon: 'pot', gain: '마음 +8', gains: { heart: 8, study: 4 }, stress: 8, mg: 'pick', mgName: '약초 고르기', line: '몸에 좋은 밥을 지어요', cooking: true }
+      { id: 'etiquette', name: '궁중 예법', icon: 'scroll', gain: '기품 +10', gains: { grace: 10, charm: 3 }, stress: 8, mg: 'aim', mgPool: ['aim', 'quiz', 'stitch'], line: '허리를 곱게 숙여 봐요' },
+      { id: 'study', name: '경서·서예', icon: 'brush', gain: '학문 +10', gains: { study: 10, grace: 3 }, stress: 8, mg: 'quiz', mgPool: ['match', 'quiz', 'stitch'], line: '붓끝에 마음을 담아요' },
+      { id: 'sewing', name: '침선·자수', icon: 'needle', gain: '풍류 +9', gains: { art: 9, charm: 4 }, stress: 7, mg: 'stitch', mgPool: ['stitch', 'match', 'tribute'], line: '한 땀 한 땀 정성을' },
+      { id: 'geomungo', name: '가야금', icon: 'geomungo', gain: '풍류 +10', gains: { art: 10, charm: 3 }, stress: 8, mg: 'melody', mgPool: ['melody', 'rhythm', 'quiz'], line: '열두 줄이 노래해요' },
+      { id: 'archery', name: '궁시 활쏘기', icon: 'bow', gain: '무예 +10', gains: { martial: 10, heart: 2 }, stress: 9, mg: 'archery', mgPool: ['archery', 'aim', 'tribute'], line: '숨을 고르고 쏘아요' },
+      { id: 'yakseon', name: '약선 수업', icon: 'pot', gain: '마음 +8', gains: { heart: 8, study: 4 }, stress: 8, mg: 'pick', mgPool: ['pick', 'fire', 'tribute'], line: '몸에 좋은 밥을 지어요', cooking: true }
     ],
     work: [
-      { id: 'suragan', name: '수라간 소임', icon: 'pot', gain: '엽전 +20', coins: 20, trust: 4, gains: { heart: 3 }, stress: 10, mg: 'aim', mgName: '불 조절하기', line: '수라상에 정성을 담아요', cooking: true },
-      { id: 'sedapbang', name: '세답방 소임', icon: 'jar', gain: '엽전 +16', coins: 16, trust: 2, gains: { martial: 3 }, stress: 11, mg: 'aim', mgName: '다듬이 장단', line: '뽀득뽀득 빨래해요' },
-      { id: 'naeuiwon', name: '내의원 소임', icon: 'herb', gain: '엽전 +18', coins: 18, trust: 4, gains: { study: 4 }, stress: 9, mg: 'pick', mgName: '약재 고르기', line: '약초를 정성껏 달여요' },
-      { id: 'jimil', name: '지밀 시중', icon: 'tea', gain: '엽전 +22', coins: 22, trust: 5, gains: { charm: 3 }, stress: 12, mg: 'melody', mgName: '시중 순서', line: '전하의 곁을 조용히 지켜요' },
-      { id: 'market', name: '장터 심부름', icon: 'coin', gain: '엽전 +17', coins: 17, trust: 2, gains: { martial: 3 }, stress: 8, mg: 'aim', mgName: '엽전 줍기', line: '궁 밖 바람은 상쾌해요' }
+      { id: 'suragan', name: '수라간 소임', icon: 'pot', gain: '엽전 +20', coins: 20, trust: 4, gains: { heart: 3 }, stress: 10, mg: 'fire', mgPool: ['fire', 'rhythm', 'tribute'], line: '수라상에 정성을 담아요', cooking: true },
+      { id: 'sedapbang', name: '세답방 소임', icon: 'jar', gain: '엽전 +16', coins: 16, trust: 2, gains: { martial: 3 }, stress: 11, mg: 'rhythm', mgPool: ['rhythm', 'aim', 'stitch'], line: '뽀득뽀득 빨래해요' },
+      { id: 'naeuiwon', name: '내의원 소임', icon: 'herb', gain: '엽전 +18', coins: 18, trust: 4, gains: { study: 4 }, stress: 9, mg: 'pick', mgPool: ['pick', 'fire', 'quiz'], line: '약초를 정성껏 달여요' },
+      { id: 'jimil', name: '지밀 시중', icon: 'tea', gain: '엽전 +22', coins: 22, trust: 5, gains: { charm: 3 }, stress: 12, mg: 'melody', mgPool: ['melody', 'quiz', 'rhythm'], line: '전하의 곁을 조용히 지켜요' },
+      { id: 'market', name: '장터 심부름', icon: 'coin', gain: '엽전 +17', coins: 17, trust: 2, gains: { martial: 3 }, stress: 8, mg: 'tribute', mgPool: ['tribute', 'aim', 'archery'], line: '궁 밖 바람은 상쾌해요' }
     ],
     rest: [
       { id: 'walk', name: '후원 산책', icon: 'flower', gain: '스트레스 -28', stress: -28, gains: { heart: 2 }, mg: null, line: '꽃길이 참 고와요' },
@@ -1615,8 +1755,9 @@ window.DATA = (function () {
     ]
   };
 
-  /* wardrobe items: slot = top | skirt | hair | acc */
+  /* wardrobe items: slot = top | skirt | hair | hairpin | shoes | face | acc */
   const ITEMS = [
+    /* ---- 상의 ---- */
     { id: 'top_pink', slot: 'top', name: '연분홍 저고리', price: 0, style: 'jeogori', main: '#ffd3e2', ribbon: '#e8607f', bonus: { charm: 1 }, desc: '갓 입궁한 생각시의 옷' },
     { id: 'top_jade', slot: 'top', name: '옥색 저고리', price: 12, style: 'jeogori', main: '#b6e3d4', ribbon: '#e8607f', bonus: { grace: 2 }, desc: '단아한 옥빛 저고리' },
     { id: 'top_apricot', slot: 'top', name: '살구색 저고리', price: 24, style: 'jeogori', main: '#ffd9b8', ribbon: '#c94f6d', bonus: { charm: 3 }, desc: '복숭아빛 볼과 잘 어울려요' },
@@ -1624,7 +1765,9 @@ window.DATA = (function () {
     { id: 'top_dang', slot: 'top', name: '연두 당의', price: 58, style: 'dang', main: '#a9e3b0', trim: '#fffaf1', ribbon: '#e8607f', bonus: { grace: 5 }, desc: '도련이 곱게 흐르는 당의' },
     { id: 'top_gold', slot: 'top', name: '금박 당의', price: 96, style: 'dang', main: '#ffe3a8', trim: '#ffd76a', ribbon: '#c9334a', bonus: { grace: 6, charm: 3 }, desc: '금빛 자수가 반짝이는 당의' },
     { id: 'top_royal', slot: 'top', name: '다홍 원삼', price: 150, rank: 3, style: 'dang', main: '#e8486a', trim: '#ffd76a', ribbon: '#ffd76a', bonus: { grace: 8, charm: 8 }, desc: '후궁만 입을 수 있는 원삼' },
+    { id: 'top_byeol', slot: 'top', name: '별빛 자수 당의', price: 0, mission: 'm_praise', style: 'dang', main: '#7b84cf', trim: '#ffe9a8', ribbon: '#ffd76a', bonus: { grace: 6, charm: 4 }, desc: '전하의 칭찬을 받은 아씨에게 내려진 별빛 당의' },
 
+    /* ---- 치마 ---- */
     { id: 'skirt_pink', slot: 'skirt', name: '연분홍 치마', price: 0, main: '#ffb6c9', hem: '#e0748e', bonus: { charm: 1 }, desc: '기본 치마' },
     { id: 'skirt_navy', slot: 'skirt', name: '쪽빛 치마', price: 16, main: '#5b7fc4', hem: '#3a5a9a', bonus: { grace: 2 }, desc: '차분한 쪽빛 물감' },
     { id: 'skirt_green', slot: 'skirt', name: '초록 치마', price: 26, main: '#8fd6a8', hem: '#5fa87a', bonus: { heart: 2 }, desc: '풀잎처럼 산뜻해요' },
@@ -1632,18 +1775,45 @@ window.DATA = (function () {
     { id: 'skirt_purple', slot: 'skirt', name: '연보라 치마', price: 52, main: '#c9b3ea', hem: '#9a7fc0', pattern: 'dot', bonus: { charm: 3, grace: 2 }, desc: '도트 무늬가 사랑스러워요' },
     { id: 'skirt_flower', slot: 'skirt', name: '수놓은 치마', price: 70, main: '#f7b7c8', hem: '#d9738f', pattern: 'flower', bonus: { art: 5, charm: 2 }, desc: '꽃을 수놓은 치마' },
     { id: 'skirt_gold', slot: 'skirt', name: '금잔디 치마', price: 120, rank: 2, main: '#e8486a', hem: '#ffd76a', pattern: 'flower', bonus: { grace: 5, charm: 6 }, desc: '금실로 수놓은 궁중 치마' },
+    { id: 'skirt_noeul', slot: 'skirt', name: '노을빛 치마', price: 0, mission: 'm_art60', pattern: 'flower', main: '#ffb08a', hem: '#e8795a', bonus: { art: 4, charm: 3 }, desc: '풍류를 깨우친 아씨의 노을빛 치마' },
 
-    { id: 'hair_daenggi', slot: 'hair', name: '댕기', price: 0, style: 'daenggi', bonus: { charm: 1 }, desc: '땋은 머리에 매는 리본' },
-    { id: 'hair_binyeo', slot: 'hair', name: '옥비녀', price: 22, style: 'binyeo', bonus: { grace: 3 }, desc: '쪽머리에 꽂는 옥비녀' },
-    { id: 'hair_cheopji', slot: 'hair', name: '첩지', price: 40, style: 'cheopji', bonus: { grace: 2, charm: 2 }, desc: '이마 위에 얹는 작은 장식' },
-    { id: 'hair_jokduri', slot: 'hair', name: '족두리', price: 64, style: 'jokduri', bonus: { grace: 5 }, desc: '예복에 쓰는 둥근 모자' },
-    { id: 'hair_hwagwan', slot: 'hair', name: '화관', price: 98, style: 'hwagwan', bonus: { charm: 6, grace: 2 }, desc: '꽃과 보석을 얹은 화관' },
-    { id: 'hair_eoyeomeori', slot: 'hair', name: '어여머리', price: 160, rank: 3, style: 'eoyeomeori', bonus: { grace: 7, charm: 6 }, desc: '후궁의 웅장한 머리' },
+    /* ---- 헤어스타일 ---- */
+    { id: 'hair_daenggi', slot: 'hair', name: '댕기머리', price: 0, style: 'daenggi', bonus: { charm: 1 }, desc: '기본 댕기머리' },
+    { id: 'hair_banmuk', slot: 'hair', name: '단아한 반묶음', price: 0, mission: 'm_first_act', style: 'banmuk', bonus: { grace: 2 }, desc: '반묶음에 댕기를 고이 매었어요' },
+    { id: 'hair_twin', slot: 'hair', name: '양갈래 댕기', price: 0, mission: 'm_mg_three', style: 'twin', bonus: { charm: 3 }, desc: '양갈래로 땋아 리본을 달았어요' },
+    { id: 'hair_jjokin', slot: 'hair', name: '쪽진 머리', price: 0, mission: 'm_hanbok', style: 'jjokin', bonus: { grace: 4 }, desc: '쪽지게 틀어 올린 단정한 머리' },
+    { id: 'hair_eoyeomeori', slot: 'hair', name: '어여머리 가체', price: 160, rank: 3, style: 'gache', bonus: { grace: 7, charm: 6 }, desc: '후궁의 웅장한 가체' },
 
+    /* ---- 머리 악세사리 ---- */
+    { id: 'acc_none_pin', slot: 'hairpin', name: '꾸밈 없음', price: 0, none: true, bonus: {}, desc: '아무것도 꽂지 않음' },
+    { id: 'hair_binyeo', slot: 'hairpin', name: '옥비녀', price: 22, style: 'binyeo', bonus: { grace: 3 }, desc: '쪽머리에 꽂는 옥비녀' },
+    { id: 'hair_cheopji', slot: 'hairpin', name: '첩지', price: 40, style: 'cheopji', bonus: { grace: 2, charm: 2 }, desc: '이마 위에 얹는 작은 장식' },
+    { id: 'hair_jokduri', slot: 'hairpin', name: '족두리', price: 64, style: 'jokduri', bonus: { grace: 5 }, desc: '예복에 쓰는 둥근 모자' },
+    { id: 'hair_hwagwan', slot: 'hairpin', name: '화관', price: 98, style: 'hwagwan', bonus: { charm: 6, grace: 2 }, desc: '꽃과 보석을 얹은 화관' },
+    { id: 'hairpin_maehwa', slot: 'hairpin', name: '매화 댕기', price: 0, mission: 'm_mg_five', style: 'maehwa', bonus: { charm: 3, art: 2 }, desc: '매화꽃을 수놓은 댕기' },
+    { id: 'hairpin_nabi', slot: 'hairpin', name: '나비 떨잠', price: 0, mission: 'm_suragan', style: 'nabi', bonus: { charm: 4 }, desc: '나비가 사르르 앉은 떨잠' },
+    { id: 'hairpin_jinju', slot: 'hairpin', name: '진주 첩지', price: 0, mission: 'm_naeuiwon', style: 'jinju', bonus: { grace: 3, charm: 3 }, desc: '진주를 이어 만든 첩지' },
+    { id: 'hairpin_chilbo', slot: 'hairpin', name: '칠보 비녀', price: 0, mission: 'm_etiquette', style: 'chilbo', bonus: { grace: 4, art: 3 }, desc: '일곱 빛 보석을 박은 비녀' },
+
+    /* ---- 신발 ---- */
+    { id: 'shoes_straw', slot: 'shoes', name: '짚신', price: 0, style: 'straw', bonus: { heart: 1 }, desc: '보리짚으로 삼은 소박한 신' },
+    { id: 'acc_shoes', slot: 'shoes', name: '꽃신', price: 10, style: 'kkotsin', bonus: { charm: 1 }, desc: '꽃을 수놓은 고운 신' },
+    { id: 'shoes_unhye', slot: 'shoes', name: '청사초롱 운혜', price: 0, mission: 'm_mg_eight', style: 'unhye', bonus: { grace: 2, charm: 2 }, desc: '구름무늬를 새긴 가벼운 신' },
+    { id: 'shoes_danghye', slot: 'shoes', name: '금박 당혜', price: 0, mission: 'm_archery', style: 'danghye', bonus: { grace: 3, charm: 2 }, desc: '금박을 입힌 궁중 예복 신' },
+    { id: 'shoes_suhye', slot: 'shoes', name: '비단 수혜', price: 0, mission: 'm_sewing', style: 'suhye', bonus: { art: 2, charm: 3 }, desc: '비단에 꽃을 수놓은 신' },
+
+    /* ---- 표정 ---- */
+    { id: 'face_smile', slot: 'face', name: '해맑은 미소', price: 0, style: 'smile', bonus: { heart: 1 }, desc: '기본 미소' },
+    { id: 'face_wink', slot: 'face', name: '상큼 윙크', price: 0, mission: 'm_mg_first', style: 'wink', bonus: { charm: 2 }, desc: '한쪽 눈을 찡긋' },
+    { id: 'face_blush', slot: 'face', name: '수줍은 홍조', price: 0, mission: 'm_great_three', style: 'blush', bonus: { charm: 2, heart: 1 }, desc: '볼이 발그레' },
+    { id: 'face_star', slot: 'face', name: '별빛 반짝 눈', price: 0, mission: 'm_great_six', style: 'star', bonus: { art: 2, charm: 2 }, desc: '눈에 별이 반짝반짝' },
+    { id: 'face_cold', slot: 'face', name: '도도한 새침', price: 0, mission: 'm_geomungo', style: 'cold', bonus: { grace: 3 }, desc: '눈을 반쯤 내리깐 새침한 표정' },
+    { id: 'face_heart', slot: 'face', name: '하트 눈웃음', price: 0, mission: 'm_mg_twenty', style: 'heart', bonus: { charm: 3, heart: 2 }, desc: '눈동자에 하트가 퐁' },
+
+    /* ---- 장신구 ---- */
     { id: 'acc_none', slot: 'acc', name: '없음', price: 0, bonus: {}, desc: '아무것도 걸치지 않음', none: true },
     { id: 'acc_norigae', slot: 'acc', name: '노리개', price: 14, icon: 'norigae', bonus: { charm: 2 }, desc: '옷고름에 다는 장식', char: 'norigae' },
     { id: 'acc_fan', slot: 'acc', name: '합죽선', price: 18, icon: 'fan', bonus: { art: 2, grace: 1 }, desc: '접었다 펴는 부채', char: 'fan' },
-    { id: 'acc_shoes', slot: 'acc', name: '꽃신', price: 10, icon: 'shoe', bonus: { charm: 1 }, desc: '꽃을 수놓은 고운 신', char: 'shoes' },
     { id: 'acc_hyang', slot: 'acc', name: '향낭', price: 30, icon: 'heart', bonus: { heart: 2, charm: 1 }, desc: '향긋한 향주머니', char: 'norigae' }
   ];
 
@@ -1915,9 +2085,40 @@ window.DATA = (function () {
 
   /* ============================ STATE ============================ */
   let G = null;
-  const DEFAULT_OUTFIT = { top: 'top_pink', skirt: 'skirt_navy', hair: 'hair_daenggi', acc: 'acc_none' };
+  const SLOT_KEYS = ['hair', 'hairpin', 'face', 'top', 'skirt', 'shoes', 'acc'];
+  const DEFAULT_OUTFIT = {
+    top: 'top_pink', skirt: 'skirt_navy', hair: 'hair_daenggi',
+    hairpin: 'acc_none_pin', shoes: 'shoes_straw', face: 'face_smile', acc: 'acc_none'
+  };
   const itemById = id => ITEMS.find(i => i.id === id) || ITEMS[0];
-  const START_OWNED = ['top_pink', 'skirt_navy', 'hair_daenggi', 'acc_none'];
+  const START_OWNED = ['top_pink', 'skirt_navy', 'hair_daenggi', 'acc_none_pin', 'shoes_straw', 'face_smile', 'acc_none'];
+
+  /* 예전 저장(4칸 옷장)을 새 옷장(7칸)으로 옮긴다 */
+  function migrateSave(s) {
+    if (!s) return s;
+    s.v = 1;
+    const src = s.outfit || {};
+    const out = {};
+    SLOT_KEYS.forEach(k => { if (src[k]) out[k] = src[k]; });
+    SLOT_KEYS.forEach(k => {
+      const id = out[k];
+      if (!id) return;
+      const it = ITEMS.find(i => i.id === id);
+      if (!it) { delete out[k]; return; }
+      if (it.slot !== k) { out[it.slot] = id; delete out[k]; }
+    });
+    SLOT_KEYS.forEach(k => {
+      const it = out[k] && ITEMS.find(i => i.id === out[k]);
+      if (!it || it.slot !== k) out[k] = DEFAULT_OUTFIT[k];
+    });
+    s.outfit = out;
+    s.owned = (Array.isArray(s.owned) ? s.owned : []).filter(id => ITEMS.find(i => i.id === id));
+    START_OWNED.forEach(id => { if (!s.owned.includes(id)) s.owned.push(id); });
+    s.q = Object.assign(newQ(), s.q || {});
+    if (!s.missions) s.missions = {};
+    if (s.lastMg === undefined) s.lastMg = null;
+    return s;
+  }
 
   function newGame(name, season) {
     const stats = {}; STAT_KEYS.forEach(k => stats[k] = 0);
@@ -1928,6 +2129,7 @@ window.DATA = (function () {
       stats, stress: 8, coins: 40, trust: 5, warnings: 0,
       outfit: Object.assign({}, DEFAULT_OUTFIT), owned: START_OWNED.slice(),
       counters: { cooking: 0, medicine: 0, art: 0, music: 0, sewing: 0, martial: 0, work: 0 },
+      q: newQ(), missions: {}, lastMg: null,
       flags: {}, tab: 'train', skipMini: false, ended: false, ending: null,
       mood: 'normal'
     };
@@ -1943,7 +2145,7 @@ window.DATA = (function () {
       if (!raw) return null;
       const s = JSON.parse(raw);
       if (!s || !s.name || s.v !== 1) return null;
-      return s;
+      return migrateSave(s);
     } catch (e) { return null; }
   }
   function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } }
@@ -2096,20 +2298,245 @@ window.DATA = (function () {
       return g;
     }
   
+    /* ---------- 헤어스타일 · 수식 · 신발 · 표정 (v2 확장 레이어) ---------- */
+    const L = (a, b, t) => a + (b - a) * t;
+    function hairGrad(ctx, x0, y0, x1, y1) {
+      const g = ctx.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, '#7d4a2d'); g.addColorStop(.32, '#57321f');
+      g.addColorStop(.7, '#3a2015'); g.addColorStop(1, '#24120d');
+      return g;
+    }
+    function blob(ctx, x, y, rx, ry, rot, fill, stroke) {
+      ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot || 0, 0, 6.3);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.6; ctx.stroke(); }
+    }
+    function sheen(ctx, x, y, rx, ry, rot, a) {
+      const g = ctx.createRadialGradient(x, y, 1, x, y, rx);
+      g.addColorStop(0, 'rgba(205,150,95,' + (a || .55) + ')');
+      g.addColorStop(1, 'rgba(205,150,95,0)');
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot || 0, 0, 6.3);
+      ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    }
+    function bowShape(ctx, x, y, s, col, col2) {
+      const c = col || '#e8607f', c2 = col2 || '#c9334a';
+      ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-20, -13, -25, 2); ctx.quadraticCurveTo(-20, 13, 0, 0);
+      ctx.fillStyle = c; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(20, -13, 25, 2); ctx.quadraticCurveTo(20, 13, 0, 0);
+      ctx.fillStyle = c; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-3, 4); ctx.quadraticCurveTo(-12, 20, -18, 27);
+      ctx.quadraticCurveTo(-6, 23, 1, 8); ctx.fillStyle = c2; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(3, 4); ctx.quadraticCurveTo(12, 20, 18, 27);
+      ctx.quadraticCurveTo(6, 23, -1, 8); ctx.fillStyle = c2; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 2, 4.6, 0, 6.3); ctx.fillStyle = '#ffd76a'; ctx.fill();
+      ctx.beginPath(); ctx.arc(-1.2, .8, 1.6, 0, 6.3); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill();
+      ctx.restore();
+    }
+    /* ---------- 머리카락 덩어리 (결이 살아 있는 레이어) ---------- */
+    function bez(pts, t) {
+      const [x0, y0, cx1, cy1, cx2, cy2, x1, y1] = pts;
+      const it = 1 - t;
+      return [
+        it * it * it * x0 + 3 * it * it * t * cx1 + 3 * it * t * t * cx2 + t * t * t * x1,
+        it * it * it * y0 + 3 * it * it * t * cy1 + 3 * it * t * t * cy2 + t * t * t * y1
+      ];
+    }
+    function lockPath(ctx, u, pts, w0, w1) {
+      const N = 30;
+      const Wd = t => L(w0, w1, Math.pow(t, .85));
+      const edge = sgn => {
+        for (let i = 0; i <= N; i++) {
+          const t = i / N, p = bez(pts, t), q = bez(pts, Math.min(1, t + .01));
+          const a = Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI / 2, w = Wd(t);
+          const px = (p[0] + Math.cos(a) * w * sgn) * u, py = (p[1] + Math.sin(a) * w * sgn) * u;
+          if (i === 0 && sgn > 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+      };
+      edge(1); edge(-1); ctx.closePath();
+    }
+    function lockMass(ctx, u, pts, w0, w1, hi) {
+      const Wd = t => L(w0, w1, Math.pow(t, .85));
+      ctx.save();
+      ctx.shadowColor = 'rgba(22,11,7,.45)'; ctx.shadowBlur = 12 * u;
+      ctx.beginPath(); lockPath(ctx, u, pts, w0, w1);
+      ctx.fillStyle = hairGrad(ctx, pts[0] * u, pts[1] * u, pts[6] * u, pts[7] * u);
+      ctx.fill();
+      ctx.restore();
+      /* 결 */
+      ctx.save();
+      ctx.beginPath(); lockPath(ctx, u, pts, w0, w1); ctx.clip();
+      ctx.lineCap = 'round';
+      for (let k = -3; k <= 3; k++) {
+        ctx.beginPath();
+        for (let i = 0; i <= 30; i++) {
+          const t = i / 30, p = bez(pts, t), q = bez(pts, Math.min(1, t + .01));
+          const a = Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI / 2, w = Wd(t);
+          const off = w * (k / 3.3) + Math.sin(t * 6.5 + k) * 1.8;
+          const px = (p[0] + Math.cos(a) * off) * u, py = (p[1] + Math.sin(a) * off) * u;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = k % 2 ? 'rgba(18,9,5,.14)' : 'rgba(210,152,96,' + (hi || .15) + ')';
+        ctx.lineWidth = (k === 0 ? 4 : 2.2) * u;
+        ctx.stroke();
+      }
+      /* 가장자리 빛 */
+      ctx.beginPath();
+      for (let i = 0; i <= 30; i++) {
+        const t = i / 30, p = bez(pts, t), q = bez(pts, Math.min(1, t + .01));
+        const a = Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI / 2, w = Wd(t);
+        const px = (p[0] + Math.cos(a) * w * .8) * u, py = (p[1] + Math.sin(a) * w * .8) * u;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = 'rgba(255,218,178,.16)'; ctx.lineWidth = 3.4 * u; ctx.stroke();
+      ctx.restore();
+    }
+    function bunMass(ctx, u, cx, cy, rx, ry, rot) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(22,11,7,.45)'; ctx.shadowBlur = 13 * u;
+      blob(ctx, cx * u, cy * u, rx * u, ry * u, rot, hairGrad(ctx, (cx - rx) * u, (cy - ry) * u, (cx + rx) * u, (cy + ry) * u));
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(cx * u, cy * u, rx * u, ry * u, rot, 0, 6.3); ctx.clip();
+      /* 말아 올린 결 */
+      for (let i = 0; i < 6; i++) {
+        const k = i / 5;
+        ctx.beginPath();
+        ctx.ellipse(cx * u, cy * u, rx * (.28 + k * .78) * u, ry * (.28 + k * .8) * u, rot + k * .12,
+          Math.PI * 1.02, Math.PI * 1.98);
+        ctx.strokeStyle = i % 2 ? 'rgba(18,9,5,.16)' : 'rgba(212,156,100,.14)';
+        ctx.lineWidth = 2.6 * u; ctx.stroke();
+      }
+      /* 위쪽 빛 */
+      const g = ctx.createRadialGradient((cx - rx * .3) * u, (cy - ry * .45) * u, 2, (cx - rx * .3) * u, (cy - ry * .45) * u, rx * .9 * u);
+      g.addColorStop(0, 'rgba(255,214,170,.3)'); g.addColorStop(1, 'rgba(255,214,170,0)');
+      ctx.beginPath(); ctx.ellipse(cx * u, cy * u, rx * u, ry * u, rot, 0, 6.3);
+      ctx.fillStyle = g; ctx.fill();
+      /* 아래 그늘 */
+      const g2 = ctx.createLinearGradient(0, (cy + ry * .2) * u, 0, (cy + ry) * u);
+      g2.addColorStop(0, 'rgba(20,10,6,0)'); g2.addColorStop(1, 'rgba(20,10,6,.4)');
+      ctx.beginPath(); ctx.ellipse(cx * u, cy * u, rx * u, ry * u, rot, 0, 6.3);
+      ctx.fillStyle = g2; ctx.fill();
+      ctx.restore();
+    }
+    /* 땋은 머리 위를 덮는 결 (장식 가리기) */
+    function braidPatch(ctx, u, cx, cy, rx, ry) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(22,11,7,.35)'; ctx.shadowBlur = 9 * u;
+      blob(ctx, cx * u, cy * u, rx * u, ry * u, -.06,
+        hairGrad(ctx, (cx - rx) * u, (cy - ry) * u, (cx + rx) * u, (cy + ry) * u));
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(cx * u, cy * u, rx * u, ry * u, -.06, 0, 6.3); ctx.clip();
+      for (let i = -3; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.ellipse((cx + i * 7) * u, cy * u, (rx * .9) * u, (ry * .34) * u, .5, .2, Math.PI - .2);
+        ctx.strokeStyle = i % 2 ? 'rgba(18,9,5,.2)' : 'rgba(214,158,102,.16)';
+        ctx.lineWidth = 3 * u; ctx.stroke();
+      }
+      ctx.restore();
+    }
+    /* 갈래 위에 땋은 마디 */
+    function plaitMarks(ctx, u, pts, w0, w1, alpha) {
+      ctx.save();
+      for (let i = 1; i <= 11; i++) {
+        const t = i / 12, p = bez(pts, t), q = bez(pts, Math.min(1, t + .01));
+        const a = Math.atan2(q[1] - p[1], q[0] - p[0]);
+        const w = L(w0, w1, Math.pow(t, .85));
+        ctx.save();
+        ctx.translate(p[0] * u, p[1] * u); ctx.rotate(a + .5);
+        ctx.beginPath(); ctx.ellipse(0, 0, w * .62 * u, w * .3 * u, 0, 0, 6.3);
+        ctx.fillStyle = i % 2 ? 'rgba(40,21,13,' + (alpha || .3) + ')' : 'rgba(158,104,64,.16)';
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
     function drawHair(ctx, style, W, H) {
       if (!style || style === 'daenggi') return;
       const u = W / 640;
       ctx.save();
-      if (style === 'binyeo') {
+      if (style === 'banmuk') {
+        /* 반묶음 — 정수리 묶음 + 댕기 */
+        bunMass(ctx, u, 315, 54, 56, 39, 0);
+        ctx.strokeStyle = 'rgba(26,13,8,.2)'; ctx.lineWidth = 2 * u;
+        ctx.lineCap = 'round';
+        [-1, 1].forEach(s => {
+          ctx.beginPath();
+          ctx.moveTo((315 + s * 42) * u, 84 * u);
+          ctx.quadraticCurveTo((315 + s * 90) * u, 126 * u, (315 + s * 100) * u, 182 * u);
+          ctx.strokeStyle = 'rgba(56,31,20,.9)'; ctx.lineWidth = 12 * u; ctx.stroke();
+          ctx.strokeStyle = 'rgba(180,124,78,.16)'; ctx.lineWidth = 4 * u; ctx.stroke();
+        });
+        bowShape(ctx, 376 * u, 92 * u, 1.05 * u, '#e8607f', '#c9334a');
+      } else if (style === 'twin') {
+        /* 양갈래 댕기 — 왼쪽에 한 갈래를 더 땋아 내린다 (오른쪽은 원래 땋은 머리) */
+        const L1 = [206, 300, 190, 372, 190, 492, 210, 604];
+        lockMass(ctx, u, L1, 40, 15, .2);
+        plaitMarks(ctx, u, L1, 36, 15, .32);
+        bowShape(ctx, 214 * u, 612 * u, .82 * u, '#e8607f', '#c9334a');
+      } else if (style === 'jjokin') {
+        /* 쪽진 머리 — 쪽머리 + 길게 늘어뜨린 머리 */
+        braidPatch(ctx, u, 404, 418, 56, 78);
+        lockMass(ctx, u, [370, 300, 400, 380, 414, 500, 396, 612], 42, 15, .24);
+        bunMass(ctx, u, 438, 234, 42, 35, -.18);
+        /* 금비녀 */
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(240,200,120,.95)'; ctx.lineWidth = 4 * u;
+        ctx.beginPath(); ctx.moveTo(404 * u, 268 * u); ctx.lineTo(486 * u, 204 * u); ctx.stroke();
+        blob(ctx, 490 * u, 200 * u, 7 * u, 9 * u, -.5, '#a9e3d5', 'rgba(60,120,105,.6)');
+      } else if (style === 'gache') {
+        /* 화려한 가체 · 어여머리 — 큼직한 올림머리 + 늘어뜨린 머리 */
+        braidPatch(ctx, u, 404, 418, 56, 78);
+        lockMass(ctx, u, [368, 298, 400, 380, 416, 500, 398, 612], 44, 16, .2);
+        bunMass(ctx, u, 322, 48, 58, 50, 0);
+        bunMass(ctx, u, 374, 76, 28, 24, .35);
+        bunMass(ctx, u, 252, 84, 28, 24, -.35);
+        /* 금 장식 띠 */
+        const gold = ctx.createLinearGradient(280 * u, 0, 380 * u, 100 * u);
+        gold.addColorStop(0, '#ffe9a8'); gold.addColorStop(.5, '#f0bf55'); gold.addColorStop(1, '#b8871f');
+        ctx.strokeStyle = gold; ctx.lineWidth = 3.2 * u;
+        ctx.beginPath();
+        ctx.ellipse(322 * u, 54 * u, 56 * u, 48 * u, 0, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+        ctx.lineCap = 'round';
+        [[288, 12, 268, 2], [356, 12, 376, 2]].forEach(([x0, y0, x1, y1]) => {
+          ctx.beginPath(); ctx.moveTo(x0 * u, y0 * u); ctx.lineTo(x1 * u, y1 * u); ctx.stroke();
+        });
+        /* 옥 드리개 */
+        [[252, 90], [398, 92]].forEach(([bx, by]) => {
+          ctx.beginPath(); ctx.moveTo(bx * u, by * u); ctx.lineTo(bx * u, (by + 40) * u);
+          ctx.strokeStyle = 'rgba(210,150,60,.85)'; ctx.lineWidth = 2 * u; ctx.stroke();
+          blob(ctx, bx * u, (by + 46) * u, 5 * u, 7 * u, 0, '#8fe0cf', 'rgba(60,120,105,.6)');
+          blob(ctx, bx * u, (by + 62) * u, 4 * u, 6 * u, 0, '#8fe0cf', 'rgba(60,120,105,.6)');
+        });
+        [[288, 10, 7], [322, -2, 8], [356, 10, 7]].forEach(([px, py, r]) =>
+          blob(ctx, px * u, py * u, r * u, r * u, 0, '#ffb7ce', 'rgba(200,110,140,.5)'));
+        blob(ctx, 264 * u, 34 * u, 6 * u, 6 * u, 0, '#8fe0cf', 'rgba(60,120,105,.5)');
+        ART.sparkle(ctx, 402 * u, 60 * u, 8 * u, 'rgba(255,232,160,.9)');
+      }
+      ctx.restore();
+    }
+
+    /* ---------- 머리 악세사리 ---------- */
+    function drawHairpin(ctx, kind, W, H) {
+      if (!kind) return;
+      const u = W / 640;
+      ctx.save();
+      ctx.lineCap = 'round';
+      if (kind === 'binyeo') {
         ctx.strokeStyle = gold(ctx, W * .6, H * .23, W * .78, H * .17);
-        ctx.lineWidth = 5 * u; ctx.lineCap = 'round';
+        ctx.lineWidth = 5 * u;
         ctx.beginPath(); ctx.moveTo(W * .655, H * .232); ctx.lineTo(W * .795, H * .168); ctx.stroke();
         ctx.beginPath(); ctx.ellipse(W * .800, H * .164, 8 * u, 11 * u, -.5, 0, 6.3);
         ctx.fillStyle = jade(ctx, W * .78, H * .145, W * .82, H * .185); ctx.fill();
         ctx.strokeStyle = 'rgba(30,90,75,.55)'; ctx.lineWidth = 2 * u; ctx.stroke();
         ctx.beginPath(); ctx.moveTo(W * .800, H * .178); ctx.lineTo(W * .798, H * .203);
         ctx.strokeStyle = 'rgba(220,120,140,.85)'; ctx.lineWidth = 2.4 * u; ctx.stroke();
-      } else if (style === 'cheopji') {
+      } else if (kind === 'cheopji') {
         const cx = W * .5, cy = H * .052, r = 13 * u;
         for (let i = 0; i < 5; i++) {
           const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
@@ -2119,44 +2546,290 @@ window.DATA = (function () {
         }
         ctx.beginPath(); ctx.arc(cx, cy, r * .5, 0, 6.3);
         ctx.fillStyle = gold(ctx, cx - r, cy - r, cx + r, cy + r); ctx.fill();
-      } else if (style === 'jokduri' || style === 'hwagwan' || style === 'eoyeomeori') {
-        const big = style !== 'jokduri';
-        const cx = W * .5, cy = H * (style === 'jokduri' ? .042 : .052);
-        const rw = (big ? 52 : 40) * u, rh = (big ? 17 : 15) * u;
+      } else if (kind === 'jokduri' || kind === 'hwagwan') {
+        const cx = W * .5, cy = H * (kind === 'jokduri' ? .042 : .040);
+        const rw = (kind === 'hwagwan' ? 58 : 44) * u, rh = (kind === 'hwagwan' ? 19 : 15) * u;
         ctx.beginPath();
         ctx.moveTo(cx - rw, cy + rh * .4);
-        ctx.quadraticCurveTo(cx, cy - rh * 1.5, cx + rw, cy + rh * .4);
-        ctx.quadraticCurveTo(cx, cy + rh * .75, cx - rw, cy + rh * .4);
+        ctx.quadraticCurveTo(cx, cy - rh * 1.6, cx + rw, cy + rh * .4);
+        ctx.quadraticCurveTo(cx, cy + rh * .8, cx - rw, cy + rh * .4);
         ctx.closePath();
-        ctx.fillStyle = sizePalette(style, ctx, cx, cy, rw);
+        ctx.fillStyle = kind === 'jokduri' ? 'rgba(46,44,72,.94)' : gold(ctx, cx - rw, cy - 20, cx + rw, cy + 20);
         ctx.fill();
-        ctx.strokeStyle = style === 'jokduri' ? 'rgba(226,186,96,.95)' : 'rgba(120,80,20,.45)';
+        ctx.strokeStyle = kind === 'jokduri' ? 'rgba(226,186,96,.95)' : 'rgba(120,80,20,.45)';
         ctx.lineWidth = 2.4 * u; ctx.stroke();
-        if (style === 'hwagwan' || style === 'eoyeomeori') {
-          [[-.62, .07], [0, .02], [.62, .07]].forEach(([fx, fy]) => {
-            ctx.beginPath();
-            ctx.arc(cx + rw * fx, cy + rh * (fy * 10), 5.5 * u, 0, 6.3);
-            ctx.fillStyle = jade(ctx, cx + rw * fx - 6 * u, cy - 6 * u, cx + rw * fx + 6 * u, cy + 6 * u);
-            ctx.fill();
+        if (kind === 'hwagwan') {
+          [[-.7, .06], [-.35, .02], [0, 0], [.35, .02], [.7, .06]].forEach(([fx, fy]) => {
+            const bx = cx + rw * fx, by = cy + rh * (fy * 10);
+            blob(ctx, bx, by, 6 * u, 6 * u, 0, jade(ctx, bx - 6 * u, by - 6 * u, bx + 6 * u, by + 6 * u),
+              'rgba(40,100,88,.5)');
+            if (Math.abs(fx) > .5) {
+              ctx.beginPath(); ctx.moveTo(bx, by + 5 * u); ctx.lineTo(bx, by + 26 * u);
+              ctx.strokeStyle = 'rgba(210,150,60,.8)'; ctx.lineWidth = 1.8 * u; ctx.stroke();
+              blob(ctx, bx, by + 30 * u, 4 * u, 5.5 * u, 0, '#8fe0cf');
+            }
           });
         }
-        if (style === 'eoyeomeori') {
-          [-1, 1].forEach(sgn => {
-            const bx = cx + sgn * (rw + 10 * u), by = cy + rh;
-            ctx.strokeStyle = 'rgba(210,150,60,.8)'; ctx.lineWidth = 2 * u;
-            ctx.beginPath(); ctx.moveTo(cx + sgn * rw * .8, cy + rh * .5); ctx.lineTo(bx, by + 26 * u); ctx.stroke();
-            ctx.beginPath(); ctx.arc(bx, by + 30 * u, 4.5 * u, 0, 6.3);
-            ctx.fillStyle = jade(ctx, bx - 5 * u, by + 25 * u, bx + 5 * u, by + 35 * u); ctx.fill();
-          });
-        }
+      } else if (kind === 'maehwa') {
+        /* 매화 댕기 */
+        ctx.strokeStyle = 'rgba(120,74,44,.95)'; ctx.lineWidth = 4 * u;
+        ctx.beginPath(); ctx.moveTo(420 * u, 150 * u);
+        ctx.quadraticCurveTo(462 * u, 118 * u, 500 * u, 96 * u); ctx.stroke();
+        [[432, 138, 11], [462, 118, 10], [492, 100, 9]].forEach(([px, py, r]) => {
+          for (let i = 0; i < 5; i++) {
+            const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+            blob(ctx, (px + Math.cos(a) * r * .75) * u, (py + Math.sin(a) * r * .75) * u,
+              r * .62 * u, r * .55 * u, a, 'rgba(255,196,214,.97)');
+          }
+          blob(ctx, px * u, py * u, r * .4 * u, r * .4 * u, 0, '#ffd76a');
+        });
+        ctx.beginPath(); ctx.moveTo(430 * u, 150 * u);
+        ctx.quadraticCurveTo(414 * u, 196 * u, 424 * u, 236 * u);
+        ctx.strokeStyle = 'rgba(216,72,106,.92)'; ctx.lineWidth = 6 * u; ctx.stroke();
+        blob(ctx, 424 * u, 242 * u, 7 * u, 9 * u, 0, 'rgba(233,120,146,.95)');
+      } else if (kind === 'nabi') {
+        /* 나비 떨잠 */
+        const bx = 424 * u, by = 128 * u;
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+          blob(ctx, bx + sx * 15 * u, by + sy * 11 * u, 15 * u, 11 * u, sx * sy * .5,
+            sy < 0 ? 'rgba(226,150,196,.96)' : 'rgba(190,160,232,.94)', 'rgba(120,60,110,.45)');
+        });
+        blob(ctx, bx, by, 4.5 * u, 17 * u, 0, 'rgba(90,50,80,.95)');
+        ctx.strokeStyle = 'rgba(90,50,80,.9)'; ctx.lineWidth = 1.6 * u;
+        ctx.beginPath(); ctx.moveTo(bx - 2 * u, by - 16 * u); ctx.quadraticCurveTo(bx - 12 * u, by - 30 * u, bx - 16 * u, by - 34 * u); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx + 2 * u, by - 16 * u); ctx.quadraticCurveTo(bx + 12 * u, by - 30 * u, bx + 16 * u, by - 34 * u); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx, by + 16 * u); ctx.lineTo(bx, by + 62 * u);
+        ctx.strokeStyle = 'rgba(210,150,60,.8)'; ctx.lineWidth = 2 * u; ctx.stroke();
+        blob(ctx, bx, by + 68 * u, 4.5 * u, 6 * u, 0, '#8fe0cf', 'rgba(60,120,105,.5)');
+      } else if (kind === 'jinju') {
+        /* 진주 첩지 */
+        const cx = W * .5, cy = 62 * u;
+        ctx.beginPath();
+        ctx.moveTo(cx - 40 * u, cy + 12 * u);
+        ctx.quadraticCurveTo(cx, cy - 14 * u, cx + 40 * u, cy + 12 * u);
+        ctx.strokeStyle = gold(ctx, cx - 40 * u, cy - 14 * u, cx + 40 * u, cy + 14 * u);
+        ctx.lineWidth = 3 * u; ctx.stroke();
+        [[-30, 6], [-12, -2], [6, -4], [24, 2], [36, 10], [0, 10]].forEach(([dx, dy]) => {
+          const r = (dx === 0 ? 8 : 6.4) * u;
+          const g2 = ctx.createRadialGradient(cx + dx * u - r * .3, cy + dy * u - r * .3, .5, cx + dx * u, cy + dy * u, r);
+          g2.addColorStop(0, '#ffffff'); g2.addColorStop(.65, '#f6f1e6'); g2.addColorStop(1, '#cfc4b2');
+          ctx.beginPath(); ctx.arc(cx + dx * u, cy + dy * u, r, 0, 6.3);
+          ctx.fillStyle = g2; ctx.fill();
+          ctx.strokeStyle = 'rgba(180,168,148,.6)'; ctx.lineWidth = 1 * u; ctx.stroke();
+        });
+      } else if (kind === 'chilbo') {
+        /* 칠보 비녀 */
+        ctx.strokeStyle = gold(ctx, 400 * u, 180 * u, 478 * u, 128 * u);
+        ctx.lineWidth = 5 * u;
+        ctx.beginPath(); ctx.moveTo(398 * u, 196 * u); ctx.lineTo(482 * u, 140 * u); ctx.stroke();
+        const cols = ['#ff9fb8', '#ffd76f', '#8fdcc7', '#a8cdf5', '#d9bdf0', '#ffc08a'];
+        cols.forEach((c, i) => blob(ctx, (404 + i * 13) * u, (190 - i * 9) * u, 5.4 * u, 5.4 * u, 0, c,
+          'rgba(120,80,40,.45)'));
+        [[-1, 0], [1, 0]].forEach(([s]) => {
+          blob(ctx, 486 * u + s * 8 * u, 136 * u, 9 * u, 7 * u, s * .6, 'rgba(255,214,111,.95)',
+            'rgba(150,100,20,.5)');
+        });
+        blob(ctx, 500 * u, 130 * u, 6 * u, 8 * u, 0, '#8fe0cf', 'rgba(60,120,105,.5)');
       }
       ctx.restore();
     }
-    function sizePalette(style, ctx, cx, cy, rw) {
-      if (style === 'jokduri') return 'rgba(46,44,72,.92)';
-      return gold(ctx, cx - rw, cy - 20, cx + rw, cy + 20);
+
+    /* ---------- 신발 ---------- */
+    const SHOE_COL = {
+      straw: ['#d7bb86', '#a98a55', '#6f5733'],
+      kkotsin: ['#ffb6c9', '#e0748e', '#fff5f8'],
+      unhye: ['#a9d8ec', '#5f9ab8', '#eaf7ff'],
+      danghye: ['#f0cf7a', '#c99a2e', '#fff4c8'],
+      suhye: ['#c9b3ea', '#9377c4', '#f6eeff']
+    };
+    function drawOneShoe(ctx, cx, side, kind, u) {
+      const c = SHOE_COL[kind] || SHOE_COL.kkotsin;
+      ctx.save();
+      ctx.translate(cx, 912 * u);
+      /* 밑창 */
+      ctx.beginPath();
+      ctx.moveTo(-36, 4); ctx.quadraticCurveTo(-38, 18, -18, 20);
+      ctx.lineTo(20, 20); ctx.quadraticCurveTo(38, 18, 36, 4);
+      ctx.closePath(); ctx.fillStyle = c[2]; ctx.fill();
+      ctx.strokeStyle = 'rgba(90,60,40,.35)'; ctx.lineWidth = 1.4; ctx.stroke();
+      /* 신울 */
+      ctx.beginPath();
+      ctx.moveTo(-34, 6);
+      ctx.quadraticCurveTo(-36, -8, -12, -18);
+      ctx.quadraticCurveTo(12, -24, 32, -8);
+      ctx.quadraticCurveTo(38, 0, 32, 8);
+      ctx.lineTo(-30, 6);
+      ctx.closePath();
+      const g = ctx.createLinearGradient(-34, -20, 32, 8);
+      g.addColorStop(0, c[2]); g.addColorStop(.45, c[0]); g.addColorStop(1, c[1]);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(90,60,40,.4)'; ctx.lineWidth = 1.6; ctx.stroke();
+      if (kind === 'danghye' || kind === 'unhye') {
+        /* 코끝이 살짝 올라간 예복 신 */
+        ctx.beginPath();
+        ctx.moveTo(26, -4);
+        ctx.quadraticCurveTo(40, -16, 34, -26);
+        ctx.strokeStyle = c[1]; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.stroke();
+      }
+      if (kind === 'straw') {
+        ctx.strokeStyle = 'rgba(150,118,70,.55)'; ctx.lineWidth = 1.2;
+        for (let i = -3; i <= 3; i++) {
+          ctx.beginPath(); ctx.moveTo(i * 9, -16); ctx.lineTo(i * 9 + 4, 8); ctx.stroke();
+        }
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath(); ctx.moveTo(-30, -12 + i * 8); ctx.lineTo(30, -12 + i * 8); ctx.stroke();
+        }
+      } else if (kind === 'kkotsin') {
+        ART.drawBlossom(ctx, side * 6, -10, 8, '#ff8fb0', '#ffd76a');
+        ART.sparkle(ctx, side * 18, -16, 4, 'rgba(255,226,150,.9)');
+      } else if (kind === 'unhye') {
+        /* 구름무늬 */
+        ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.8;
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.arc(-16 + i * 14, -8 + (i % 2) * 4, 5, Math.PI * .2, Math.PI * 1.5);
+          ctx.stroke();
+        }
+      } else if (kind === 'danghye') {
+        ctx.fillStyle = 'rgba(160,90,20,.55)';
+        for (let i = 0; i < 4; i++) blob(ctx, -18 + i * 12, -8, 2.6, 2.6, 0, 'rgba(160,90,20,.55)');
+        ctx.strokeStyle = 'rgba(160,90,20,.5)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(-26, 2); ctx.lineTo(26, 2); ctx.stroke();
+      } else if (kind === 'suhye') {
+        ART.drawBlossom(ctx, side * 4, -9, 7, '#fff0f6', '#ffd76a');
+        ctx.strokeStyle = 'rgba(120,80,150,.45)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(0, -2, 12, .4, 2.6); ctx.stroke();
+      }
+      ctx.restore();
     }
-  
+    function drawShoesLayer(ctx, kind, W, H) {
+      if (!kind) return;
+      const u = W / 640;
+      ctx.save();
+      drawOneShoe(ctx, 265 * u, -1, kind, u);
+      drawOneShoe(ctx, 345 * u, 1, kind, u);
+      ctx.restore();
+    }
+
+    /* ---------- 표정 ---------- */
+    function skinFill(ctx, x, y, r) {
+      const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+      g.addColorStop(0, '#ffe6c4'); g.addColorStop(.55, '#ffdcb4'); g.addColorStop(1, 'rgba(247,203,164,.92)');
+      return g;
+    }
+    function heartPath(ctx, x, y, s) {
+      ctx.beginPath();
+      ctx.moveTo(x, y + s * .72);
+      ctx.bezierCurveTo(x - s * 1.35, y - s * .15, x - s * .45, y - s * .95, x, y - s * .32);
+      ctx.bezierCurveTo(x + s * .45, y - s * .95, x + s * 1.35, y - s * .15, x, y + s * .72);
+      ctx.closePath();
+    }
+    function drawFaceLayer(ctx, kind, W, H) {
+      if (!kind || kind === 'smile') return;
+      const u = W / 640;
+      const eyes = [[250 * u, 262 * u], [372 * u, 262 * u]];
+      ctx.save();
+      if (kind === 'wink') {
+        const [ex, ey] = eyes[1];
+        ctx.save();
+        ctx.filter = 'blur(' + (6 * u) + 'px)';
+        ctx.beginPath(); ctx.ellipse(ex, ey - 2 * u, 40 * u, 45 * u, 0, 0, 6.3);
+        ctx.fillStyle = skinFill(ctx, ex, ey, 46 * u); ctx.fill();
+        ctx.restore();
+        ctx.beginPath();
+        ctx.moveTo(ex - 40 * u, ey + 10 * u);
+        ctx.quadraticCurveTo(ex, ey - 22 * u, ex + 40 * u, ey + 10 * u);
+        ctx.strokeStyle = 'rgba(52,28,22,.9)'; ctx.lineWidth = 5.4 * u; ctx.lineCap = 'round'; ctx.stroke();
+        ctx.lineWidth = 2.4 * u;
+        ctx.beginPath(); ctx.moveTo(ex + 40 * u, ey + 10 * u); ctx.lineTo(ex + 50 * u, ey + 2 * u); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ex + 34 * u, ey + 16 * u); ctx.lineTo(ex + 42 * u, ey + 22 * u); ctx.stroke();
+        ART.sparkle(ctx, ex + 46 * u, ey - 34 * u, 8 * u, 'rgba(255,232,160,.95)');
+        /* 홍조 한 스푼 */
+        [[232, 300], [392, 302]].forEach(([bx, by]) => {
+          const g = ctx.createRadialGradient(bx * u, by * u, 2, bx * u, by * u, 32 * u);
+          g.addColorStop(0, 'rgba(255,138,168,.42)'); g.addColorStop(1, 'rgba(255,138,168,0)');
+          ctx.beginPath(); ctx.arc(bx * u, by * u, 32 * u, 0, 6.3); ctx.fillStyle = g; ctx.fill();
+        });
+      } else if (kind === 'blush') {
+        [[224, 300], [398, 300]].forEach(([bx, by]) => {
+          const g = ctx.createRadialGradient(bx * u, by * u, 2, bx * u, by * u, 40 * u);
+          g.addColorStop(0, 'rgba(255,126,158,.55)');
+          g.addColorStop(.6, 'rgba(255,150,178,.32)');
+          g.addColorStop(1, 'rgba(255,150,178,0)');
+          ctx.beginPath(); ctx.ellipse(bx * u, by * u, 40 * u, 30 * u, 0, 0, 6.3);
+          ctx.fillStyle = g; ctx.fill();
+        });
+        ctx.strokeStyle = 'rgba(255,140,168,.8)'; ctx.lineWidth = 1.6 * u;
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.moveTo((212 + i * 6) * u, (296 - i * 4) * u);
+          ctx.lineTo((222 + i * 6) * u, (304 - i * 4) * u);
+          ctx.stroke();
+        }
+        ctx.beginPath(); ctx.moveTo(412 * u, 288 * u);
+        ctx.quadraticCurveTo(428 * u, 290 * u, 432 * u, 300 * u);
+        ctx.stroke();
+      } else if (kind === 'star') {
+        eyes.forEach(([ex, ey]) => {
+          ctx.save();
+          ctx.shadowColor = 'rgba(255,220,120,.95)'; ctx.shadowBlur = 14 * u;
+          ctx.beginPath();
+          const R = 26 * u, r2 = 8 * u;
+          for (let i = 0; i < 8; i++) {
+            const a = -Math.PI / 2 + i * Math.PI / 4;
+            const rr = i % 2 ? r2 : R;
+            const px = ex + Math.cos(a) * rr, py = ey + Math.sin(a) * rr;
+            i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+          }
+          ctx.closePath();
+          const g = ctx.createRadialGradient(ex, ey, 1, ex, ey, R);
+          g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#fff3b0'); g.addColorStop(1, 'rgba(255,214,111,.85)');
+          ctx.fillStyle = g; ctx.fill();
+          ctx.restore();
+          ctx.beginPath(); ctx.arc(ex - 6 * u, ey - 6 * u, 3.4 * u, 0, 6.3);
+          ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
+        });
+        ART.sparkle(ctx, 300 * u, 196 * u, 7 * u, 'rgba(255,232,160,.95)');
+        ART.sparkle(ctx, 420 * u, 186 * u, 6 * u, 'rgba(255,232,160,.9)');
+      } else if (kind === 'cold') {
+        eyes.forEach(([ex, ey]) => {
+          ctx.save();
+          ctx.filter = 'blur(' + (5 * u) + 'px)';
+          ctx.beginPath(); ctx.ellipse(ex, ey - 26 * u, 40 * u, 26 * u, 0, 0, 6.3);
+          ctx.fillStyle = skinFill(ctx, ex, ey - 26 * u, 42 * u); ctx.fill();
+          ctx.restore();
+          ctx.beginPath();
+          ctx.moveTo(ex - 40 * u, ey - 14 * u);
+          ctx.quadraticCurveTo(ex, ey - 30 * u, ex + 40 * u, ey - 14 * u);
+          ctx.strokeStyle = 'rgba(48,26,20,.9)'; ctx.lineWidth = 4.6 * u; ctx.lineCap = 'round'; ctx.stroke();
+          ctx.lineWidth = 2 * u;
+          ctx.beginPath(); ctx.moveTo(ex + 40 * u, ey - 14 * u); ctx.lineTo(ex + 50 * u, ey - 24 * u); ctx.stroke();
+        });
+      } else if (kind === 'heart') {
+        eyes.forEach(([ex, ey]) => {
+          ctx.save();
+          ctx.shadowColor = 'rgba(255,120,160,.8)'; ctx.shadowBlur = 12 * u;
+          heartPath(ctx, ex, ey + 2 * u, 20 * u);
+          const g = ctx.createLinearGradient(ex - 20 * u, ey - 20 * u, ex + 20 * u, ey + 20 * u);
+          g.addColorStop(0, '#ffd0e0'); g.addColorStop(.55, '#ff7fa4'); g.addColorStop(1, '#e4507a');
+          ctx.fillStyle = g; ctx.fill();
+          ctx.restore();
+          ctx.beginPath(); ctx.ellipse(ex - 7 * u, ey - 7 * u, 4 * u, 3 * u, -.6, 0, 6.3);
+          ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill();
+        });
+        heartPath(ctx, 300 * u, 200 * u, 7 * u);
+        ctx.fillStyle = 'rgba(255,150,180,.85)'; ctx.fill();
+        heartPath(ctx, 428 * u, 190 * u, 6 * u);
+        ctx.fillStyle = 'rgba(255,150,180,.75)'; ctx.fill();
+      }
+      ctx.restore();
+    }
+    function artBrow(ctx, x, y, dir, u) {
+      ctx.beginPath();
+      ctx.moveTo(x - 34 * u, y + (dir < 0 ? 4 * u : -2 * u));
+      ctx.quadraticCurveTo(x, y - 9 * u, x + 34 * u, y + (dir < 0 ? -2 * u : 4 * u));
+      ctx.strokeStyle = 'rgba(70,42,30,.55)'; ctx.lineWidth = 3 * u; ctx.lineCap = 'round'; ctx.stroke();
+    }
     function drawAcc(ctx, kind, W, H) {
       if (!kind) return;
       const u = W / 640;
@@ -2265,31 +2938,42 @@ window.DATA = (function () {
       return c;
     }
   
-    function portraitInto(box, rank, topId, skirtId, hairId, accId) {
+    function portraitInto(box, rank, topId, skirtId, hairId, hairpinId, shoesId, faceId, accId) {
       if (!ready) return false;
       const cv = document.createElement('canvas');
       cv.width = 600; cv.height = 750;
       cv.style.width = '100%'; cv.style.height = '100%'; cv.style.objectFit = 'cover';
       const ctx = cv.getContext('2d');
       ctx.imageSmoothingQuality = 'high';
-      // 세로 750 안에 인물이 꽉 차도록 살짝 확대해 그린다
       ctx.drawImage(forOutfit(rank, topId, skirtId, 600, 900), 0, -95);
+      ctx.save(); ctx.translate(0, -95);
       if (rank < 3 && hairId) {
-        ctx.save(); ctx.translate(0, -95);
         const hr = itemById(hairId);
         drawHair(ctx, hr && hr.style, 600, 900);
-        ctx.restore();
+      }
+      if (hairpinId) {
+        const pin = itemById(hairpinId);
+        drawHairpin(ctx, pin && pin.style, 600, 900);
+      }
+      if (shoesId) {
+        const sh = itemById(shoesId);
+        drawShoesLayer(ctx, sh && sh.style, 600, 900);
       }
       if (accId) {
         const ac = itemById(accId);
-        if (ac && ac.char) { ctx.save(); ctx.translate(0, -95); drawAcc(ctx, ac.char, 600, 900); ctx.restore(); }
+        if (ac && ac.char) drawAcc(ctx, ac.char, 600, 900);
       }
+      if (faceId) {
+        const fc = itemById(faceId);
+        drawFaceLayer(ctx, fc && fc.style, 600, 900);
+      }
+      ctx.restore();
       box.innerHTML = '';
       box.appendChild(cv);
       return true;
     }
   
-    return { load, plain, forOutfit, drawHair, drawAcc, drawMood, portraitInto, isReady: () => ready, KEYS };
+    return { load, plain, forOutfit, drawHair, drawHairpin, drawShoesLayer, drawFaceLayer, drawAcc, drawMood, portraitInto, isReady: () => ready, KEYS };
   })();
   Chibi.load();
   
@@ -2304,13 +2988,7 @@ window.DATA = (function () {
     ctx.imageSmoothingQuality = 'high';
     const base = Chibi.forOutfit(G.rank, G.outfit.top, G.outfit.skirt, CHAR_W, CHAR_H);
     ctx.drawImage(base, 0, 0);
-    const rank = G.rank;
-    if (rank < 3) {
-      const hr = itemById(G.outfit.hair);
-      Chibi.drawHair(ctx, hr && hr.style, CHAR_W, CHAR_H);
-    }
-    const ac = itemById(G.outfit.acc);
-    if (ac && ac.char) Chibi.drawAcc(ctx, ac.char, CHAR_W, CHAR_H);
+    drawOutfitLayers(ctx, G.outfit, G.rank, CHAR_W, CHAR_H);
     const m = mood || (G.stress >= 80 ? 'tired' : G.mood);
     Chibi.drawMood(ctx, m, CHAR_W, CHAR_H);
     charCanvas.dataset.mood = m;
@@ -2367,7 +3045,7 @@ window.DATA = (function () {
       Sound.init(); Sound.sfx('ok');
       const saved = loadGame();
       if (!saved) return;
-      G = saved;
+      G = migrateSave(saved);
       if (!G.counters) G.counters = { cooking: 0, medicine: 0, art: 0, music: 0, sewing: 0, martial: 0, work: 0 };
       enterGame();
     };
@@ -2629,7 +3307,8 @@ window.DATA = (function () {
     { id: 'work', name: '소임', icon: 'pot' },
     { id: 'rest', name: '휴식', icon: 'tea' },
     { id: 'wardrobe', name: '옷장', icon: 'dress' },
-    { id: 'shop', name: '장터', icon: 'coin' }
+    { id: 'shop', name: '장터', icon: 'coin' },
+    { id: 'mission', name: '미션', icon: 'scroll' }
   ];
 
   function renderPanel() {
@@ -2639,6 +3318,10 @@ window.DATA = (function () {
       const b = el('button', 'tab' + (G.tab === t.id ? ' on' : ''));
       b.appendChild(ART.makeIconEl(t.icon, 19));
       b.appendChild(el('span', null, t.name));
+      if (t.id === 'mission') {
+        const n = missClaimableCount();
+        if (n) b.appendChild(el('span', 'dot', String(n)));
+      }
       b.onclick = () => {
         if (G.busy) return;
         Sound.sfx('tap'); G.tab = t.id; renderPanel();
@@ -2647,8 +3330,16 @@ window.DATA = (function () {
     });
     const body = $('#tabBody');
     body.innerHTML = '';
+    body.classList.toggle('tall', G.tab === 'wardrobe' || G.tab === 'mission' || G.tab === 'shop');
+    if (G.tab === 'mission') return renderMissions(body);
     if (G.tab === 'wardrobe') return renderWardrobe(body);
     if (G.tab === 'shop') return renderShop(body);
+    const quick = el('div', 'wchips');
+    const qb = el('button', 'wchip');
+    qb.appendChild(el('span', null, '🎮 미니게임 연습장 · 10종'));
+    qb.onclick = () => { if (G.busy) return; Sound.sfx('page'); showGym(); };
+    quick.appendChild(qb);
+    body.appendChild(quick);
     const kind = G.tab;
     const grid = el('div', 'action-grid');
     ACTIONS[kind].forEach(a => {
@@ -2663,88 +3354,31 @@ window.DATA = (function () {
     body.appendChild(grid);
   }
 
-  function miniChar(outfit, mood, w, h) {
+  function miniChar(outfit, mood, w, h, crop) {
     const cv = document.createElement('canvas');
-    cv.width = w * 2; cv.height = h * 2;
+    const k = 2;
+    cv.width = w * k; cv.height = h * k;
     cv.style.width = '100%'; cv.style.height = 'auto';
     const ctx = cv.getContext('2d');
     if (!Chibi.isReady()) return cv;
     const rank = G ? G.rank : 0;
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(Chibi.forOutfit(rank, outfit.top, outfit.skirt, cv.width, cv.height), 0, 0);
-    if (rank < 3) {
-      const hr = itemById(outfit.hair);
-      Chibi.drawHair(ctx, hr && hr.style, cv.width, cv.height);
+    const src = Chibi.forOutfit(rank, outfit.top, outfit.skirt, 640, 960);
+    if (crop) {
+      const box = crop === 'feet'
+        ? { x: 148, y: 638, w: 344, h: 292 }
+        : { x: 85, y: 0, w: 470, h: 440 };
+      ctx.drawImage(src, box.x, box.y, box.w, box.h, 0, 0, cv.width, cv.height);
+      ctx.save();
+      ctx.scale(cv.width / box.w, cv.height / box.h);
+      ctx.translate(-box.x, -box.y);
+      drawOutfitLayers(ctx, outfit, rank, 640, 960);
+      ctx.restore();
+    } else {
+      ctx.drawImage(src, 0, 0, cv.width, cv.height);
+      drawOutfitLayers(ctx, outfit, rank, cv.width, cv.height);
     }
-    const ac = itemById(outfit.acc);
-    if (ac && ac.char) Chibi.drawAcc(ctx, ac.char, cv.width, cv.height);
     return cv;
-  }
-
-  function renderWardrobe(body) {
-    const slots = [
-      { k: 'top', name: '저고리 · 상의' }, { k: 'skirt', name: '치마' },
-      { k: 'hair', name: '머리 · 수식' }, { k: 'acc', name: '장신구' }
-    ];
-    slots.forEach(sl => {
-      const owned = ITEMS.filter(i => i.slot === sl.k && G.owned.includes(i.id));
-      if (!owned.length) return;
-      body.appendChild(el('div', 'wslot-title', sl.name));
-      const grid = el('div', 'wgrid');
-      owned.forEach(it => {
-        const card = el('button', 'wcard' + (G.outfit[sl.k] === it.id ? ' on' : ''));
-        if (G.outfit[sl.k] === it.id) card.appendChild(el('span', 'tag on', '착용'));
-        const outfit = Object.assign({}, G.outfit, { [sl.k]: it.id });
-        const th = miniChar(outfit, 'happy', 58, 80); th.style.maxWidth = '96px'; card.appendChild(th);
-        card.appendChild(el('div', 'nm', it.name));
-        card.appendChild(el('div', 'bn', bonusText(it.bonus)));
-        card.onclick = () => {
-          G.outfit[sl.k] = it.id; Sound.sfx('ok');
-          toast(it.name + '을(를) 입었어요!');
-          renderAll();
-          showBubble(pick(['이 옷, 어울리나요?', '거울 앞에서 한 바퀴~', '오늘은 이 한복이 좋아요!']), 1900);
-        };
-        grid.appendChild(card);
-      });
-      body.appendChild(grid);
-    });
-  }
-
-  function renderShop(body) {
-    const list = el('div', 'shop-list');
-    const items = ITEMS.filter(i => !i.none && i.price > 0 && !G.owned.includes(i.id)).sort((a, b) => a.price - b.price);
-    if (!items.length) { body.appendChild(el('div', 'section-title', '모든 아이템을 모았어요! 멋쟁이 아씨!')); return; }
-    items.forEach(it => {
-      const row = el('div', 'shop-item');
-      const outfit = Object.assign({}, G.outfit, { [it.slot]: it.id });
-      const cv = miniChar(outfit, 'normal', 46, 62);
-      cv.style.width = '46px'; cv.style.height = '62px';
-      row.appendChild(cv);
-      const info = el('div', 'info');
-      const nm = el('div', 'nm', it.name);
-      if (it.rank && G.rank < it.rank) nm.appendChild(el('span', 'tag lock', RANKS[it.rank].name + '↑'));
-      info.appendChild(nm);
-      info.appendChild(el('div', 'bn', bonusText(it.bonus)));
-      row.appendChild(info);
-      const btn = el('button', 'btn small ' + (G.coins >= it.price ? 'gold' : ''));
-      btn.appendChild(ART.makeIconEl('coin', 12));
-      btn.appendChild(el('span', null, String(it.price)));
-      const locked = it.rank && G.rank < it.rank;
-      if (locked || G.coins < it.price) btn.disabled = true;
-      btn.onclick = () => {
-        if (locked) { toast(RANKS[it.rank].name + ' 이상만 살 수 있어요'); return; }
-        if (G.coins < it.price) { toast('엽전이 부족해요'); return; }
-        G.coins -= it.price; G.owned.push(it.id); G.outfit[it.slot] = it.id;
-        Sound.sfx('coin');
-        toast(it.name + ' 구매 완료! 바로 입었어요');
-        renderAll();
-        showBubble(pick(['와아, 새 옷이다!', '이 색, 정말 예쁘죠?', '냥이 반짝반짝~']), 2000);
-      };
-      row.appendChild(btn);
-      list.appendChild(row);
-    });
-    body.appendChild(list);
-    body.appendChild(el('div', 'section-title', '소임을 다니면 엽전을 벌 수 있어요'));
   }
 
   function bonusText(bonus) {
@@ -2784,18 +3418,20 @@ window.DATA = (function () {
     G.busy = true;
     let grade = null;
     if (act.mg && !G.skipMini) {
+      const mgType = pickMg(act);
+      const meta = mgMeta(mgType);
       const go = await openModal({
         title: '미니게임',
-        headIcon: 'star',
-        body: `<div class="big-line">${act.mgName || '미니게임'}에 도전할까요?</div>
-               <div class="mg-hint">잘하면 <b>대성공!</b> 으로 능력치를 2배로 얻어요.<br>바로 결과를 봐도 괜찮아요.</div>`,
+        headIcon: meta.icon,
+        body: `<div class="big-line">${meta.name}에 도전할까요?</div>
+               <div class="mg-hint">${meta.desc}<br>잘하면 <b>대성공!</b> 으로 능력치를 2배로 얻어요.</div>`,
         buttons: [
           { label: '도전!', value: 1, cls: 'primary' },
           { label: '바로 결과 보기', value: 0, cls: 'ghost' }
         ],
         closable: false
       });
-      if (go === 1) grade = await runMiniGame(act.mg, act);
+      if (go === 1) grade = await runMiniGame(mgType, Object.assign({}, act, { mg: mgType, mgName: meta.name }));
       else grade = 'skip';
     }
     await resolveAction(act, kind, grade);
@@ -2837,6 +3473,16 @@ window.DATA = (function () {
       if (act.id === 'suragan') G.counters.cooking++;
       if (act.id === 'naeuiwon') G.counters.medicine++;
     }
+    if (!G.q) G.q = newQ();
+    G.q.acts++;
+    if (kind === 'work') G.q.workTotal++;
+    if (act.id === 'suragan') G.q.suragan++;
+    if (act.id === 'naeuiwon') G.q.naeuiwon++;
+    if (act.id === 'sewing') G.q.sewing++;
+    if (act.id === 'geomungo') G.q.geomungo++;
+    if (act.id === 'archery') G.q.archery++;
+    if (act.id === 'etiquette') G.q.etiquette++;
+    if (G.stress <= 0) G.q.zeroStress = 1;
     const nice = grade === 'great' ? 'excited' : grade === 'fail' ? 'sad' : (kind === 'rest' ? 'happy' : G.stress > 75 ? 'tired' : 'normal');
     G.mood = nice;
 
@@ -2872,6 +3518,7 @@ window.DATA = (function () {
       closable: false
     });
 
+    checkMissions();
     if (checkBadEnd()) { await showEnding('expelled'); return; }
     await advanceTurn();
   }
@@ -3032,7 +3679,7 @@ window.DATA = (function () {
         if (grade === 'fail') { G.warnings++; effects = {}; resultText = '문양을 하나 놓쳤어요. 감찰상궁의 눈썹이 꿈틀했어요… 경고를 받았습니다.'; }
         else { effects = { trust: 6, charm: 2 }; resultText = '문양을 척척 맞췄어요! 감찰상궁이 “제법이구나” 하셨어요.'; }
       } else if (ev.id === 'royal_contest') {
-        if (grade === 'great') { effects = { heart: 6, study: 4 }; G.trust += 15; G.coins += 20; resultText = '어전 수라간 경합에서 대성공! 전하께서 크게 기뻐하셨어요. 신임이 크게 올랐습니다!'; }
+        if (grade === 'great') { effects = { heart: 6, study: 4 }; G.trust += 15; G.coins += 20; if (G.q) G.q.praise++; resultText = '어전 수라간 경합에서 대성공! 전하께서 크게 기뻐하셨어요. 신임이 크게 올랐습니다!'; }
         else if (grade === 'ok') { effects = { heart: 3, study: 2 }; G.trust += 7; G.coins += 10; resultText = '수라를 무사히 올렸어요. 전하께서 흐뭇하게 드셨어요.'; }
         else { G.warnings++; G.stress = clamp(G.stress + 8, 0, 100); resultText = '아이쿠, 수라의 간이 맞지 않았어요… 감찰상궁이 경고를 주었습니다.'; }
       } else if (ev.id === 'royal_sick') {
@@ -3064,6 +3711,7 @@ window.DATA = (function () {
     Sound.sfx(grade === 'fail' ? 'warn' : 'ok');
     await openModal({ title: '이야기', headIcon: 'flower', body, buttons: [{ label: '계속', value: 1, cls: 'primary' }], closable: false });
     renderAll();
+    checkMissions();
   }
 
   async function runRandomEvent() {
@@ -3108,17 +3756,596 @@ window.DATA = (function () {
     renderAll();
   }
 
-  /* ============================ MINI GAMES ============================ */
+  /* ============================ MINI GAMES (v2 · 10종) ============================ */
+  const MGAMES = [
+    { t: 'tribute', name: '진상품 골라내기', icon: 'jar', theme: '수라간', desc: '좋은 공물만 탭! 상한 것은 피해요' },
+    { t: 'fire', name: '탕약 불 조절', icon: 'fire', theme: '내의원', desc: '불 세기를 초록 구간에 맞춰요' },
+    { t: 'rhythm', name: '장구 리듬', icon: 'fan', theme: '풍류', desc: '내려오는 박자에 맞춰 장구를 쳐요' },
+    { t: 'archery', name: '과녁 활쏘기', icon: 'target', theme: '무예', desc: '움직이는 과녁 한가운데를 노려요' },
+    { t: 'quiz', name: '궁중 예절 OX', icon: 'scroll', theme: '예법', desc: '궁중 예절과 속담을 O/X로 풀어요' },
+    { t: 'stitch', name: '바느질 따라 꿰기', icon: 'needle', theme: '자수', desc: '번호 순서대로 실을 꿰어요' },
+    { t: 'aim', name: '타이밍 장단', icon: 'bow', theme: '소임', desc: '움직이는 표시를 초록 구간에 맞춰요' },
+    { t: 'match', name: '문양 짝맞추기', icon: 'star', theme: '자수', desc: '같은 문양 카드 두 장을 찾아요' },
+    { t: 'melody', name: '가락 따라하기', icon: 'geomungo', theme: '풍류', desc: '가야금 가락을 듣고 따라 쳐요' },
+    { t: 'pick', name: '재료 고르기', icon: 'herb', theme: '수라간', desc: '좋은 약선 재료를 골라요' }
+  ];
+  const mgMeta = t => MGAMES.find(m => m.t === t) || MGAMES[0];
+
+  function pickMg(act) {
+    const pool = (act && act.mgPool && act.mgPool.length) ? act.mgPool : [act && act.mg];
+    let cand = pool.filter(t => t && t !== G.lastMg);
+    if (!cand.length) cand = pool.filter(Boolean);
+    if (!cand.length) return 'aim';
+    const t = pick(cand);
+    G.lastMg = t;
+    return t;
+  }
+
   async function runMiniGame(type, act) {
-    if (type === 'aim') return mgAim(act);
-    if (type === 'match') return mgMatch();
-    if (type === 'melody') return mgMelody();
-    if (type === 'pick') return mgPick(act);
-    return 'ok';
+    let grade = 'ok';
+    if (type === 'aim') grade = await mgAim(act);
+    else if (type === 'match') grade = await mgMatch();
+    else if (type === 'melody') grade = await mgMelody();
+    else if (type === 'pick') grade = await mgPick(act);
+    else if (type === 'tribute') grade = await mgTribute();
+    else if (type === 'fire') grade = await mgFire();
+    else if (type === 'rhythm') grade = await mgRhythm();
+    else if (type === 'archery') grade = await mgArchery();
+    else if (type === 'quiz') grade = await mgQuiz();
+    else if (type === 'stitch') grade = await mgStitch();
+    if (G) {
+      if (!G.q) G.q = newQ();
+      G.q.mgTotal++;
+      if (grade === 'great') G.q.mgGreat++;
+      if (grade !== 'fail') { G.q.mgWin++; G.q.mgTypes[type] = 1; }
+      G.lastMg = type;
+      saveGame();
+    }
+    return grade;
   }
 
   function gradeFromScore(score, greatAt, okAt) {
     return score >= greatAt ? 'great' : score >= okAt ? 'ok' : 'fail';
+  }
+  function mgEnd(m, resolve, grade, delay) {
+    setTimeout(() => { try { m.finish(grade); } catch (e) { } resolve(grade); }, delay || 420);
+  }
+  function mgHint(html) {
+    const d = el('div', 'mg-hint');
+    d.innerHTML = html;
+    return d;
+  }
+  function mgCanvasEl(w, h) {
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h; cv.id = 'mgCanvas2';
+    return cv;
+  }
+
+  /* --- 진상품 골라내기 --- */
+  function mgTribute() {
+    return new Promise(resolve => {
+      const GOOD = [
+        { t: '산삼', i: 'herb' }, { t: '비단', i: 'dress' }, { t: '옥구슬', i: 'star' },
+        { t: '금괴', i: 'coin' }, { t: '진주', i: 'moon' }, { t: '꿀단지', i: 'jar' },
+        { t: '약초', i: 'herb' }, { t: '수정', i: 'ice' }
+      ];
+      const BAD = [
+        { t: '상한 생선', i: 'fish' }, { t: '곰팡이 약재', i: 'jar' },
+        { t: '가짜 옥', i: 'ice' }, { t: '썩은 과일', i: 'fruit' }, { t: '누런 고기', i: 'meat' }
+      ];
+      const body = el('div', 'mg-wrap');
+      body.appendChild(mgHint('좋은 진상품만 탭!<br>상한 것·가짜는 그냥 두세요 · 12개'));
+      const top = el('div', 'mg-score', '0점');
+      body.appendChild(top);
+      const grid = el('div', 'tribute-grid');
+      body.appendChild(grid);
+      const m = mountModal({ title: '진상품 골라내기', headIcon: 'jar', body, closable: false });
+      const plates = [];
+      for (let i = 0; i < 9; i++) {
+        const p = el('button', 'plate');
+        p.dataset.live = '0';
+        grid.appendChild(p); plates.push(p);
+      }
+      let round = 0, score = 0, taps = 0, live = true, lastPlate = -1, timer = null;
+      function nextRound() {
+        if (!live) return;
+        plates.forEach(p => { p.innerHTML = ''; p.dataset.live = '0'; p.classList.remove('hit', 'bad'); });
+        if (round >= 12) { finish(); return; }
+        round++;
+        let pi = rand(9);
+        if (pi === lastPlate) pi = (pi + 1 + rand(8)) % 9;
+        lastPlate = pi;
+        const good = Math.random() < 0.62;
+        const it = pick(good ? GOOD : BAD);
+        const p = plates[pi];
+        const d = el('div', 'item');
+        d.appendChild(ART.makeIconEl(it.i, 34));
+        d.appendChild(el('span', 'lb', it.t));
+        p.appendChild(d);
+        p.dataset.live = '1';
+        p.dataset.good = good ? '1' : '0';
+        timer = setTimeout(() => {
+          if (p.dataset.live === '1') { p.innerHTML = ''; p.dataset.live = '0'; }
+          nextRound();
+        }, 1050);
+      }
+      plates.forEach(p => {
+        p.onclick = () => {
+          if (!live || p.dataset.live !== '1') return;
+          p.dataset.live = '0';
+          clearTimeout(timer);
+          const good = p.dataset.good === '1';
+          taps++;
+          if (good) { score += 2; p.classList.add('hit'); Sound.sfx('ok'); }
+          else { score = Math.max(-4, score - 2); p.classList.add('bad'); Sound.sfx('fail'); }
+          top.textContent = score + '점';
+          setTimeout(() => { p.innerHTML = ''; nextRound(); }, 330);
+        };
+      });
+      function finish() {
+        live = false;
+        const grade = score >= 18 ? 'great' : score >= 12 ? 'ok' : 'fail';
+        top.textContent = score + '점 · 진상품 ' + Math.max(0, Math.round(score / 2)) + '개';
+        mgEnd(m, resolve, grade, 520);
+      }
+      setTimeout(nextRound, 260);
+    });
+  }
+
+  /* --- 탕약 불 조절 --- */
+  function mgFire() {
+    return new Promise(resolve => {
+      const body = el('div', 'mg-wrap');
+      body.appendChild(mgHint('약탕기의 불을 조절해<br>초록 구간에 계속 머물게 해 주세요! (6초)'));
+      const cv = mgCanvasEl(600, 340);
+      body.appendChild(cv);
+      const scoreEl = el('div', 'mg-score', '0점');
+      body.appendChild(scoreEl);
+      const hold = el('button', 'mg-hold-btn', '🔥 누르고 있으면 불이 세져요');
+      body.appendChild(hold);
+      const m = mountModal({ title: '탕약 불 조절', headIcon: 'fire', body, closable: false });
+      const ctx = cv.getContext('2d');
+      const DUR = 6200;
+      let heat = 0.08, holding = false, inT = 0, total = 0, live = true, last = performance.now(), el2 = 0;
+      const band = () => ({ c: 0.5 + 0.22 * Math.sin(el2 / 1100), h: 0.095 });
+      hold.addEventListener('pointerdown', e => { e.preventDefault(); holding = true; });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, () => { holding = false; }));
+      hold.addEventListener('contextmenu', e => e.preventDefault());
+      function draw() {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, 600, 340);
+        const bg = ctx.createLinearGradient(0, 0, 0, 340);
+        bg.addColorStop(0, '#fff6ea'); bg.addColorStop(1, '#ffe4cd');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 600, 340);
+        /* 약탕기 */
+        const potCx = 300, potCy = 150;
+        ctx.beginPath();
+        ctx.moveTo(potCx - 96, potCy - 46);
+        ctx.quadraticCurveTo(potCx - 118, potCy + 30, potCx - 74, potCy + 62);
+        ctx.quadraticCurveTo(potCx, potCy + 86, potCx + 74, potCy + 62);
+        ctx.quadraticCurveTo(potCx + 118, potCy + 30, potCx + 96, potCy - 46);
+        ctx.closePath();
+        const pg = ctx.createLinearGradient(potCx - 90, potCy - 50, potCx + 90, potCy + 70);
+        pg.addColorStop(0, '#9a6a4a'); pg.addColorStop(.5, '#7a4c34'); pg.addColorStop(1, '#5c3624');
+        ctx.fillStyle = pg; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(potCx, potCy - 46, 100, 22, 0, 0, 6.3);
+        ctx.fillStyle = '#b9835e'; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(potCx, potCy - 46, 84, 15, 0, 0, 6.3);
+        const broth = ctx.createLinearGradient(0, potCy - 60, 0, potCy - 30);
+        broth.addColorStop(0, heat > .8 ? '#ffd0a0' : '#f0c98a');
+        broth.addColorStop(1, heat > .8 ? '#e89450' : '#d8a560');
+        ctx.fillStyle = broth; ctx.fill();
+        /* 김 */
+        for (let i = 0; i < 3; i++) {
+          const ph = el2 / 320 + i * 1.7;
+          ctx.beginPath();
+          ctx.moveTo(potCx - 40 + i * 40, potCy - 66);
+          ctx.bezierCurveTo(potCx - 56 + i * 40 + Math.sin(ph) * 8, potCy - 96,
+            potCx - 24 + i * 40 + Math.cos(ph) * 8, potCy - 112, potCx - 40 + i * 40, potCy - 140);
+          ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.stroke();
+        }
+        /* 불꽃 */
+        const flames = 7, fw = 200, fx0 = 200;
+        for (let i = 0; i < flames; i++) {
+          const fx = fx0 + i * (fw / (flames - 1));
+          const hgt = (16 + 54 * heat) * (0.75 + 0.35 * Math.sin(el2 / 140 + i));
+          ctx.beginPath();
+          ctx.moveTo(fx, potCy + 96);
+          ctx.quadraticCurveTo(fx + 13, potCy + 96 - hgt, fx, potCy + 96 - hgt * 1.55);
+          ctx.quadraticCurveTo(fx - 13, potCy + 96 - hgt, fx, potCy + 96);
+          ctx.fillStyle = i % 2 ? 'rgba(255,150,60,.9)' : 'rgba(255,206,90,.9)';
+          ctx.fill();
+        }
+        /* 게이지 */
+        const gx = 60, gy = 268, gw = 480, gh = 30;
+        const b = band();
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(gx, gy, gw, gh, 15) : ctx.rect(gx, gy, gw, gh);
+        ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(190,150,120,.6)'; ctx.lineWidth = 3; ctx.stroke();
+        const za = clamp(b.c - b.h, 0, 1), zb = clamp(b.c + b.h, 0, 1);
+        ctx.beginPath();
+        const zr = (x, y, w, hh, r) => { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + hh, r); ctx.arcTo(x + w, y + hh, x, y + hh, r); ctx.arcTo(x, y + hh, x, y, r); ctx.arcTo(x, y, x + w, y, r); };
+        zr(gx + gw * za, gy + 4, gw * (zb - za), gh - 8, 10);
+        const zg = ctx.createLinearGradient(0, gy, 0, gy + gh);
+        zg.addColorStop(0, '#b6f0c8'); zg.addColorStop(1, '#63c9a4');
+        ctx.fillStyle = zg; ctx.fill();
+        const nx = gx + gw * clamp(heat, 0, 1);
+        ctx.save();
+        ctx.shadowColor = 'rgba(200,60,90,.5)'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(nx - 7, gy - 12, 14, gh + 24, 7) : ctx.rect(nx - 7, gy - 12, 14, gh + 24);
+        const mg2 = ctx.createLinearGradient(0, gy - 12, 0, gy + gh + 12);
+        mg2.addColorStop(0, '#ff9dba'); mg2.addColorStop(1, '#e8607f');
+        ctx.fillStyle = mg2; ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = 'rgba(120,80,60,.55)'; ctx.font = '16px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('불 세기', gx + gw / 2, gy + gh + 26);
+        /* 남은 시간 */
+        const left = Math.max(0, 1 - total / DUR);
+        ctx.fillStyle = 'rgba(180,140,110,.35)'; ctx.fillRect(gx, gy - 26, gw, 7);
+        ctx.fillStyle = '#8fdcc7'; ctx.fillRect(gx, gy - 26, gw * left, 7);
+      }
+      function loop(t) {
+        if (!live) return;
+        const dt = Math.min(60, t - last); last = t;
+        el2 = t; total += dt;
+        heat = clamp(heat + (holding ? 0.00085 : -0.00058) * dt, 0, 1);
+        const b = band();
+        if (Math.abs(heat - b.c) <= b.h) inT += dt;
+        scoreEl.textContent = Math.round(inT / Math.max(1, total) * 100) + '점 · 잘 지켜지고 있어요';
+        draw();
+        if (total >= DUR) {
+          live = false;
+          const ratio = inT / DUR;
+          scoreEl.textContent = Math.round(ratio * 100) + '점';
+          mgEnd(m, resolve, ratio >= 0.70 ? 'great' : ratio >= 0.45 ? 'ok' : 'fail', 460);
+          return;
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    });
+  }
+
+  /* --- 장구 리듬 --- */
+  function mgRhythm() {
+    return new Promise(resolve => {
+      const body = el('div', 'mg-wrap');
+      body.appendChild(mgHint('박자에 맞춰 장구를 쳐요!<br>네 줄을 각각 탭하면 됩니다 (16박)'));
+      const cv = mgCanvasEl(600, 400);
+      body.appendChild(cv);
+      const scoreEl = el('div', 'mg-score', '0 / 16');
+      body.appendChild(scoreEl);
+      const m = mountModal({ title: '장구 리듬', headIcon: 'fan', body, closable: false });
+      const ctx = cv.getContext('2d');
+      const lanes = 4, lw = 600 / lanes, hitY = 330;
+      const colors = ['#ffb6c9', '#ffd76a', '#a9e3d5', '#c9b3ea'];
+      const travel = 1150, gap = 450;
+      const notes = [];
+      for (let i = 0; i < 16; i++) notes.push({ lane: (i * 3 + rand(2)) % lanes, t: 0, hit: false, judged: false });
+      notes.forEach((n, i) => { n.t = i * gap + 700; });
+      let start = performance.now(), score = 0, combo = 0, best = 0;
+      const flashes = [0, 0, 0, 0];
+      let live = true;
+      function tap(lane) {
+        if (!live) return;
+        flashes[lane] = 1;
+        const now = performance.now() - start;
+        let bestN = null, bd = 1e9;
+        notes.forEach(n => {
+          if (n.judged || n.lane !== lane) return;
+          const d = Math.abs(n.t - now);
+          if (d < bd) { bd = d; bestN = n; }
+        });
+        if (bestN && bd <= 170) {
+          bestN.judged = true; bestN.hit = bd <= 90;
+          score += bestN.hit ? 1 : 0;
+          combo = bestN.hit ? combo + 1 : 0;
+          best = Math.max(best, combo);
+          Sound.note(bestN.hit ? 660 : 440, .12, .08, 'triangle');
+        } else {
+          combo = 0;
+          Sound.sfx('fail');
+        }
+      }
+      cv.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        const r = cv.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width * 600;
+        tap(clamp(Math.floor(x / lw), 0, lanes - 1));
+      });
+      function draw() {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, 600, 400);
+        const bg = ctx.createLinearGradient(0, 0, 0, 400);
+        bg.addColorStop(0, '#fffaf0'); bg.addColorStop(1, '#ffeede');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 600, 400);
+        for (let i = 0; i < lanes; i++) {
+          ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.5)' : 'rgba(255,246,238,.75)';
+          ctx.fillRect(i * lw + 4, 40, lw - 8, 400);
+          ctx.strokeStyle = 'rgba(230,200,170,.6)'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(i * lw + 4, 40); ctx.lineTo(i * lw + 4, 400); ctx.stroke();
+          /* 장구 채 받침 */
+          ctx.beginPath(); ctx.arc(i * lw + lw / 2, hitY + 34, 30, 0, 6.3);
+          const fg = flashes[i];
+          ctx.fillStyle = fg > 0 ? '#ffdfe8' : colors[i];
+          ctx.globalAlpha = fg > 0 ? 1 : .85; ctx.fill(); ctx.globalAlpha = 1;
+          ctx.strokeStyle = 'rgba(150,100,80,.55)'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = 'rgba(120,70,60,.7)'; ctx.font = '18px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(['궁', '상', '각', '치'][i], i * lw + lw / 2, hitY + 40);
+        }
+        ctx.strokeStyle = 'rgba(232,96,127,.85)'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(0, hitY); ctx.lineTo(600, hitY); ctx.stroke();
+        const now = performance.now() - start;
+        notes.forEach(n => {
+          if (n.judged && n.hit) return;
+          const dy = hitY - (n.t - now) / travel * hitY;
+          if (dy < -40 || dy > 420) return;
+          const x = n.lane * lw + lw / 2;
+          ctx.beginPath(); ctx.arc(x, dy, 22, 0, 6.3);
+          const ng = ctx.createRadialGradient(x - 6, dy - 6, 2, x, dy, 22);
+          ng.addColorStop(0, '#fff'); ng.addColorStop(.5, colors[n.lane]);
+          ng.addColorStop(1, n.judged ? '#e08a8a' : colors[n.lane]);
+          ctx.fillStyle = ng; ctx.fill();
+          ctx.strokeStyle = 'rgba(140,90,70,.5)'; ctx.lineWidth = 2; ctx.stroke();
+        });
+        ctx.fillStyle = 'rgba(140,100,80,.75)'; ctx.font = '20px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(combo > 1 ? combo + ' 연속!' : '', 14, 30);
+      }
+      function loop() {
+        if (!live) return;
+        flashes.forEach((f, i) => flashes[i] = Math.max(0, f - 0.08));
+        draw();
+        const now = performance.now() - start;
+        if (now > 16 * gap + 1600) {
+          live = false;
+          scoreEl.textContent = score + ' / 16';
+          mgEnd(m, resolve, score >= 12 ? 'great' : score >= 8 ? 'ok' : 'fail', 460);
+          return;
+        }
+        scoreEl.textContent = score + ' / 16';
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    });
+  }
+
+  /* --- 과녁 활쏘기 --- */
+  function mgArchery() {
+    return new Promise(resolve => {
+      const body = el('div', 'mg-wrap');
+      body.appendChild(mgHint('움직이는 과녁 한가운데를 탭!<br>화살 3발로 점수를 모아요'));
+      const cv = mgCanvasEl(600, 400);
+      body.appendChild(cv);
+      const scoreEl = el('div', 'mg-score', '0 / 30');
+      body.appendChild(scoreEl);
+      const m = mountModal({ title: '과녁 활쏘기', headIcon: 'target', body, closable: false });
+      const ctx = cv.getContext('2d');
+      let shots = 0, score = 0, live = true, marks = [];
+      const tgt = () => {
+        const t = performance.now();
+        return { x: 300 + 172 * Math.sin(t / 980), y: 136 + 14 * Math.sin(t / 470), r: 62 };
+      };
+      function draw() {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, 600, 400);
+        const bg = ctx.createLinearGradient(0, 0, 0, 400);
+        bg.addColorStop(0, '#eaf7ff'); bg.addColorStop(.7, '#dff5e7'); bg.addColorStop(1, '#cfeeda');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 600, 400);
+        /* 잔디 */
+        ctx.fillStyle = 'rgba(150,215,170,.5)';
+        ctx.beginPath(); ctx.ellipse(300, 420, 420, 110, 0, 0, 6.3); ctx.fill();
+        const T = tgt();
+        /* 과녁 기둥 */
+        ctx.fillStyle = '#c9a06a'; ctx.fillRect(T.x - 8, T.y + 46, 16, 120);
+        [[62, '#e8607f'], [48, '#fffdf8'], [34, '#ffb066'], [20, '#fffdf8'], [9, '#e8607f']].forEach(([r, c]) => {
+          ctx.beginPath(); ctx.arc(T.x, T.y, r, 0, 6.3); ctx.fillStyle = c; ctx.fill();
+        });
+        ctx.beginPath(); ctx.arc(T.x, T.y, 66, 0, 6.3);
+        ctx.strokeStyle = 'rgba(150,100,80,.35)'; ctx.lineWidth = 4; ctx.stroke();
+        marks.forEach(mk => {
+          ctx.strokeStyle = '#7a4a2a'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(mk.x - 10, mk.y + 10); ctx.lineTo(mk.x + 10, mk.y - 10); ctx.stroke();
+          ctx.beginPath(); ctx.arc(mk.x, mk.y, 4, 0, 6.3); ctx.fillStyle = '#5b3423'; ctx.fill();
+        });
+        /* 활 */
+        ctx.strokeStyle = '#a8703c'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(300, 420, 100, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+        ctx.strokeStyle = 'rgba(120,90,60,.5)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(300 - 96, 372); ctx.lineTo(300, 356); ctx.lineTo(300 + 96, 372); ctx.stroke();
+        ctx.fillStyle = 'rgba(120,80,60,.7)'; ctx.font = '18px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('남은 화살 ' + (3 - shots), 300, 392);
+      }
+      cv.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        if (!live || shots >= 3) return;
+        const r = cv.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width * 600;
+        const y = (e.clientY - r.top) / r.height * 400;
+        const T = tgt();
+        const d = Math.hypot(x - T.x, y - T.y);
+        const p = d <= 14 ? 10 : d <= 34 ? 6 : d <= 60 ? 3 : 0;
+        score += p; shots++;
+        marks.push({ x, y });
+        scoreEl.textContent = score + ' / 30';
+        Sound.sfx(p >= 6 ? 'ok' : p > 0 ? 'tap' : 'fail');
+        draw();
+        if (shots >= 3) {
+          live = false;
+          mgEnd(m, resolve, gradeFromScore(score, 24, 14), 620);
+        }
+      });
+      (function loop() { if (!live) return; draw(); requestAnimationFrame(loop); })();
+    });
+  }
+
+  /* --- 궁중 예절 OX --- */
+  const OX_QS = [
+    { q: '궁궐에서 웃어른을 만나면 먼저 인사를 하는 것이 예의이다.', a: true, e: '먼저 다가가 공손히 인사하는 것이 궁중 예법이에요.' },
+    { q: '임금님 앞에서 함부로 등을 돌리고 앉아도 된다.', a: false, e: '전하를 뵈올 때는 몸을 돌리지 않고 물러나며 예를 갖춰요.' },
+    { q: '한복 저고리의 고름은 매듭을 지어 여민다.', a: true, e: '고름을 곱게 매야 단정한 차림이 된답니다.' },
+    { q: '‘수라’는 임금님의 밥상을 뜻한다.', a: true, e: '수라간은 임금님의 수라를 짓던 곳이에요.' },
+    { q: '‘어여머리’는 신발의 이름이다.', a: false, e: '어여머리는 큰 가체를 얹은 머리 모양이에요.' },
+    { q: '‘다식’은 궁중에서 먹던 과자이다.', a: true, e: '찹쌀가루를 다식판에 눌러 만든 과자예요.' },
+    { q: '궁녀가 되면 궁 밖을 마음대로 다녀도 된다.', a: false, e: '궁녀는 허락 없이 궁 밖을 나설 수 없었어요.' },
+    { q: '윗사람에게 물건을 드릴 때는 두 손으로 받쳐 드린다.', a: true, e: '두 손으로 공손히 받쳐 드리는 것이 예법이에요.' },
+    { q: '‘티끌 모아 태산’은 작은 것도 모으면 크게 된다는 뜻이다.', a: true, e: '작은 정성이 모여 큰일을 이룬다는 속담이에요.' },
+    { q: '‘꽃신’은 꽃을 수놓은 고운 신발이다.', a: true, e: '코끝이 뾰족하고 꽃을 수놓은 신이에요.' },
+    { q: '약재를 달일 때는 센 불로 오래 끓이는 것이 가장 좋다.', a: false, e: '약은 약한 불로 정성껏 달여야 해요.' },
+    { q: '조선 시대에 임금님의 병을 돌본 여성 의료인을 의녀라고 한다.', a: true, e: '의녀는 침과 약을 다루는 여성 의료인이었어요.' }
+  ];
+  function mgQuiz() {
+    return new Promise(resolve => {
+      const qs = OX_QS.slice().sort(() => Math.random() - 0.5).slice(0, 4);
+      const body = el('div', 'mg-wrap');
+      const step = el('div', 'mg-score', '1 / 4');
+      body.appendChild(step);
+      const qEl = el('div', 'ox-q');
+      body.appendChild(qEl);
+      const row = el('div', 'ox-row');
+      const bO = el('button', 'ox-btn', '○');
+      const bX = el('button', 'ox-btn x', '×');
+      row.appendChild(bO); row.appendChild(bX);
+      body.appendChild(row);
+      const fb = el('div', 'ox-fb', '');
+      body.appendChild(fb);
+      const m = mountModal({ title: '궁중 예절 OX', headIcon: 'scroll', body, closable: false });
+      let i = 0, correct = 0, answered = false;
+      function render() {
+        answered = false;
+        step.textContent = (i + 1) + ' / 4';
+        qEl.textContent = qs[i].q;
+        fb.textContent = '';
+        bO.classList.remove('ok', 'no'); bX.classList.remove('ok', 'no');
+      }
+      function answer(v) {
+        if (answered) return;
+        answered = true;
+        const right = qs[i].a === v;
+        if (right) correct++;
+        (v ? bO : bX).classList.add(right ? 'ok' : 'no');
+        fb.textContent = (right ? '⭕ 정답이에요! ' : '❌ 아쉬워요. ') + qs[i].e;
+        Sound.sfx(right ? 'ok' : 'fail');
+        setTimeout(() => {
+          i++;
+          if (i >= qs.length) {
+            step.textContent = correct + ' / 4 정답';
+            mgEnd(m, resolve, correct >= 4 ? 'great' : correct === 3 ? 'ok' : 'fail', 620);
+          } else render();
+        }, 900);
+      }
+      bO.onclick = () => answer(true);
+      bX.onclick = () => answer(false);
+      render();
+    });
+  }
+
+  /* --- 바느질 따라 꿰기 --- */
+  function mgStitch() {
+    return new Promise(resolve => {
+      const PTS = [
+        [300, 68], [418, 128], [436, 262], [330, 350],
+        [198, 332], [140, 200], [206, 104], [300, 186]
+      ];
+      const body = el('div', 'mg-wrap');
+      body.appendChild(mgHint('1번부터 차례대로 손가락으로 이어 꿰어요!<br>선에서 너무 벗어나면 실이 끊겨요'));
+      const cv = mgCanvasEl(600, 400);
+      body.appendChild(cv);
+      const scoreEl = el('div', 'mg-score', '0 / 8 코');
+      body.appendChild(scoreEl);
+      const m = mountModal({ title: '바느질 따라 꿰기', headIcon: 'needle', body, closable: false });
+      const ctx = cv.getContext('2d');
+      let idx = 0, dragging = false, live = true, ptr = null, endAt = performance.now() + 17000;
+      function toCv(e) {
+        const r = cv.getBoundingClientRect();
+        return { x: (e.clientX - r.left) / r.width * 600, y: (e.clientY - r.top) / r.height * 400 };
+      }
+      function farFromSeg(p, a, b) {
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        const l2 = dx * dx + dy * dy || 1;
+        let t = ((p.x - a[0]) * dx + (p.y - a[1]) * dy) / l2;
+        t = clamp(t, 0, 1);
+        const px = a[0] + dx * t, py = a[1] + dy * t;
+        return Math.hypot(p.x - px, p.y - py);
+      }
+      cv.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        if (!live) return;
+        const p = toCv(e);
+        const d = Math.hypot(p.x - PTS[idx][0], p.y - PTS[idx][1]);
+        if (d <= 52) { dragging = true; ptr = p; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); }
+      });
+      cv.addEventListener('pointermove', e => {
+        if (!dragging || !live) return;
+        e.preventDefault();
+        ptr = toCv(e);
+        const nx = PTS[idx + 1];
+        if (!nx) return;
+        if (Math.hypot(ptr.x - nx[0], ptr.y - nx[1]) <= 44) {
+          idx++;
+          Sound.note(720 + idx * 40, .1, .07, 'sine');
+          scoreEl.textContent = idx + ' / 8 코';
+          ptr = { x: nx[0], y: nx[1] };
+          if (idx >= PTS.length - 1) {
+            dragging = false; live = false;
+            scoreEl.textContent = '8 / 8 코 · 완성!';
+            mgEnd(m, resolve, 'great', 560);
+          }
+        } else if (farFromSeg(ptr, PTS[idx], nx) > 74) {
+          dragging = false;
+          Sound.sfx('fail');
+        }
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => { dragging = false; ptr = null; }));
+      function draw() {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, 600, 400);
+        const bg = ctx.createLinearGradient(0, 0, 0, 400);
+        bg.addColorStop(0, '#fffdf6'); bg.addColorStop(1, '#fdf0e2');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 600, 400);
+        /* 천 결 */
+        ctx.strokeStyle = 'rgba(226,205,182,.45)'; ctx.lineWidth = 1;
+        for (let i = 0; i < 400; i += 16) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(600, i); ctx.stroke(); }
+        /* 안내선 */
+        ctx.setLineDash([6, 8]); ctx.strokeStyle = 'rgba(200,165,140,.85)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(PTS[0][0], PTS[0][1]);
+        for (let i = 1; i < PTS.length; i++) ctx.lineTo(PTS[i][0], PTS[i][1]);
+        ctx.stroke(); ctx.setLineDash([]);
+        /* 꿰맨 실 */
+        ctx.strokeStyle = '#e8607f'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(PTS[0][0], PTS[0][1]);
+        for (let i = 1; i <= idx; i++) ctx.lineTo(PTS[i][0], PTS[i][1]);
+        ctx.stroke();
+        /* 점 */
+        PTS.forEach((p, i) => {
+          const done = i <= idx;
+          ctx.beginPath(); ctx.arc(p[0], p[1], done ? 13 : 11, 0, 6.3);
+          ctx.fillStyle = done ? '#e8607f' : '#fffdf8';
+          ctx.fill();
+          ctx.strokeStyle = done ? '#b8395c' : '#c9a98e'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = done ? '#fff' : '#9a7a62'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(String(i + 1), p[0], p[1] + 5);
+        });
+        if (ptr) {
+          ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 9, 0, 6.3);
+          ctx.fillStyle = 'rgba(255,214,111,.95)'; ctx.fill();
+          ctx.strokeStyle = 'rgba(180,120,40,.8)'; ctx.lineWidth = 2; ctx.stroke();
+        }
+        /* 남은 시간 */
+        const left = Math.max(0, (endAt - performance.now()) / 17000);
+        ctx.fillStyle = 'rgba(180,140,110,.3)'; ctx.fillRect(20, 380, 560, 7);
+        ctx.fillStyle = left < .3 ? '#e8607f' : '#8fdcc7'; ctx.fillRect(20, 380, 560 * left, 7);
+      }
+      (function loop() {
+        if (!live) { return; }
+        draw();
+        if (performance.now() > endAt) {
+          live = false;
+          mgEnd(m, resolve, idx >= 6 ? 'ok' : 'fail', 420);
+          return;
+        }
+        requestAnimationFrame(loop);
+      })();
+    });
   }
 
   /* --- aim / gauge --- */
@@ -3412,6 +4639,340 @@ window.DATA = (function () {
     });
   }
 
+  /* 옷장 레이어를 한 번에 그린다 */
+  function drawOutfitLayers(ctx, outfit, rank, W, H) {
+    const hr = itemById(outfit.hair);
+    if (rank < 3) Chibi.drawHair(ctx, hr && hr.style, W, H);
+    const pin = itemById(outfit.hairpin);
+    if (pin && pin.style) Chibi.drawHairpin(ctx, pin.style, W, H);
+    const sh = itemById(outfit.shoes);
+    if (sh && sh.style) Chibi.drawShoesLayer(ctx, sh.style, W, H);
+    const ac = itemById(outfit.acc);
+    if (ac && ac.char) Chibi.drawAcc(ctx, ac.char, W, H);
+    const fc = itemById(outfit.face);
+    if (fc && fc.style) Chibi.drawFaceLayer(ctx, fc.style, W, H);
+  }
+
+  /* ============================ MISSIONS (v2) ============================ */
+  function newQ() {
+    return {
+      acts: 0, mgTotal: 0, mgGreat: 0, mgWin: 0, mgTypes: {},
+      suragan: 0, naeuiwon: 0, sewing: 0, geomungo: 0, archery: 0, etiquette: 0,
+      workTotal: 0, buys: 0, praise: 0, zeroStress: 0, notified: {}
+    };
+  }
+  function ownedInSlots(slots) {
+    return (G.owned || []).filter(id => {
+      const it = ITEMS.find(i => i.id === id);
+      return it && slots.includes(it.slot);
+    }).length;
+  }
+  const MISSIONS = [
+    { id: 'm_first_act', name: '첫걸음', icon: 'sprout', desc: '수련·소임을 3번 해요', goal: 3, coins: 20, item: 'hair_banmuk', prog: g => g.q.acts },
+    { id: 'm_mg_first', name: '미니게임 첫 성공', icon: 'star', desc: '미니게임을 1번 성공해요', goal: 1, coins: 15, item: 'face_wink', prog: g => g.q.mgWin },
+    { id: 'm_mg_three', name: '미니게임 3종류', icon: 'target', desc: '서로 다른 미니게임 3종류를 성공해요', goal: 3, coins: 30, item: 'hair_twin', prog: g => Object.keys(g.q.mgTypes || {}).length },
+    { id: 'm_mg_five', name: '미니게임 5종류', icon: 'target', desc: '서로 다른 미니게임 5종류를 성공해요', goal: 5, coins: 40, item: 'hairpin_maehwa', prog: g => Object.keys(g.q.mgTypes || {}).length },
+    { id: 'm_mg_eight', name: '미니게임 8종류', icon: 'target', desc: '서로 다른 미니게임 8종류를 성공해요', goal: 8, coins: 55, item: 'shoes_unhye', prog: g => Object.keys(g.q.mgTypes || {}).length },
+    { id: 'm_great_three', name: '대성공 3번', icon: 'star', desc: '미니게임에서 대성공을 3번 해요', goal: 3, coins: 35, item: 'face_blush', prog: g => g.q.mgGreat },
+    { id: 'm_great_six', name: '대성공 6번', icon: 'star', desc: '미니게임에서 대성공을 6번 해요', goal: 6, coins: 50, item: 'face_star', prog: g => g.q.mgGreat },
+    { id: 'm_mg_twenty', name: '미니게임 20판', icon: 'star', desc: '미니게임을 모두 합쳐 20판 해요', goal: 20, coins: 60, item: 'face_heart', prog: g => g.q.mgTotal },
+    { id: 'm_suragan', name: '수라간 솜씨 장인', icon: 'pot', desc: '수라간 소임을 4번 해요', goal: 4, coins: 35, item: 'hairpin_nabi', prog: g => g.q.suragan },
+    { id: 'm_naeuiwon', name: '내의원 명의', icon: 'herb', desc: '내의원 소임을 3번 해요', goal: 3, coins: 35, item: 'hairpin_jinju', prog: g => g.q.naeuiwon },
+    { id: 'm_sewing', name: '자수 명인', icon: 'needle', desc: '침선·자수를 3번 배워요', goal: 3, coins: 30, item: 'shoes_suhye', prog: g => g.q.sewing },
+    { id: 'm_geomungo', name: '가야금 명인', icon: 'geomungo', desc: '가야금을 3번 배워요', goal: 3, coins: 30, item: 'face_cold', prog: g => g.q.geomungo },
+    { id: 'm_archery', name: '활솜씨 자랑', icon: 'bow', desc: '활쏘기를 3번 배워요', goal: 3, coins: 30, item: 'shoes_danghye', prog: g => g.q.archery },
+    { id: 'm_etiquette', name: '궁중 예절 박사', icon: 'scroll', desc: '궁중 예법을 3번 배워요', goal: 3, coins: 30, item: 'hairpin_chilbo', prog: g => g.q.etiquette },
+    { id: 'm_hanbok', name: '옷장 부자', icon: 'dress', desc: '저고리·치마를 합쳐 5벌 모아요', goal: 5, coins: 40, item: 'hair_jjokin', prog: g => ownedInSlots(['top', 'skirt']) },
+    { id: 'm_shoes', name: '신발 수집가', icon: 'shoe', desc: '신발을 3켤레 모아요', goal: 3, coins: 30, item: null, prog: g => ownedInSlots(['shoes']) },
+    { id: 'm_praise', name: '왕의 칭찬', icon: 'king', desc: '어전 수라간 경합에서 대성공해요', goal: 1, coins: 50, item: 'top_byeol', prog: g => g.q.praise },
+    { id: 'm_zero', name: '마음의 여유', icon: 'heart', desc: '스트레스를 0으로 만들어요', goal: 1, coins: 25, item: null, prog: g => g.q.zeroStress },
+    { id: 'm_nain', name: '나인이 되다', icon: 'flower', desc: '품계 나인으로 승급해요', goal: 1, coins: 25, item: null, prog: g => (g.rank >= 1 ? 1 : 0) },
+    { id: 'm_sanggung', name: '상궁이 되다', icon: 'fan', desc: '품계 상궁으로 승급해요', goal: 1, coins: 60, item: 'skirt_noeul', prog: g => (g.rank >= 2 ? 1 : 0) },
+    { id: 'm_art60', name: '풍류를 아는 아씨', icon: 'geomungo', desc: '풍류 능력치 60을 넘겨요', goal: 60, coins: 40, item: null, prog: () => effStats().art }
+  ];
+  const missionById = id => MISSIONS.find(m => m.id === id);
+  function missProg(m) {
+    let v = 0;
+    try { v = Number(m.prog(G)) || 0; } catch (e) { v = 0; }
+    return [Math.min(v, m.goal), m.goal];
+  }
+  function missDone(m) { return !!(G.missions && G.missions[m.id]); }
+  function missReady(m) { if (missDone(m)) return false; const p = missProg(m); return p[0] >= p[1]; }
+  function missClaimableCount() { return MISSIONS.filter(missReady).length; }
+  function missDoneCount() { return MISSIONS.filter(missDone).length; }
+
+  function grantItem(id, quiet) {
+    if (!id) return;
+    const it = ITEMS.find(i => i.id === id);
+    if (!it) return;
+    if (!G.owned.includes(id)) G.owned.push(id);
+    if (!quiet) {
+      toast('🎁 ' + it.name + ' 해금!');
+      showBubble(it.name + '을(를) 얻었어요!', 2200);
+    }
+  }
+
+  function claimMission(m) {
+    if (!missReady(m)) return;
+    if (!G.missions) G.missions = {};
+    G.missions[m.id] = { date: new Date().toISOString().slice(0, 10) };
+    G.coins += m.coins;
+    if (m.item) grantItem(m.item);
+    Sound.sfx('great');
+    const it = m.item ? ITEMS.find(i => i.id === m.item) : null;
+    toast('🏅 ' + m.name + ' 완료! +' + m.coins + '냥' + (it ? ' · ' + it.name : ''));
+    renderAll();
+  }
+
+  /* 새로 달성한 미션이 있으면 살짝 알려준다 */
+  function checkMissions() {
+    if (!G || !G.q) return;
+    if (!G.q.notified) G.q.notified = {};
+    MISSIONS.forEach(m => {
+      if (missDone(m) || G.q.notified[m.id]) return;
+      const p = missProg(m);
+      if (p[0] >= p[1]) {
+        G.q.notified[m.id] = 1;
+        Sound.sfx('promote');
+        toast('🏅 미션 달성! 「' + m.name + '」 보상을 받아요');
+      }
+    });
+  }
+
+  /* ============================ WARDROBE (v2 · 7 카테고리) ============================ */
+  const SLOTS = [
+    { k: 'hair', name: '헤어스타일', icon: 'hairpin', crop: 'bust' },
+    { k: 'hairpin', name: '머리 악세사리', icon: 'hairpin', crop: 'bust' },
+    { k: 'face', name: '표정', icon: 'heart', crop: 'bust' },
+    { k: 'top', name: '저고리', icon: 'dress', crop: 'bust' },
+    { k: 'skirt', name: '치마', icon: 'dress', crop: null },
+    { k: 'shoes', name: '신발', icon: 'shoe', crop: 'feet' },
+    { k: 'acc', name: '장신구', icon: 'norigae', crop: null }
+  ];
+  const slotCrop = k => (SLOTS.find(s => s.k === k) || {}).crop || null;
+  let wSlot = 'hair';
+
+  function lockText(it) {
+    if (it.mission) {
+      const m = missionById(it.mission);
+      return '🔒 미션: ' + (m ? m.name : '도전 과제');
+    }
+    if (it.rank && G.rank < it.rank) return '🔒 ' + RANKS[it.rank].name + ' 승급 후';
+    if (it.price > 0) return '🔒 장터 ' + it.price + '냥';
+    return '🔒 잠김';
+  }
+
+  function renderWardrobe(body) {
+    const chips = el('div', 'wchips');
+    SLOTS.forEach(s => {
+      const all = ITEMS.filter(i => i.slot === s.k);
+      const own = all.filter(i => G.owned.includes(i.id)).length;
+      const c = el('button', 'wchip' + (wSlot === s.k ? ' on' : ''));
+      c.appendChild(ART.makeIconEl(s.icon, 13));
+      c.appendChild(el('span', null, s.name + ' ' + own + '/' + all.length));
+      c.onclick = () => { Sound.sfx('tap'); wSlot = s.k; renderPanel(); };
+      chips.appendChild(c);
+    });
+    body.appendChild(chips);
+    const sl = SLOTS.find(s => s.k === wSlot) || SLOTS[0];
+    const list = ITEMS.filter(i => i.slot === sl.k);
+    const ownList = list.filter(i => G.owned.includes(i.id));
+    const lockList = list.filter(i => !G.owned.includes(i.id));
+    const grid = el('div', 'wgrid');
+    const mkCard = (it, owned) => {
+      const isOn = G.outfit[sl.k] === it.id;
+      const card = el('button', 'wcard' + (isOn ? ' on' : '') + (owned ? '' : ' locked'));
+      if (isOn) card.appendChild(el('span', 'tag on', '착용'));
+      const outfit = Object.assign({}, G.outfit, { [sl.k]: it.id });
+      const th = miniChar(outfit, 'happy', 58, 80, sl.crop);
+      th.style.maxWidth = sl.crop === 'bust' ? '70px' : '96px';
+      card.appendChild(th);
+      card.appendChild(el('div', 'nm', it.name));
+      if (owned) card.appendChild(el('div', 'bn', bonusText(it.bonus)));
+      else card.appendChild(el('div', 'lockline', lockText(it)));
+      card.onclick = () => {
+        if (!owned) {
+          Sound.sfx('fail');
+          toast(lockText(it).replace('🔒 ', ''));
+          return;
+        }
+        G.outfit[sl.k] = it.id;
+        Sound.sfx('ok');
+        toast(it.name + '을(를) 골랐어요!');
+        renderAll();
+        showBubble(pick(['이 스타일, 어울리나요?', '거울 앞에서 한 바퀴~', '오늘은 이게 좋아요!']), 1900);
+      };
+      return card;
+    };
+    ownList.forEach(it => grid.appendChild(mkCard(it, true)));
+    if (lockList.length) {
+      const sep = el('div', 'wslot-title', '잠금 아이템');
+      sep.style.gridColumn = '1 / -1';
+      grid.appendChild(sep);
+      lockList.forEach(it => grid.appendChild(mkCard(it, false)));
+    }
+    body.appendChild(grid);
+  }
+
+  /* ============================ SHOP (v2) ============================ */
+  function renderShop(body) {
+    const list = el('div', 'shop-list');
+    const items = ITEMS.filter(i => !i.none && i.price > 0 && !G.owned.includes(i.id)).sort((a, b) => a.price - b.price);
+    items.forEach(it => {
+      const row = el('div', 'shop-item');
+      const outfit = Object.assign({}, G.outfit, { [it.slot]: it.id });
+      const cv = miniChar(outfit, 'normal', 46, 62, slotCrop(it.slot));
+      cv.style.width = '46px'; cv.style.height = '62px';
+      row.appendChild(cv);
+      const info = el('div', 'info');
+      const nm = el('div', 'nm', it.name);
+      const slotName = (SLOTS.find(s => s.k === it.slot) || {}).name || '';
+      if (slotName) nm.appendChild(el('span', 'tag', slotName));
+      if (it.rank && G.rank < it.rank) nm.appendChild(el('span', 'tag lock', RANKS[it.rank].name + '↑'));
+      info.appendChild(nm);
+      info.appendChild(el('div', 'bn', bonusText(it.bonus)));
+      row.appendChild(info);
+      const btn = el('button', 'btn small ' + (G.coins >= it.price ? 'gold' : ''));
+      btn.appendChild(ART.makeIconEl('coin', 12));
+      btn.appendChild(el('span', null, String(it.price)));
+      const locked = it.rank && G.rank < it.rank;
+      if (locked || G.coins < it.price) btn.disabled = true;
+      btn.onclick = () => {
+        if (locked) { toast(RANKS[it.rank].name + ' 이상만 살 수 있어요'); return; }
+        if (G.coins < it.price) { toast('엽전이 부족해요'); return; }
+        G.coins -= it.price; G.owned.push(it.id); G.outfit[it.slot] = it.id;
+        if (G.q) G.q.buys++;
+        Sound.sfx('coin');
+        toast(it.name + ' 구매 완료! 바로 입었어요');
+        renderAll();
+        checkMissions();
+        showBubble(pick(['와아, 새 옷이다!', '이 색, 정말 예쁘죠?', '냥이 반짝반짝~']), 2000);
+      };
+      row.appendChild(btn);
+      list.appendChild(row);
+    });
+    if (!items.length) list.appendChild(el('div', 'section-title', '모든 장터 물건을 사 모았어요! 멋쟁이 아씨!'));
+    body.appendChild(list);
+
+    /* 미션 보상 아이템 안내 */
+    const mItems = ITEMS.filter(i => i.mission && !G.owned.includes(i.id));
+    if (mItems.length) {
+      body.appendChild(el('div', 'section-title', '미션 보상 아이템'));
+      const list2 = el('div', 'shop-list');
+      mItems.forEach(it => {
+        const row = el('div', 'shop-item');
+        row.style.opacity = '.7';
+        const outfit = Object.assign({}, G.outfit, { [it.slot]: it.id });
+        const cv = miniChar(outfit, 'normal', 46, 62, slotCrop(it.slot));
+        cv.style.width = '46px'; cv.style.height = '62px';
+        row.appendChild(cv);
+        const info = el('div', 'info');
+        const m = missionById(it.mission);
+        info.appendChild(el('div', 'nm', it.name));
+        info.appendChild(el('div', 'bn', '미션 「' + (m ? m.name : '도전') + '」 보상'));
+        row.appendChild(info);
+        const tag = el('span', 'tag lock', '🔒 미션');
+        row.appendChild(tag);
+        list2.appendChild(row);
+      });
+      body.appendChild(list2);
+    }
+    body.appendChild(el('div', 'section-title', '소임을 다니면 엽전을 벌 수 있어요'));
+  }
+
+  /* ============================ MISSION PANEL ============================ */
+  function renderMissions(body) {
+    const done = missDoneCount(), ready = missClaimableCount();
+    const head = el('div', 'miss-head');
+    const lt = el('div');
+    lt.appendChild(el('div', 'mt', '🏅 궁중 미션'));
+    lt.appendChild(el('div', 'cnt', '완료 ' + done + ' / ' + MISSIONS.length + (ready ? ' · 받을 보상 ' + ready + '개' : '')));
+    head.appendChild(lt);
+    if (ready) {
+      const all = el('button', 'miss-claim', '모두 받기');
+      all.onclick = () => {
+        MISSIONS.filter(missReady).forEach(m => claimMission(m));
+        Sound.sfx('coin');
+        renderAll();
+      };
+      head.appendChild(all);
+    }
+    body.appendChild(head);
+    const list = el('div', 'miss-list');
+    MISSIONS.slice().sort((a, b) => {
+      const sa = missReady(a) ? 0 : missDone(a) ? 2 : 1;
+      const sb = missReady(b) ? 0 : missDone(b) ? 2 : 1;
+      return sa - sb;
+    }).forEach(m => {
+      const done2 = missDone(m), ready2 = missReady(m);
+      const p = missProg(m);
+      const row = el('div', 'miss-row' + (done2 ? ' done' : ready2 ? ' claim' : ''));
+      row.appendChild(ART.makeIconEl(m.icon, 22));
+      const info = el('div', 'info');
+      info.appendChild(el('div', 'nm', m.name));
+      info.appendChild(el('div', 'ds', m.desc));
+      const pr = el('div', 'miss-prog');
+      const bar = el('i'); bar.style.width = Math.round(p[0] / p[1] * 100) + '%';
+      pr.appendChild(bar); info.appendChild(pr);
+      const rw = el('div', 'rw');
+      rw.appendChild(document.createTextNode('보상 ' + m.coins + '냥'));
+      if (m.item) {
+        const it = ITEMS.find(i => i.id === m.item);
+        rw.appendChild(document.createTextNode(' · 🎁 ' + (it ? it.name : m.item)));
+      }
+      info.appendChild(rw);
+      row.appendChild(info);
+      const btn = el('button', 'miss-claim' + (done2 ? ' got' : ready2 ? '' : ' wait'),
+        done2 ? '완료' : ready2 ? '받기' : p[0] + '/' + p[1]);
+      if (ready2) btn.onclick = () => claimMission(m);
+      else btn.disabled = true;
+      row.appendChild(btn);
+      list.appendChild(row);
+    });
+    body.appendChild(list);
+  }
+
+  /* ============================ PRACTICE GYM ============================ */
+  async function showGym() {
+    const body = el('div');
+    const hint = el('div', 'mg-hint');
+    hint.innerHTML = '10가지 미니게임을 마음껏 연습해요.<br>연습한 기록도 미션에 차곡차곡 쌓여요!';
+    body.appendChild(hint);
+    const list = el('div', 'gym-list');
+    list.style.marginTop = '7px';
+    let picked = null;
+    const done = new Promise(resolve => {
+      MGAMES.forEach(g => {
+        const b = el('button', 'gym-row');
+        b.appendChild(ART.makeIconEl(g.icon, 24));
+        const info = el('div', 'info');
+        info.appendChild(el('div', 'nm', g.name));
+        info.appendChild(el('div', 'ds', g.desc));
+        info.appendChild(el('div', 'theme', g.theme));
+        b.appendChild(info);
+        b.onclick = () => { picked = g; resolve(); };
+        list.appendChild(b);
+      });
+      body.appendChild(list);
+      mountModal({ title: '🎮 미니게임 연습장', headIcon: 'star', body, closable: true, onClose: () => resolve() });
+    });
+    await done;
+    $('#modalRoot').classList.remove('on'); $('#modalRoot').innerHTML = '';
+    if (!picked || !G) return;
+    const grade = await runMiniGame(picked.t, null);
+    const stars = grade === 'great' ? '★★★' : grade === 'ok' ? '★★☆' : '★☆☆';
+    const burst = el('div');
+    burst.appendChild(el('div', 'big-line', grade === 'great' ? '대성공!' : grade === 'ok' ? '성공!' : '아쉬워요…'));
+    burst.appendChild(el('div', 'mg-stars', stars));
+    burst.appendChild(el('div', 'mg-hint', picked.name + ' 연습 완료 · ' + (grade === 'great' ? '능력치 2배 보너스는 소임에서!' : '한 번 더 도전해 볼까요?')));
+    const again = await openModal({
+      title: '연습 결과', headIcon: 'star', body: burst, closable: true,
+      buttons: [{ label: '한 번 더', value: 'again', cls: 'ghost' }, { label: '닫기', value: 'ok', cls: 'primary' }]
+    });
+    if (again === 'again') showGym();
+    else { renderAll(); checkMissions(); }
+  }
+
   /* ============================ ENDINGS ============================ */
   function computeEnding() {
     const s = effStats(), total = totalStats(), rank = G.rank, w = G.warnings, c = G.counters;
@@ -3448,7 +5009,7 @@ window.DATA = (function () {
       im.src = img; im.alt = e.title;
       art.appendChild(im);
     } else if (G) {
-      Chibi.portraitInto(art, G.rank, G.outfit.top, G.outfit.skirt, G.outfit.hair, G.outfit.acc);
+      Chibi.portraitInto(art, G.rank, G.outfit.top, G.outfit.skirt, G.outfit.hair, G.outfit.hairpin, G.outfit.shoes, G.outfit.face, G.outfit.acc);
     }
     body.appendChild(art);
     const et = el('div', 'ending-title', e.title);
@@ -3519,11 +5080,21 @@ window.DATA = (function () {
       <div class="section-title">이렇게 놀아요</div>
       <div class="mg-hint" style="text-align:left;line-height:1.75">
         · <b>수련·소임·휴식</b>을 골라 한 계절을 보냅니다.<br>
+        · 미니게임은 <b>무려 10종</b>! 같은 게임이 연달아 나오지 않아요.<br>
         · 미니게임에서 <b>대성공</b>하면 능력치를 2배로 얻어요.<br>
         · <b>소임</b>을 다니면 엽전과 신임을 얻고, <b>장터</b>에서 한복을 사 입을 수 있어요.<br>
+        · <b>미션</b>을 달성하면 엽전과 <b>특별 꾸미기 아이템</b>이 바로 해금돼요!<br>
+        · <b>옷장</b>에서 헤어스타일·머리 악세사리·옷·신발·표정을 골고루 꾸며 보세요.<br>
         · 품계는 <b>생각시 → 나인 → 상궁 → 후궁 → 중전</b>!<br>
         · 스트레스 100, 경고 3회, 신임 0이면 <b>출궁</b>돼요.<br>
         · 18세 성년례에서 실력과 차림에 따라 엔딩이 갈립니다.
+      </div>
+      <div class="divider"></div>
+      <div class="section-title">미니게임 10종</div>
+      <div class="mg-hint" style="text-align:left;line-height:1.7">
+        진상품 골라내기 · 탕약 불 조절 · 장구 리듬 · 과녁 활쏘기 · 궁중 예절 OX<br>
+        바느질 따라 꿰기 · 타이밍 장단 · 문양 짝맞추기 · 가락 따라하기 · 재료 고르기<br>
+        <b>☰ 메뉴 → 🎮 미니게임 연습장</b>에서 언제든 마음껏 연습할 수 있어요.
       </div>
       <div class="divider"></div>
       <div class="section-title">목표</div>
@@ -3548,6 +5119,12 @@ window.DATA = (function () {
       $('#modalRoot').classList.remove('on'); $('#modalRoot').innerHTML = '';
       toast(G.skipMini ? '미니게임을 건너뛰어요' : '미니게임을 즐겨요');
       showMenu();
+    });
+    mk('🎮 미니게임 연습장', () => { $('#modalRoot').classList.remove('on'); $('#modalRoot').innerHTML = ''; showGym(); }, 'jade');
+    mk('🏅 궁중 미션 보기', () => {
+      $('#modalRoot').classList.remove('on'); $('#modalRoot').innerHTML = '';
+      G.tab = 'mission'; renderPanel();
+      toast('미션 탭을 열었어요');
     });
     mk('📖 엔딩 도감', () => { $('#modalRoot').classList.remove('on'); $('#modalRoot').innerHTML = ''; showDex(); });
     mk(Sound.muted ? '🔇 소리 켜기' : '🔊 소리 끄기', () => { Sound.setMuted(!Sound.muted); toast(Sound.muted ? '소리를 껐어요' : '소리를 켰어요'); $('#modalRoot').classList.remove('on'); $('#modalRoot').innerHTML = ''; showMenu(); });
