@@ -104,7 +104,7 @@ window.SAMGUKJI_CHAR = {
       courtesyName: "맹덕",
       faction: "wi",
       role: "야심찬 젊은 영웅",
-      tag: "조조",
+      tag: "맹덕",
       appearEp: 2,
       debut: "제2화 「유비의 첫 승리와 유현덕의 의리」",
       portrait: "portraits/caocao.webp",
@@ -146,7 +146,7 @@ window.SAMGUKJI_CHAR = {
       from: "liubei", to: "caocao",
       label: "함께 싸운 장수", kind: "bond", appearEp: 2,
       say: "같은 때 황건적과 싸운 젊은 영웅이에요. 지금은 한마음으로 나라를 지키지만, 훗날에는 서로를 가장 경계하는 라이벌이 된답니다.",
-      labelAt: { x: 68, y: 31 }
+      labelAt: { x: 62, y: 38 }
     }
   ]
 };
