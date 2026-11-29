@@ -2265,7 +2265,31 @@ window.DATA = (function () {
       return c;
     }
   
-    return { load, plain, forOutfit, drawHair, drawAcc, drawMood, isReady: () => ready, KEYS };
+    function portraitInto(box, rank, topId, skirtId, hairId, accId) {
+      if (!ready) return false;
+      const cv = document.createElement('canvas');
+      cv.width = 600; cv.height = 750;
+      cv.style.width = '100%'; cv.style.height = '100%'; cv.style.objectFit = 'cover';
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      // 세로 750 안에 인물이 꽉 차도록 살짝 확대해 그린다
+      ctx.drawImage(forOutfit(rank, topId, skirtId, 600, 900), 0, -95);
+      if (rank < 3 && hairId) {
+        ctx.save(); ctx.translate(0, -95);
+        const hr = itemById(hairId);
+        drawHair(ctx, hr && hr.style, 600, 900);
+        ctx.restore();
+      }
+      if (accId) {
+        const ac = itemById(accId);
+        if (ac && ac.char) { ctx.save(); ctx.translate(0, -95); drawAcc(ctx, ac.char, 600, 900); ctx.restore(); }
+      }
+      box.innerHTML = '';
+      box.appendChild(cv);
+      return true;
+    }
+  
+    return { load, plain, forOutfit, drawHair, drawAcc, drawMood, portraitInto, isReady: () => ready, KEYS };
   })();
   Chibi.load();
   
@@ -3423,6 +3447,8 @@ window.DATA = (function () {
       const im = el('img');
       im.src = img; im.alt = e.title;
       art.appendChild(im);
+    } else if (G) {
+      Chibi.portraitInto(art, G.rank, G.outfit.top, G.outfit.skirt, G.outfit.hair, G.outfit.acc);
     }
     body.appendChild(art);
     const et = el('div', 'ending-title', e.title);
