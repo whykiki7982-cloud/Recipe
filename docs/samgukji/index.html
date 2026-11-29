@@ -504,7 +504,9 @@ body.big .bubble{max-width:94%}
   try { Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){}
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
 
-  var ep = D.episodes[0];
+  /* 지금까지 연재된 가장 최근 화 (백과사전·관계도의 문턱) */
+  var latestEp = D.episodes.reduce(function(m, e){ return Math.max(m, e.no || 0); }, 1);
+  var ep = D.episodes.filter(function(e){ return e.no === latestEp; })[0] || D.episodes[0];
   var curEp = ep.no;
   var panels = [];
   var $ = function(id){ return document.getElementById(id); };
@@ -520,7 +522,7 @@ body.big .bubble{max-width:94%}
   }
   function charById(id){ return C.characters.filter(function(c){ return c.id === id; })[0]; }
   function charByName(n){ return C.characters.filter(function(c){ return c.name === n; })[0]; }
-  function appeared(c){ return (c.appearEp || 1) <= curEp; }
+  function appeared(c){ return (c.appearEp || 1) <= latestEp; }
   function shortRole(c){ return c.tag || (c.role || '').split(' ').slice(-1)[0]; }
   function updateTopbar(){
     if (view === 'read') {
@@ -528,10 +530,10 @@ body.big .bubble{max-width:94%}
       $('tbSub').textContent = ep.arc;
     } else if (view === 'book') {
       $('tbTitle').textContent = '📚 인물 백과사전';
-      $('tbSub').textContent = '제' + curEp + '화까지 ' + C.characters.filter(appeared).length + '명';
+      $('tbSub').textContent = '제' + latestEp + '화까지 ' + C.characters.filter(appeared).length + '명';
     } else {
       $('tbTitle').textContent = '🕸️ 인물 관계도';
-      $('tbSub').textContent = '제' + curEp + '화 기준';
+      $('tbSub').textContent = '제' + latestEp + '화 기준';
     }
   }
 
@@ -685,8 +687,14 @@ body.big .bubble{max-width:94%}
     }
   });
 
-  $('dockPrev').addEventListener('click', function(){ toast('1화가 첫 회차예요. 다음 화를 기다려 주세요!'); });
-  $('dockNext').addEventListener('click', function(){ toast('다음 화는 내일 아침에 올라와요 ⏳'); });
+  $('dockPrev').addEventListener('click', function(){
+    if (D.episodes.filter(function(x){ return x.no === ep.no - 1; }).length) { openEp(ep.no - 1); toast('제' + (ep.no) + '화로 왔어요'); }
+    else toast('여기가 첫 회차예요!');
+  });
+  $('dockNext').addEventListener('click', function(){
+    if (D.episodes.filter(function(x){ return x.no === ep.no + 1; }).length) { openEp(ep.no + 1); toast('제' + (ep.no) + '화로 왔어요'); }
+    else toast('다음 화는 내일 아침에 올라와요 ⏳');
+  });
   $('dockList').addEventListener('click', function(){ openList(); });
   $('btnList').addEventListener('click', function(){ openList(); });
   $('btnList2').addEventListener('click', function(){ openList(); });
@@ -715,13 +723,25 @@ body.big .bubble{max-width:94%}
     Array.prototype.forEach.call($('listBody').querySelectorAll('.ep-item'), function(btn){
       btn.addEventListener('click', function(){
         var no = Number(btn.dataset.ep);
-        var target = D.episodes.filter(function(x){ return x.no === no; })[0];
-        if (!target) return;
+        if (!D.episodes.filter(function(x){ return x.no === no; })[0]) return;
         closeList();
-        if (no !== curEp) { toast('아직 ' + no + '화만 있어요. 곧 만나요!'); return; }
-        gotoPanel(0);
+        if (no === curEp) { gotoPanel(0); return; }
+        openEp(no);
       });
     });
+  }
+
+  /* 회차 바꿔 열기 (연재된 회차 사이를 오갈 때) */
+  function openEp(no){
+    var target = D.episodes.filter(function(x){ return x.no === no; })[0];
+    if (!target) { toast('아직 ' + no + '화는 없어요. 곧 만나요!'); return; }
+    ep = target; curEp = ep.no;
+    if (view !== 'read') setView('read');
+    render(); renderList();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (store.progress && store.progress.ep === ep.no && !isRead(ep.no) && store.progress.y > 200) {
+      setTimeout(function(){ window.scrollTo({ top: store.progress.y, behavior: 'auto' }); }, 240);
+    }
   }
 
   $('btnTop').addEventListener('click', function(){ closeList(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -750,7 +770,7 @@ body.big .bubble{max-width:94%}
     var chips = '<button class="fchip' + (curFilter === 'all' ? ' on' : '') + '" data-f="all" style="--c:#C0703A;--soft:#FFF3DB">전체 <b>' + list.length + '</b></button>';
     C.factions.filter(function(f){ return f.chip; }).forEach(function(f){
       var n = list.filter(function(c){ return c.faction === f.id; }).length;
-      var locked = (f.appearEp || 1) > curEp;
+      var locked = (f.appearEp || 1) > latestEp;
       chips += '<button class="fchip' + (curFilter === f.id ? ' on' : '') + (locked ? ' locked' : '') + '" data-f="' + f.id + '"' +
                  ' style="--c:' + f.color + ';--soft:' + f.soft + '">' + (locked ? '🔒 ' : '') + esc(f.name) +
                  (locked ? '' : ' <b>' + n + '</b>') + '</button>';
@@ -760,12 +780,17 @@ body.big .bubble{max-width:94%}
       b.addEventListener('click', function(){
         var id = b.dataset.f;
         var f = C.factions.filter(function(x){ return x.id === id; })[0];
-        if (f && (f.appearEp || 1) > curEp) { toast((f.hint || '아직 등장하지 않았어요') + ' 🔒'); return; }
+        if (f && (f.appearEp || 1) > latestEp) { toast((f.hint || '아직 등장하지 않았어요') + ' 🔒'); return; }
         curFilter = id; renderBook();
       });
     });
 
     var shown = curFilter === 'all' ? list : list.filter(function(c){ return c.faction === curFilter; });
+    if (!shown.length) {
+      var ff = C.factions.filter(function(x){ return x.id === curFilter; })[0];
+      $('charCards').innerHTML = '<div class="grow-note" style="grid-column:1/-1;text-align:center">🔒 ' + esc(ff ? ff.name : '') + ' 인물은 아직 만화에 나오지 않았어요.<br>새 화가 올라오면 이 자리에 나타나요!</div>';
+      return;
+    }
     var html = shown.map(function(c){
       var f = factionOf(c.faction);
       return '<button class="ccard" data-id="' + c.id + '" style="--c:' + f.color + ';--soft:' + f.soft + ';--ink2:' + f.ink + '">' +
@@ -777,7 +802,7 @@ body.big .bubble{max-width:94%}
     }).join('');
 
     if (curFilter === 'all') {
-      C.factions.filter(function(f){ return f.chip && (f.appearEp || 1) > curEp; }).forEach(function(f){
+      C.factions.filter(function(f){ return f.chip && (f.appearEp || 1) > latestEp; }).forEach(function(f){
         html += '<div class="ccard locked" style="--c:' + f.color + '">' +
                   '<span class="cpor">🔒</span>' +
                   '<span class="cname">' + esc(f.name) + ' 인물</span>' +
@@ -797,7 +822,7 @@ body.big .bubble{max-width:94%}
     if (!c) return;
     var f = factionOf(c.faction);
     var rels = C.relations.filter(function(r){
-      return (r.from === c.id || r.to === c.id) && (r.appearEp || 1) <= curEp;
+      return (r.from === c.id || r.to === c.id) && (r.appearEp || 1) <= latestEp;
     });
 
     var h = '<div class="mhead">' +
@@ -859,7 +884,7 @@ body.big .bubble{max-width:94%}
     var byId = {};
     chars.forEach(function(c){ byId[c.id] = c; });
     var rels = C.relations.filter(function(r){
-      return (r.appearEp || 1) <= curEp && byId[r.from] && byId[r.to] &&
+      return (r.appearEp || 1) <= latestEp && byId[r.from] && byId[r.to] &&
              byId[r.from].layout && byId[r.to].layout;
     });
 
@@ -893,7 +918,7 @@ body.big .bubble{max-width:94%}
     });
 
     $('graph').innerHTML = '<svg class="gl" viewBox="0 0 ' + GW + ' ' + GH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + lines + '</svg>' + labels + nodes;
-    $('graphTitle').textContent = '제' + curEp + '화 · ' + chars.length + '명의 관계';
+    $('graphTitle').textContent = '제' + latestEp + '화 · ' + chars.length + '명의 관계';
     Array.prototype.forEach.call($('graph').querySelectorAll('.gnode'), function(el){
       el.addEventListener('click', function(){ openChar(el.dataset.id); });
     });
@@ -943,8 +968,7 @@ body.big .bubble{max-width:94%}
 
   /* ---------- boot ---------- */
   if (store.big) { document.body.classList.add('big'); }
-  render(); renderList(); renderBook(); renderGraph(); renderLegend(); setView('read');
-  if (store.big) $('btnFont').textContent = '🔍 글씨 보통';
+  render(); renderList(); renderBook(); renderGraph(); renderLegend(); setView('read');  if (store.big) $('btnFont').textContent = '🔍 글씨 보통';
   if (store.progress && store.progress.ep === ep.no && !isRead(ep.no)) {
     var y = store.progress.y;
     if (y > 200) {
