@@ -41,8 +41,12 @@ button{font-family:inherit;color:inherit}
 img{display:block;max-width:100%}
 
 /* ---------- top bar ---------- */
+[hidden]{display:none!important}
+.topstack{position:sticky; top:0; z-index:44; background:rgba(255,248,234,.93); backdrop-filter:saturate(1.4) blur(14px); border-bottom:1px solid rgba(235,214,180,.9)}
+.topstack .topbar{position:static; background:transparent; backdrop-filter:none; border-bottom:none; padding-bottom:5px}
+.progress-top{position:static}
 .topbar{
-  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:8px;
+  position:relative; top:0; z-index:40; display:flex; align-items:center; gap:8px;
   padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
   background:rgba(255,248,234,.82); backdrop-filter:saturate(1.4) blur(14px);
   border-bottom:1px solid rgba(235,214,180,.9);
@@ -154,7 +158,13 @@ img{display:block;max-width:100%}
   display:flex; gap:12px; padding:14px; border-radius:18px; background:#FFFDF7; border:1px solid #EED9B8;
   box-shadow:0 4px 12px rgba(150,110,60,.07);
 }
-.person .face{flex:0 0 auto; width:46px; height:46px; border-radius:15px; display:grid; place-items:center; font-size:22px}
+.person[data-cid]{cursor:pointer; transition:.14s}
+.person[data-cid]:active{transform:scale(.99)}
+.person[data-cid] h4:after{content:"›"; margin-left:auto; font-size:20px; line-height:1; color:#C9AF8C; font-weight:900}
+body.nodock .wrap{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.person .face{flex:0 0 auto; width:46px; height:46px; border-radius:15px; display:grid; place-items:center; font-size:22px; overflow:hidden}
+.person .face.por{border-radius:50%; border:2px solid; background:#FFF7E6}
+.person .face img{width:100%; height:100%; object-fit:cover}
 .person h4{margin:0; font-size:15.5px; font-weight:900; letter-spacing:-.02em; display:flex; align-items:center; gap:6px}
 .person h4 small{font-size:11px; font-weight:900; color:#9A7448; background:#FFF3DC; border:1px solid #EFD9B4; border-radius:999px; padding:2px 8px}
 .person p{margin:4px 0 0; font-size:13.5px; color:#6B5744; font-weight:700; line-height:1.6}
@@ -225,8 +235,135 @@ img{display:block;max-width:100%}
 }
 .toast.on{opacity:1; transform:translate(-50%,0)}
 
+/* ---------- 상단 탭 (만화 · 백과사전 · 관계도) ---------- */
+.tabs{display:flex; gap:6px; max-width:720px; margin:0 auto; padding:0 12px 9px}
+.tabs button{
+  flex:1 1 0; min-width:0; height:40px; border-radius:13px; border:1.5px solid #EBD6B4; background:#FFFDF7;
+  font-size:12.5px; font-weight:900; color:#8A6A46; letter-spacing:-.02em; cursor:pointer; transition:.16s;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; padding:0 6px;
+}
+.tabs button span{font-size:13.5px; line-height:1}
+.tabs button.on{background:linear-gradient(180deg,#FFF3DB,#FBE5BF); border-color:#E9C48C; color:#8A5520; box-shadow:0 2px 0 rgba(140,90,59,.10)}
+.tabs button:active{transform:scale(.97)}
+
+/* ---------- 페이지 머리 ---------- */
+.page-head{margin:20px 2px 4px}
+.ph-kicker{display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:999px; background:#FFF1D8; border:1px solid #EFD9B4; font-size:11.5px; font-weight:900; color:#A5703C; letter-spacing:.02em}
+.page-head h1{margin:9px 0 4px; font-size:21px; line-height:1.3; letter-spacing:-.035em; font-weight:900}
+.page-head h1 b{color:#C0703A}
+.page-head p{margin:0; font-size:13px; color:var(--ink-soft); font-weight:700; line-height:1.6}
+
+/* ---------- 나라 필터 ---------- */
+.fchips{display:flex; flex-wrap:wrap; gap:7px; padding:12px 2px 4px; margin:0 -2px}
+.fchips::-webkit-scrollbar{display:none}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; padding:8px 13px; border-radius:999px;
+  background:#FFFDF7; border:1.5px solid #EBD6B4; font-size:12.5px; font-weight:900; color:#7A5A3C; cursor:pointer; transition:.14s;
+}
+.fchip b{font-size:10.5px; font-weight:900; padding:1px 6px; border-radius:999px; background:#FFF1D8; color:#B4701F}
+.fchip.on{background:var(--soft,#FFF3DB); border-color:var(--c,#E9C48C); color:var(--c,#8A5520)}
+.fchip.on b{background:var(--c,#E9C48C); color:#fff}
+.fchip.locked{color:#B39B7D; border-style:dashed; background:#FFFCF4}
+.fchip:active{transform:scale(.96)}
+
+/* ---------- 인물 카드 ---------- */
+.cards{display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-top:12px}
+.ccard{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; padding:16px 10px 14px;
+  border-radius:22px; background:linear-gradient(180deg,#FFFDF7,#FFF8EA); border:1.5px solid #EED9B8;
+  box-shadow:0 5px 14px rgba(150,110,60,.08); cursor:pointer; transition:.16s; text-align:center; overflow:hidden;
+}
+.ccard:active{transform:translateY(1px) scale(.99)}
+.ccard:before{content:""; position:absolute; left:0; right:0; top:0; height:70px; background:linear-gradient(180deg,var(--soft,#FFF6E4),transparent)}
+.cpor{position:relative; width:84px; height:84px; border-radius:50%; overflow:hidden; border:3px solid var(--c,#8A63A8); background:#FFF7E6; box-shadow:0 4px 12px rgba(150,110,60,.2)}
+.cpor img{width:100%; height:100%; object-fit:cover}
+.cpor em{display:grid; place-items:center; width:100%; height:100%; font-size:30px; font-style:normal}
+.cname{position:relative; display:flex; flex-direction:column; gap:1px; font-size:16.5px; font-weight:900; letter-spacing:-.03em; line-height:1.2}
+.cname i{font-size:10.5px; font-style:normal; font-weight:800; color:#A98A63}
+.cbadge{display:inline-flex; padding:3px 9px; border-radius:999px; background:var(--soft,#FFF1D8); color:var(--ink2,#8A6A05); border:1px solid var(--c,#E9C48C); font-size:10.5px; font-weight:900}
+.crole{font-size:11.5px; font-weight:800; color:#7A6248; line-height:1.45}
+.ccard.locked{background:#FFFCF5; border-style:dashed; box-shadow:none; cursor:default}
+.ccard.locked:before{display:none}
+.ccard.locked .cpor{border:2px dashed #DCC6A6; background:#FFF9EC; display:grid; place-items:center; font-size:26px; color:#C9AF8C; box-shadow:none}
+.ccard.locked .cname{color:#A98A63; font-size:14.5px}
+.grow-note{margin:16px 0 0; padding:13px 15px; border-radius:16px; background:#EFF6EA; border:1px dashed #C8DFBE; font-size:12.5px; font-weight:800; color:#41613F; line-height:1.6}
+
+/* ---------- 관계도 ---------- */
+.gwrap{position:relative; margin:14px auto 0; max-width:440px; padding:10px 4px 4px; border-radius:28px; border:1px solid #EED9B8; background:linear-gradient(170deg,#FFFBF1,#FDF1DC); box-shadow:var(--shadow); overflow:hidden}
+.gwrap:before{content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(196,160,110,.18) 1px, transparent 1.2px); background-size:16px 16px; pointer-events:none}
+.graph{position:relative; width:100%; aspect-ratio:360/560}
+.gl{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.gnode{
+  position:absolute; transform:translate(-50%,-50%); width:25%; padding:0; border:none; background:none; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:3px; transition:.16s; z-index:2;
+}
+.gnode:active{transform:translate(-50%,-50%) scale(.96)}
+.gnode .gp{position:relative; width:100%; aspect-ratio:1/1; border-radius:50%; overflow:hidden; border:3px solid var(--c); background:#FFF7E6;
+  box-shadow:0 6px 16px rgba(120,80,40,.22), 0 0 0 5px var(--soft)}
+.gnode .gp img{width:100%; height:100%; object-fit:cover}
+.gnode .gp em{display:grid; place-items:center; width:100%; height:100%; font-size:26px; font-style:normal}
+.gnode b{font-size:clamp(12px,3.6vw,15px); font-weight:900; letter-spacing:-.04em; color:#4A3524; line-height:1.1; text-shadow:0 1px 0 #fff}
+.gnode i{font-style:normal; font-size:clamp(8.5px,2.6vw,10.5px); font-weight:900; padding:2px 7px; border-radius:999px; background:var(--soft); color:var(--ink2,var(--c)); border:1px solid var(--c); white-space:nowrap; line-height:1.3}
+.glabel{
+  position:absolute; transform:translate(-50%,-50%); padding:3px 8px; border-radius:999px; background:#FFFDF7;
+  border:1.5px solid var(--c); color:var(--c); font-size:clamp(9.5px,2.9vw,11.5px); font-weight:900; letter-spacing:-.03em; white-space:nowrap;
+  box-shadow:0 3px 8px rgba(150,110,60,.16); pointer-events:none; z-index:1; line-height:1.35;
+}
+.glabel.foe{background:#FFF6F3}
+.legend{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:14px 2px 0}
+.lg{display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px; background:#FFFDF7; border:1px solid #EED9B8; font-size:11.5px; font-weight:900; color:#7A6248}
+.lg i{width:22px; height:0; border-top:3px solid var(--c); display:inline-block; border-radius:2px}
+.lg i.dash{border-top-style:dashed}
+.lg-hint{margin:10px 2px 0; font-size:11.5px; font-weight:800; color:#9A8064; text-align:center}
+
+/* ---------- 인물 상세 모달 ---------- */
+.msheet-bg{position:fixed; inset:0; z-index:64; background:rgba(45,30,18,.5); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:.2s}
+.msheet-bg.on{opacity:1; pointer-events:auto}
+.msheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:65; max-height:88vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  background:var(--paper); border-radius:28px 28px 0 0; padding:8px 16px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(103%); transition:transform .3s cubic-bezier(.2,.9,.2,1); box-shadow:0 -14px 40px rgba(60,35,15,.26);
+  overflow-x:hidden;
+}
+.msheet.on{transform:none}
+@media (min-width:640px){
+  .msheet{left:50%; right:auto; width:540px; transform:translate(-50%,103%); border-radius:28px 28px 0 0}
+  .msheet.on{transform:translate(-50%,0)}
+}
+.mhead{display:flex; gap:14px; align-items:center; margin:4px 0 12px}
+.mpor{flex:0 0 auto; width:92px; height:92px; border-radius:50%; overflow:hidden; border:3px solid var(--c); background:#FFF7E6; box-shadow:0 6px 16px rgba(150,110,60,.22), 0 0 0 5px var(--soft)}
+.mpor img{width:100%; height:100%; object-fit:cover}
+.mpor em{display:grid; place-items:center; width:100%; height:100%; font-size:32px; font-style:normal}
+.mhead h3{margin:6px 0 3px; font-size:23px; font-weight:900; letter-spacing:-.04em; display:flex; align-items:baseline; gap:7px}
+.mhead h3 small{font-size:11.5px; font-weight:900; color:#A98A63}
+.mhead .mrole{margin:0; font-size:13px; font-weight:800; color:#7A6248}
+.mhead .cbadge{margin-top:4px}
+.mfacts{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:0 0 12px}
+.mfacts div{padding:9px 6px; border-radius:14px; background:#FFFDF7; border:1px solid #EED9B8; text-align:center}
+.mfacts span{display:block; font-size:10px; font-weight:900; color:#B39B7D; letter-spacing:.04em}
+.mfacts b{display:block; margin-top:2px; font-size:12.5px; font-weight:900; color:#6B4A2A}
+.mquote{margin:0 0 4px; padding:12px 14px; border-radius:16px; background:linear-gradient(180deg,#FFFCF3,#FDF3E1); border:1px solid #EED9B8; font-family:var(--serif); font-size:14.5px; line-height:1.72; font-weight:700; color:#5B4128}
+.mquote:before{content:"❝ "; color:#C79A2E}
+.msec{margin:16px 0 7px; font-size:12px; font-weight:900; letter-spacing:.06em; color:#9A7448; display:flex; align-items:center; gap:7px}
+.msec:after{content:""; flex:1; height:1px; background:linear-gradient(90deg,#EBD6B4,transparent)}
+.mstory{margin:0; font-size:14px; line-height:1.8; font-weight:600; color:#5B4632}
+.mrels{display:grid; gap:8px}
+.mrel{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:16px; background:#FFFDF7; border:1px solid #EED9B8; cursor:pointer; text-align:left; width:100%; min-width:0; overflow:hidden}
+.mrel .rp{flex:0 0 auto; width:38px; height:38px; border-radius:50%; overflow:hidden; border:2.5px solid var(--fc); background:#FFF7E6}
+.mrel .rp img{width:100%; height:100%; object-fit:cover}
+.mrel .rt{flex:1 1 auto; min-width:0}
+.mrel .rt b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.02em}
+.mrel .rt span{display:block; font-size:11px; font-weight:700; color:#8A7052; line-height:1.5; text-align:left; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.mrel .rk{flex:0 0 auto; font-size:10.5px; font-weight:900; padding:4px 9px; border-radius:999px; background:var(--ks); color:var(--kc); border:1px solid var(--kc); white-space:nowrap}
+.mclose{margin-top:16px}
+body.big .crole{font-size:13px}
+body.big .mstory{font-size:15.5px}
+body.big .glabel{font-size:11.5px}
+
 @media (min-width:680px){
   .wrap{padding-left:20px; padding-right:20px}
+  .cards{grid-template-columns:repeat(3,1fr)}
   .panel{margin-top:34px}
   .say{font-size:16.5px}
   .narration{font-size:16.5px}
@@ -245,44 +382,79 @@ body.big .bubble{max-width:94%}
 </style>
 </head>
 <body>
-<div class="progress-top"><i id="topBar"></i></div>
+<div class="topstack" id="topstack">
+  <div class="progress-top"><i id="topBar"></i></div>
 
-<header class="topbar">
-  <button class="icon-btn" id="btnList" aria-label="회차 목록">☰</button>
-  <div class="tb-title">
-    <b id="tbTitle">삼국지 만화</b>
-    <span id="tbSub">50권을 150일 동안</span>
-  </div>
-  <button class="icon-btn" id="btnMark" aria-label="책갈피" title="지금 자리 저장">📌</button>
-</header>
+  <header class="topbar">
+    <button class="icon-btn" id="btnList" aria-label="회차 목록">☰</button>
+    <div class="tb-title">
+      <b id="tbTitle">삼국지 만화</b>
+      <span id="tbSub">50권을 150일 동안</span>
+    </div>
+    <button class="icon-btn" id="btnMark" aria-label="책갈피" title="지금 자리 저장">📌</button>
+  </header>
 
-<div class="wrap" id="wrap">
-  <section class="hero" id="hero">
-    <div class="hero-art">
-      <span class="hero-kicker">🍑 어린이 삼국지 만화</span>
-      <img id="heroImg" src="cover.webp" alt="복숭아꽃 아래에 선 유비·관우·장비">
-      <div class="hero-txt">
-        <span class="vol" id="heroVol">제1권 · 황건적의 난</span>
-        <h1 id="heroTitle">난세의 시작과 복숭아밭의 맹세</h1>
-        <p id="heroSub">한나라가 흔들리고, 세 영웅이 처음 만났어요</p>
-      </div>
-    </div>
-    <div class="hero-info">
-      <span class="chip p" id="chipCut">12컷</span>
-      <span class="chip" id="chipMin">약 7분</span>
-      <span class="chip g" id="chipProg">아직 안 읽었어요</span>
-    </div>
-    <div class="btn-row">
-      <button class="btn primary" id="btnStart">처음부터 읽기</button>
-      <button class="btn gold" id="btnResume" hidden>이어 읽기</button>
-      <button class="btn ghost" id="btnList2">회차 목록</button>
-    </div>
-  </section>
-
-  <div id="reader"></div>
+  <nav class="tabs" id="tabs" aria-label="화면 고르기">
+    <button data-view="read" class="on"><span>📖</span>만화</button>
+    <button data-view="book"><span>📚</span>인물 백과</button>
+    <button data-view="graph"><span>🕸️</span>관계도</button>
+  </nav>
 </div>
 
-<nav class="dock">
+<div class="wrap" id="wrap">
+  <section id="view-read">
+    <section class="hero" id="hero">
+      <div class="hero-art">
+        <span class="hero-kicker">🍑 어린이 삼국지 만화</span>
+        <img id="heroImg" src="cover.webp" alt="복숭아꽃 아래에 선 유비·관우·장비">
+        <div class="hero-txt">
+          <span class="vol" id="heroVol">제1권 · 황건적의 난</span>
+          <h1 id="heroTitle">난세의 시작과 복숭아밭의 맹세</h1>
+          <p id="heroSub">한나라가 흔들리고, 세 영웅이 처음 만났어요</p>
+        </div>
+      </div>
+      <div class="hero-info">
+        <span class="chip p" id="chipCut">12컷</span>
+        <span class="chip" id="chipMin">약 7분</span>
+        <span class="chip g" id="chipProg">아직 안 읽었어요</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="btnStart">처음부터 읽기</button>
+        <button class="btn gold" id="btnResume" hidden>이어 읽기</button>
+        <button class="btn ghost" id="btnList2">회차 목록</button>
+      </div>
+    </section>
+
+    <div id="reader"></div>
+  </section>
+
+  <section id="view-book" hidden>
+    <div class="page-head">
+      <span class="ph-kicker">📚 인물 백과사전</span>
+      <h1>지금까지 나온 인물 <b id="bookCount">4</b>명</h1>
+      <p>만화에 나온 순서대로 모았어요. 카드를 콕 누르면 그 인물의 이야기가 열려요.</p>
+    </div>
+    <div class="fchips" id="fchips"></div>
+    <div class="cards" id="charCards"></div>
+    <p class="grow-note">🌱 새 화가 연재될 때마다 인물과 관계가 하나씩 자라나요!</p>
+  </section>
+
+  <section id="view-graph" hidden>
+    <div class="page-head">
+      <span class="ph-kicker">🕸️ 인물 관계도</span>
+      <h1 id="graphTitle">세 영웅과 황건적</h1>
+      <p>누가 누구와 어떤 사이인지 한눈에! 동그란 얼굴을 누르면 인물 카드가 열려요.</p>
+    </div>
+    <div class="gwrap">
+      <div class="graph" id="graph"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="lg-hint">👆 얼굴을 눌러 인물을 만나 보세요</p>
+    <p class="grow-note">🌱 새 화가 연재될 때마다 인물과 관계가 추가돼요!</p>
+  </section>
+</div>
+
+<nav class="dock" id="dock">
   <div class="dock-in">
     <button id="dockPrev" aria-label="이전 화">‹ 이전</button>
     <button class="mid" id="dockList"><span class="pos" id="dockPos">1 / 12</span> &nbsp;<b>목록</b></button>
@@ -308,9 +480,16 @@ body.big .bubble{max-width:94%}
   </p>
 </div>
 
+<div class="msheet-bg" id="mBg"></div>
+<div class="msheet" id="mSheet" role="dialog" aria-modal="true" aria-label="인물 카드">
+  <div class="grab"></div>
+  <div id="mBody"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="episodes-data.js"></script>
+<script src="characters-data.js"></script>
 <script>
 (function(){
   "use strict";
@@ -330,6 +509,31 @@ body.big .bubble{max-width:94%}
   var panels = [];
   var $ = function(id){ return document.getElementById(id); };
   var reader = $('reader');
+
+  /* ---------- 인물 데이터 (characters-data.js) ---------- */
+  var C = window.SAMGUKJI_CHAR || { factions: [], characters: [], relations: [], kinds: {} };
+  var view = 'read';
+  var curFilter = 'all';
+  function factionOf(id){
+    return C.factions.filter(function(f){ return f.id === id; })[0] ||
+      { id: id, name: '', short: '', color: '#8A63A8', soft: '#F1E6F7', ink: '#6F4C8C' };
+  }
+  function charById(id){ return C.characters.filter(function(c){ return c.id === id; })[0]; }
+  function charByName(n){ return C.characters.filter(function(c){ return c.name === n; })[0]; }
+  function appeared(c){ return (c.appearEp || 1) <= curEp; }
+  function shortRole(c){ return c.tag || (c.role || '').split(' ').slice(-1)[0]; }
+  function updateTopbar(){
+    if (view === 'read') {
+      $('tbTitle').textContent = '제' + ep.no + '화 · ' + ep.title;
+      $('tbSub').textContent = ep.arc;
+    } else if (view === 'book') {
+      $('tbTitle').textContent = '📚 인물 백과사전';
+      $('tbSub').textContent = '제' + curEp + '화까지 ' + C.characters.filter(appeared).length + '명';
+    } else {
+      $('tbTitle').textContent = '🕸️ 인물 관계도';
+      $('tbSub').textContent = '제' + curEp + '화 기준';
+    }
+  }
 
   /* ---------- build ---------- */
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
@@ -368,8 +572,12 @@ body.big .bubble{max-width:94%}
            '<div class="done"><span>🎉</span><div>제' + ep.no + '화를 끝까지 읽었어요!<br><small style="font-weight:800;color:#A5703C">다음 이야기도 기다려 주세요.</small></div></div>' +
            '<div class="sec-title">오늘의 인물 돋보기</div>' +
            '<div class="people">' + ep.people.map(function(p){
-              return '<div class="person">' +
-                       '<div class="face" style="background:' + p.color + '22; border:1px solid ' + p.color + '33">' + p.emoji + '</div>' +
+              var pc = charByName(p.name);
+              var face = (pc && pc.portrait)
+                ? '<div class="face por" style="border-color:' + p.color + '"><img src="' + pc.portrait + '" alt="' + esc(p.name) + '" loading="lazy"></div>'
+                : '<div class="face" style="background:' + p.color + '22; border:1px solid ' + p.color + '33">' + p.emoji + '</div>';
+              return '<div class="person"' + (pc ? ' data-cid="' + pc.id + '" role="button" tabindex="0"' : '') + '>' +
+                       face +
                        '<div><h4 style="color:' + p.color + '">' + esc(p.name) + ' <small>' + esc(p.role) + '</small></h4>' +
                        '<p>' + esc(p.desc) + '</p></div>' +
                      '</div>';
@@ -383,6 +591,7 @@ body.big .bubble{max-width:94%}
            '</div>' +
            '<div class="end-actions">' +
              '<button class="btn gold" onclick="window.SG.toTop()">⬆️ 처음으로 돌아가기</button>' +
+             '<button class="btn ghost" onclick="window.SG.openBook()">📚 인물 백과사전에서 더 보기</button>' +
              '<button class="btn ghost" onclick="window.SG.openList()">☰ 다른 회차 보기</button>' +
            '</div>' +
          '</section>';
@@ -394,10 +603,12 @@ body.big .bubble{max-width:94%}
     $('heroSub').textContent = ep.subtitle;
     $('chipCut').textContent = ep.panels.length + '컷';
     $('chipMin').textContent = '약 ' + ep.minutes + '분';
-    $('tbTitle').textContent = '제' + ep.no + '화 · ' + ep.title;
-    $('tbSub').textContent = ep.arc;
+    updateTopbar();
     $('dockPos').textContent = '1 / ' + ep.panels.length;
     updateChips();
+    Array.prototype.forEach.call(reader.querySelectorAll('.person[data-cid]'), function(el){
+      el.addEventListener('click', function(){ openChar(el.dataset.cid); });
+    });
   }
 
   /* ---------- progress / reading state ---------- */
@@ -423,6 +634,7 @@ body.big .bubble{max-width:94%}
     ticking = true;
     requestAnimationFrame(function(){
       ticking = false;
+      if (view !== 'read') return;
       var vh = window.innerHeight, best = 0, bestTop = -1e9;
       panels.forEach(function(el, i){
         var r = el.getBoundingClientRect();
@@ -449,7 +661,8 @@ body.big .bubble{max-width:94%}
   function gotoPanel(i, smooth){
     var el = panels[Math.max(0, Math.min(i, panels.length - 1))];
     if (!el) return;
-    var y = el.getBoundingClientRect().top + window.scrollY - 78;
+    var top = $('topstack') ? $('topstack').getBoundingClientRect().height : 78;
+    var y = el.getBoundingClientRect().top + window.scrollY - top - 12;
     window.scrollTo({ top: y, behavior: smooth === false ? 'auto' : 'smooth' });
   }
 
@@ -527,6 +740,192 @@ body.big .bubble{max-width:94%}
   });
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__deferredPrompt = e; });
 
+  /* ============================================================
+     📚 인물 백과사전
+     ============================================================ */
+  function renderBook(){
+    var list = C.characters.filter(appeared);
+    $('bookCount').textContent = list.length;
+
+    var chips = '<button class="fchip' + (curFilter === 'all' ? ' on' : '') + '" data-f="all" style="--c:#C0703A;--soft:#FFF3DB">전체 <b>' + list.length + '</b></button>';
+    C.factions.filter(function(f){ return f.chip; }).forEach(function(f){
+      var n = list.filter(function(c){ return c.faction === f.id; }).length;
+      var locked = (f.appearEp || 1) > curEp;
+      chips += '<button class="fchip' + (curFilter === f.id ? ' on' : '') + (locked ? ' locked' : '') + '" data-f="' + f.id + '"' +
+                 ' style="--c:' + f.color + ';--soft:' + f.soft + '">' + (locked ? '🔒 ' : '') + esc(f.name) +
+                 (locked ? '' : ' <b>' + n + '</b>') + '</button>';
+    });
+    $('fchips').innerHTML = chips;
+    Array.prototype.forEach.call($('fchips').querySelectorAll('.fchip'), function(b){
+      b.addEventListener('click', function(){
+        var id = b.dataset.f;
+        var f = C.factions.filter(function(x){ return x.id === id; })[0];
+        if (f && (f.appearEp || 1) > curEp) { toast((f.hint || '아직 등장하지 않았어요') + ' 🔒'); return; }
+        curFilter = id; renderBook();
+      });
+    });
+
+    var shown = curFilter === 'all' ? list : list.filter(function(c){ return c.faction === curFilter; });
+    var html = shown.map(function(c){
+      var f = factionOf(c.faction);
+      return '<button class="ccard" data-id="' + c.id + '" style="--c:' + f.color + ';--soft:' + f.soft + ';--ink2:' + f.ink + '">' +
+               '<span class="cpor">' + (c.portrait ? '<img src="' + c.portrait + '" alt="' + esc(c.name) + ' 초상화" loading="lazy">' : '<em>' + esc(c.name.charAt(0)) + '</em>') + '</span>' +
+               '<span class="cname">' + esc(c.name) + (c.courtesyName && c.courtesyName !== '—' ? '<i>자 ' + esc(c.courtesyName) + '</i>' : '') + '</span>' +
+               '<span class="cbadge">' + esc(f.name) + '</span>' +
+               '<span class="crole">' + esc(c.role) + '</span>' +
+             '</button>';
+    }).join('');
+
+    if (curFilter === 'all') {
+      C.factions.filter(function(f){ return f.chip && (f.appearEp || 1) > curEp; }).forEach(function(f){
+        html += '<div class="ccard locked" style="--c:' + f.color + '">' +
+                  '<span class="cpor">🔒</span>' +
+                  '<span class="cname">' + esc(f.name) + ' 인물</span>' +
+                  '<span class="crole">' + esc(f.hint || '곧 등장 예정') + '</span>' +
+                '</div>';
+      });
+    }
+    $('charCards').innerHTML = html;
+    Array.prototype.forEach.call($('charCards').querySelectorAll('.ccard[data-id]'), function(el){
+      el.addEventListener('click', function(){ openChar(el.dataset.id); });
+    });
+  }
+
+  /* ---------- 인물 상세 카드(모달) ---------- */
+  function openChar(id){
+    var c = charById(id);
+    if (!c) return;
+    var f = factionOf(c.faction);
+    var rels = C.relations.filter(function(r){
+      return (r.from === c.id || r.to === c.id) && (r.appearEp || 1) <= curEp;
+    });
+
+    var h = '<div class="mhead">' +
+              '<span class="mpor" style="--c:' + f.color + ';--soft:' + f.soft + '">' +
+                (c.portrait ? '<img src="' + c.portrait + '" alt="' + esc(c.name) + ' 초상화">' : '<em>' + esc(c.name.charAt(0)) + '</em>') +
+              '</span>' +
+              '<div>' +
+                '<span class="cbadge" style="--c:' + f.color + ';--soft:' + f.soft + ';--ink2:' + f.ink + '">' + esc(f.name) + '</span>' +
+                '<h3>' + esc(c.name) + (c.courtesyName && c.courtesyName !== '—' ? '<small>자 ' + esc(c.courtesyName) + '</small>' : '') + '</h3>' +
+                '<p class="mrole">' + esc(c.role) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="mfacts">' +
+              '<div><span>첫 등장</span><b>' + (c.appearEp || 1) + '화</b></div>' +
+              '<div><span>무기</span><b>' + esc(c.weapon || '—') + '</b></div>' +
+              '<div><span>세력</span><b>' + esc(f.short || f.name) + '</b></div>' +
+            '</div>' +
+            (c.quote ? '<p class="mquote">' + esc(c.quote) + '</p>' : '') +
+            '<h4 class="msec">이런 사람이에요</h4>' +
+            '<p class="mstory">' + esc(c.story || c.desc || '') + '</p>';
+
+    if (rels.length) {
+      h += '<h4 class="msec">맺어진 인연</h4><div class="mrels">';
+      rels.forEach(function(r){
+        var other = charById(r.from === c.id ? r.to : r.from);
+        if (!other) return;
+        var of = factionOf(other.faction);
+        var k = C.kinds[r.kind] || { name: r.kind, color: '#7A6248', soft: '#F1EAE0' };
+        var say = r.say || ((r.from === c.id ? c.name + ' → ' + other.name : other.name + ' → ' + c.name));
+        h += '<button class="mrel" data-id="' + other.id + '" style="--fc:' + of.color + ';--kc:' + k.color + ';--ks:' + (k.soft || '#F1EAE0') + '">' +
+               '<span class="rp">' + (other.portrait ? '<img src="' + other.portrait + '" alt="">' : '') + '</span>' +
+               '<span class="rt"><b>' + esc(other.name) + '</b><span>' + esc(say) + '</span></span>' +
+               '<span class="rk">' + esc(r.label) + '</span>' +
+             '</button>';
+      });
+      h += '</div>';
+    }
+
+    h += '<button class="btn ghost mclose" id="mClose">닫기</button>';
+    $('mBody').innerHTML = h;
+    $('mSheet').classList.add('on');
+    $('mBg').classList.add('on');
+    $('mSheet').scrollTop = 0;
+    $('mClose').addEventListener('click', closeChar);
+    Array.prototype.forEach.call($('mBody').querySelectorAll('.mrel'), function(el){
+      el.addEventListener('click', function(){ openChar(el.dataset.id); });
+    });
+  }
+  function closeChar(){ $('mSheet').classList.remove('on'); $('mBg').classList.remove('on'); }
+  $('mBg').addEventListener('click', closeChar);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeChar(); });
+
+  /* ============================================================
+     🕸️ 드라마식 인물 관계도
+     ============================================================ */
+  var GW = 360, GH = 560;
+  function renderGraph(){
+    var chars = C.characters.filter(appeared);
+    var byId = {};
+    chars.forEach(function(c){ byId[c.id] = c; });
+    var rels = C.relations.filter(function(r){
+      return (r.appearEp || 1) <= curEp && byId[r.from] && byId[r.to] &&
+             byId[r.from].layout && byId[r.to].layout;
+    });
+
+    var lines = '', labels = '', nodes = '';
+    rels.forEach(function(r){
+      var a = byId[r.from].layout, b = byId[r.to].layout;
+      var x1 = a.x * GW / 100, y1 = a.y * GH / 100, x2 = b.x * GW / 100, y2 = b.y * GH / 100;
+      var k = C.kinds[r.kind] || C.kinds.bond;
+      lines += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"' +
+               ' stroke="' + k.color + '" stroke-width="2.6" stroke-linecap="round"' +
+               (k.dash ? ' stroke-dasharray="' + k.dash + '"' : '') + ' opacity=".62"/>';
+
+      var lp = r.labelAt;
+      if (!lp) {
+        var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+        lp = { x: mx + (dy / len) * 7, y: my - (dx / len) * 7 };
+      }
+      labels += '<span class="glabel' + (r.kind === 'foe' ? ' foe' : '') + '" style="left:' + lp.x + '%;top:' + lp.y + '%;--c:' + k.color + '">' +
+                esc(r.label) + '</span>';
+    });
+
+    chars.forEach(function(c){
+      if (!c.layout) return;
+      var f = factionOf(c.faction);
+      nodes += '<button class="gnode" data-id="' + c.id + '" style="left:' + c.layout.x + '%;top:' + c.layout.y + '%;--c:' + f.color + ';--soft:' + f.soft + ';--ink2:' + f.ink + '">' +
+                 '<span class="gp">' + (c.portrait ? '<img src="' + c.portrait + '" alt="' + esc(c.name) + ' 초상화">' : '<em>' + esc(c.name.charAt(0)) + '</em>') + '</span>' +
+                 '<b>' + esc(c.name) + '</b>' +
+                 '<i>' + esc(shortRole(c)) + '</i>' +
+               '</button>';
+    });
+
+    $('graph').innerHTML = '<svg class="gl" viewBox="0 0 ' + GW + ' ' + GH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + lines + '</svg>' + labels + nodes;
+    $('graphTitle').textContent = '제' + curEp + '화 · ' + chars.length + '명의 관계';
+    Array.prototype.forEach.call($('graph').querySelectorAll('.gnode'), function(el){
+      el.addEventListener('click', function(){ openChar(el.dataset.id); });
+    });
+  }
+  function renderLegend(){
+    var h = '';
+    Object.keys(C.kinds || {}).forEach(function(key){
+      var k = C.kinds[key];
+      h += '<span class="lg" style="--c:' + k.color + '"><i class="' + (k.dash ? 'dash' : '') + '"></i>' + esc(k.name) + '</span>';
+    });
+    $('legend').innerHTML = h;
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  function setView(v){
+    view = v;
+    ['read', 'book', 'graph'].forEach(function(k){ $('view-' + k).hidden = (k !== v); });
+    Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function(b){
+      b.classList.toggle('on', b.dataset.view === v);
+    });
+    $('dock').hidden = (v !== 'read');
+    $('btnMark').hidden = (v !== 'read');
+    document.body.classList.toggle('nodock', v !== 'read');
+    if (v === 'book') renderBook();
+    if (v === 'graph') renderGraph();
+    updateTopbar();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function(b){
+    b.addEventListener('click', function(){ setView(b.dataset.view); });
+  });
+
   /* ---------- toast ---------- */
   var tTimer;
   function toast(msg){
@@ -536,12 +935,15 @@ body.big .bubble{max-width:94%}
 
   window.SG = {
     toTop: function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); },
-    openList: openList
+    openList: openList,
+    openBook: function(){ setView('book'); },
+    openGraph: function(){ setView('graph'); },
+    openChar: openChar
   };
 
   /* ---------- boot ---------- */
   if (store.big) { document.body.classList.add('big'); }
-  render(); renderList();
+  render(); renderList(); renderBook(); renderGraph(); renderLegend(); setView('read');
   if (store.big) $('btnFont').textContent = '🔍 글씨 보통';
   if (store.progress && store.progress.ep === ep.no && !isRead(ep.no)) {
     var y = store.progress.y;

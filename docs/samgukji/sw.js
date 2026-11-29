@@ -1,10 +1,11 @@
 /* 삼국지 만화 — 오프라인에서도 읽히도록 컷 그림을 미리 담아 둡니다.
    새 회차를 올릴 때는 아래 CACHE 이름의 날짜/번호를 꼭 바꿔 주세요. */
-var CACHE = 'samgukji-2026-11-29-4';
+var CACHE = 'samgukji-2026-11-29-5';
 
 var CORE = [
-  './', './index.html', './episodes-data.js', './manifest.json', './cover.webp',
-  './icon-180.png', './icon-192.png', './icon-512.png'
+  './', './index.html', './episodes-data.js', './characters-data.js', './manifest.json', './cover.webp',
+  './icon-180.png', './icon-192.png', './icon-512.png',
+  './portraits/liubei.webp', './portraits/guanyu.webp', './portraits/zhangfei.webp', './portraits/zhangjue.webp'
 ];
 
 var EP1 = [];
