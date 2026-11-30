@@ -217,7 +217,9 @@
         RG.game.start(song, opts);
         return;
       }
-      const mode = this.settings.otlMode || 'original';
+      let mode = this.settings.otlMode || 'original';
+      // 드럼 비트 차트는 반주가 있어야 의미가 있어서 보컬 온리 선택이면 인스트로 대체
+      if (song.id === 'otl-beat' && mode === 'vocal') mode = 'inst';
       const url = (song.audioUrls && song.audioUrls[mode]) || song.audioUrl;
       const cached = RG.audio.buffers[url];
       if (cached) { RG.game.start(song, Object.assign({ buffer: cached, audioMode: mode }, opts)); return; }
