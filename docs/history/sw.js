@@ -1,6 +1,6 @@
 /* 한국사 만화 — 오프라인에서도 읽히도록 그림을 미리 담아 둡니다.
    새 회차를 올릴 때는 아래 CACHE 이름의 날짜/번호를 꼭 바꿔 주세요. */
-var CACHE = 'history-2026-11-30-1';
+var CACHE = 'history-2026-12-01-2';
 
 var CORE = [
   './', './index.html',
@@ -8,14 +8,20 @@ var CORE = [
   './manifest.json', './cover.webp',
   './icon-180.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png',
   './portraits/hwanung.webp', './portraits/ungnyeo.webp', './portraits/dangun.webp',
-  './artifacts/bipah-donggeom.webp', './artifacts/goindol.webp', './artifacts/misongni-pot.webp'
+  './portraits/junwang.webp', './portraits/wiman.webp', './portraits/ugeo.webp', './portraits/hanwudi.webp',
+  './artifacts/bipah-donggeom.webp', './artifacts/goindol.webp', './artifacts/misongni-pot.webp',
+  './artifacts/sehyung-sword.webp', './artifacts/janmunui-mirror.webp', './artifacts/iron-farmtool.webp'
 ];
 
 var EP1 = [];
 for (var i = 1; i <= 12; i++) {
   EP1.push('./ep01/panel' + (i < 10 ? '0' + i : i) + '.webp');
 }
-var ASSETS = CORE.concat(EP1);
+var EP2 = [];
+for (var i = 1; i <= 12; i++) {
+  EP2.push('./ep02/panel' + (i < 10 ? '0' + i : i) + '.webp');
+}
+var ASSETS = CORE.concat(EP1).concat(EP2);
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
