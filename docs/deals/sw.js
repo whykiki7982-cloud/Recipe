@@ -1,0 +1,84 @@
+/* 🛒 오늘의 알뜰 장보기 — 오프라인 캐시 + 데이터 자동 갱신
+   · 화면/아이콘/이미지: 캐시 먼저 (빠르게 뜨고 오프라인에서도 보임)
+   · deals-data.js 와 페이지 이동: 네트워크 먼저 (새 특가가 바로 반영)
+*/
+var CACHE = 'deals-pwa-2026-11-30-1';
+
+var ASSETS = [
+  './',
+  './index.html',
+  './deals-data.js',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './img/k1.webp', './img/k2.webp', './img/k3.webp', './img/k4.webp',
+  './img/n1.webp', './img/n2.webp', './img/n3.webp',
+  './img/t1.webp', './img/t2.webp', './img/t3.webp', './img/t4.webp',
+  './img/o1.webp', './img/o2.webp', './img/o3.webp', './img/o4.webp'
+];
+
+self.addEventListener('install', function(e){
+  e.waitUntil(
+    caches.open(CACHE).then(function(c){
+      return Promise.all(ASSETS.map(function(u){
+        return c.add(new Request(u, {cache: 'reload'})).catch(function(){});
+      }));
+    }).then(function(){ return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function(e){
+  e.waitUntil(
+    caches.keys().then(function(keys){
+      return Promise.all(keys.filter(function(k){ return k !== CACHE; })
+        .map(function(k){ return caches.delete(k); }));
+    }).then(function(){ return self.clients.claim(); })
+  );
+});
+
+function isData(url){
+  return /deals-data\.js$/.test(url.pathname);
+}
+
+self.addEventListener('fetch', function(e){
+  var req = e.request;
+  if (req.method !== 'GET') return;
+
+  var url;
+  try { url = new URL(req.url); } catch(err){ return; }
+  if (url.origin !== self.location.origin) return;   /* 바깥 사이트 요청은 그대로 */
+
+  /* 데이터·페이지: 네트워크 먼저 → 실패하면 캐시 */
+  if (req.mode === 'navigate' || isData(url)){
+    e.respondWith(
+      fetch(req, {cache: 'no-store'}).then(function(res){
+        if (res && res.ok){
+          var copy = res.clone();
+          caches.open(CACHE).then(function(c){ c.put(req, copy).catch(function(){}); });
+        }
+        return res;
+      }).catch(function(){
+        return caches.match(req).then(function(hit){
+          if (hit) return hit;
+          if (req.mode === 'navigate') return caches.match('./index.html');
+          return Response.error();
+        });
+      })
+    );
+    return;
+  }
+
+  /* 그 밖의 정적 파일: 캐시 먼저 → 없으면 받아서 저장 */
+  e.respondWith(
+    caches.match(req).then(function(hit){
+      if (hit) return hit;
+      return fetch(req).then(function(res){
+        if (res && res.ok){
+          var copy = res.clone();
+          caches.open(CACHE).then(function(c){ c.put(req, copy).catch(function(){}); });
+        }
+        return res;
+      });
+    })
+  );
+});

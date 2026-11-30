@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 알뜰 장보기 · 특가 모음</title>
+<meta name="description" content="마켓컬리·네이버·떠리몰·오아시스에서 오늘 확인한 특가 밀키트·식재료만 모았어요. (쿠팡 제외)">
+<meta name="theme-color" content="#2FBF9B">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{
+    --mint:#2FBF9B; --mint-deep:#1E9C7C; --mint-soft:#E4F7F1;
+    --coral:#FF6F5E; --coral-soft:#FFEDE9;
+    --ivory:#FFFDF7; --paper:#FFFFFF;
+    --ink:#22322E; --ink-2:#5C6D68; --ink-3:#8B9A95;
+    --line:#E7EEEB; --shadow:0 4px 16px rgba(34,50,46,.07);
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ivory); color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+    font-size:15px; line-height:1.45;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:430px;margin:0 auto;padding:0 16px}
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(180deg,#E4F7F1 0%, #F3FBF8 70%, rgba(255,253,247,0) 100%);
+    padding:calc(10px + env(safe-area-inset-top)) 0 10px;
+    backdrop-filter:blur(8px);
+  }
+  .brandline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.3px}
+  .brand .bag{font-size:20px}
+  .topbtns{display:flex;align-items:center;gap:6px}
+  .wishbtn{
+    display:inline-flex;align-items:center;gap:5px;
+    background:var(--paper);border:1.5px solid var(--coral);
+    color:var(--coral);font-weight:800;font-size:13px;
+    border-radius:999px;padding:8px 12px;box-shadow:var(--shadow);
+  }
+  .wishbtn.has{border-color:var(--coral);background:var(--coral);color:#fff}
+  .refreshbtn{
+    background:var(--paper);border:1.5px solid var(--line);color:var(--ink-2);
+    font-weight:700;font-size:13px;border-radius:999px;padding:8px 11px;box-shadow:var(--shadow);
+  }
+  .headline{margin:12px 0 0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+  .headline .hl-mint{color:var(--mint-deep)}
+  .subline{margin:6px 0 0;font-size:12px;color:var(--ink-3);display:flex;flex-wrap:nowrap;gap:6px;align-items:center;white-space:nowrap;overflow:hidden}
+  .dot{width:3px;height:3px;border-radius:50%;background:var(--ink-3);display:inline-block;flex:0 0 auto}
+  /* ---------- filters ---------- */
+  .filters{margin-top:14px}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2);
+    border-radius:999px;padding:6.5px 11px;font-size:12.5px;font-weight:700;white-space:nowrap;letter-spacing:-.2px;
+  }
+  .chip.on{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 3px 10px rgba(47,191,155,.3)}
+  .chip.on.site-kurly{background:#6C3FC8;border-color:#6C3FC8;box-shadow:0 3px 10px rgba(108,63,200,.28)}
+  .chip.on.site-naver{background:#03C75A;border-color:#03C75A;box-shadow:0 3px 10px rgba(3,199,90,.28)}
+  .chip.on.site-thirtymall{background:#FF7A1A;border-color:#FF7A1A;box-shadow:0 3px 10px rgba(255,122,26,.28)}
+  .chip.on.site-oasis{background:#2E9E5B;border-color:#2E9E5B;box-shadow:0 3px 10px rgba(46,158,91,.28)}
+  .sortrow{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+  .sortchips{display:flex;gap:6px}
+  .sortchip{background:none;border:0;color:var(--ink-3);font-size:12.5px;font-weight:700;padding:6px 4px;position:relative}
+  .sortchip.on{color:var(--ink)}
+  .sortchip.on::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:2px;border-radius:2px;background:var(--coral)}
+  .countline{font-size:12px;color:var(--ink-3);font-weight:700}
+  /* ---------- cards ---------- */
+  .list{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+  .card{
+    background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);
+    border:1px solid #F0F4F2;overflow:hidden;display:block
+  }
+  .thumb{width:100%;aspect-ratio:16/10;background:var(--mint-soft);position:relative;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .fallback{display:flex;align-items:center;justify-content:center;height:100%;font-size:34px}
+  .body{padding:12px 14px 14px;display:flex;flex-direction:column}
+  .badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+  .sitebadge{font-size:10.5px;font-weight:800;color:#fff;border-radius:6px;padding:2.5px 6px;letter-spacing:-.2px}
+  .sitebadge.kurly{background:#6C3FC8}
+  .sitebadge.naver{background:#03C75A}
+  .sitebadge.thirtymall{background:#FF7A1A}
+  .sitebadge.oasis{background:#2E9E5B}
+  .offbadge{font-size:11px;font-weight:900;color:var(--coral);background:var(--coral-soft);border-radius:6px;padding:2.5px 6px}
+  .catbadge{font-size:10.5px;font-weight:700;color:var(--ink-3);background:#F4F7F6;border-radius:6px;padding:2.5px 6px}
+  .name{font-size:15px;font-weight:800;line-height:1.35;letter-spacing:-.35px;margin:0 0 7px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .priceline{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .price{font-size:19px;font-weight:900;letter-spacing:-.6px}
+  .price .won{font-size:13px;font-weight:800;margin-left:1px}
+  .was{font-size:12px;color:var(--ink-3);text-decoration:line-through}
+  .unit{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .reason{margin:8px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.45;padding-left:8px;border-left:2.5px solid var(--mint-soft)}
+  .meta{margin:6px 0 0;font-size:11px;color:var(--ink-3);line-height:1.4}
+  .actions{display:flex;gap:7px;margin-top:10px}
+  .btn-buy{
+    flex:1 1 auto;text-align:center;text-decoration:none;
+    background:var(--mint);color:#fff;font-weight:800;font-size:14px;
+    border-radius:12px;padding:11px 8px;border:0;box-shadow:0 3px 10px rgba(47,191,155,.26)
+  }
+  .btn-buy:active{transform:translateY(1px)}
+  .btn-like{
+    flex:0 0 auto;background:#fff;border:1.5px solid var(--line);color:var(--ink-2);
+    border-radius:12px;padding:11px 14px;font-size:14px;font-weight:800
+  }
+  .btn-like.on{background:var(--coral-soft);border-color:var(--coral);color:var(--coral)}
+  .empty{text-align:center;color:var(--ink-3);font-size:13px;padding:46px 10px}
+  .empty .big{font-size:34px;display:block;margin-bottom:8px}
+  footer{margin:26px 0 6px;font-size:11px;color:var(--ink-3);line-height:1.6;text-align:center}
+  footer b{color:var(--ink-2)}
+  /* ---------- wish sheet ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(19,32,29,.42);opacity:0;pointer-events:none;transition:opacity .22s;z-index:40}
+  .overlay.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ivory);
+    border-radius:22px 22px 0 0;transform:translateY(102%);transition:transform .26s cubic-bezier(.3,.9,.3,1);
+    max-height:86vh;display:flex;flex-direction:column;
+    padding-bottom:env(safe-area-inset-bottom)
+  }
+  .sheet.on{transform:translateY(0)}
+  .sheet-head{padding:16px 18px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .sheet-head h2{margin:0;font-size:16px;font-weight:800}
+  .sheet-head .close{background:none;border:0;font-size:20px;color:var(--ink-3);padding:2px 6px}
+  .sheet-body{overflow-y:auto;padding:12px 18px 4px;flex:1 1 auto}
+  .pickrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .pickrow img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--mint-soft)}
+  .pickrow .pn{flex:1 1 auto;min-width:0}
+  .pickrow .pn b{display:block;font-size:12.5px;font-weight:700;line-height:1.35;
+     overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .pickrow .pn span{font-size:11px;color:var(--ink-3)}
+  .pickrow .pp{font-size:12.5px;font-weight:800;white-space:nowrap}
+  .pickrow .rm{background:none;border:0;color:var(--ink-3);font-size:16px;padding:2px 4px}
+  .sheet-foot{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  .sum{flex:0 0 auto;font-size:12px;color:var(--ink-2);font-weight:700;line-height:1.3}
+  .sum b{display:block;font-size:15px;color:var(--ink);font-weight:900}
+  .btn-copy{flex:1 1 auto;background:var(--coral);color:#fff;border:0;border-radius:12px;
+    padding:13px 10px;font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(255,111,94,.3)}
+  .toast{
+    position:fixed;left:50%;top:calc(78px + env(safe-area-inset-top));transform:translate(-50%,-16px);
+    background:rgba(34,50,46,.94);color:#fff;font-size:12.5px;font-weight:700;
+    padding:10px 16px;border-radius:999px;opacity:0;transition:.24s;z-index:60;pointer-events:none;white-space:nowrap
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:359px){
+    .price{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brandline">
+      <div class="brand"><span class="bag">🛒</span><span>오늘의 알뜰 장보기</span></div>
+      <div class="topbtns">
+        <button class="wishbtn" id="wishBtn">❤️ 찜한 상품 <span id="wishCount">0</span></button>
+        <button class="refreshbtn" id="refreshBtn" title="새 특가 확인">↻</button>
+      </div>
+    </div>
+
+    <h1 class="headline" id="headline">오늘의 특가</h1>
+    <div class="subline">
+      <span id="updatedAt">불러오는 중…</span>
+      <span class="dot"></span>
+      <span style="color:#E0553F;font-weight:800">쿠팡 제외</span>
+    </div>
+
+    <div class="filters">
+      <div class="chips" id="siteChips"></div>
+      <div class="chips" id="catChips"></div>
+      <div class="sortrow">
+        <div class="sortchips" id="sortChips">
+          <button class="sortchip on" data-sort="reco">추천순</button>
+          <button class="sortchip" data-sort="discount">할인율 높은순</button>
+          <button class="sortchip" data-sort="price">낮은 가격순</button>
+        </div>
+        <span class="countline" id="countLine"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="list" id="list"></div>
+  <footer>
+    <div id="notice"></div>
+    <p style="margin:10px 0 0">가격·재고는 사이트 사정에 따라 바뀔 수 있어요. 결제 전 상품 페이지에서 확인해 주세요.<br><b>쿠팡 상품은 이 목록에 넣지 않았습니다.</b></p>
+  </footer>
+</main>
+
+<div class="overlay" id="overlay"></div>
+<section class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-head">
+    <h2>❤️ 찜한 상품</h2>
+    <button class="close" id="sheetClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-foot">
+    <div class="sum" id="sheetSum"></div>
+    <button class="btn-copy" id="copyBtn">📋 장보기 메모로 복사</button>
+  </div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script src="deals-data.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var SITES = {
+    kurly:      { name: "마켓컬리", cls: "kurly" },
+    naver:      { name: "네이버",   cls: "naver" },
+    thirtymall: { name: "떠리몰",   cls: "thirtymall" },
+    oasis:      { name: "오아시스", cls: "oasis" }
+  };
+  var CATS = {
+    meal:    "밀키트·반찬",
+    meat:    "고기·수산",
+    produce: "채소·과일",
+    snack:   "간식·기타"
+  };
+  var PICK_KEY = "deals-picks-v1";
+
+  var D = (window.DEALS_DATA && window.DEALS_DATA.deals) ? window.DEALS_DATA : { deals: [], headline: "오늘의 특가", notice: "" };
+  var deals = D.deals.slice();
+
+  var state = { site: "all", cat: "all", sort: "reco" };
+
+  /* ---------- 찜 저장 ---------- */
+  function loadPicks(){
+    try { return JSON.parse(localStorage.getItem(PICK_KEY) || "{}") || {}; }
+    catch(e){ return {}; }
+  }
+  function savePicks(p){
+    try { localStorage.setItem(PICK_KEY, JSON.stringify(p)); } catch(e){}
+  }
+  var picks = loadPicks();
+
+  /* ---------- helpers ---------- */
+  function won(n){ return (n == null) ? "-" : Number(n).toLocaleString("ko-KR"); }
+  function el(tag, cls, html){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(function(){ t.classList.remove("on"); }, 1800);
+  }
+  function updatedText(){
+    var s = D.updatedAt || "";
+    if (!s) return "";
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    var pad = function(x){ return (x < 10 ? "0" : "") + x; };
+    return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate())
+      + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + " 기준";
+  }
+
+  /* ---------- 헤더 ---------- */
+  document.getElementById("headline").innerHTML = esc(D.headline || "오늘의 특가");
+  document.getElementById("updatedAt").textContent = updatedText();
+  document.getElementById("notice").textContent = D.notice || "";
+
+  /* ---------- 필터 ---------- */
+  var siteChips = document.getElementById("siteChips");
+  var catChips  = document.getElementById("catChips");
+
+  function buildSiteChips(){
+    var defs = [{k:"all", t:"전체"}].concat(Object.keys(SITES).map(function(k){ return {k:k, t:SITES[k].name}; }));
+    siteChips.innerHTML = "";
+    defs.forEach(function(d){
+      var b = el("button", "chip" + (state.site === d.k ? " on" : "") + (d.k !== "all" ? " site-" + d.k : ""), esc(d.t));
+      b.type = "button";
+      b.addEventListener("click", function(){
+        state.site = d.k; buildSiteChips(); render();
+      });
+      siteChips.appendChild(b);
+    });
+  }
+  function buildCatChips(){
+    var defs = [{k:"all", t:"전체"}].concat(Object.keys(CATS).map(function(k){ return {k:k, t:CATS[k]}; }));
+    catChips.innerHTML = "";
+    defs.forEach(function(d){
+      var b = el("button", "chip" + (state.cat === d.k ? " on" : ""), esc(d.t));
+      b.type = "button";
+      b.addEventListener("click", function(){
+        state.cat = d.k; buildCatChips(); render();
+      });
+      catChips.appendChild(b);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".sortchip"), function(btn){
+    btn.addEventListener("click", function(){
+      state.sort = btn.getAttribute("data-sort");
+      Array.prototype.forEach.call(document.querySelectorAll(".sortchip"), function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      render();
+    });
+  });
+
+  /* ---------- 목록 ---------- */
+  var list = document.getElementById("list");
+
+  function visibleDeals(){
+    var arr = deals.map(function(d, i){ d.__i = i; return d; })
+      .filter(function(d){
+        return (state.site === "all" || d.site === state.site) &&
+               (state.cat === "all" || d.category === state.cat);
+      });
+    if (state.sort === "discount"){
+      arr.sort(function(a,b){ return (b.discountRate||0) - (a.discountRate||0) || a.__i - b.__i; });
+    } else if (state.sort === "price"){
+      arr.sort(function(a,b){ return (a.price||0) - (b.price||0) || a.__i - b.__i; });
+    } else {
+      arr.sort(function(a,b){ return a.__i - b.__i; });
+    }
+    return arr;
+  }
+
+  function card(d){
+    var c = el("article", "card");
+    var site = SITES[d.site] || { name: d.site, cls: "" };
+
+    var thumb = el("div", "thumb");
+    if (d.image){
+      var img = el("img");
+      img.src = d.image; img.alt = d.name; img.loading = "lazy"; img.decoding = "async";
+      img.addEventListener("error", function(){
+        thumb.innerHTML = '<div class="fallback">🛍️</div>';
+      });
+      thumb.appendChild(img);
+    } else {
+      thumb.innerHTML = '<div class="fallback">🛍️</div>';
+    }
+    c.appendChild(thumb);
+
+    var b = el("div", "body");
+    var badges = el("div", "badges");
+    badges.appendChild(el("span", "sitebadge " + site.cls, esc(site.name)));
+    if (d.discountRate) badges.appendChild(el("span", "offbadge", "▼ " + d.discountRate + "%"));
+    if (d.category && CATS[d.category]) badges.appendChild(el("span", "catbadge", esc(CATS[d.category])));
+    b.appendChild(badges);
+
+    var name = el("h3", "name", esc(d.name));
+    b.appendChild(name);
+
+    var pl = el("div", "priceline");
+    pl.appendChild(el("span", "price", won(d.price) + '<span class="won">원</span>'));
+    if (d.originalPrice && d.originalPrice > d.price) pl.appendChild(el("span", "was", won(d.originalPrice) + "원"));
+    b.appendChild(pl);
+
+    if (d.unit) b.appendChild(el("div", "unit", esc(d.unit)));
+    if (d.reason) b.appendChild(el("p", "reason", esc(d.reason)));
+
+    var metaBits = [];
+    if (d.memo) metaBits.push(d.memo);
+    if (d.shipping) metaBits.push(d.shipping);
+    if (metaBits.length) b.appendChild(el("p", "meta", esc(metaBits.join(" · "))));
+
+    var acts = el("div", "actions");
+    var buy = el("a", "btn-buy", "🛒 보러가기");
+    buy.href = d.url; buy.target = "_blank"; buy.rel = "noopener noreferrer";
+    acts.appendChild(buy);
+
+    var like = el("button", "btn-like" + (picks[d.id] ? " on" : ""), picks[d.id] ? "❤️ 찜함" : "🤍 찜");
+    like.type = "button";
+    like.addEventListener("click", function(){
+      if (picks[d.id]){
+        delete picks[d.id];
+        like.classList.remove("on"); like.textContent = "🤍 찜";
+        toast("찜에서 뺐어요");
+      } else {
+        picks[d.id] = {
+          name: d.name, price: d.price, site: d.site, url: d.url, image: d.image, unit: d.unit
+        };
+        like.classList.add("on"); like.textContent = "❤️ 찜함";
+        toast("찜한 상품에 담았어요");
+      }
+      savePicks(picks); updateWishCount();
+    });
+    acts.appendChild(like);
+    b.appendChild(acts);
+
+    c.appendChild(b);
+    return c;
+  }
+
+  function render(){
+    var arr = visibleDeals();
+    list.innerHTML = "";
+    if (!arr.length){
+      list.appendChild(el("div", "empty", '<span class="big">🧺</span>이 조합에는 특가가 없어요.<br>필터를 바꿔 보세요.'));
+    } else {
+      var frag = document.createDocumentFragment();
+      arr.forEach(function(d){ frag.appendChild(card(d)); });
+      list.appendChild(frag);
+    }
+    document.getElementById("countLine").textContent = arr.length + "개 특가";
+  }
+
+  /* ---------- 찜 목록 ---------- */
+  var overlay = document.getElementById("overlay");
+  var sheet = document.getElementById("sheet");
+
+  function updateWishCount(){
+    var n = Object.keys(picks).length;
+    document.getElementById("wishCount").textContent = n;
+    var btn = document.getElementById("wishBtn");
+    if (n > 0) btn.classList.add("has"); else btn.classList.remove("has");
+  }
+
+  function pickList(){
+    return Object.keys(picks).map(function(id){
+      var p = picks[id]; p.id = id; return p;
+    });
+  }
+
+  function renderSheet(){
+    var body = document.getElementById("sheetBody");
+    var items = pickList();
+    body.innerHTML = "";
+    if (!items.length){
+      body.innerHTML = '<div class="empty" style="padding:34px 6px"><span class="big">💛</span>아직 찜한 상품이 없어요.<br>마음에 드는 특가에 🤍 찜을 눌러 보세요.</div>';
+    } else {
+      items.forEach(function(p){
+        var row = el("div", "pickrow");
+        var site = SITES[p.site] ? SITES[p.site].name : p.site;
+        var img = p.image ? '<img src="' + esc(p.image) + '" alt="">' : '<img alt="">';
+        row.innerHTML = img +
+          '<div class="pn"><b>' + esc(p.name) + '</b><span>' + esc(site) + (p.unit ? " · " + esc(p.unit) : "") + '</span></div>' +
+          '<div class="pp">' + won(p.price) + '원</div>';
+        var rm = el("button", "rm", "✕");
+        rm.type = "button";
+        rm.setAttribute("aria-label", "찜에서 빼기");
+        rm.addEventListener("click", function(){
+          delete picks[p.id]; savePicks(picks); updateWishCount(); renderSheet(); render();
+        });
+        row.appendChild(rm);
+        body.appendChild(row);
+      });
+    }
+    var total = items.reduce(function(s, p){ return s + (Number(p.price) || 0); }, 0);
+    document.getElementById("sheetSum").innerHTML = items.length + "개<b>" + won(total) + "원</b>";
+    document.getElementById("copyBtn").disabled = !items.length;
+    document.getElementById("copyBtn").style.opacity = items.length ? "1" : ".45";
+  }
+
+  function openSheet(){
+    renderSheet();
+    overlay.classList.add("on");
+    sheet.classList.add("on");
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet(){
+    overlay.classList.remove("on");
+    sheet.classList.remove("on");
+    sheet.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("wishBtn").addEventListener("click", openSheet);
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  overlay.addEventListener("click", closeSheet);
+
+  /* ---------- 복사 ---------- */
+  function memoText(){
+    var items = pickList();
+    var lines = [];
+    lines.push("🛒 오늘의 장보기 메모" + (D.date ? " (" + D.date + ")" : ""));
+    lines.push("— 쿠팡 제외 특가 " + items.length + "개");
+    items.forEach(function(p, i){
+      var site = SITES[p.site] ? SITES[p.site].name : p.site;
+      lines.push((i + 1) + ". [" + site + "] " + p.name + " — " + won(p.price) + "원");
+      if (p.url) lines.push("   " + p.url);
+    });
+    var total = items.reduce(function(s, p){ return s + (Number(p.price) || 0); }, 0);
+    lines.push("");
+    lines.push("합계 " + won(total) + "원 (배송비 별도)");
+    return lines.join("\n");
+  }
+
+  function doCopy(){
+    var text = memoText();
+    var done = function(){ toast("장보기 메모를 복사했어요 📋"); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("복사가 안 됐어요. 길게 눌러 복사해 주세요."); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById("copyBtn").addEventListener("click", doCopy);
+
+  /* ---------- 새로고침 ---------- */
+  document.getElementById("refreshBtn").addEventListener("click", function(){
+    toast("새 특가를 확인하는 중…");
+    location.reload();
+  });
+
+  /* ---------- 부팅 ---------- */
+  buildSiteChips();
+  buildCatChips();
+  updateWishCount();
+  render();
+
+  if ("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
