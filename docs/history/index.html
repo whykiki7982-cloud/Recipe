@@ -560,9 +560,9 @@ body.big .bubble{max-width:94%}
       </div>
     </section>
 
-    <div class="mythbox">
-      <b>🔎 읽기 전에 — 이 이야기는 '신화'예요</b>
-      <p>환인·환웅·웅녀가 나오는 이야기는 『삼국유사』에 전해지는 고조선의 <b>건국 신화</b>예요. 실제로 있었던 일을 그대로 그린 것은 아니지만, 옛사람들이 "우리 나라는 이렇게 시작되었다"고 생각했던 마음이 담겨 있어요. 고조선이 실제로 있었다는 것은 <b>비파형 동검·고인돌·미송리식 토기</b> 같은 유물로 확인할 수 있답니다.</p>
+    <div class="mythbox" id="introBox" hidden>
+      <b id="introTitle"></b>
+      <p id="introText"></p>
     </div>
 
     <div id="reader"></div>
@@ -964,6 +964,13 @@ body.big .bubble{max-width:94%}
     $('heroSub').textContent = ep.subtitle;
     $('chipCut').textContent = ep.panels.length + '컷';
     $('chipMin').textContent = '약 ' + ep.minutes + '분';
+    if (ep.intro) {
+      $('introTitle').textContent = ep.intro.title;
+      $('introText').innerHTML = ep.intro.text;
+      $('introBox').hidden = false;
+    } else {
+      $('introBox').hidden = true;
+    }
     updateTopbar();
     $('dockPos').textContent = '1 / ' + ep.panels.length;
     updateChips();
