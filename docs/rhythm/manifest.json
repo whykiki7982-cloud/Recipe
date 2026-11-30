@@ -1,0 +1,19 @@
+{
+  "name": "RAP SYNC · 가사 맞춤 랩 리듬게임",
+  "short_name": "RAP SYNC",
+  "description": "가사 음절에 딱 맞춰 치는 4레인 랩 리듬게임. 내 음원과 가사를 넣으면 어택 타이밍을 자동 분석해 차트를 만들어 줍니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#06060d",
+  "background_color": "#06060d",
+  "categories": ["games", "music", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

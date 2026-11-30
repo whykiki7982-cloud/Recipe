@@ -1,0 +1,234 @@
+/* ============================================================
+   RAP SYNC — app.js
+   화면 전환 · 홈(곡 선택/설정) · 결과 · 도움말
+   ============================================================ */
+(function () {
+  const RG = (window.RG = window.RG || {});
+  const U = RG.util;
+  const $ = s => document.querySelector(s);
+
+  const DEFAULT_SETTINGS = { speed: 1, offset: 0, sfx: true, bgm: 0.8, vol: 0.8 };
+
+  const App = RG.app = {
+    settings: Object.assign({}, DEFAULT_SETTINGS),
+    current: 'home',
+    lastResult: null,
+
+    init() {
+      this.loadSettings();
+      RG.game.init();
+      RG.studio.init();
+      this.bindHome();
+      this.buildEq();
+      this.renderSongs();
+      this.renderCustomSongs();
+      this.applySettings();
+      this.show('home');
+    },
+
+    loadSettings() {
+      try {
+        const s = JSON.parse(localStorage.getItem('rg.settings.v1') || '{}');
+        this.settings = Object.assign({}, DEFAULT_SETTINGS, s);
+      } catch (e) { this.settings = Object.assign({}, DEFAULT_SETTINGS); }
+    },
+
+    saveSettings(patch) {
+      Object.assign(this.settings, patch || {});
+      try { localStorage.setItem('rg.settings.v1', JSON.stringify(this.settings)); } catch (e) { }
+      this.applySettings();
+    },
+
+    applySettings() {
+      RG.audio.sfxOn = !!this.settings.sfx;
+      RG.audio.setVolumes(this.settings.bgm, this.settings.vol);
+      Array.from(document.querySelectorAll('#speedSeg button')).forEach(b => {
+        b.classList.toggle('on', parseFloat(b.dataset.speed) === this.settings.speed);
+      });
+      const ov = $('#offsetVal');
+      if (ov) ov.textContent = (this.settings.offset > 0 ? '+' : '') + this.settings.offset + 'ms';
+      const tg = $('#sfxToggle');
+      if (tg) tg.classList.toggle('on', !!this.settings.sfx);
+    },
+
+    show(name) {
+      const map = {
+        home: '#scr-home', play: '#scr-play', result: '#scr-result', studio: '#scr-studio'
+      };
+      Object.keys(map).forEach(k => {
+        const el = $(map[k]);
+        if (el) el.classList.toggle('show', k === name);
+      });
+      this.current = name;
+      if (name === 'home') {
+        this.renderSongs();
+        this.renderCustomSongs();
+      }
+      if (name === 'studio') RG.studio.open();
+      const el = $(map[name]);
+      if (el && name !== 'play') el.scrollTop = 0;
+      if (name !== 'play' && RG.game.song && !RG.game.finished && name !== 'result') {
+        // 다른 화면으로 나가면 게임 정지
+        RG.game.quit();
+      }
+    },
+
+    bindHome() {
+      Array.from(document.querySelectorAll('#speedSeg button')).forEach(b => {
+        b.addEventListener('click', () => {
+          this.saveSettings({ speed: parseFloat(b.dataset.speed) });
+          RG.app.toast('배속 ' + b.textContent.trim());
+        });
+      });
+      Array.from(document.querySelectorAll('#homeOffset button')).forEach(b => {
+        b.addEventListener('click', () => {
+          const d = parseInt(b.dataset.d, 10);
+          const v = U.clamp(this.settings.offset + d, -200, 200);
+          this.saveSettings({ offset: v });
+        });
+      });
+      $('#sfxToggle').addEventListener('click', () => {
+        this.saveSettings({ sfx: !this.settings.sfx });
+      });
+      $('#openStudio').addEventListener('click', () => this.show('studio'));
+      $('#openStudio2').addEventListener('click', () => {
+        this.show('studio');
+        setTimeout(() => { try { document.getElementById('jsonFile').click(); } catch (e) { } }, 260);
+      });
+      $('#openHelp').addEventListener('click', () => {
+        $('#helpModal').classList.add('show');
+      });
+      $('#helpClose').addEventListener('click', () => $('#helpModal').classList.remove('show'));
+      $('#helpModal').addEventListener('click', e => {
+        if (e.target.id === 'helpModal') e.target.classList.remove('show');
+      });
+      $('#btnResultStudio').addEventListener('click', () => this.show('studio'));
+    },
+
+    buildEq() {
+      const eq = document.getElementById('eqBars');
+      if (!eq || eq.children.length) return;
+      for (let i = 0; i < 40; i++) {
+        const b = document.createElement('i');
+        b.style.height = (12 + Math.random() * 68) + '%';
+        b.style.animationDelay = (-Math.random() * 1.1).toFixed(2) + 's';
+        b.style.animationDuration = (0.8 + Math.random() * 0.9).toFixed(2) + 's';
+        eq.appendChild(b);
+      }
+    },
+
+    renderSongs() {
+      const wrap = $('#songList');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      RG.data.builtin().forEach(song => {
+        let best = null;
+        try { best = JSON.parse(localStorage.getItem('rg.best.' + song.id) || 'null'); } catch (e) { }
+        const card = document.createElement('button');
+        card.className = 'song-card';
+        card.style.setProperty('--cover', song.cover);
+        card.style.setProperty('--glow', song.glow);
+        card.innerHTML =
+          '<span class="round"></span>' +
+          '<span class="art">' + song.emoji + '</span>' +
+          '<span class="info">' +
+          '<b>' + U.esc(song.title) + '</b>' +
+          '<span class="sub">' +
+          '<span class="chip ' + song.difficulty + '">' + song.diffLabel + '</span>' +
+          '<small>' + song.bpm + ' BPM · ' + song.notes.length + '노트 · ' + U.fmtTime(song.durationMs) + '</small>' +
+          '</span></span>' +
+          (best ? '<span class="best">BEST ' + best.rank + ' ' + Math.round(best.acc) + '%</span>' : '') +
+          '<span class="go">▶</span>';
+        card.addEventListener('click', () => this.playSong(song));
+        wrap.appendChild(card);
+      });
+    },
+
+    renderCustomSongs() {
+      const wrap = $('#customList');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      let lib = [];
+      try { lib = JSON.parse(localStorage.getItem('rg.library.v1') || '[]'); } catch (e) { }
+      if (!lib.length) {
+        wrap.innerHTML = '<div class="empty" style="padding:8px 2px">아직 내가 만든 곡이 없어요. 스튜디오에서 음원과 가사를 넣어 첫 곡을 만들어 보세요.</div>';
+        return;
+      }
+      lib.slice(0, 6).forEach(item => {
+        const row = document.createElement('button');
+        row.className = 'lib-row';
+        row.style.width = '100%';
+        row.innerHTML = '<div class="mini" style="background:linear-gradient(135deg,#7dd3fc,#a855f7);color:#080612;border:0">🎙️</div>' +
+          '<div class="info"><b>' + U.esc(item.title) + '</b>' +
+          '<small>' + item.notes.length + '노트 · ' + U.fmtTime(item.durationMs || 0) + '</small></div>' +
+          '<div class="mini">▶</div>';
+        row.addEventListener('click', () => RG.studio.playFromLibrary(item));
+        wrap.appendChild(row);
+      });
+    },
+
+    playSong(song) {
+      RG.audio.ensure();
+      RG.audio.resume();
+      RG.game.start(song, { speed: this.settings.speed, offset: this.settings.offset, custom: false });
+    },
+
+    playCustom(song, buffer) {
+      RG.audio.ensure();
+      RG.audio.resume();
+      if (!buffer && !(song.hasAudio)) this.toast('음원 없이 차트만 재생해요');
+      RG.game.start(song, { speed: this.settings.speed, offset: this.settings.offset, buffer: buffer, custom: true });
+    },
+
+    showResult(res) {
+      this.lastResult = res;
+      const s = res.song;
+      $('#resultRank').textContent = res.rank;
+      $('#resultTitle').textContent = s.title;
+      $('#resultSub').textContent = s.artist + ' · ' + res.total + '노트';
+      $('#resultScore').textContent = res.score.toLocaleString('en-US');
+      $('#resultAcc').textContent = res.acc.toFixed(1) + '%';
+      $('#resultCombo').textContent = res.maxCombo;
+      $('#resultGrade').textContent = res.rank + ' 랭크';
+      const msg = {
+        S: '완벽한 플로우! 무대를 찢었어요 🔥',
+        A: '박자감 최고! 거의 다 왔어요 ✨',
+        B: '좋아요, 조금만 더 붙여 봐요 💪',
+        C: '가사 따라가는 중! 다시 도전 🎤',
+        D: '일단 완주! 다음엔 더 잘할 수 있어요'
+      }[res.rank] || '';
+      $('#resultMsg').textContent = msg;
+
+      const counts = res.counts;
+      const total = Math.max(1, res.total);
+      [['perfect', counts.perfect], ['great', counts.great], ['good', counts.good], ['miss', counts.miss]].forEach(([k, v]) => {
+        $('#cnt-' + k).textContent = v;
+        const bar = $('#bar-' + k);
+        bar.style.width = '0%';
+        setTimeout(() => { bar.style.width = (v / total * 100).toFixed(1) + '%'; }, 60);
+      });
+      this.show('result');
+    },
+
+    toast(msg) {
+      const t = $('#toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+  };
+
+  window.addEventListener('load', () => {
+    try { App.init(); }
+    catch (err) {
+      console.error(err);
+      const t = document.getElementById('toast');
+      if (t) { t.textContent = '앱 초기화 오류: ' + err.message; t.classList.add('show'); }
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => { });
+    }
+  });
+})();

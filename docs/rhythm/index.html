@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#06060d">
+<meta name="description" content="가사에 딱 맞춰 치는 4레인 랩 리듬게임. 내 음원과 가사를 넣으면 음절 타이밍을 자동 분석해 바로 플레이할 수 있어요.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RAP SYNC">
+<title>RAP SYNC · 가사 맞춤 랩 리듬게임</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 홈 ================= -->
+  <section id="scr-home" class="screen show">
+    <div class="brand">
+      <div class="logo">RAP SYNC <em>가사 맞춤</em></div>
+      <p>가사에 딱 맞춰 치는 4레인 랩 리듬게임</p>
+      <div class="mic">🎤</div>
+    </div>
+
+    <div class="section-title"><h2>오늘의 비트</h2><span>3 TRACKS</span></div>
+    <div class="song-list" id="songList"></div>
+
+    <div class="section-title"><h2>플레이 설정</h2><span>SETTINGS</span></div>
+    <div class="card opts-panel">
+      <div class="opt-row">
+        <span>배속</span>
+        <div class="seg" id="speedSeg">
+          <button data-speed="1">1.0x</button>
+          <button data-speed="1.25">1.25x</button>
+          <button data-speed="1.5">1.5x</button>
+        </div>
+      </div>
+      <div class="opt-row">
+        <span>싱크 오프셋</span>
+        <div class="offset-ctl" id="homeOffset">
+          <button data-d="-10" aria-label="오프셋 줄이기">−</button>
+          <b id="offsetVal">0ms</b>
+          <button data-d="10" aria-label="오프셋 늘리기">+</button>
+        </div>
+      </div>
+      <p class="tiny" style="margin:-4px 0 0;color:#7d87a6;line-height:1.5">노트를 더 늦게 치고 싶으면 +, 더 빨리 치고 싶으면 −</p>
+      <div class="opt-row">
+        <span>타격음</span>
+        <button class="toggle on" id="sfxToggle" aria-label="타격음 켜기/끄기"></button>
+      </div>
+    </div>
+
+    <div class="section-title"><h2>내 곡</h2><span>MY LIBRARY</span></div>
+    <div class="custom-block">
+      <div id="customList"></div>
+      <div class="row" style="gap:8px">
+        <button class="btn ghost" id="openStudio" style="flex:1;font-size:13.5px;white-space:nowrap">🎛️ 내 곡 스튜디오</button>
+        <button class="btn ghost" id="openStudio2" style="flex:1;font-size:13.5px;white-space:nowrap">📂 JSON 불러오기</button>
+      </div>
+      <p class="hint" style="color:#8f9ab8;font-size:12px;line-height:1.6;margin:2px 2px 0">
+        현호 님 보컬 음원(WAV·MP3·M4A)과 가사를 넣으면 음절 어택 타이밍을 자동으로 뽑아<br>가사에 맞춘 리듬게임 차트(JSON)를 만들고 바로 플레이할 수 있어요.
+      </p>
+    </div>
+
+    <button class="btn ghost wide" id="openHelp">❓ 플레이 방법 · 판정 기준</button>
+    <p class="foot-note">모바일은 화면 아래 4개 패드를, PC는 <b>D F J K</b> 키를 눌러요.<br>비트와 노트는 Web Audio로 실시간 합성 · 오디오 시계에 밀리초 단위로 동기화됩니다.</p>
+  </section>
+
+  <!-- ================= 플레이 ================= -->
+  <section id="scr-play" class="screen">
+    <div class="play-hud">
+      <button class="icon-btn" id="btnPause" aria-label="일시정지">❚❚</button>
+      <div class="hud-song">
+        <b id="hudTitle">곡</b>
+        <small id="hudSub">BPM</small>
+      </div>
+      <div class="hud-stats">
+        <b id="hudScore">0</b>
+        <small id="hudAcc">100.0%</small>
+      </div>
+      <div class="progress"><i id="progressFill"></i></div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="stage-bg">
+        <div class="beam b1"></div>
+        <div class="beam b2"></div>
+        <div class="eq" id="eqBars"></div>
+      </div>
+      <div class="lanes" id="laneCols">
+        <div class="lane"><div class="glow"></div><div class="padflash"></div></div>
+        <div class="lane"><div class="glow"></div><div class="padflash"></div></div>
+        <div class="lane"><div class="glow"></div><div class="padflash"></div></div>
+        <div class="lane"><div class="glow"></div><div class="padflash"></div></div>
+      </div>
+      <div class="notes-layer" id="notesLayer"></div>
+      <div class="fx-layer" id="fxLayer"></div>
+      <div class="hitline"></div>
+      <div class="combo" id="comboBox"><b>0</b><span>COMBO</span></div>
+      <div class="judge" id="judgePop"></div>
+      <div class="countdown" id="countdown"><b id="countdownText">3</b><small>가사를 보고 첫 음절을 준비!</small></div>
+    </div>
+
+    <div class="lyrics">
+      <div class="lyric-line" id="lyricsCurrent"></div>
+      <div class="lyric-line next" id="lyricsNext"></div>
+      <div class="lyric-meta" id="lyricMeta">1 / 1</div>
+      <div class="lyric-bottom"></div>
+    </div>
+
+    <div class="pads">
+      <button class="pad" data-lane="0"><span class="k">D</span><span class="dot"></span></button>
+      <button class="pad" data-lane="1"><span class="k">F</span><span class="dot"></span></button>
+      <button class="pad" data-lane="2"><span class="k">J</span><span class="dot"></span></button>
+      <button class="pad" data-lane="3"><span class="k">K</span><span class="dot"></span></button>
+    </div>
+  </section>
+
+  <!-- ================= 결과 ================= -->
+  <section id="scr-result" class="screen">
+    <div class="result-hero">
+      <div class="rank"><b id="resultRank">S</b></div>
+      <h2 id="resultTitle">곡 제목</h2>
+      <div class="sub" id="resultSub">아티스트 · 노트</div>
+      <div class="sub" id="resultMsg" style="color:#c4b5fd;font-weight:800"></div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat"><span>SCORE</span><b id="resultScore">0</b></div>
+      <div class="stat"><span>ACCURACY</span><b id="resultAcc">0%</b></div>
+      <div class="stat"><span>MAX COMBO</span><b id="resultCombo">0</b></div>
+      <div class="stat"><span>RANK</span><b id="resultGrade">S</b></div>
+    </div>
+
+    <div class="card">
+      <div class="judge-bars">
+        <div class="jb perfect"><span>PERFECT</span><div class="bar"><i id="bar-perfect"></i></div><b id="cnt-perfect">0</b></div>
+        <div class="jb great"><span>GREAT</span><div class="bar"><i id="bar-great"></i></div><b id="cnt-great">0</b></div>
+        <div class="jb good"><span>GOOD</span><div class="bar"><i id="bar-good"></i></div><b id="cnt-good">0</b></div>
+        <div class="jb miss"><span>MISS</span><div class="bar"><i id="bar-miss"></i></div><b id="cnt-miss">0</b></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" id="btnToHome">곡 선택</button>
+      <button class="btn primary" id="btnReplay">다시 하기</button>
+    </div>
+    <button class="btn ghost wide" id="btnResultStudio">🎛️ 내 곡 스튜디오로</button>
+  </section>
+
+  <!-- ================= 스튜디오 ================= -->
+  <section id="scr-studio" class="screen">
+    <div class="sub-head">
+      <button class="icon-btn" id="studioBack" aria-label="뒤로">←</button>
+      <h2>내 곡 만들기</h2>
+      <span class="badge">STUDIO</span>
+    </div>
+
+    <div class="studio-body">
+      <div class="card">
+        <h3>1. 음원 올리기</h3>
+        <div class="drop" id="dropZone">
+          <span>📁 음원 파일 올리기</span>
+          <small>WAV · MP3 · M4A · OGG (탭해서 선택)</small>
+          <input type="file" id="stAudio" accept="audio/*,.wav,.mp3,.m4a,.ogg,.aac,.flac">
+        </div>
+        <div class="audio-meta" id="audioMeta"></div>
+        <canvas class="wave" id="waveCanvas" data-h="70"></canvas>
+        <div class="row" style="margin-top:8px;gap:8px">
+          <button class="btn ghost" id="btnPreview" style="flex:0 0 auto;padding:10px 14px;font-size:12.5px">▶ 미리듣기</button>
+          <span class="tiny muted">파형을 누르면 그 위치로 이동해요</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. 곡 정보 &amp; 가사</h3>
+        <div class="field"><label>곡 제목</label><input type="text" id="stTitle" placeholder="예: 현호의 랩 1절"></div>
+        <div class="field two">
+          <div><label>아티스트</label><input type="text" id="stArtist" placeholder="예: 정현호"></div>
+          <div><label>BPM (선택)</label><input type="number" id="stBpm" placeholder="자동 추정" min="0" max="300"></div>
+        </div>
+        <div class="field">
+          <label>가사 (한 줄에 한 소절)</label>
+          <textarea id="stLyrics" rows="7" placeholder="아이들 잠든 새벽 두 시&#10;이어폰 끼고 비트를 틀지&#10;…"></textarea>
+        </div>
+        <div class="syl-preview" id="sylPreview"></div>
+      </div>
+
+      <div class="card">
+        <h3>3. 음절 타이밍 잡기</h3>
+        <button class="btn primary wide" id="btnAnalyze">⚡ 자동 싱크 분석 (어택 검출)</button>
+        <div class="analyze-info" id="analyzeInfo">음원과 가사를 넣고 분석하면 음절마다 어택 타이밍을 자동으로 매칭해요.</div>
+        <button class="btn ghost wide" id="btnTapMode" style="margin-top:10px">👆 탭으로 정확히 싱크하기</button>
+
+        <div class="tap-panel" id="tapPanel" hidden>
+          <div class="tiny" style="color:#9fb4d8;margin-bottom:6px">음원을 들으며 지금 불리는 음절마다 버튼(또는 Space)을 눌러 주세요</div>
+          <div class="tap-now"><span class="big" id="tapNowSyl">준비</span><span class="idx" id="tapIdx">0 / 0</span></div>
+          <div class="tiny" id="tapLine" style="text-align:center;color:#c9d2e8;margin:-4px 0 10px;min-height:16px"></div>
+          <button class="tap-btn" id="tapBigBtn">TAP!</button>
+          <div class="row" style="gap:8px;margin-top:9px">
+            <button class="btn ghost" id="btnTapStart" style="flex:1;padding:10px;font-size:12.5px">▶ 처음부터 시작</button>
+            <button class="btn ghost" id="btnTapUndo" style="flex:0 0 28%;padding:10px;font-size:12.5px">↶ 되돌리기</button>
+            <button class="btn ghost" id="btnTapClose" style="flex:0 0 22%;padding:10px;font-size:12.5px">닫기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="editorCard" style="display:none">
+        <h3>4. 미세 조정</h3>
+        <div class="tiny muted" id="selInfo">피아노롤이나 목록에서 노트를 선택하면 미세 조정할 수 있어요</div>
+        <canvas class="roll" id="rollCanvas" data-h="150"></canvas>
+        <div class="editor-bar" id="editorBar">
+          <button data-op="nudge" data-d="-50">−50ms</button>
+          <button data-op="nudge" data-d="-10">−10ms</button>
+          <button data-op="nudge" data-d="10">+10ms</button>
+          <button data-op="nudge" data-d="50">+50ms</button>
+          <button data-op="line" data-d="-10">소절 −10</button>
+          <button data-op="line" data-d="10">소절 +10</button>
+          <button data-op="all" data-d="-10">전체 −10</button>
+          <button data-op="all" data-d="10">전체 +10</button>
+          <button data-op="lane" data-d="-1">레인 ←</button>
+          <button data-op="lane" data-d="1">레인 →</button>
+          <button data-op="undo" class="accent">↶ 되돌리기</button>
+          <button data-op="del" class="danger">노트 삭제</button>
+        </div>
+        <div class="note-list" id="noteList"></div>
+      </div>
+
+      <div class="card">
+        <h3>5. 저장 · 내보내기</h3>
+        <div class="studio-actions">
+          <button class="btn primary" id="btnPlayCustom">▶ 이 곡으로 플레이</button>
+          <button class="btn ghost" id="btnExport">⬇ JSON 저장</button>
+          <button class="btn ghost" id="btnCopyJson">📋 JSON 복사</button>
+          <button class="btn ghost" id="btnImportJson">📂 JSON 불러오기</button>
+        </div>
+        <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+        <textarea id="jsonArea" class="json-area" placeholder="현호 님 쪽에서 만든 JSON을 여기에 붙여넣고 아래 버튼을 눌러도 돼요."></textarea>
+        <button class="btn ghost wide" id="btnLoadPasted" style="margin-top:8px">붙여넣은 JSON 불러오기</button>
+        <p class="hint">JSON 형식 · <code>{ title, bpm, offsetMs, notes:[{ timeMs, lane, syllable, lineIndex }] }</code><br>
+        음원 없이 JSON만 불러와도 차트로 플레이할 수 있어요.</p>
+      </div>
+
+      <div class="card">
+        <div class="row between" style="margin-bottom:9px">
+          <h3 style="margin:0">내 라이브러리</h3>
+          <button class="chip" id="btnStudioClear" style="cursor:pointer">스튜디오 비우기</button>
+        </div>
+        <div class="library" id="libList"></div>
+      </div>
+
+      <p class="foot-note">음원과 차트는 이 기기 안(브라우저 저장소)에만 저장돼요.<br>다른 기기로 옮기려면 「JSON 저장」으로 차트를 내보내 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 도움말 ================= -->
+  <div class="modal" id="helpModal">
+    <div class="sheet">
+      <h3>🎤 이렇게 플레이해요</h3>
+      <p>가사 음절이 담긴 네온 노트가 아래로 떨어져요. 판정선에 닿는 순간 해당 레인을 치면 됩니다.</p>
+      <ul class="help-list">
+        <li><i>📱</i><span>모바일: 화면 아래 <b>4개 패드</b>를 엄지로 누르세요. 패드나 레인 아무 곳이나 터치해도 돼요.</span></li>
+        <li><i>⌨️</i><span>PC: <span class="kbd">D</span> <span class="kbd">F</span> <span class="kbd">J</span> <span class="kbd">K</span> 키, 일시정지는 <span class="kbd">Esc</span></span></li>
+        <li><i>📝</i><span>아래 가사 트랙에서 <b>지금 쳐야 할 음절</b>이 네온으로 빛나요. 가사를 따라가며 리듬을 타 보세요.</span></li>
+        <li><i>🎯</i><span>판정: <b>PERFECT ±45ms</b> · <b>GREAT ±95ms</b> · <b>GOOD ±145ms</b> · MISS</span></li>
+        <li><i>🏆</i><span>정확도 95% 이상 <b>S</b>, 88% <b>A</b>, 78% <b>B</b>, 65% <b>C</b></span></li>
+      </ul>
+      <p>노트가 늦게/빨리 느껴지면 홈의 <b>싱크 오프셋</b>을 ±10ms씩 조절해 보세요. 일시정지 화면에서도 바로 바꿀 수 있어요.</p>
+      <button class="btn primary wide" id="helpClose">알겠어요!</button>
+    </div>
+  </div>
+
+  <!-- ================= 일시정지 ================= -->
+  <div class="modal" id="pauseModal">
+    <div class="sheet">
+      <h3>일시정지</h3>
+      <p id="pauseInfo">곡</p>
+      <div class="opt-row" style="margin-bottom:10px">
+        <span>배속</span>
+        <div class="seg" id="pauseSpeed">
+          <button data-speed="1">1.0x</button>
+          <button data-speed="1.25">1.25x</button>
+          <button data-speed="1.5">1.5x</button>
+        </div>
+      </div>
+      <div class="opt-row">
+        <span>싱크 오프셋</span>
+        <div class="offset-ctl" id="pauseOffset">
+          <button data-d="-10" aria-label="오프셋 줄이기">−</button>
+          <b id="pauseOffsetVal">0ms</b>
+          <button data-d="10" aria-label="오프셋 늘리기">+</button>
+        </div>
+      </div>
+      <p class="tiny" style="margin:12px 0 2px;color:#8f9ab8">배속을 바꾸면 곡이 처음부터 다시 시작돼요. 오프셋은 바로 적용됩니다.<br>노트를 더 늦게 치고 싶으면 +, 더 빨리 치고 싶으면 −</p>
+      <button class="btn primary wide" id="btnResume">계속하기</button>
+      <button class="btn ghost wide" id="btnRestart">↺ 처음부터 다시</button>
+      <button class="btn danger wide" id="btnQuit">곡 선택으로</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script src="./js/data.js"></script>
+<script src="./js/audio.js"></script>
+<script src="./js/game.js"></script>
+<script src="./js/studio.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
