@@ -1248,8 +1248,10 @@ body.big .bubble{max-width:94%}
     }).join('');
     h += (M.towns || []).map(function(t){
       var c = mapProj(t.lat, t.lon), right = t.side !== 'l';
+      var ox = t.off ? t.off[0] : (right ? 3.6 : -3.6);
+      var oy = t.off ? t.off[1] : 2.6;
       return '<circle class="map-town" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="2.1"/>' +
-        '<text class="map-town-lbl" x="' + (c[0] + (right ? 3.6 : -3.6)).toFixed(1) + '" y="' + (c[1] + 2.6).toFixed(1) + '"' +
+        '<text class="map-town-lbl" x="' + (c[0] + ox).toFixed(1) + '" y="' + (c[1] + oy).toFixed(1) + '"' +
         (right ? '' : ' text-anchor="end"') + '>' + esc(t.n) + '</text>';
     }).join('');
     svg.setAttribute('viewBox', '0 0 ' + v.w + ' ' + v.h);
