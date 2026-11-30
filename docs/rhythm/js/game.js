@@ -19,8 +19,10 @@
     missCursor: 0,
     stats: null,
     speed: 1,
+    noteSpeed: 1,
     offsetMs: 0,
     approachMs: 1550,
+    BASE_APPROACH: 1600,
     running: false,
     paused: false,
     finished: false,
@@ -115,6 +117,51 @@
         RG.app.show('home');
       });
 
+      // 일시정지 모달 — 노트 속도(낙하 속도)는 즉시, 음악 속도는 처음부터
+      const pauseSpeed = $('#pauseSpeed');
+      if (pauseSpeed) {
+        Array.from(pauseSpeed.querySelectorAll('button')).forEach(b => {
+          b.addEventListener('click', () => {
+            const v = parseFloat(b.dataset.speed);
+            if (v === this.noteSpeed) return;
+            this.setNoteSpeed(v);
+            Array.from(pauseSpeed.querySelectorAll('button')).forEach(x => x.classList.toggle('on', x === b));
+            RG.app.toast('노트 속도 ' + v.toFixed(2).replace(/0$/, '') + 'x');
+          });
+        });
+      }
+      const pauseRate = $('#pauseRate');
+      if (pauseRate) {
+        Array.from(pauseRate.querySelectorAll('button')).forEach(b => {
+          b.addEventListener('click', () => {
+            const v = parseFloat(b.dataset.rate);
+            if (v === this.speed) return;
+            const s = this.song, o = Object.assign({}, this.opts, { speed: v });
+            this.closePause();
+            this.start(s, o);
+            RG.app.saveSettings({ musicRate: v });
+            RG.app.toast('음악 속도 ' + v.toFixed(1) + 'x · 처음부터 다시 시작');
+          });
+        });
+      }
+
+      const pauseSource = $('#pauseSourceSeg');
+      if (pauseSource) {
+        Array.from(pauseSource.querySelectorAll('button')).forEach(b => {
+          b.addEventListener('click', () => this.setAudioMode(b.dataset.mode));
+        });
+      }
+      const pauseMetro = $('#pauseMetroToggle');
+      if (pauseMetro) {
+        pauseMetro.addEventListener('click', () => {
+          const on = !(RG.app && RG.app.settings ? RG.app.settings.metronome : RG.audio.metroOn);
+          if (RG.app) RG.app.saveSettings({ metronome: on });
+          RG.audio.setMetronome(on);
+          this.syncSourceUi();
+          RG.app.toast('🥁 메트로놈 ' + (on ? 'ON · 132 BPM' : 'OFF'));
+        });
+      }
+
       // 일시정지 버튼
       $('#btnPause').addEventListener('click', () => this.togglePause());
       $('#btnResume').addEventListener('click', () => this.resume());
@@ -127,19 +174,6 @@
         this.closePause();
         this.quit();
         RG.app.show('home');
-      });
-      const speedWrap = $('#pauseSpeed');
-      Array.from(speedWrap.querySelectorAll('button')).forEach(b => {
-        b.addEventListener('click', () => {
-          const v = parseFloat(b.dataset.speed);
-          if (v === this.speed) return;
-          Array.from(speedWrap.querySelectorAll('button')).forEach(x => x.classList.toggle('on', x === b));
-          this.opts.speed = v;
-          const s = this.song, o = Object.assign({}, this.opts);
-          this.closePause();
-          this.start(s, o);
-          RG.app.toast('배속 ' + v.toFixed(2).replace(/0$/, '') + 'x로 처음부터 다시 시작');
-        });
       });
       const offWrap = $('#pauseOffset');
       Array.from(offWrap.querySelectorAll('button')).forEach(b => {
@@ -156,12 +190,17 @@
       this.song = song;
       this.opts = {
         speed: opts.speed || 1,
+        noteSpeed: opts.noteSpeed || (RG.app ? RG.app.settings.noteSpeed : 1) || 1,
         offset: opts.offset != null ? opts.offset : (RG.app ? RG.app.settings.offset : 0),
         buffer: opts.buffer || null,
         audioId: opts.audioId || null,
+        fromMs: opts.fromMs || 0,
+        audioMode: opts.audioMode || (RG.app && RG.app.settings.otlMode) || 'original',
         custom: !!opts.custom
       };
       this.speed = this.opts.speed;
+      this.noteSpeed = this.opts.noteSpeed;
+      this.approachMs = U.clamp(Math.round(this.BASE_APPROACH / this.noteSpeed), 480, 3200);
       this.offsetMs = this.opts.offset;
       this.chartOffset = song.offsetMs || 0;
       this.finished = false;
@@ -173,17 +212,21 @@
       this.lyricCache = {};
       this.lyricSpans = {};
 
-      // 노트 상태 초기화
-      this.notes = song.notes.map(n => Object.assign({}, n, { state: 'idle', delta: 0 }));
+      // 노트 상태 초기화 (중간부터 시작하면 지난 노트는 판정에서 제외)
+      const startMs = this.opts.fromMs || 0;
+      this.notes = song.notes.map(n => Object.assign({}, n, {
+        state: (n.timeMs < startMs - 250) ? 'skip' : 'idle', delta: 0
+      }));
       this.laneNotes = [[], [], [], []];
-      this.notes.forEach(n => { if (n.lane >= 0 && n.lane < 4) this.laneNotes[n.lane].push(n); });
+      this.notes.forEach(n => { if (n.state === 'idle' && n.lane >= 0 && n.lane < 4) this.laneNotes[n.lane].push(n); });
       this.lanePtr = [0, 0, 0, 0];
       this.missCursor = 0;
 
+      const playable = this.notes.filter(n => n.state === 'idle').length;
       this.stats = {
         score: 0, combo: 0, maxCombo: 0,
         perfect: 0, great: 0, good: 0, miss: 0,
-        weight: 0, judged: 0, total: this.notes.length,
+        weight: 0, judged: 0, total: playable,
         startedAt: performance.now()
       };
 
@@ -196,14 +239,25 @@
       this.el.score.textContent = '0';
       this.el.acc.textContent = '100.0%';
       this.el.title.textContent = song.title;
-      this.el.sub.textContent = (song.bpm || 0) + ' BPM · ' + (song.diffLabel || (song.builtin ? '보통' : '커스텀'));
+      this.el.sub.textContent = (song.bpm || 0) + ' BPM · ' + (song.diffLabel || (song.builtin ? '보통' : '커스텀'))
+        + (this.opts.audioMode === 'inst' ? ' · 🎹 인스트' : '')
+        + (this.speed !== 1 ? ' · 음악 ' + this.speed + 'x' : '') + (this.noteSpeed !== 1 ? ' · 노트 ' + this.noteSpeed + 'x' : '');
       this.el.progress.style.width = '0%';
       this.el.pauseInfo.textContent = song.title;
 
       // 일시정지 모달 상태 맞추기
       Array.from(document.querySelectorAll('#pauseSpeed button')).forEach(b => {
-        b.classList.toggle('on', parseFloat(b.dataset.speed) === this.speed);
+        b.classList.toggle('on', parseFloat(b.dataset.speed) === this.noteSpeed);
       });
+      Array.from(document.querySelectorAll('#pauseRate button')).forEach(b => {
+        b.classList.toggle('on', parseFloat(b.dataset.rate) === this.speed);
+      });
+      const fmtx = v => (Math.round(v * 100) / 100).toFixed(2).replace(/0$/, '') + 'x';
+      const pn = document.getElementById('pauseNoteSpeedVal'); if (pn) pn.textContent = fmtx(this.noteSpeed);
+      const pr = document.getElementById('pauseRateVal'); if (pr) pr.textContent = fmtx(this.speed);
+      this.syncSourceUi();
+      const srcBlk = document.getElementById('pauseSourceBlock');
+      if (srcBlk) srcBlk.style.display = song.audioUrls ? '' : 'none';
       document.getElementById('pauseOffsetVal').textContent = (this.offsetMs > 0 ? '+' : '') + this.offsetMs + 'ms';
 
       RG.app.show('play');
@@ -215,7 +269,8 @@
         RG.audio.start(song, {
           speed: this.speed,
           buffer: this.opts.buffer,
-          leadIn: 2.4
+          fromMs: this.opts.fromMs || 0,
+          leadIn: this.opts.fromMs ? 1.2 : 2.4
         });
         this.running = true;
         this.lastTickPos = -999;
@@ -314,6 +369,7 @@
           el.style.setProperty('--lc', LANE_COLORS[n.lane]);
           const b = document.createElement('b');
           b.textContent = n.syllable;
+          if (String(n.syllable).length > 3) el.classList.add('long');
           el.appendChild(b);
           const L = this.lanes[n.lane];
           if (L) {
@@ -358,24 +414,35 @@
       container.innerHTML = '';
       const spans = [];
       if (!line) return spans;
-      let si = 0;
-      let word = document.createElement('span');
-      word.className = 'w';
       const text = line.text || '';
+      // 글자별 단어 번호: 미리 계산된 단어 구간(OTL)이 있으면 그걸 우선
+      let wmap;
+      if (line.words && line.words.length) {
+        wmap = new Int32Array(text.length).fill(-1);
+        line.words.forEach((w, wi) => {
+          for (let i = w.s; i < Math.min(w.e, text.length); i++) wmap[i] = wi;
+        });
+      } else {
+        wmap = RG.util.wordIndexOf(text);
+      }
+      let word = null, curWi = -2;
       for (let i = 0; i < text.length; i++) {
         const ch = text[i];
-        if (/\s/.test(ch)) {
-          if (word.childNodes.length) { container.appendChild(word); word = document.createElement('span'); word.className = 'w'; }
-          continue;
-        }
+        if (/\s/.test(ch)) { word = null; curWi = -2; continue; }
         const isSyl = /[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9]/.test(ch);
+        const wi = wmap[i];
+        if (!word || (isSyl && wi !== curWi)) {
+          word = document.createElement('span');
+          word.className = 'w';
+          container.appendChild(word);
+          curWi = wi;
+        }
         const sp = document.createElement('span');
         sp.className = 'syl' + (isSyl ? '' : ' punct');
         sp.textContent = ch;
-        if (isSyl) spans[si++] = sp;
+        if (isSyl) { sp.dataset.w = wi; spans.push(sp); }
         word.appendChild(sp);
       }
-      if (word.childNodes.length) container.appendChild(word);
       return spans;
     },
 
@@ -405,20 +472,26 @@
         this.buildLyricLine(this.el.lyricNext, next);
       }
 
-      // 지금 쳐야 할 음절
+      // 지금 칠 단어
       const act = this.currentActiveNote(jt);
       const actChanged = act !== this.activeNote;
       if (actChanged) this.activeNote = act;
       if (actChanged || this.lineChanged) {
         const spans = this.lyricSpans[ci] || [];
-        spans.forEach((sp, i) => {
+        const actW = (act && act.lineIndex === ci) ? act.wordIndex : -1;
+        // 이미 지나간 시각 기준 마지막 노트의 단어
+        let doneW = -1;
+        const ln = cur.notes || [];
+        for (let i = 0; i < ln.length; i++) { if (ln[i].timeMs < jt) doneW = ln[i].wordIndex; else break; }
+        spans.forEach(sp => {
           sp.classList.remove('now', 'done');
-          if (act && act.lineIndex === ci) {
-            if (i < act.indexInLine) sp.classList.add('done');
-            else if (i === act.indexInLine) sp.classList.add('now');
-          } else {
-            const lineNotes = cur.notes || [];
-            if (i < lineNotes.length && lineNotes[i].timeMs < jt) sp.classList.add('done');
+          const w = parseInt(sp.dataset.w, 10);
+          if (w < 0) return;
+          if (actW >= 0) {
+            if (w < actW) sp.classList.add('done');
+            else if (w === actW) sp.classList.add('now');
+          } else if (doneW >= 0 && w <= doneW) {
+            sp.classList.add('done');
           }
         });
         // 다음 줄은 항상 흐리게
@@ -607,6 +680,64 @@
       this.loop();
     },
 
+    /* 음원 모드(원곡 ↔ 인스트만) 전환: 일시정지 상태에서 버퍼만 교체하면 이어서 재생됩니다 */
+    setAudioMode(mode) {
+      const s = this.song;
+      if (!s || !s.audioUrls || !s.audioUrls[mode] || this.opts.audioMode === mode) {
+        this.syncSourceUi();
+        return;
+      }
+      const url = s.audioUrls[mode];
+      const apply = buf => {
+        RG.audio.buffer = buf;
+        this.opts.buffer = buf;
+        this.opts.audioMode = mode;
+        const patch = { otlMode: mode };
+        if (mode === 'vocal') { patch.metronome = true; RG.audio.setMetronome(true); }
+        if (RG.app) RG.app.saveSettings(patch);
+        if (RG.app) RG.app.renderSongs();
+        this.updateSub();
+        this.syncSourceUi();
+        RG.app.toast(mode === 'vocal' ? '🎙️ 보컬 온리 · 메트로놈 ON — 계속하기를 누르면 목소리만 나와요'
+          : mode === 'inst' ? '🎹 인스트만 — 계속하기를 누르면 반주로 이어집니다'
+            : '🎤 원곡 — 계속하기를 누르면 원곡으로 이어집니다');
+      };
+      const cached = RG.audio.buffers[url];
+      if (cached) { apply(cached); return; }
+      RG.app.toast('음원 준비 중…');
+      RG.audio.loadBuffer(url, p => { RG.app.toast('음원 준비 중… ' + Math.round(p * 100) + '%'); })
+        .then(apply)
+        .catch(() => RG.app.toast('음원을 불러오지 못했어요 — 네트워크를 확인해 주세요'));
+    },
+
+    syncSourceUi() {
+      const cur = this.opts.audioMode || 'original';
+      Array.from(document.querySelectorAll('#pauseSourceSeg button')).forEach(b => {
+        b.classList.toggle('on', b.dataset.mode === cur);
+      });
+      const lbl = document.getElementById('pauseSourceVal');
+      if (lbl) lbl.textContent = cur === 'vocal' ? '🎙️ 보컬 온리' : cur === 'inst' ? '🎹 인스트만' : '🎤 원곡';
+      const on = RG.app && RG.app.settings ? !!RG.app.settings.metronome : RG.audio.metroOn;
+      const pm = document.getElementById('pauseMetroToggle');
+      if (pm) pm.classList.toggle('on', on);
+      const pl = document.getElementById('pauseMetroVal');
+      if (pl) pl.textContent = (on ? 'ON' : 'OFF') + ' · 132 BPM';
+    },
+
+    updateSub() {
+      const song = this.song; if (!song) return;
+      this.el.sub.textContent = (song.bpm || 0) + ' BPM · ' + (song.diffLabel || (song.builtin ? '보통' : '커스텀'))
+        + (this.opts.audioMode === 'inst' ? ' · 🎹 인스트' : '')
+        + (this.speed !== 1 ? ' · 음악 ' + this.speed + 'x' : '') + (this.noteSpeed !== 1 ? ' · 노트 ' + this.noteSpeed + 'x' : '');
+    },
+
+    setNoteSpeed(v) {
+      this.noteSpeed = U.clamp(Math.round(v * 100) / 100, 0.5, 3);
+      this.opts.noteSpeed = this.noteSpeed;
+      this.approachMs = U.clamp(Math.round(this.BASE_APPROACH / this.noteSpeed), 480, 3200);
+      if (RG.app) RG.app.saveSettings({ noteSpeed: this.noteSpeed });
+    },
+
     setOffset(ms) {
       this.offsetMs = U.clamp(Math.round(ms), -200, 200);
       this.opts.offset = this.offsetMs;
@@ -697,6 +828,13 @@
       });
       if (performance.now() - t0 > (sec || 6) * 1000) clearInterval(G2.autoTimer);
     }, 8);
+  };
+  RG.debug.startAt = function (sec) {
+    const G2 = RG.game;
+    if (!G2.song) return false;
+    const o = Object.assign({}, G2.opts, { fromMs: Math.max(0, Math.round(sec * 1000)) });
+    G2.start(G2.song, o);
+    return true;
   };
   RG.debug.state = function () {
     const s = RG.game.stats || {};

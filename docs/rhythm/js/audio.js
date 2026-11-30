@@ -35,6 +35,63 @@
     bgmVol: 0.8, sfxVol: 0.8, sfxOn: true,
     onEnd: null,
 
+    /* ---------- 메트로놈 (곡 박자에 위상 고정) ---------- */
+    metroOn: false,
+    metroBpm: 132,
+    metroAnchor: 86.9,
+    metroPer: 454.545,
+    metroNext: null,
+    metroLevel: 0.9,
+
+    setMetronome(on) {
+      this.metroOn = !!on;
+      this.metroNext = null;
+    },
+
+    setBeatGrid(bpm, anchorMs, periodMs) {
+      if (bpm) {
+        this.metroBpm = bpm;
+        this.metroPer = periodMs || (60000 / bpm);
+      }
+      if (anchorMs != null) this.metroAnchor = anchorMs;
+      this.metroNext = null;
+    },
+
+    metroClick(when, strong) {
+      const ctx = this.ctx;
+      if (!ctx) return;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'square';
+      o.frequency.value = strong ? 1900 : 1250;
+      const lvl = (strong ? 0.30 : 0.15) * this.metroLevel;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(lvl, when + 0.0015);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + (strong ? 0.055 : 0.035));
+      o.connect(g); g.connect(this.sfx || this.master);
+      o.start(when); o.stop(when + 0.09);
+      this.reg(o, when + 0.09);
+    },
+
+    tickMetronome(nowMs) {
+      if (!this.metroOn || !this.ctx || !this.playing) return;
+      const P = this.metroPer;
+      const horizon = nowMs + 1300;
+      if (this.metroNext == null) {
+        const k = Math.ceil((this.baseMs - this.metroAnchor) / P);
+        this.metroNext = this.metroAnchor + k * P;
+      }
+      let guard = 0;
+      while (this.metroNext <= horizon && guard++ < 64) {
+        const when = this.startCtx + (this.metroNext - this.baseMs) / 1000 / this.speed;
+        if (when >= this.ctx.currentTime - 0.02) {
+          const idx = Math.round((this.metroNext - this.metroAnchor) / P);
+          this.metroClick(when, ((idx % 4) + 4) % 4 === 0);
+        }
+        this.metroNext += P;
+      }
+    },
+
     ensure() {
       if (this.ctx) return this.ctx;
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -70,6 +127,44 @@
       if (!this.ctx) return Promise.resolve();
       if (this.ctx.state === 'suspended') return this.ctx.resume();
       return Promise.resolve();
+    },
+
+    /* ---------- 실제 음원 로딩 (OTL 등) ---------- */
+    buffers: {},
+    loadBuffer(url, onProgress) {
+      if (this.buffers[url]) return Promise.resolve(this.buffers[url]);
+      this.ensure();
+      const ctx = this.ctx;
+      const self = this;
+      return fetch(url).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const total = Number(res.headers.get('content-length') || 0);
+        if (!res.body || !total || !onProgress) return res.arrayBuffer();
+        const reader = res.body.getReader();
+        const chunks = [];
+        let got = 0;
+        function pump() {
+          return reader.read().then(function (r) {
+            if (r.done) {
+              const out = new Uint8Array(got);
+              let off = 0;
+              chunks.forEach(function (c) { out.set(c, off); off += c.length; });
+              return out.buffer;
+            }
+            chunks.push(r.value);
+            got += r.value.length;
+            try { onProgress(got / total); } catch (e) { }
+            return pump();
+          });
+        }
+        return pump();
+      }).then(function (ab) {
+        return new Promise(function (resolve, reject) {
+          const p = ctx.decodeAudioData(ab, function (b) { self.buffers[url] = b; resolve(b); },
+            function () { reject(new Error('음원 디코딩 실패')); });
+          if (p && p.then) p.then(function (b) { self.buffers[url] = b; resolve(b); }).catch(reject);
+        });
+      });
     },
 
     setVolumes(bgm, sfx) {
@@ -521,7 +616,9 @@
       this.startCtx = this.ctx.currentTime + (opts.leadIn != null ? opts.leadIn : 1.6);
       this.playing = true;
       this.paused = false;
-      this.events = song.builtin ? this.buildEvents(song) : [];
+      this.metroNext = null;
+      if (song.beat) this.setBeatGrid(song.beat.bpm, song.beat.anchorMs, song.beat.periodMs);
+      this.events = (song.builtin && !opts.buffer) ? this.buildEvents(song) : [];
       this.evIndex = this.lowerBound(this.baseMs);
       const ctx = this.ctx;
 
@@ -545,8 +642,7 @@
       const self = this;
       clearInterval(this.timer);
       this.timer = setInterval(function () { self.tickSchedule(); }, 28);
-      this.tickSchedule();
-    },
+      this.tickSchedule();    },
 
     lowerBound(ms) {
       let lo = 0, hi = this.events.length;
@@ -568,6 +664,7 @@
         if (when < this.ctx.currentTime + 0.003) when = this.ctx.currentTime + 0.003;
         try { this.playEvent(e, when); } catch (err) { }
       }
+      try { this.tickMetronome(now); } catch (err) { }
       if (now > this.song.durationMs + 900) {
         const cb = this.onEnd;
         this.stop();

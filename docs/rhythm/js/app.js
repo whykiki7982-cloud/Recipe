@@ -7,7 +7,8 @@
   const U = RG.util;
   const $ = s => document.querySelector(s);
 
-  const DEFAULT_SETTINGS = { speed: 1, offset: 0, sfx: true, bgm: 0.8, vol: 0.8 };
+  const DEFAULT_SETTINGS = { noteSpeed: 1, musicRate: 1, offset: 0, sfx: true, bgm: 0.8, vol: 0.8, otlMode: 'original', metronome: false };
+  const SRC_LABEL = { original: '🎤 원곡', inst: '🎹 인스트만', vocal: '🎙️ 보컬 온리' };
 
   const App = RG.app = {
     settings: Object.assign({}, DEFAULT_SETTINGS),
@@ -30,6 +31,8 @@
       try {
         const s = JSON.parse(localStorage.getItem('rg.settings.v1') || '{}');
         this.settings = Object.assign({}, DEFAULT_SETTINGS, s);
+        if (s.noteSpeed == null && s.speed) this.settings.noteSpeed = s.speed; // 이전 버전 호칭
+        if (!this.settings.musicRate) this.settings.musicRate = 1;
       } catch (e) { this.settings = Object.assign({}, DEFAULT_SETTINGS); }
     },
 
@@ -43,10 +46,22 @@
       RG.audio.sfxOn = !!this.settings.sfx;
       RG.audio.setVolumes(this.settings.bgm, this.settings.vol);
       Array.from(document.querySelectorAll('#speedSeg button')).forEach(b => {
-        b.classList.toggle('on', parseFloat(b.dataset.speed) === this.settings.speed);
+        b.classList.toggle('on', parseFloat(b.dataset.speed) === this.settings.noteSpeed);
+      });
+      Array.from(document.querySelectorAll('#rateSeg button')).forEach(b => {
+        b.classList.toggle('on', parseFloat(b.dataset.rate) === this.settings.musicRate);
+      });
+      Array.from(document.querySelectorAll('#otlSourceSeg button')).forEach(b => {
+        b.classList.toggle('on', b.dataset.mode === (this.settings.otlMode || 'original'));
       });
       const ov = $('#offsetVal');
       if (ov) ov.textContent = (this.settings.offset > 0 ? '+' : '') + this.settings.offset + 'ms';
+      const fmtx = v => (Math.round(v * 100) / 100).toFixed(2).replace(/0$/, '') + 'x';
+      const nsv = $('#noteSpeedVal'); if (nsv) nsv.textContent = fmtx(this.settings.noteSpeed);
+      const mrv = $('#musicRateVal'); if (mrv) mrv.textContent = fmtx(this.settings.musicRate);
+      const om = $('#otlModeVal'); if (om) om.textContent = SRC_LABEL[this.settings.otlMode] || SRC_LABEL.original;
+      const mt = $('#metroToggle'); if (mt) mt.classList.toggle('on', !!this.settings.metronome);
+      const ml = $('#metroBpmVal'); if (ml) ml.textContent = (this.settings.metronome ? 'ON' : 'OFF') + ' · 132 BPM';
       const tg = $('#sfxToggle');
       if (tg) tg.classList.toggle('on', !!this.settings.sfx);
     },
@@ -76,9 +91,34 @@
     bindHome() {
       Array.from(document.querySelectorAll('#speedSeg button')).forEach(b => {
         b.addEventListener('click', () => {
-          this.saveSettings({ speed: parseFloat(b.dataset.speed) });
-          RG.app.toast('배속 ' + b.textContent.trim());
+          this.saveSettings({ noteSpeed: parseFloat(b.dataset.speed) });
+          RG.app.toast('노트 속도 ' + b.textContent.trim() + ' · 빠를수록 빨리 떨어져요');
         });
+      });
+      Array.from(document.querySelectorAll('#rateSeg button')).forEach(b => {
+        b.addEventListener('click', () => {
+          this.saveSettings({ musicRate: parseFloat(b.dataset.rate) });
+          RG.app.toast('음악 속도 ' + b.textContent.trim() + ' · 연습할 때 느리게');
+        });
+      });
+      Array.from(document.querySelectorAll('#otlSourceSeg button')).forEach(b => {
+        b.addEventListener('click', () => {
+          const mode = b.dataset.mode;
+          const patch = { otlMode: mode };
+          if (mode === 'vocal') patch.metronome = true;   // 보컬 온리는 메트로놈 기본 ON
+          this.saveSettings(patch);
+          RG.audio.setMetronome(this.settings.metronome);
+          RG.app.toast(mode === 'vocal' ? '🎙️ 보컬 온리 · 메트로놈 자동 ON'
+            : mode === 'inst' ? '🎹 인스트만 · 반주에 맞춰 직접 랩해 보세요'
+              : '🎤 원곡 · 현호 님 목소리로 플레이');
+          this.renderSongs();
+        });
+      });
+      const metroBtn = $('#metroToggle');
+      if (metroBtn) metroBtn.addEventListener('click', () => {
+        this.saveSettings({ metronome: !this.settings.metronome });
+        RG.audio.setMetronome(this.settings.metronome);
+        RG.app.toast('🥁 메트로놈 ' + (this.settings.metronome ? 'ON · 132 BPM' : 'OFF'));
       });
       Array.from(document.querySelectorAll('#homeOffset button')).forEach(b => {
         b.addEventListener('click', () => {
@@ -125,17 +165,18 @@
         let best = null;
         try { best = JSON.parse(localStorage.getItem('rg.best.' + song.id) || 'null'); } catch (e) { }
         const card = document.createElement('button');
-        card.className = 'song-card';
+        card.className = 'song-card' + (song.featured ? ' featured' : '');
         card.style.setProperty('--cover', song.cover);
         card.style.setProperty('--glow', song.glow);
         card.innerHTML =
           '<span class="round"></span>' +
           '<span class="art">' + song.emoji + '</span>' +
           '<span class="info">' +
-          '<b>' + U.esc(song.title) + '</b>' +
+          '<b>' + U.esc(song.title) + (song.featured ? ' <em class="tag-new">대표</em>' : '') + '</b>' +
           '<span class="sub">' +
           '<span class="chip ' + song.difficulty + '">' + song.diffLabel + '</span>' +
-          '<small>' + song.bpm + ' BPM · ' + song.notes.length + '노트 · ' + U.fmtTime(song.durationMs) + '</small>' +
+          '<small>' + (song.artist ? U.esc(song.artist) + ' · ' : '') + song.bpm + ' BPM · ' + song.notes.length + '노트 · ' + U.fmtTime(song.durationMs)
+            + (song.audioUrls ? ' · ' + ((this.settings.otlMode === 'inst') ? '🎹 인스트' : '🎤 원곡') : '') + '</small>' +
           '</span></span>' +
           (best ? '<span class="best">BEST ' + best.rank + ' ' + Math.round(best.acc) + '%</span>' : '') +
           '<span class="go">▶</span>';
@@ -170,14 +211,42 @@
     playSong(song) {
       RG.audio.ensure();
       RG.audio.resume();
-      RG.game.start(song, { speed: this.settings.speed, offset: this.settings.offset, custom: false });
+      const opts = { speed: this.settings.musicRate || 1, noteSpeed: this.settings.noteSpeed || 1, offset: this.settings.offset };
+      RG.audio.setMetronome(!!this.settings.metronome);
+      if (!song.audioUrls && !song.audioUrl) {
+        RG.game.start(song, opts);
+        return;
+      }
+      const mode = this.settings.otlMode || 'original';
+      const url = (song.audioUrls && song.audioUrls[mode]) || song.audioUrl;
+      const cached = RG.audio.buffers[url];
+      if (cached) { RG.game.start(song, Object.assign({ buffer: cached, audioMode: mode }, opts)); return; }
+      if (this._loading) return;
+      this._loading = true;
+      const label = (SRC_LABEL[mode] || '').replace(/^\S+\s/, '');
+      this.toast('🎧 ' + song.title + ' ' + label + ' 음원 불러오는 중… 0%');
+      RG.audio.loadBuffer(url, p => {
+        this.toast('🎧 ' + song.title + ' ' + label + ' 음원 불러오는 중… ' + Math.round(p * 100) + '%');
+      }).then(buf => {
+        this._loading = false;
+        RG.game.start(song, Object.assign({ buffer: buf, audioMode: mode }, opts));
+      }).catch(err => {
+        this._loading = false;
+        console.warn(err);
+        this.toast('음원을 불러오지 못했어요 — 네트워크를 확인해 주세요');
+      });
     },
 
     playCustom(song, buffer) {
       RG.audio.ensure();
       RG.audio.resume();
       if (!buffer && !(song.hasAudio)) this.toast('음원 없이 차트만 재생해요');
-      RG.game.start(song, { speed: this.settings.speed, offset: this.settings.offset, buffer: buffer, custom: true });
+      RG.game.start(song, {
+        speed: this.settings.musicRate || 1,
+        noteSpeed: this.settings.noteSpeed || 1,
+        offset: this.settings.offset,
+        buffer: buffer, custom: true
+      });
     },
 
     showResult(res) {

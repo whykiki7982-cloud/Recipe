@@ -433,3 +433,28 @@ canvas.wave,canvas.roll{width:100%;display:block;border-radius:12px;background:r
   #app{border-left:1px solid rgba(255,255,255,.06);border-right:1px solid rgba(255,255,255,.06)}
   .pad .badge{font-size:10px}
 }
+
+/* ===== 속도 컨트롤 (노트 낙하 / 음악 연습) ===== */
+.speed-block{display:flex;flex-direction:column;gap:7px}
+.speed-block + .speed-block{margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.06)}
+.speed-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.speed-head>span{font-size:13px;color:#c6cfe6;font-weight:800;letter-spacing:-.1px}
+.speed-head>span em{font-style:normal;font-size:10.5px;font-weight:800;color:#7be3ff;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.28);border-radius:6px;padding:1px 5px;margin-left:4px}
+.speed-head>b{font-size:12.5px;color:#bfe6ff;font-variant-numeric:tabular-nums}
+.speed-hint{margin:0;color:#77819c;font-size:11px;line-height:1.45}
+.seg5{width:100%}
+.seg5 button{flex:1;min-width:0;padding:9px 2px;font-size:11.5px;letter-spacing:-.3px}
+.seg3{width:100%}
+.seg3 button{flex:1;min-width:0;padding:9px 2px;font-size:12px}
+#pauseModal .seg5 button,#pauseModal .seg3 button{padding:9px 2px}
+
+/* 대표곡 카드 */
+.song-card.featured{border-color:rgba(251,146,60,.36);box-shadow:0 6px 24px rgba(244,63,94,.14)}
+.song-card .tag-new{font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.2px;color:#0b0710;
+  background:linear-gradient(120deg,#fbbf24,#fb7185);border-radius:5px;padding:1px 5px;vertical-align:1px;margin-left:4px}
+.note.long b{font-size:13px;letter-spacing:-.4px}
+
+/* 음원 모드 3택 · 메트로놈 */
+.src-seg button{font-size:12px;padding:9px 2px}
+.metro-ctl{display:flex;align-items:center;gap:9px}
+.metro-ctl b{font-size:11.5px;color:#bfe6ff;font-variant-numeric:tabular-nums}

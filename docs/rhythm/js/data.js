@@ -68,7 +68,21 @@
     syllables(text) {
       return RG.util.splitSymbols(text).map(s => s.ch);
     },
-    countSyllables(text) { return RG.util.splitSymbols(text).length; }
+    countSyllables(text) { return RG.util.splitSymbols(text).length; },
+    /* 표시용 단어 경계 계산 (공백 기준, 기호는 앞 단어에 붙임) */
+    wordIndexOf(text) {
+      const out = new Int32Array(String(text || '').length).fill(-1);
+      let wi = -1, start = true;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (/\s/.test(ch)) { start = true; continue; }
+        if (/[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9]/.test(ch)) {
+          if (start) { wi++; start = false; }
+          out[i] = wi;
+        }
+      }
+      return out;
+    }
   };
 
   const U = RG.util;
@@ -341,11 +355,77 @@
     };
   }
 
+  /* 외장 음원 곡 준비: 노트 정렬 · 라인 요약 (OTL 등 미리 분석한 차트) */
+  function prepareExternal(def) {
+    const notes = (def.notes || []).map((n, i) => ({
+      timeMs: Math.max(0, Math.round(n.timeMs || 0)),
+      lane: U.clamp(n.lane | 0, 0, 3),
+      syllable: String(n.syllable == null ? '·' : n.syllable),
+      lineIndex: n.lineIndex | 0,
+      indexInLine: n.indexInLine != null ? n.indexInLine : i,
+      wordIndex: n.wordIndex != null ? n.wordIndex : 0
+    })).sort((a, b) => a.timeMs - b.timeMs);
+    const lines = (def.lines || def.lyrics || []).map((l, i) => {
+      const text = typeof l === 'string' ? l : (l.text || '');
+      return {
+        index: i, text,
+        startMs: (typeof l === 'object' && l.startMs != null) ? l.startMs : null,
+        endMs: (typeof l === 'object' && l.endMs != null) ? l.endMs : null,
+        words: (typeof l === 'object' && l.words) ? l.words : null,
+        sylls: [], notes: []
+      };
+    });
+    notes.forEach(n => { if (lines[n.lineIndex]) lines[n.lineIndex].notes.push(n); });
+    lines.forEach(l => {
+      if (!l.notes.length) return;
+      if (l.startMs == null) l.startMs = l.notes[0].timeMs;
+      if (l.endMs == null) l.endMs = l.notes[l.notes.length - 1].timeMs + 900;
+    });
+    const last = notes.length ? notes[notes.length - 1].timeMs : 0;
+    return {
+      id: def.id || 'external',
+      title: def.title || '무제',
+      artist: def.artist || 'RAP SYNC',
+      emoji: def.emoji || '🎤',
+      tagline: def.tagline || '',
+      bpm: def.bpm || 0,
+      difficulty: def.difficulty || 'normal',
+      diffLabel: def.diffLabel || '보통',
+      grid: 16,
+      style: 'external',
+      cover: def.cover || 'linear-gradient(135deg,#fb923c,#f43f5e 48%,#a855f7)',
+      glow: def.glow || 'rgba(244,63,94,.32)',
+      prog: def.prog || [45, 41, 48, 43],
+      introMs: 0,
+      durationMs: def.durationMs || Math.round(last + 2000),
+      offsetMs: def.offsetMs || 0,
+      beat: def.beat || null,
+      audioUrl: def.audioUrl || null,
+      audioUrls: def.audioUrls || null,
+      featured: !!def.featured,
+      meta: def.meta || null,
+      builtin: true,
+      lines,
+      notes
+    };
+  }
+
   const cache = {};
   RG.data = {
     DEFS,
     builtin() {
-      return DEFS.map(d => cache[d.id] || (cache[d.id] = compile(d)));
+      const list = DEFS.map(d => cache[d.id] || (cache[d.id] = compile(d)));
+      if (window.OTL_SONG) {
+        const o = window.OTL_SONG;
+        const s = cache[o.id] || (cache[o.id] = prepareExternal(o));
+        if (list.every(x => x.id !== s.id)) list.unshift(s);
+      }
+      if (window.OTL_BEAT_SONG) {
+        const b = window.OTL_BEAT_SONG;
+        const s2 = cache[b.id] || (cache[b.id] = prepareExternal(b));
+        if (list.every(x => x.id !== s2.id)) list.splice(1, 0, s2);
+      }
+      return list;
     },
     get(id) {
       return this.builtin().find(s => s.id === id) || null;
