@@ -179,6 +179,54 @@ body.nodock .wrap{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .preview .soon{margin-top:12px; display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px; background:rgba(255,246,228,.14); border:1px solid rgba(255,246,228,.28); font-size:12px; font-weight:900; color:#FFEFD6}
 .end-actions{display:grid; gap:8px; margin-top:16px}
 
+/* ---------- 🎯 오늘의 삼국지 퀴즈 ---------- */
+.qtag{flex:0 0 auto; padding:3px 9px; border-radius:999px; background:#FFF1D8; border:1px solid #EFD9B4; font-size:10.5px; font-weight:900; color:#B4701F; letter-spacing:0}
+.qtag b{color:#C0703A}
+.quizwrap{display:grid; gap:11px}
+.qcard{
+  padding:14px 14px 13px; border-radius:20px; background:linear-gradient(180deg,#FFFDF7,#FFF6E6);
+  border:1.5px solid #EED9B8; box-shadow:0 4px 12px rgba(150,110,60,.07); transition:.2s;
+}
+.qcard.solved{border-color:#CBE3D2; background:linear-gradient(180deg,#FAFDF7,#F1F8ED)}
+.qhead{display:flex; align-items:flex-start; gap:9px; margin:0 0 10px}
+.qno{
+  flex:0 0 auto; width:26px; height:26px; border-radius:9px; display:grid; place-items:center;
+  background:#FFF1D8; border:1px solid #EFD9B4; color:#B4701F; font-size:12px; font-weight:900;
+}
+.qcard.solved .qno{background:#3E7C5A; border-color:#3E7C5A; color:#fff}
+.qtext{font-size:14.8px; font-weight:900; line-height:1.5; letter-spacing:-.02em; color:#4A3524; padding-top:2px}
+.qopts{display:grid; gap:7px}
+.qopt{
+  display:flex; align-items:center; gap:9px; width:100%; text-align:left; padding:11px 12px;
+  border-radius:14px; border:1.5px solid #EBD6B4; background:#FFFDF7; font-size:14px; font-weight:800;
+  color:#5B4632; cursor:pointer; transition:.14s; box-shadow:0 2px 0 rgba(140,90,59,.05);
+}
+.qopt:active{transform:scale(.985)}
+.qopt .mk{
+  flex:0 0 auto; width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+  background:#FFF3DC; border:1px solid #EFD9B4; font-size:11px; font-weight:900; color:#A5703C;
+}
+.qopt.ok{border-color:#8FC0A2; background:#EAF5EC; color:#2F6B4C; box-shadow:none}
+.qopt.ok .mk{background:#3E7C5A; border-color:#3E7C5A; color:#fff}
+.qopt.no{border-color:#F0B9B4; background:#FDEDEC; color:#A34E55; box-shadow:none}
+.qopt.no .mk{background:#E8625C; border-color:#E8625C; color:#fff}
+.qopt[disabled]{cursor:default; opacity:.9}
+.qfeed{margin:10px 0 0; padding:10px 12px; border-radius:13px; font-size:12.8px; font-weight:800; line-height:1.62}
+.qfeed.ok{background:#EFF6EA; border:1px dashed #C8DFBE; color:#3C6B45}
+.qfeed.no{background:#FFF6E4; border:1px dashed #E7D2AE; color:#8A6440}
+.qdone{
+  margin:12px 0 0; padding:15px 16px; border-radius:20px; text-align:center;
+  background:linear-gradient(135deg,#FFF3D6,#FFE2D6); border:1.5px solid #F2D3AF;
+  box-shadow:0 5px 16px rgba(200,140,70,.16); animation:pop .45s ease both;
+}
+@keyframes pop{from{opacity:0; transform:scale(.94)}to{opacity:1; transform:none}}
+.qdone b{display:block; font-size:17.5px; font-weight:900; color:#8A4E22; letter-spacing:-.03em}
+.qdone span{display:block; margin-top:4px; font-size:12.5px; font-weight:800; color:#A5703C}
+.qhint{margin:9px 2px 0; font-size:11.5px; font-weight:800; color:#9A8064}
+body.big .qtext{font-size:16.5px}
+body.big .qopt{font-size:15.5px}
+body.big .qfeed{font-size:14px}
+
 /* ---------- bottom nav ---------- */
 .dock{
   position:fixed; left:0; right:0; bottom:0; z-index:44; padding:9px 12px calc(9px + env(safe-area-inset-bottom));
@@ -476,7 +524,8 @@ body.big .bubble{max-width:94%}
   </div>
   <p class="hint">
     📚 <b>읽는 방법</b> — 화면을 위로 쓸어 올리면 다음 컷이 나와요. 마지막 컷까지 보면 이 회차는 ‘다 읽음’으로 기억해요.<br>
-    📌 책갈피를 누르면 지금 자리를 저장해 두고, 다음에 바로 이어 볼 수 있어요.
+    📌 책갈피를 누르면 지금 자리를 저장해 두고, 다음에 바로 이어 볼 수 있어요.<br>
+    🎯 마지막 컷 아래 <b>오늘의 삼국지 퀴즈</b>로 오늘 읽은 이야기를 복습해요. 다 맞히면 박사 배지가 나와요!
   </p>
 </div>
 
@@ -499,7 +548,8 @@ body.big .bubble{max-width:94%}
     read: [],          // [epNo]
     bookmark: null,    // {ep, idx, y, at}
     progress: null,    // {ep, idx, y}
-    big: false
+    big: false,
+    quiz: {}           // {"2": {answers:[0,3], done:true, doneAt}}
   };
   try { Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){}
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
@@ -549,6 +599,82 @@ body.big .bubble{max-width:94%}
     '</div>';
   }
 
+  /* ---------- 🎯 오늘의 삼국지 퀴즈 ---------- */
+  var QMARK = ['①','②','③','④','⑤','⑥'];
+  function quizList(){ return (ep && Array.isArray(ep.quiz)) ? ep.quiz : []; }
+  function quizState(){
+    if (!store.quiz) store.quiz = {};
+    var k = String(ep.no);
+    if (!store.quiz[k]) store.quiz[k] = { answers: [], done: false };
+    return store.quiz[k];
+  }
+  function quizScore(st, qs){
+    var n = 0;
+    qs.forEach(function(q, i){ if (st.answers[i] === q.answer) n++; });
+    return n;
+  }
+  function quizCards(qs, st){
+    var h = qs.map(function(q, i){
+      var pick = st.answers[i];
+      var solved = (pick === q.answer);
+      var card = '<div class="qcard' + (solved ? ' solved' : '') + '" data-qi="' + i + '">' +
+                   '<div class="qhead"><span class="qno">Q' + (i + 1) + '</span>' +
+                     '<span class="qtext">' + esc(q.q) + '</span></div>' +
+                   '<div class="qopts">';
+      (q.options || []).forEach(function(opt, j){
+        var cls = '', mk = QMARK[j] || (j + 1), dis = '';
+        if (solved && j === q.answer) { cls = ' ok'; mk = '✓'; dis = ' disabled'; }
+        else if (solved) { dis = ' disabled'; }
+        else if (pick != null && j === pick) { cls = ' no'; mk = '✗'; dis = ' disabled'; }
+        card += '<button class="qopt' + cls + '" data-qi="' + i + '" data-oj="' + j + '"' + dis + '>' +
+                  '<span class="mk">' + mk + '</span><span>' + esc(opt) + '</span></button>';
+      });
+      card += '</div>';
+      if (solved) {
+        card += '<p class="qfeed ok">✅ 정답이에요! ' + esc(q.explain || '') + '</p>';
+      } else if (pick != null) {
+        card += '<p class="qfeed no">🤔 다시 골라 보세요! 만화의 그 장면을 떠올려 봐요.</p>';
+      }
+      return card + '</div>';
+    }).join('');
+    if (qs.length && quizScore(st, qs) === qs.length) {
+      h += '<div class="qdone"><b>🎉 오늘의 삼국지 박사!</b><span>' + qs.length + '문제를 모두 맞혔어요. 내일 퀴즈도 도전!</span></div>';
+    }
+    return h;
+  }
+  function quizHTML(){
+    var qs = quizList();
+    if (!qs.length) return '';
+    var st = quizState();
+    return '<div class="sec-title">🎯 오늘의 삼국지 퀴즈 ' +
+             '<span class="qtag">' + qs.length + '문제 · <b id="qScore">' + quizScore(st, qs) + '</b>/' + qs.length + '</span></div>' +
+           '<div class="quizwrap" id="quizBox">' + quizCards(qs, st) + '</div>' +
+           '<p class="qhint">👆 보기를 누르면 바로 채점해요. 다 맞히면 박사 배지가 나와요!</p>';
+  }
+  function refreshQuiz(){
+    var box = $('quizBox');
+    if (!box) return;
+    var qs = quizList(), st = quizState();
+    box.innerHTML = quizCards(qs, st);
+    var sc = $('qScore');
+    if (sc) sc.textContent = quizScore(st, qs);
+  }
+  function quizPick(i, j){
+    var qs = quizList(), q = qs[i];
+    if (!q || !q.options || !q.options[j]) return;
+    var st = quizState();
+    if (st.answers[i] === q.answer) return;      /* 이미 맞힌 문제는 그대로 */
+    st.answers[i] = j;
+    var ok = (j === q.answer);
+    var allDone = ok && quizScore(st, qs) === qs.length;
+    if (allDone && !st.done) { st.done = true; st.doneAt = Date.now(); }
+    save();
+    refreshQuiz();
+    if (allDone) toast('🎉 오늘의 삼국지 박사!');
+    else if (ok) toast('정답이에요! 🎉');
+    else toast('다시 골라 보세요 🤔');
+  }
+
   function render(){
     var h = '';
     h += '<div class="ep-head">' +
@@ -584,6 +710,7 @@ body.big .bubble{max-width:94%}
                        '<p>' + esc(p.desc) + '</p></div>' +
                      '</div>';
            }).join('') + '</div>' +
+           quizHTML() +
            '<div class="sec-title">다음 화 예고</div>' +
            '<div class="preview">' +
              '<div class="lbl">제' + ep.next.no + '화</div>' +
@@ -699,6 +826,13 @@ body.big .bubble{max-width:94%}
   $('btnList').addEventListener('click', function(){ openList(); });
   $('btnList2').addEventListener('click', function(){ openList(); });
 
+  /* 🎯 퀴즈 보기 누르기 (엔드 카드 안) */
+  reader.addEventListener('click', function(e){
+    var t = e.target, btn = (t && t.closest) ? t.closest('.qopt') : null;
+    if (!btn || btn.disabled) return;
+    quizPick(Number(btn.getAttribute('data-qi')), Number(btn.getAttribute('data-oj')));
+  });
+
   /* ---------- sheet ---------- */
   function openList(){ renderList(); $('sheet').classList.add('on'); $('sheetBg').classList.add('on'); }
   function closeList(){ $('sheet').classList.remove('on'); $('sheetBg').classList.remove('on'); }
@@ -751,8 +885,8 @@ body.big .bubble{max-width:94%}
     toast(store.big ? '글씨를 크게 했어요' : '글씨를 보통으로 했어요');
   });
   $('btnReset').addEventListener('click', function(){
-    store.read = []; store.bookmark = null; store.progress = null; save();
-    updateChips(); renderList(); toast('읽은 기록을 지웠어요');
+    store.read = []; store.bookmark = null; store.progress = null; store.quiz = {}; save();
+    updateChips(); renderList(); refreshQuiz(); toast('읽은 기록과 퀴즈를 지웠어요');
   });
   $('btnInstall').addEventListener('click', function(){
     if (window.__deferredPrompt) { window.__deferredPrompt.prompt(); window.__deferredPrompt = null; }
