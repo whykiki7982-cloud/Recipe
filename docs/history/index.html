@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5E2C0">
+<meta name="description" content="아이들이 매일 한 편씩 읽는 어린이 한국사 만화. 고조선부터 근현대까지, 만화·인물·관계도·지도·유물 도감을 한 곳에.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="한국사 만화">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>한국사 만화 · 어린이 한국사</title>
+<style>
+:root{
+  --paper:#FFF8EA; --paper-2:#FDF1DB; --ink:#3B2A1B; --ink-soft:#7D6650;
+  --line:#EBD6B4; --brown:#8C5A3B; --brown-deep:#6B4026;
+  --peach:#F0959E; --peach-soft:#FFE1E2; --gold:#E0A93E; --gold-soft:#FBEECB;
+  --green:#3E7C5A; --jade:#2F6B4C; --shadow:0 10px 26px rgba(120,80,40,.14);
+  --ui:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+  --serif:'Nanum Myeongjo','Batang','Apple SD Gothic Neo',serif;
+  --fs:17px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ui); color:var(--ink); background:var(--paper); font-size:var(--fs); line-height:1.62;
+  min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(760px 320px at 0% -8%, #FFE9C9 0%, rgba(255,233,201,0) 62%),
+    radial-gradient(560px 300px at 102% 2%, #FFE3CE 0%, rgba(255,227,206,0) 60%),
+    radial-gradient(700px 480px at 50% 108%, #FFF2D2 0%, rgba(255,242,210,0) 70%),
+    repeating-linear-gradient(0deg, rgba(196,160,110,.045) 0 1px, transparent 1px 3px);
+  background-attachment:fixed;
+}
+body.big{--fs:19px}
+button{font-family:inherit;color:inherit}
+img{display:block;max-width:100%}
+
+/* ---------- top bar ---------- */
+[hidden]{display:none!important}
+.topstack{position:sticky; top:0; z-index:44; background:rgba(255,248,234,.93); backdrop-filter:saturate(1.4) blur(14px); border-bottom:1px solid rgba(235,214,180,.9)}
+.topstack .topbar{position:static; background:transparent; backdrop-filter:none; border-bottom:none; padding-bottom:5px}
+.progress-top{position:static}
+.topbar{
+  position:relative; top:0; z-index:40; display:flex; align-items:center; gap:8px;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background:rgba(255,248,234,.82); backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid rgba(235,214,180,.9);
+}
+.icon-btn{
+  flex:0 0 auto; width:42px; height:42px; border-radius:14px; border:1.5px solid #EBD6B4;
+  background:#FFFDF7; display:grid; place-items:center; font-size:17px; cursor:pointer;
+  transition:.16s; box-shadow:0 2px 0 rgba(140,90,59,.06);
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn.on{background:var(--gold-soft); border-color:var(--gold)}
+.tb-title{flex:1 1 auto; min-width:0; text-align:center}
+.tb-title b{display:block; font-size:14px; font-weight:900; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tb-title span{display:block; font-size:10.5px; font-weight:800; color:#A98A63; letter-spacing:.02em}
+.progress-top>i{display:block; height:3px; width:0%; background:linear-gradient(90deg,var(--peach),var(--gold)); transition:width .12s linear}
+
+/* ---------- layout ---------- */
+.wrap{max-width:720px; margin:0 auto; padding:0 14px calc(112px + env(safe-area-inset-bottom))}
+
+/* ---------- hero ---------- */
+.hero{position:relative; margin:16px 0 6px; border-radius:28px; overflow:hidden; box-shadow:var(--shadow); border:1px solid #F0DCBE; background:linear-gradient(160deg,#FFF9EC,#FDEBCF)}
+.hero-art{position:relative; aspect-ratio:16/11; overflow:hidden}
+.hero-art img{width:100%; height:100%; object-fit:cover; object-position:center 30%}
+.hero-art:after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(59,42,27,0) 42%, rgba(59,42,27,.62) 100%)}
+.hero-kicker{position:absolute; left:14px; top:13px; z-index:2; display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:rgba(255,251,240,.92); color:#8C4A28; font-size:11.5px; font-weight:900; letter-spacing:.02em; box-shadow:0 4px 10px rgba(80,40,10,.15)}
+.hero-txt{position:absolute; left:16px; right:16px; bottom:14px; z-index:2; color:#FFF9EE}
+.hero-txt .vol{display:block; font-size:11.5px; font-weight:800; opacity:.9; letter-spacing:.06em}
+.hero-txt h1{margin:2px 0 2px; font-size:clamp(20px,5.6vw,26px); line-height:1.22; letter-spacing:-.035em; font-weight:900; text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hero-txt p{margin:0; font-size:12.5px; font-weight:700; opacity:.95; text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.hero-info{padding:12px 14px 0; display:flex; flex-wrap:wrap; gap:7px; align-items:center}
+.chip{display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; background:#FFF6E4; border:1px solid #F0DCBE; font-size:11.5px; font-weight:900; color:#8A6440}
+.chip.p{background:var(--peach-soft); border-color:#F8C9CB; color:#A34E55}
+.chip.g{background:#E7F2E9; border-color:#CBE3D2; color:#2F6B4C}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; width:100%;
+  padding:14px 16px; border-radius:18px; border:none; font-size:15.5px; font-weight:900; letter-spacing:-.02em;
+  cursor:pointer; transition:.16s; box-shadow:0 4px 0 rgba(140,90,59,.14);
+}
+.btn.primary{background:linear-gradient(180deg,#F4877F,#E8625C); color:#fff; box-shadow:0 5px 0 #C94A45}
+.btn.primary:active{transform:translateY(2px); box-shadow:0 3px 0 #C94A45}
+.btn.gold{background:linear-gradient(180deg,#F6C75F,#E3A534); color:#4A3008; box-shadow:0 5px 0 #C08623}
+.btn.gold:active{transform:translateY(2px); box-shadow:0 3px 0 #C08623}
+.btn.ghost{background:#FFFDF7; border:1.5px solid #EBD6B4; color:#7A5A3C; box-shadow:0 3px 0 rgba(140,90,59,.08)}
+.btn.ghost:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(140,90,59,.08)}
+.btn[disabled]{opacity:.45; pointer-events:none}
+.btn[hidden]{display:none!important}
+.btn-row{display:flex; gap:8px; padding:12px 14px 14px}
+.btn-row .btn{width:auto; flex:1 1 0; padding:12px 10px; font-size:14px}
+
+/* ---------- 신화 안내 상자 ---------- */
+.mythbox{
+  margin:14px 2px 0; padding:14px 15px 13px; border-radius:18px;
+  background:linear-gradient(180deg,#F4F7FB,#EAF1F8); border:1.5px solid #CBDCEB;
+}
+.mythbox b{display:block; font-size:12.5px; font-weight:900; color:#2E5E8C; letter-spacing:-.01em}
+.mythbox p{margin:6px 0 0; font-size:12.8px; line-height:1.72; font-weight:700; color:#4A6076}
+.mythbox p b{display:inline; font-size:inherit; color:#24507A; font-weight:900}
+
+/* ---------- episode head ---------- */
+.ep-head{margin:22px 2px 10px}
+.ep-head .row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ep-no{display:inline-flex; align-items:baseline; gap:2px; padding:5px 13px; border-radius:999px; background:linear-gradient(180deg,#FFF3DE,#FBE3BE); border:1px solid #EFD3A6; font-size:11.5px; font-weight:900; color:#8A5A20; letter-spacing:.04em}
+.ep-no b{font-size:16px; color:#C0703A}
+.ep-head h2{margin:8px 0 3px; font-size:22px; line-height:1.28; letter-spacing:-.035em; font-weight:900}
+.ep-head p{margin:0; color:var(--ink-soft); font-size:13px; font-weight:700}
+
+/* ---------- panel ---------- */
+.panel{position:relative; margin:26px 0 0; animation:rise .4s ease both}
+@keyframes rise{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+.frame{position:relative; border-radius:20px; padding:6px; background:#FFFDF6; border:1px solid #EAD4B2; box-shadow:var(--shadow)}
+.frame img{width:100%; border-radius:15px; aspect-ratio:2/3; object-fit:cover; background:#F6E7CC}
+.cut-no{
+  position:absolute; left:12px; top:12px; z-index:3; height:27px; padding:0 10px;
+  display:inline-flex; align-items:center; justify-content:center; white-space:nowrap;
+  border-radius:999px; background:rgba(59,42,27,.66); color:#FFF6E2;
+  font-size:11.5px; font-weight:900; letter-spacing:.02em; backdrop-filter:blur(3px);
+}
+.cut-no:before{content:"컷 "; opacity:.8}
+.narration{
+  position:relative; margin:12px 4px 0; padding:13px 15px 13px 40px; border-radius:16px;
+  background:linear-gradient(180deg,#FFFCF3,#FDF3E1); border:1px solid #EED9B8;
+  font-family:var(--serif); font-size:15.5px; line-height:1.78; color:#4A3524; font-weight:600;
+  letter-spacing:-.01em; box-shadow:0 3px 10px rgba(150,110,60,.07);
+}
+.narration:before{content:"📜"; position:absolute; left:13px; top:11px; font-size:15px; opacity:.85}
+.bubbles{margin:10px 2px 0; display:flex; flex-direction:column; gap:9px}
+.bubble{display:flex; flex-direction:column; max-width:88%; align-self:flex-start}
+.bubble.right{align-self:flex-end; align-items:flex-end}
+.speaker{display:inline-flex; align-items:center; gap:5px; margin:0 0 3px 4px; font-size:11.5px; font-weight:900; letter-spacing:-.01em}
+.speaker i{width:8px; height:8px; border-radius:50%; display:inline-block}
+.bubble.right .speaker{margin:0 4px 3px 0}
+.say{
+  position:relative; padding:11px 15px; border-radius:16px; background:#fff;
+  border:2px solid #E9D6B6; font-size:15.5px; font-weight:700; line-height:1.55; letter-spacing:-.015em;
+  color:#3C2C1E; box-shadow:0 3px 0 rgba(140,90,59,.07);
+}
+.bubble.right .say{border-top-right-radius:5px}
+.bubble:not(.right) .say{border-top-left-radius:5px}
+.note{
+  margin:11px 2px 0; padding:10px 13px; border-radius:13px; background:#EFF6EA; border:1px dashed #C8DFBE;
+  font-size:12.5px; font-weight:800; color:#41613F; line-height:1.6;
+}
+.note:before{content:"💡 "}
+
+/* ---------- end card ---------- */
+.endcard{margin:34px 0 0}
+.endcard .done{
+  display:flex; align-items:center; gap:10px; padding:15px 16px; border-radius:20px;
+  background:linear-gradient(135deg,#FFF3D6,#FFE2D6); border:1px solid #F2D3AF; font-weight:900; color:#8A4E22
+}
+.endcard .done span{font-size:22px}
+.sec-title{display:flex; align-items:center; gap:8px; margin:26px 2px 10px; font-size:13px; font-weight:900; letter-spacing:.06em; color:#9A7448}
+.sec-title:after{content:""; flex:1 1 auto; height:1px; background:linear-gradient(90deg,#EBD6B4,transparent)}
+.people{display:grid; gap:10px}
+.person{
+  display:flex; gap:12px; padding:14px; border-radius:18px; background:#FFFDF7; border:1px solid #EED9B8;
+  box-shadow:0 4px 12px rgba(150,110,60,.07);
+}
+.person[data-cid]{cursor:pointer; transition:.14s}
+.person[data-cid]:active{transform:scale(.99)}
+.person[data-cid] h4:after{content:"›"; margin-left:auto; font-size:20px; line-height:1; color:#C9AF8C; font-weight:900}
+body.nodock .wrap{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.person .face{flex:0 0 auto; width:46px; height:46px; border-radius:15px; display:grid; place-items:center; font-size:22px; overflow:hidden}
+.person .face.por{border-radius:50%; border:2px solid; background:#FFF7E6}
+.person .face img{width:100%; height:100%; object-fit:cover}
+.person h4{margin:0; font-size:15.5px; font-weight:900; letter-spacing:-.02em; display:flex; align-items:center; gap:6px}
+.person h4 small{font-size:11px; font-weight:900; color:#9A7448; background:#FFF3DC; border:1px solid #EFD9B4; border-radius:999px; padding:2px 8px}
+.person p{margin:4px 0 0; font-size:13.5px; color:#6B5744; font-weight:700; line-height:1.6}
+.preview{
+  padding:18px 16px; border-radius:22px; background:linear-gradient(160deg,#3F3126,#5B4632); color:#FFF6E4;
+  box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.preview:before{content:""; position:absolute; right:-30px; top:-30px; width:130px; height:130px; border-radius:50%; background:radial-gradient(circle,rgba(224,169,62,.45),transparent 70%)}
+.preview .lbl{font-size:11px; font-weight:900; letter-spacing:.14em; color:#F3C9A5}
+.preview h3{margin:5px 0 8px; font-size:18px; line-height:1.3; letter-spacing:-.03em; font-weight:900}
+.preview p{margin:0; font-size:13.5px; line-height:1.68; color:#E8D6C2; font-weight:600}
+.preview .soon{margin-top:12px; display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px; background:rgba(255,246,228,.14); border:1px solid rgba(255,246,228,.28); font-size:12px; font-weight:900; color:#FFEFD6}
+.end-actions{display:grid; gap:8px; margin-top:16px}
+
+/* ---------- 🎯 오늘의 한국사 퀴즈 ---------- */
+.qtag{flex:0 0 auto; padding:3px 9px; border-radius:999px; background:#FFF1D8; border:1px solid #EFD9B4; font-size:10.5px; font-weight:900; color:#B4701F; letter-spacing:0}
+.qtag b{color:#C0703A}
+.quizwrap{display:grid; gap:11px}
+.qcard{
+  padding:14px 14px 13px; border-radius:20px; background:linear-gradient(180deg,#FFFDF7,#FFF6E6);
+  border:1.5px solid #EED9B8; box-shadow:0 4px 12px rgba(150,110,60,.07); transition:.2s;
+}
+.qcard.solved{border-color:#CBE3D2; background:linear-gradient(180deg,#FAFDF7,#F1F8ED)}
+.qhead{display:flex; align-items:flex-start; gap:9px; margin:0 0 10px}
+.qno{
+  flex:0 0 auto; width:26px; height:26px; border-radius:9px; display:grid; place-items:center;
+  background:#FFF1D8; border:1px solid #EFD9B4; color:#B4701F; font-size:12px; font-weight:900;
+}
+.qcard.solved .qno{background:#3E7C5A; border-color:#3E7C5A; color:#fff}
+.qtext{font-size:14.8px; font-weight:900; line-height:1.5; letter-spacing:-.02em; color:#4A3524; padding-top:2px}
+.qopts{display:grid; gap:7px}
+.qopt{
+  display:flex; align-items:center; gap:9px; width:100%; text-align:left; padding:11px 12px;
+  border-radius:14px; border:1.5px solid #EBD6B4; background:#FFFDF7; font-size:14px; font-weight:800;
+  color:#5B4632; cursor:pointer; transition:.14s; box-shadow:0 2px 0 rgba(140,90,59,.05);
+}
+.qopt:active{transform:scale(.985)}
+.qopt .mk{
+  flex:0 0 auto; width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+  background:#FFF3DC; border:1px solid #EFD9B4; font-size:11px; font-weight:900; color:#A5703C;
+}
+.qopt.ok{border-color:#8FC0A2; background:#EAF5EC; color:#2F6B4C; box-shadow:none}
+.qopt.ok .mk{background:#3E7C5A; border-color:#3E7C5A; color:#fff}
+.qopt.no{border-color:#F0B9B4; background:#FDEDEC; color:#A34E55; box-shadow:none}
+.qopt.no .mk{background:#E8625C; border-color:#E8625C; color:#fff}
+.qopt[disabled]{cursor:default; opacity:.9}
+.qfeed{margin:10px 0 0; padding:10px 12px; border-radius:13px; font-size:12.8px; font-weight:800; line-height:1.62}
+.qfeed.ok{background:#EFF6EA; border:1px dashed #C8DFBE; color:#3C6B45}
+.qfeed.no{background:#FFF6E4; border:1px dashed #E7D2AE; color:#8A6440}
+.qdone{
+  margin:12px 0 0; padding:15px 16px; border-radius:20px; text-align:center;
+  background:linear-gradient(135deg,#FFF3D6,#FFE2D6); border:1.5px solid #F2D3AF;
+  box-shadow:0 5px 16px rgba(200,140,70,.16); animation:pop .45s ease both;
+}
+@keyframes pop{from{opacity:0; transform:scale(.94)}to{opacity:1; transform:none}}
+.qdone b{display:block; font-size:17.5px; font-weight:900; color:#8A4E22; letter-spacing:-.03em}
+.qdone span{display:block; margin-top:4px; font-size:12.5px; font-weight:800; color:#A5703C}
+.qhint{margin:9px 2px 0; font-size:11.5px; font-weight:800; color:#9A8064}
+body.big .qtext{font-size:16.5px}
+body.big .qopt{font-size:15.5px}
+body.big .qfeed{font-size:14px}
+
+/* ---------- bottom nav ---------- */
+.dock{
+  position:fixed; left:0; right:0; bottom:0; z-index:44; padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(255,248,234,.9); backdrop-filter:blur(16px) saturate(1.4);
+  border-top:1px solid rgba(235,214,180,.9);
+}
+.dock-in{max-width:720px; margin:0 auto; display:flex; align-items:center; gap:8px}
+.dock button{
+  border:none; background:#FFFDF7; border:1.5px solid #EBD6B4; border-radius:16px; height:50px;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; font-size:13px; font-weight:900;
+  color:#7A5A3C; cursor:pointer; transition:.14s; flex:0 0 auto; padding:0 13px;
+}
+.dock button:active{transform:scale(.96)}
+.dock button.mid{flex:1 1 auto; background:linear-gradient(180deg,#FFF3DB,#FBE5BF); border-color:#EFD3A6; color:#8A5520}
+.dock button.mid b{font-size:15px}
+.dock button[disabled]{opacity:.38; pointer-events:none}
+.dock .pos{font-size:11.5px; font-weight:900; color:#A98A63; letter-spacing:.02em}
+
+/* ---------- sheet ---------- */
+.sheet-bg{position:fixed; inset:0; z-index:60; background:rgba(45,30,18,.42); backdrop-filter:blur(2px); opacity:0; pointer-events:none; transition:.2s}
+.sheet-bg.on{opacity:1; pointer-events:auto}
+.sheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:61; max-height:82vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  background:var(--paper); border-radius:26px 26px 0 0; padding:8px 16px calc(24px + env(safe-area-inset-bottom));
+  transform:translateY(102%); transition:transform .28s cubic-bezier(.2,.9,.2,1); box-shadow:0 -12px 40px rgba(60,35,15,.22);
+}
+.sheet.on{transform:none}
+.grab{width:44px; height:5px; border-radius:99px; background:#DCC6A6; margin:6px auto 12px}
+.sheet h3{margin:0 0 4px; font-size:17px; font-weight:900; letter-spacing:-.03em}
+.sheet .sub{margin:0 0 12px; font-size:12.5px; color:#8A7052; font-weight:700}
+.ep-item{
+  display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:13px 12px; margin-bottom:8px;
+  border-radius:16px; border:1.5px solid #EBD6B4; background:#FFFDF7; cursor:pointer; transition:.14s;
+}
+.ep-item:active{transform:scale(.99)}
+.ep-item.cur{border-color:var(--peach); background:#FFF4F1}
+.ep-item .n{flex:0 0 auto; width:40px; height:40px; border-radius:13px; display:grid; place-items:center; font-weight:900; font-size:15px; background:#FFF1D8; color:#B4701F; border:1px solid #EFD9B4}
+.ep-item .t{flex:1 1 auto; min-width:0}
+.ep-item .t b{display:block; font-size:14.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ep-item .t span{display:block; font-size:11.5px; color:#9A8064; font-weight:800; margin-top:1px}
+.ep-item .st{flex:0 0 auto; font-size:11px; font-weight:900; padding:4px 9px; border-radius:999px; background:#EFF6EA; color:#3E7C5A}
+.ep-item .st.new{background:#FFF1D8; color:#B4701F}
+.ep-item .st.bm{background:#FFE1E2; color:#A34E55}
+.soon-item{display:flex; align-items:center; gap:10px; padding:12px; border-radius:16px; border:1.5px dashed #E4D0B0; color:#A98A63; font-size:12.5px; font-weight:800; margin-bottom:8px}
+.tools{display:flex; gap:8px; margin:14px 0 4px; flex-wrap:wrap}
+.tools button{flex:1 1 46%; padding:12px; border-radius:14px; border:1.5px solid #EBD6B4; background:#FFFDF7; font-size:12.5px; font-weight:900; color:#7A5A3C; cursor:pointer}
+.hint{margin:14px 0 0; font-size:11.5px; line-height:1.7; color:#9A8064; font-weight:700; background:#FFF6E4; border:1px dashed #E7D2AE; padding:11px 13px; border-radius:13px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed; left:50%; bottom:calc(80px + env(safe-area-inset-bottom)); transform:translate(-50%,14px); z-index:70;
+  padding:11px 18px; border-radius:999px; background:rgba(59,42,27,.92); color:#FFF6E4; font-size:13px; font-weight:900;
+  opacity:0; pointer-events:none; transition:.22s; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis;
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+/* ---------- 상단 탭 (만화 · 인물 · 관계도 · 지도 · 유물) ---------- */
+.tabs{display:flex; gap:4px; max-width:720px; margin:0 auto; padding:0 10px 9px}
+.tabs button{
+  flex:1 1 0; min-width:0; height:44px; border-radius:12px; border:1.5px solid #EBD6B4; background:#FFFDF7;
+  font-size:11px; font-weight:900; color:#8A6A46; letter-spacing:-.04em; cursor:pointer; transition:.16s;
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  white-space:nowrap; padding:0 2px; line-height:1.15;
+}
+.tabs button span{font-size:14px; line-height:1}
+.tabs button.on{background:linear-gradient(180deg,#FFF3DB,#FBE5BF); border-color:#E9C48C; color:#8A5520; box-shadow:0 2px 0 rgba(140,90,59,.10)}
+.tabs button:active{transform:scale(.96)}
+
+/* ---------- 페이지 머리 ---------- */
+.page-head{margin:20px 2px 4px}
+.ph-kicker{display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:999px; background:#FFF1D8; border:1px solid #EFD9B4; font-size:11.5px; font-weight:900; color:#A5703C; letter-spacing:.02em}
+.page-head h1{margin:9px 0 4px; font-size:21px; line-height:1.3; letter-spacing:-.035em; font-weight:900}
+.page-head h1 b{color:#C0703A}
+.page-head p{margin:0; font-size:13px; color:var(--ink-soft); font-weight:700; line-height:1.6}
+
+/* ---------- 시대 필터 ---------- */
+.fchips{display:flex; flex-wrap:wrap; gap:7px; padding:12px 2px 4px; margin:0 -2px}
+.fchip{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; padding:8px 12px; border-radius:999px;
+  background:#FFFDF7; border:1.5px solid #EBD6B4; font-size:12.5px; font-weight:900; color:#7A5A3C; cursor:pointer; transition:.14s;
+}
+.fchip b{font-size:10.5px; font-weight:900; padding:1px 6px; border-radius:999px; background:#FFF1D8; color:#B4701F}
+.fchip.on{background:var(--soft,#FFF3DB); border-color:var(--c,#E9C48C); color:var(--c,#8A5520)}
+.fchip.on b{background:var(--c,#E9C48C); color:#fff}
+.fchip.locked{color:#B39B7D; border-style:dashed; background:#FFFCF4}
+.fchip:active{transform:scale(.96)}
+
+/* ---------- 인물 카드 ---------- */
+.cards{display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-top:12px}
+.ccard{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; padding:16px 10px 14px;
+  border-radius:22px; background:linear-gradient(180deg,#FFFDF7,#FFF8EA); border:1.5px solid #EED9B8;
+  box-shadow:0 5px 14px rgba(150,110,60,.08); cursor:pointer; transition:.16s; text-align:center; overflow:hidden;
+}
+.ccard:active{transform:translateY(1px) scale(.99)}
+.ccard:before{content:""; position:absolute; left:0; right:0; top:0; height:70px; background:linear-gradient(180deg,var(--soft,#FFF6E4),transparent)}
+.cpor{position:relative; width:84px; height:84px; border-radius:50%; overflow:hidden; border:3px solid var(--c,#A5703C); background:#FFF7E6; box-shadow:0 4px 12px rgba(150,110,60,.2)}
+.cpor img{width:100%; height:100%; object-fit:cover}
+.cpor em{display:grid; place-items:center; width:100%; height:100%; font-size:30px; font-style:normal}
+.cname{position:relative; display:flex; flex-direction:column; gap:1px; font-size:16.5px; font-weight:900; letter-spacing:-.03em; line-height:1.2}
+.cname i{font-size:10.5px; font-style:normal; font-weight:800; color:#A98A63}
+.cbadge{display:inline-flex; padding:3px 9px; border-radius:999px; background:var(--soft,#FFF1D8); color:var(--ink2,#8A6A05); border:1px solid var(--c,#E9C48C); font-size:10.5px; font-weight:900}
+.crole{font-size:11.5px; font-weight:800; color:#7A6248; line-height:1.45}
+.ccard.locked{background:#FFFCF5; border-style:dashed; box-shadow:none; cursor:default}
+.ccard.locked:before{display:none}
+.ccard.locked .cpor{border:2px dashed #DCC6A6; background:#FFF9EC; display:grid; place-items:center; font-size:26px; color:#C9AF8C; box-shadow:none}
+.ccard.locked .cname{color:#A98A63; font-size:14.5px}
+.grow-note{margin:16px 0 0; padding:13px 15px; border-radius:16px; background:#EFF6EA; border:1px dashed #C8DFBE; font-size:12.5px; font-weight:800; color:#41613F; line-height:1.6}
+
+/* ---------- 관계도 ---------- */
+.gwrap{position:relative; margin:14px auto 0; max-width:440px; padding:10px 4px 4px; border-radius:28px; border:1px solid #EED9B8; background:linear-gradient(170deg,#FFFBF1,#FDF1DC); box-shadow:var(--shadow); overflow:hidden}
+.gwrap:before{content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(196,160,110,.18) 1px, transparent 1.2px); background-size:16px 16px; pointer-events:none}
+.graph{position:relative; width:100%; aspect-ratio:360/620}
+.gl{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.gnode{
+  position:absolute; transform:translate(-50%,-50%); width:25%; padding:0; border:none; background:none; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:3px; transition:.16s; z-index:2;
+}
+.gnode:active{transform:translate(-50%,-50%) scale(.96)}
+.gnode .gp{position:relative; width:100%; aspect-ratio:1/1; border-radius:50%; overflow:hidden; border:3px solid var(--c); background:#FFF7E6;
+  box-shadow:0 6px 16px rgba(120,80,40,.22), 0 0 0 5px var(--soft)}
+.gnode .gp img{width:100%; height:100%; object-fit:cover}
+.gnode .gp em{display:grid; place-items:center; width:100%; height:100%; font-size:26px; font-style:normal}
+.gnode b{font-size:clamp(12px,3.6vw,15px); font-weight:900; letter-spacing:-.04em; color:#4A3524; line-height:1.1; text-shadow:0 1px 0 #fff}
+.gnode i{font-style:normal; font-size:clamp(8.5px,2.6vw,10.5px); font-weight:900; padding:2px 7px; border-radius:999px; background:var(--soft); color:var(--ink2,var(--c)); border:1px solid var(--c); white-space:nowrap; line-height:1.3}
+.glabel{
+  position:absolute; transform:translate(-50%,-50%); padding:3px 8px; border-radius:999px; background:#FFFDF7;
+  border:1.5px solid var(--c); color:var(--c); font-size:clamp(9.5px,2.9vw,11.5px); font-weight:900; letter-spacing:-.03em; white-space:nowrap;
+  box-shadow:0 3px 8px rgba(150,110,60,.16); pointer-events:none; z-index:1; line-height:1.35;
+}
+.legend{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:14px 2px 0}
+.lg{display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px; background:#FFFDF7; border:1px solid #EED9B8; font-size:11.5px; font-weight:900; color:#7A6248}
+.lg i{width:22px; height:0; border-top:3px solid var(--c); display:inline-block; border-radius:2px}
+.lg i.dash{border-top-style:dashed}
+.lg-hint{margin:10px 2px 0; font-size:11.5px; font-weight:800; color:#9A8064; text-align:center}
+
+/* ---------- 🗺️ 지도 ---------- */
+.mapwrap{
+  position:relative; margin:14px auto 0; max-width:440px; border-radius:26px; overflow:hidden;
+  border:1px solid #E5CFA8; box-shadow:var(--shadow); background:#EDF3EE;
+}
+.map-art{display:block; width:100%; height:auto}
+.pin{
+  position:absolute; transform:translate(-50%,-50%); width:auto; padding:0; border:none; background:none;
+  display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; z-index:3;
+}
+.pin:active{transform:translate(-50%,-50%) scale(.94)}
+.pin .dot{
+  width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:12px;
+  background:#FFFDF6; border:2.5px solid var(--c); box-shadow:0 3px 8px rgba(90,60,30,.28);
+}
+.pin.major .dot{width:30px; height:30px; font-size:14px; border-width:3px; box-shadow:0 4px 12px rgba(90,60,30,.32), 0 0 0 5px color-mix(in srgb, var(--c) 18%, transparent)}
+.pin .plabel{
+  font-size:9.5px; font-weight:900; letter-spacing:-.03em; white-space:nowrap; color:#4A3524;
+  background:rgba(255,253,246,.94); border:1px solid color-mix(in srgb, var(--c) 55%, #fff);
+  border-radius:999px; padding:1px 6px; line-height:1.4; box-shadow:0 2px 5px rgba(120,80,40,.14);
+}
+.pin.major .plabel{font-size:10.5px; padding:2px 8px; color:#3B2A1B}
+.map-cap{margin:10px 4px 0; font-size:11.5px; font-weight:800; color:#9A8064; text-align:center; line-height:1.6}
+
+/* ---------- 🏺 유물 도감 ---------- */
+.acards{display:grid; gap:14px; margin-top:14px}
+.acard{
+  border-radius:24px; overflow:hidden; background:linear-gradient(180deg,#FFFDF7,#FFF8EA);
+  border:1.5px solid #EED9B8; box-shadow:0 6px 18px rgba(150,110,60,.09);
+}
+.aimg{position:relative; aspect-ratio:4/3; overflow:hidden; background:#F4E7CE}
+.aimg img{width:100%; height:100%; object-fit:cover}
+.aep{
+  position:absolute; left:12px; top:12px; padding:4px 10px; border-radius:999px; background:rgba(59,42,27,.72);
+  color:#FFF6E2; font-size:10.5px; font-weight:900; letter-spacing:.02em; backdrop-filter:blur(3px);
+}
+.abody{padding:14px 15px 15px}
+.abody h3{margin:0; font-size:18.5px; font-weight:900; letter-spacing:-.03em; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.abody h3 small{font-size:11px; font-weight:900; color:#8A6440; background:#FFF3DC; border:1px solid #EFD9B4; border-radius:999px; padding:2px 8px}
+.achips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0}
+.achip{display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:900; background:var(--soft,#FFF3DC); color:var(--c,#8A6440); border:1px solid color-mix(in srgb, var(--c) 40%, #fff)}
+.afacts{display:grid; gap:8px; margin:12px 0 0}
+.afacts div{padding:10px 12px; border-radius:14px; background:#FFFDF7; border:1px solid #EFE0C6}
+.afacts dt{font-size:10.5px; font-weight:900; color:#B39B7D; letter-spacing:.04em}
+.afacts dd{margin:3px 0 0; font-size:13.2px; font-weight:800; color:#5B4632; line-height:1.6}
+.astory{margin:12px 0 0; font-size:13.2px; font-weight:700; color:#6B5744; line-height:1.75}
+.awhere{
+  margin:12px 0 0; padding:11px 13px; border-radius:15px; background:linear-gradient(180deg,#EFF6EA,#E8F2E4);
+  border:1px dashed #C2DBB8;
+}
+.awhere .lbl{display:block; font-size:10.5px; font-weight:900; color:#3F7A4F; letter-spacing:.03em}
+.awhere .place{display:block; margin-top:3px; font-size:13.6px; font-weight:900; color:#2F6B4C; line-height:1.5}
+.awhere .tip{display:block; margin-top:5px; font-size:11.5px; font-weight:700; color:#5E7C5C; line-height:1.6}
+.acard.locked{opacity:.94}
+.acard.locked .aimg{display:grid; place-items:center; background:repeating-linear-gradient(45deg,#FBF3E3 0 10px,#F6EAD3 10px 20px)}
+.acard.locked .aimg span{font-size:34px; opacity:.5}
+.acard.locked .abody h3{color:#A98A63}
+.acard.locked .astory{color:#A98A63}
+
+/* ---------- 인물 상세 모달 ---------- */
+.msheet-bg{position:fixed; inset:0; z-index:64; background:rgba(45,30,18,.5); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:.2s}
+.msheet-bg.on{opacity:1; pointer-events:auto}
+.msheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:65; max-height:88vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  background:var(--paper); border-radius:28px 28px 0 0; padding:8px 16px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(103%); transition:transform .3s cubic-bezier(.2,.9,.2,1); box-shadow:0 -14px 40px rgba(60,35,15,.26);
+  overflow-x:hidden;
+}
+.msheet.on{transform:none}
+@media (min-width:640px){
+  .msheet{left:50%; right:auto; width:540px; transform:translate(-50%,103%); border-radius:28px 28px 0 0}
+  .msheet.on{transform:translate(-50%,0)}
+}
+.mhead{display:flex; gap:14px; align-items:center; margin:4px 0 12px}
+.mpor{flex:0 0 auto; width:92px; height:92px; border-radius:50%; overflow:hidden; border:3px solid var(--c); background:#FFF7E6; box-shadow:0 6px 16px rgba(150,110,60,.22), 0 0 0 5px var(--soft)}
+.mpor img{width:100%; height:100%; object-fit:cover}
+.mpor em{display:grid; place-items:center; width:100%; height:100%; font-size:32px; font-style:normal}
+.mhead h3{margin:6px 0 3px; font-size:23px; font-weight:900; letter-spacing:-.04em; display:flex; align-items:baseline; gap:7px}
+.mhead h3 small{font-size:11.5px; font-weight:900; color:#A98A63}
+.mhead .mrole{margin:0; font-size:13px; font-weight:800; color:#7A6248}
+.mhead .cbadge{margin-top:4px}
+.mfacts{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:0 0 12px}
+.mfacts div{padding:9px 6px; border-radius:14px; background:#FFFDF7; border:1px solid #EED9B8; text-align:center}
+.mfacts span{display:block; font-size:10px; font-weight:900; color:#B39B7D; letter-spacing:.04em}
+.mfacts b{display:block; margin-top:2px; font-size:12.5px; font-weight:900; color:#6B4A2A}
+.mquote{margin:0 0 4px; padding:12px 14px; border-radius:16px; background:linear-gradient(180deg,#FFFCF3,#FDF3E1); border:1px solid #EED9B8; font-family:var(--serif); font-size:14.5px; line-height:1.72; font-weight:700; color:#5B4128}
+.mquote:before{content:"❝ "; color:#C79A2E}
+.msec{margin:16px 0 7px; font-size:12px; font-weight:900; letter-spacing:.06em; color:#9A7448; display:flex; align-items:center; gap:7px}
+.msec:after{content:""; flex:1; height:1px; background:linear-gradient(90deg,#EBD6B4,transparent)}
+.mstory{margin:0; font-size:14px; line-height:1.8; font-weight:600; color:#5B4632}
+.mrels{display:grid; gap:8px}
+.mrel{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:16px; background:#FFFDF7; border:1px solid #EED9B8; cursor:pointer; text-align:left; width:100%; min-width:0; overflow:hidden}
+.mrel .rp{flex:0 0 auto; width:38px; height:38px; border-radius:50%; overflow:hidden; border:2.5px solid var(--fc); background:#FFF7E6; display:grid; place-items:center; font-size:16px}
+.mrel .rp img{width:100%; height:100%; object-fit:cover}
+.mrel .rt{flex:1 1 auto; min-width:0}
+.mrel .rt b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.02em}
+.mrel .rt span{display:block; font-size:11px; font-weight:700; color:#8A7052; line-height:1.5; text-align:left; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.mrel .rk{flex:0 0 auto; font-size:10.5px; font-weight:900; padding:4px 9px; border-radius:999px; background:var(--ks); color:var(--kc); border:1px solid var(--kc); white-space:nowrap}
+.mclose{margin-top:16px}
+body.big .crole{font-size:13px}
+body.big .mstory{font-size:15.5px}
+body.big .glabel{font-size:11.5px}
+body.big .astory{font-size:14.5px}
+body.big .afacts dd{font-size:14.5px}
+body.big .awhere .place{font-size:15px}
+
+/* ---------- 장소 상세(지도) ---------- */
+.psheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:66; max-height:80vh; overflow-y:auto;
+  background:var(--paper); border-radius:28px 28px 0 0; padding:8px 16px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(103%); transition:transform .3s cubic-bezier(.2,.9,.2,1); box-shadow:0 -14px 40px rgba(60,35,15,.26);
+}
+.psheet.on{transform:none}
+@media (min-width:640px){
+  .psheet{left:50%; right:auto; width:540px; transform:translate(-50%,103%)}
+  .psheet.on{transform:translate(-50%,0)}
+}
+.psheet h3{margin:6px 0 2px; font-size:21px; font-weight:900; letter-spacing:-.035em}
+.psheet .pkind{display:inline-flex; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:900; background:var(--soft); color:var(--c); border:1px solid var(--c)}
+.pnow{margin:12px 0 0; padding:12px 14px; border-radius:16px; background:#FFFDF7; border:1px solid #EED9B8}
+.pnow span{display:block; font-size:10.5px; font-weight:900; color:#B39B7D; letter-spacing:.04em}
+.pnow b{display:block; margin-top:3px; font-size:13.5px; font-weight:900; color:#5B4632; line-height:1.55}
+.pstory{margin:12px 0 0; font-size:13.8px; line-height:1.8; font-weight:600; color:#5B4632}
+
+@media (min-width:680px){
+  .wrap{padding-left:20px; padding-right:20px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .panel{margin-top:34px}
+  .say{font-size:16.5px}
+  .narration{font-size:16.5px}
+  .people{grid-template-columns:1fr 1fr 1fr}
+  .person{flex-direction:column; gap:8px}
+  .btn-row .btn{font-size:15px}
+}
+/* 글씨 크게 */
+body.big .say{font-size:17.5px}
+body.big .narration{font-size:17.5px}
+body.big .note{font-size:14px}
+body.big .person p{font-size:15px}
+body.big .bubble{max-width:94%}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topstack" id="topstack">
+  <div class="progress-top"><i id="topBar"></i></div>
+
+  <header class="topbar">
+    <button class="icon-btn" id="btnList" aria-label="회차 목록">☰</button>
+    <div class="tb-title">
+      <b id="tbTitle">한국사 만화</b>
+      <span id="tbSub">우리 역사를 하루 한 편씩</span>
+    </div>
+    <button class="icon-btn" id="btnMark" aria-label="책갈피" title="지금 자리 저장">📌</button>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="화면 고르기">
+    <button data-view="read" class="on"><span>📖</span>만화</button>
+    <button data-view="book"><span>📚</span>인물</button>
+    <button data-view="graph"><span>🕸️</span>관계도</button>
+    <button data-view="map"><span>🗺️</span>지도</button>
+    <button data-view="relic"><span>🏺</span>유물</button>
+  </nav>
+</div>
+
+<div class="wrap" id="wrap">
+  <section id="view-read">
+    <section class="hero" id="hero">
+      <div class="hero-art">
+        <span class="hero-kicker">🇰🇷 어린이 한국사 만화</span>
+        <img id="heroImg" src="cover.webp" alt="신단수 아래에서 비파형 동검을 든 단군왕검과 곰·호랑이">
+        <div class="hero-txt">
+          <span class="vol" id="heroVol">제1권 · 고조선</span>
+          <h1 id="heroTitle">단군왕검과 하늘 아래 첫 나라, 고조선</h1>
+          <p id="heroSub">곰이 사람이 되고, 우리 겨레의 첫 나라가 열렸어요</p>
+        </div>
+      </div>
+      <div class="hero-info">
+        <span class="chip p" id="chipCut">12컷</span>
+        <span class="chip" id="chipMin">약 8분</span>
+        <span class="chip g" id="chipProg">아직 안 읽었어요</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="btnStart">처음부터 읽기</button>
+        <button class="btn gold" id="btnResume" hidden>이어 읽기</button>
+        <button class="btn ghost" id="btnList2">회차 목록</button>
+      </div>
+    </section>
+
+    <div class="mythbox">
+      <b>🔎 읽기 전에 — 이 이야기는 '신화'예요</b>
+      <p>환인·환웅·웅녀가 나오는 이야기는 『삼국유사』에 전해지는 고조선의 <b>건국 신화</b>예요. 실제로 있었던 일을 그대로 그린 것은 아니지만, 옛사람들이 "우리 나라는 이렇게 시작되었다"고 생각했던 마음이 담겨 있어요. 고조선이 실제로 있었다는 것은 <b>비파형 동검·고인돌·미송리식 토기</b> 같은 유물로 확인할 수 있답니다.</p>
+    </div>
+
+    <div id="reader"></div>
+  </section>
+
+  <section id="view-book" hidden>
+    <div class="page-head">
+      <span class="ph-kicker">📚 인물 백과</span>
+      <h1>지금까지 나온 인물 <b id="bookCount">3</b>명</h1>
+      <p>만화에 나온 순서대로 모았어요. 카드를 콕 누르면 그 인물의 이야기가 열려요.</p>
+    </div>
+    <div class="fchips" id="fchips"></div>
+    <div class="cards" id="charCards"></div>
+    <p class="grow-note">🌱 새 화가 연재될 때마다 인물이 하나씩 자라나요!</p>
+  </section>
+
+  <section id="view-graph" hidden>
+    <div class="page-head">
+      <span class="ph-kicker">🕸️ 인물 관계도</span>
+      <h1 id="graphTitle">하늘에서 내려온 가족</h1>
+      <p>누가 누구와 어떤 사이인지 한눈에! 동그란 얼굴을 누르면 인물 카드가 열려요.</p>
+    </div>
+    <div class="gwrap">
+      <div class="graph" id="graph"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="lg-hint">👆 얼굴을 눌러 인물을 만나 보세요</p>
+    <p class="grow-note">🌱 새 화가 연재될 때마다 인물과 관계가 추가돼요!</p>
+  </section>
+
+  <section id="view-map" hidden>
+    <div class="page-head">
+      <span class="ph-kicker">🗺️ 옛 지도</span>
+      <h1>고조선은 어디에 있었을까?</h1>
+      <p>핀을 콕 누르면 옛 이름, 지금 위치, 그곳의 이야기가 열려요.</p>
+    </div>
+    <div class="mapwrap" id="mapwrap">
+      <svg class="map-art" id="mapSvg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="고조선의 땅과 한반도 지도">
+        <defs>
+          <linearGradient id="seaG" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0" stop-color="#E7F0EA"/><stop offset="1" stop-color="#D8E7E4"/>
+          </linearGradient>
+          <linearGradient id="landG" x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0" stop-color="#FDF2D6"/><stop offset="0.55" stop-color="#F8E8C4"/><stop offset="1" stop-color="#F1DDB4"/>
+          </linearGradient>
+          <pattern id="gridP" width="22" height="22" patternUnits="userSpaceOnUse">
+            <path d="M22 0H0V22" fill="none" stroke="#C9B48D" stroke-width="0.5" opacity="0.45"/>
+          </pattern>
+          <clipPath id="artClip"><rect x="0" y="0" width="400" height="560" rx="0"/></clipPath>
+        </defs>
+
+        <g clip-path="url(#artClip)">
+          <rect width="400" height="560" fill="url(#seaG)"/>
+
+          <!-- 바다 물결 -->
+          <g stroke="#B6CFCA" stroke-width="1.1" fill="none" opacity="0.55" stroke-linecap="round">
+            <path d="M62 252 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M44 276 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M70 300 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M300 240 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M318 268 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M296 300 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M310 332 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M286 356 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M300 388 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M256 462 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M186 470 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M150 486 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M40 200 q7 -4 14 0 q7 4 14 0"/>
+            <path d="M86 180 q7 -4 14 0 q7 4 14 0"/>
+          </g>
+
+          <!-- 육지 -->
+          <path fill="url(#landG)" stroke="#CDB089" stroke-width="1.6" stroke-linejoin="round" d="M -40.0,-40.0 C 40.0,-71.7 360.0,-55.8 440.0,-40.0 C 520.0,-24.2 446.7,40.3 440.0,55.0 C 433.3,69.7 414.2,49.7 400.0,48.0 C 385.8,46.3 367.5,44.0 355.0,45.0 C 342.5,46.0 333.3,48.5 325.0,54.0 C 316.7,59.5 310.0,69.8 305.0,78.0 C 300.0,86.2 300.0,91.0 295.0,103.0 C 290.0,115.0 280.5,137.2 275.0,150.0 C 269.5,162.8 267.0,170.8 262.0,180.0 C 257.0,189.2 249.0,197.0 245.0,205.0 C 241.0,213.0 237.5,219.2 238.0,228.0 C 238.5,236.8 244.7,248.0 248.0,258.0 C 251.3,268.0 254.7,277.7 258.0,288.0 C 261.3,298.3 265.2,309.7 268.0,320.0 C 270.8,330.3 272.7,340.3 275.0,350.0 C 277.3,359.7 281.5,370.0 282.0,378.0 C 282.5,386.0 279.2,391.7 278.0,398.0 C 276.8,404.3 278.3,411.0 275.0,416.0 C 271.7,421.0 263.0,425.3 258.0,428.0 C 253.0,430.7 250.0,430.0 245.0,432.0 C 240.0,434.0 233.5,438.3 228.0,440.0 C 222.5,441.7 216.7,441.7 212.0,442.0 C 207.3,442.3 204.0,444.8 200.0,442.0 C 196.0,439.2 192.0,431.7 188.0,425.0 C 184.0,418.3 178.7,410.3 176.0,402.0 C 173.3,393.7 171.7,383.3 172.0,375.0 C 172.3,366.7 178.3,359.5 178.0,352.0 C 177.7,344.5 170.3,337.3 170.0,330.0 C 169.7,322.7 177.3,314.7 176.0,308.0 C 174.7,301.3 163.0,297.2 162.0,290.0 C 161.0,282.8 169.5,272.0 170.0,265.0 C 170.5,258.0 168.7,253.5 165.0,248.0 C 161.3,242.5 149.5,238.0 148.0,232.0 C 146.5,226.0 154.0,218.0 156.0,212.0 C 158.0,206.0 162.7,200.5 160.0,196.0 C 157.3,191.5 145.3,185.7 140.0,185.0 C 134.7,184.3 132.7,187.0 128.0,192.0 C 123.3,197.0 117.0,207.8 112.0,215.0 C 107.0,222.2 102.0,232.2 98.0,235.0 C 94.0,237.8 88.5,236.2 88.0,232.0 C 87.5,227.8 92.2,216.7 95.0,210.0 C 97.8,203.3 105.0,197.8 105.0,192.0 C 105.0,186.2 100.8,180.3 95.0,175.0 C 89.2,169.7 79.2,164.2 70.0,160.0 C 60.8,155.8 50.0,152.5 40.0,150.0 C 30.0,147.5 23.3,145.0 10.0,145.0 C -3.3,145.0 -31.7,180.8 -40.0,150.0 C -48.3,119.2 -120.0,-8.3 -40.0,-40.0 Z"/>
+          <path fill="url(#landG)" stroke="#CDB089" stroke-width="1.4" stroke-linejoin="round" d="M 200.0,486.0 C 200.3,482.7 203.5,479.0 206.0,478.0 C 208.5,477.0 212.8,478.0 215.0,480.0 C 217.2,482.0 219.2,486.8 219.0,490.0 C 218.8,493.2 216.5,497.7 214.0,499.0 C 211.5,500.3 206.3,500.2 204.0,498.0 C 201.7,495.8 199.7,489.3 200.0,486.0 Z"/>
+
+          <!-- 산맥 -->
+          <g fill="none" stroke="#C08F55" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+            <!-- 백두산 -->
+            <path d="M236 106 L252 74 L268 106"/>
+            <path d="M246 92 L252 80 L258 92" stroke="#FBF7EE" stroke-width="2.4"/>
+            <!-- 만주 산줄기 -->
+            <path d="M46 92 L58 70 L70 92"/><path d="M70 92 L82 70 L94 92"/>
+            <path d="M96 120 L108 100 L120 120"/><path d="M120 120 L132 100 L144 120"/>
+            <!-- 개마고원 -->
+            <path d="M196 168 L206 152 L216 168"/><path d="M216 168 L226 152 L236 168"/>
+            <!-- 태백산맥 (동쪽 해안 안쪽) -->
+            <path d="M203 226 L212 210 L221 226"/><path d="M212 258 L221 242 L230 258"/>
+            <path d="M222 290 L231 274 L240 290"/><path d="M232 322 L241 306 L250 322"/>
+            <path d="M240 354 L249 338 L258 354"/>
+            <!-- 소백산맥 -->
+            <path d="M196 340 L205 324 L214 340"/><path d="M205 368 L214 352 L223 368"/>
+            <path d="M215 394 L224 378 L233 394"/>
+          </g>
+
+          <!-- 강 -->
+          <g fill="none" stroke="#8FB7C8" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+            <path d="M250 100 C 226 122 196 154 186 172 C 178 186 170 192 162 196"/>
+            <path d="M256 92 C 274 82 292 78 308 76"/>
+            <path d="M214 198 C 206 212 200 224 196 236"/>
+            <path d="M238 288 C 232 296 226 300 218 303"/>
+            <path d="M262 330 C 266 350 268 380 268 404"/>
+            <path d="M132 128 C 150 138 166 150 176 162"/>
+          </g>
+
+          <!-- 바다 이름 -->
+          <g font-family="'Nanum Myeongjo',Batang,serif" font-size="12" fill="#9FBAB6" letter-spacing="3">
+            <text x="96" y="330" transform="rotate(-8 96 330)">서해</text>
+            <text x="326" y="296" transform="rotate(8 326 296)">동해</text>
+            <text x="240" y="470">남해</text>
+          </g>
+
+          <!-- 강 이름 -->
+          <g font-family="'Nanum Myeongjo',Batang,serif" font-size="8" fill="#7796A6" letter-spacing=".5">
+            <text x="196" y="152" transform="rotate(-40 196 152)">압록강</text>
+            <text x="276" y="74">두만강</text>
+            <text x="206" y="228">대동강</text>
+          </g>
+
+          <!-- 지도 제목 -->
+          <g font-family="'Nanum Myeongjo',Batang,serif" font-size="13" fill="#8A6432" letter-spacing="2" opacity="0.75">
+            <text x="24" y="42">고조선의 땅</text>
+          </g>
+          <path d="M24 50 H 108" stroke="#B99A63" stroke-width="1" opacity="0.6"/>
+
+          <!-- 방위표 -->
+          <g transform="translate(46,500)" opacity="0.8">
+            <circle cx="0" cy="0" r="24" fill="none" stroke="#B99A63" stroke-width="1.2"/>
+            <path d="M0 -20 L6 4 L0 0 L-6 4 Z" fill="#A5703C"/>
+            <path d="M0 20 L6 -4 L0 0 L-6 -4 Z" fill="#D9C39A"/>
+            <text x="0" y="-26" font-family="'Nanum Myeongjo',serif" font-size="10" fill="#8A6432" text-anchor="middle">북</text>
+          </g>
+
+          <!-- 테두리 -->
+          <rect x="7" y="7" width="386" height="546" rx="18" fill="none" stroke="#C7A97B" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" opacity="0.65"/>
+        </g>
+      </svg>
+      <div id="pins"></div>
+    </div>
+    <div class="legend" id="mapLegend"></div>
+    <p class="map-cap">지도는 이해를 돕기 위한 그림이에요. 실제 거리와 모양은 조금 달라요.</p>
+    <p class="map-cap" style="margin-top:4px">📍 <b>고조선은 지금의 평양과 만주 일대에 걸쳐 있었어요.</b> 아사달이 정확히 어디였는지는 아직 연구 중이랍니다.</p>
+  </section>
+
+  <section id="view-relic" hidden>
+    <div class="page-head">
+      <span class="ph-kicker">🏺 유물 도감</span>
+      <h1>모은 유물 <b id="relicCount">3</b>개</h1>
+      <p>이야기가 진행되면 그 시대를 보여 주는 유물이 하나씩 열려요. 카드마다 지금 직접 볼 수 있는 곳도 적어 두었어요.</p>
+    </div>
+    <div class="acards" id="relicCards"></div>
+    <p class="grow-note">🌱 새 화가 올라오면 잠겨 있던 유물 카드가 하나씩 열려요!</p>
+  </section>
+</div>
+
+<nav class="dock" id="dock">
+  <div class="dock-in">
+    <button id="dockPrev" aria-label="이전 화">‹ 이전</button>
+    <button class="mid" id="dockList"><span class="pos" id="dockPos">1 / 12</span> &nbsp;<b>목록</b></button>
+    <button id="dockNext" aria-label="다음 화">다음 ›</button>
+  </div>
+</nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <h3>회차 목록</h3>
+  <p class="sub" id="listSub">새 이야기가 올라오면 여기에서 골라 볼 수 있어요</p>
+  <div id="listBody"></div>
+  <div class="tools">
+    <button id="btnFont">🔍 글씨 크게</button>
+    <button id="btnTop">⬆️ 맨 위로</button>
+    <button id="btnReset">🧹 읽은 기록 지우기</button>
+    <button id="btnInstall">📲 홈 화면에 추가</button>
+  </div>
+  <p class="hint">
+    📚 <b>읽는 방법</b> — 화면을 위로 쓸어 올리면 다음 컷이 나와요. 마지막 컷까지 보면 이 회차는 ‘다 읽음’으로 기억해요.<br>
+    📌 책갈피를 누르면 지금 자리를 저장해 두고, 다음에 바로 이어 볼 수 있어요.<br>
+    🎯 마지막 컷 아래 <b>오늘의 한국사 퀴즈</b>로 오늘 읽은 이야기를 복습해요. 다 맞히면 박사 배지가 나와요!
+  </p>
+</div>
+
+<div class="msheet-bg" id="mBg"></div>
+<div class="msheet" id="mSheet" role="dialog" aria-modal="true" aria-label="인물 카드">
+  <div class="grab"></div>
+  <div id="mBody"></div>
+</div>
+
+<div class="msheet-bg" id="pBg"></div>
+<div class="psheet" id="pSheet" role="dialog" aria-modal="true" aria-label="장소 설명">
+  <div class="grab"></div>
+  <div id="pBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="episodes-data.js"></script>
+<script src="characters-data.js"></script>
+<script src="map-data.js"></script>
+<script src="artifacts-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = window.HISTORY;
+  var KEY = 'history:v1';
+  var store = {
+    read: [],
+    bookmark: null,
+    progress: null,
+    big: false,
+    quiz: {}
+  };
+  try { Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+
+  var latestEp = D.episodes.reduce(function(m, e){ return Math.max(m, e.no || 0); }, 1);
+  var ep = D.episodes.filter(function(e){ return e.no === latestEp; })[0] || D.episodes[0];
+  var curEp = ep.no;
+  var panels = [];
+  var $ = function(id){ return document.getElementById(id); };
+  var reader = $('reader');
+
+  var C = window.HISTORY_CHAR || { eras: [], characters: [], relations: [], kinds: {} };
+  var M = window.HISTORY_MAP || { places: [], kinds: {} };
+  var A = window.HISTORY_ART || { eras: [], artifacts: [] };
+  var view = 'read';
+  var curFilter = 'all';
+
+  function eraOf(id){
+    return C.eras.filter(function(f){ return f.id === id; })[0] ||
+      { id: id, name: '', short: '', color: '#A5703C', soft: '#FBEECB', ink: '#7A4E12' };
+  }
+  function charById(id){ return C.characters.filter(function(c){ return c.id === id; })[0]; }
+  function charByName(n){ return C.characters.filter(function(c){ return c.name === n; })[0]; }
+  function appeared(c){ return (c.appearEp || 1) <= latestEp; }
+  function bookList(){ return C.characters.filter(function(c){ return !c.graphOnly && appeared(c); }); }
+  function shortRole(c){ return c.tag || (c.role || '').split(' ').slice(-1)[0]; }
+
+  function updateTopbar(){
+    if (view === 'read') {
+      $('tbTitle').textContent = '제' + ep.no + '화 · ' + ep.title;
+      $('tbSub').textContent = ep.arc;
+    } else if (view === 'book') {
+      $('tbTitle').textContent = '📚 인물 백과';
+      $('tbSub').textContent = '제' + latestEp + '화까지 ' + bookList().length + '명';
+    } else if (view === 'graph') {
+      $('tbTitle').textContent = '🕸️ 인물 관계도';
+      $('tbSub').textContent = '제' + latestEp + '화 기준';
+    } else if (view === 'map') {
+      $('tbTitle').textContent = '🗺️ 옛 지도';
+      $('tbSub').textContent = '고조선은 어디에 있었을까';
+    } else {
+      $('tbTitle').textContent = '🏺 유물 도감';
+      $('tbSub').textContent = '제' + latestEp + '화까지 ' + unlockedArtifacts().length + '개';
+    }
+  }
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  function bubbleHTML(b, i){
+    var cast = D.cast[b.who] || { color:'#7A6A55', soft:'#F1EAE0' };
+    var side = b.side ? b.side : (i % 2 ? 'right' : 'left');
+    return '<div class="bubble ' + (side === 'right' ? 'right' : '') + '">' +
+      '<span class="speaker" style="color:' + cast.color + '"><i style="background:' + cast.color + '"></i>' + esc(b.who) + '</span>' +
+      '<div class="say">' + esc(b.text) + '</div>' +
+    '</div>';
+  }
+
+  /* ---------- 🎯 오늘의 한국사 퀴즈 ---------- */
+  var QMARK = ['①','②','③','④','⑤','⑥'];
+  function quizList(){ return (ep && Array.isArray(ep.quiz)) ? ep.quiz : []; }
+  function quizState(){
+    if (!store.quiz) store.quiz = {};
+    var k = String(ep.no);
+    if (!store.quiz[k]) store.quiz[k] = { answers: [], done: false };
+    return store.quiz[k];
+  }
+  function quizScore(st, qs){
+    var n = 0;
+    qs.forEach(function(q, i){ if (st.answers[i] === q.answer) n++; });
+    return n;
+  }
+  function quizCards(qs, st){
+    var h = qs.map(function(q, i){
+      var pick = st.answers[i];
+      var solved = (pick === q.answer);
+      var card = '<div class="qcard' + (solved ? ' solved' : '') + '" data-qi="' + i + '">' +
+                   '<div class="qhead"><span class="qno">Q' + (i + 1) + '</span>' +
+                     '<span class="qtext">' + esc(q.q) + '</span></div>' +
+                   '<div class="qopts">';
+      (q.options || []).forEach(function(opt, j){
+        var cls = '', mk = QMARK[j] || (j + 1), dis = '';
+        if (solved && j === q.answer) { cls = ' ok'; mk = '✓'; dis = ' disabled'; }
+        else if (solved) { dis = ' disabled'; }
+        else if (pick != null && j === pick) { cls = ' no'; mk = '✗'; dis = ' disabled'; }
+        card += '<button class="qopt' + cls + '" data-qi="' + i + '" data-oj="' + j + '"' + dis + '>' +
+                  '<span class="mk">' + mk + '</span><span>' + esc(opt) + '</span></button>';
+      });
+      card += '</div>';
+      if (solved) {
+        card += '<p class="qfeed ok">✅ 정답이에요! ' + esc(q.explain || '') + '</p>';
+      } else if (pick != null) {
+        card += '<p class="qfeed no">🤔 다시 골라 보세요! 만화의 그 장면을 떠올려 봐요.</p>';
+      }
+      return card + '</div>';
+    }).join('');
+    if (qs.length && quizScore(st, qs) === qs.length) {
+      h += '<div class="qdone"><b>🎉 오늘의 한국사 박사!</b><span>' + qs.length + '문제를 모두 맞혔어요. 내일 퀴즈도 도전!</span></div>';
+    }
+    return h;
+  }
+  function quizHTML(){
+    var qs = quizList();
+    if (!qs.length) return '';
+    var st = quizState();
+    return '<div class="sec-title">🎯 오늘의 한국사 퀴즈 ' +
+             '<span class="qtag">' + qs.length + '문제 · <b id="qScore">' + quizScore(st, qs) + '</b>/' + qs.length + '</span></div>' +
+           '<div class="quizwrap" id="quizBox">' + quizCards(qs, st) + '</div>' +
+           '<p class="qhint">👆 보기를 누르면 바로 채점해요. 다 맞히면 박사 배지가 나와요!</p>';
+  }
+  function refreshQuiz(){
+    var box = $('quizBox');
+    if (!box) return;
+    var qs = quizList(), st = quizState();
+    box.innerHTML = quizCards(qs, st);
+    var sc = $('qScore');
+    if (sc) sc.textContent = quizScore(st, qs);
+  }
+  function quizPick(i, j){
+    var qs = quizList(), q = qs[i];
+    if (!q || !q.options || !q.options[j]) return;
+    var st = quizState();
+    if (st.answers[i] === q.answer) return;
+    st.answers[i] = j;
+    var ok = (j === q.answer);
+    var allDone = ok && quizScore(st, qs) === qs.length;
+    if (allDone && !st.done) { st.done = true; st.doneAt = Date.now(); }
+    save();
+    refreshQuiz();
+    if (allDone) toast('🎉 오늘의 한국사 박사!');
+    else if (ok) toast('정답이에요! 🎉');
+    else toast('다시 골라 보세요 🤔');
+  }
+
+  function render(){
+    var h = '';
+    h += '<div class="ep-head">' +
+          '<div class="row"><span class="ep-no"><b>' + ep.no + '</b>화</span>' +
+          '<span class="chip">' + esc(ep.arc) + '</span></div>' +
+          '<h2>' + esc(ep.title) + '</h2>' +
+          '<p>' + esc(ep.subtitle) + '</p>' +
+         '</div>';
+
+    ep.panels.forEach(function(p, i){
+      h += '<article class="panel" id="p' + i + '" data-i="' + i + '">' +
+             '<div class="frame"><span class="cut-no">' + (i + 1) + '</span>' +
+               '<img src="' + p.img + '" alt="' + esc(p.narration.slice(0, 40)) + '" ' + (i < 2 ? '' : 'loading="lazy"') + ' decoding="async">' +
+             '</div>' +
+             '<p class="narration">' + esc(p.narration) + '</p>' +
+             '<div class="bubbles">' + p.bubbles.map(bubbleHTML).join('') + '</div>' +
+             (p.note ? '<p class="note">' + esc(p.note) + '</p>' : '') +
+           '</article>';
+    });
+
+    h += '<section class="endcard">' +
+           '<div class="done"><span>🎉</span><div>제' + ep.no + '화를 끝까지 읽었어요!<br><small style="font-weight:800;color:#A5703C">다음 이야기도 기다려 주세요.</small></div></div>' +
+           '<div class="sec-title">오늘의 인물 돋보기</div>' +
+           '<div class="people">' + ep.people.map(function(p){
+              var pc = charByName(p.name);
+              var face = (pc && pc.portrait)
+                ? '<div class="face por" style="border-color:' + p.color + '"><img src="' + pc.portrait + '" alt="' + esc(p.name) + '" loading="lazy"></div>'
+                : '<div class="face" style="background:' + p.color + '22; border:1px solid ' + p.color + '33">' + p.emoji + '</div>';
+              return '<div class="person"' + (pc ? ' data-cid="' + pc.id + '" role="button" tabindex="0"' : '') + '>' +
+                       face +
+                       '<div><h4 style="color:' + p.color + '">' + esc(p.name) + ' <small>' + esc(p.role) + '</small></h4>' +
+                       '<p>' + esc(p.desc) + '</p></div>' +
+                     '</div>';
+           }).join('') + '</div>' +
+           quizHTML() +
+           '<div class="sec-title">다음 화 예고</div>' +
+           '<div class="preview">' +
+             '<div class="lbl">제' + ep.next.no + '화</div>' +
+             '<h3>' + esc(ep.next.title) + '</h3>' +
+             '<p>' + esc(ep.next.teaser) + '</p>' +
+             '<div class="soon">⏳ 다음 이야기를 준비하고 있어요</div>' +
+           '</div>' +
+           '<div class="end-actions">' +
+             '<button class="btn gold" onclick="window.HS.toTop()">⬆️ 처음으로 돌아가기</button>' +
+             '<button class="btn ghost" onclick="window.HS.openRelic()">🏺 이 시대 유물 보러 가기</button>' +
+             '<button class="btn ghost" onclick="window.HS.openBook()">📚 인물 백과에서 더 보기</button>' +
+             '<button class="btn ghost" onclick="window.HS.openList()">☰ 다른 회차 보기</button>' +
+           '</div>' +
+         '</section>';
+
+    reader.innerHTML = h;
+    panels = Array.prototype.slice.call(reader.querySelectorAll('.panel'));
+    $('heroVol').textContent = ep.arc;
+    $('heroTitle').textContent = ep.title;
+    $('heroSub').textContent = ep.subtitle;
+    $('chipCut').textContent = ep.panels.length + '컷';
+    $('chipMin').textContent = '약 ' + ep.minutes + '분';
+    updateTopbar();
+    $('dockPos').textContent = '1 / ' + ep.panels.length;
+    updateChips();
+    Array.prototype.forEach.call(reader.querySelectorAll('.person[data-cid]'), function(el){
+      el.addEventListener('click', function(){ openChar(el.dataset.cid); });
+    });
+  }
+
+  /* ---------- progress / reading state ---------- */
+  function isRead(no){ return store.read.indexOf(no) > -1; }
+  function updateChips(){
+    var c = $('chipProg');
+    if (isRead(ep.no)) { c.textContent = '다 읽었어요 ✓'; c.className = 'chip g'; }
+    else if (store.progress && store.progress.ep === ep.no) { c.textContent = (store.progress.idx + 1) + '컷까지 읽는 중'; c.className = 'chip p'; }
+    else { c.textContent = '아직 안 읽었어요'; c.className = 'chip g'; }
+    var r = $('btnResume');
+    if (store.progress && store.progress.ep === ep.no && !isRead(ep.no) && store.progress.y > 200) {
+      r.hidden = false; r.textContent = (store.progress.idx + 1) + '컷부터 이어 보기';
+      $('btnStart').className = 'btn ghost';
+    } else {
+      r.hidden = true; $('btnStart').className = 'btn primary';
+    }
+    $('btnMark').classList.toggle('on', !!(store.bookmark && store.bookmark.ep === ep.no));
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      if (view !== 'read') return;
+      var vh = window.innerHeight, best = 0, bestTop = -1e9;
+      panels.forEach(function(el, i){
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.55 && r.top > bestTop) { bestTop = r.top; best = i; }
+      });
+      var doc = document.documentElement;
+      var max = Math.max(1, doc.scrollHeight - vh);
+      var pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      $('topBar').style.width = pct.toFixed(1) + '%';
+      $('dockPos').textContent = (best + 1) + ' / ' + ep.panels.length;
+
+      if (store.progress == null || store.progress.ep !== ep.no || store.progress.idx !== best) {
+        store.progress = { ep: ep.no, idx: best, y: Math.round(window.scrollY), at: Date.now() };
+        save(); updateChips();
+      }
+      if (pct > 96 && !isRead(ep.no)) {
+        store.read.push(ep.no); save(); updateChips(); renderList();
+      }
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  function gotoPanel(i, smooth){
+    var el = panels[Math.max(0, Math.min(i, panels.length - 1))];
+    if (!el) return;
+    var top = $('topstack') ? $('topstack').getBoundingClientRect().height : 78;
+    var y = el.getBoundingClientRect().top + window.scrollY - top - 12;
+    window.scrollTo({ top: y, behavior: smooth === false ? 'auto' : 'smooth' });
+  }
+
+  $('btnStart').addEventListener('click', function(){
+    gotoPanel(0);
+    toast('제' + ep.no + '화, 처음부터 함께 읽어요 📖');
+  });
+  $('btnResume').addEventListener('click', function(){
+    if (store.progress && store.progress.ep === ep.no) { gotoPanel(store.progress.idx); toast('읽던 곳으로 돌아왔어요'); }
+  });
+
+  $('btnMark').addEventListener('click', function(){
+    var idx = 0;
+    panels.forEach(function(el, i){ if (el.getBoundingClientRect().top < window.innerHeight * 0.55) idx = i; });
+    if (store.bookmark && store.bookmark.ep === ep.no) {
+      store.bookmark = null; save(); updateChips(); toast('책갈피를 풀었어요');
+    } else {
+      store.bookmark = { ep: ep.no, idx: idx, y: Math.round(window.scrollY), at: Date.now() };
+      save(); updateChips(); renderList(); toast((idx + 1) + '컷에 책갈피를 꽂았어요 📌');
+    }
+  });
+
+  $('dockPrev').addEventListener('click', function(){
+    if (D.episodes.filter(function(x){ return x.no === ep.no - 1; }).length) { openEp(ep.no - 1); toast('제' + (ep.no) + '화로 왔어요'); }
+    else toast('여기가 첫 회차예요!');
+  });
+  $('dockNext').addEventListener('click', function(){
+    if (D.episodes.filter(function(x){ return x.no === ep.no + 1; }).length) { openEp(ep.no + 1); toast('제' + (ep.no) + '화로 왔어요'); }
+    else toast('다음 화는 준비 중이에요 ⏳');
+  });
+  $('dockList').addEventListener('click', function(){ openList(); });
+  $('btnList').addEventListener('click', function(){ openList(); });
+  $('btnList2').addEventListener('click', function(){ openList(); });
+
+  reader.addEventListener('click', function(e){
+    var t = e.target, btn = (t && t.closest) ? t.closest('.qopt') : null;
+    if (!btn || btn.disabled) return;
+    quizPick(Number(btn.getAttribute('data-qi')), Number(btn.getAttribute('data-oj')));
+  });
+
+  /* ---------- sheet ---------- */
+  function openList(){ renderList(); $('sheet').classList.add('on'); $('sheetBg').classList.add('on'); }
+  function closeList(){ $('sheet').classList.remove('on'); $('sheetBg').classList.remove('on'); }
+  $('sheetBg').addEventListener('click', closeList);
+
+  function renderList(){
+    var h = '';
+    D.episodes.forEach(function(e){
+      var st = isRead(e.no) ? '<span class="st">다 읽음 ✓</span>'
+             : (store.bookmark && store.bookmark.ep === e.no) ? '<span class="st bm">📌 ' + (store.bookmark.idx + 1) + '컷</span>'
+             : '<span class="st new">새 회차</span>';
+      h += '<button class="ep-item ' + (e.no === curEp ? 'cur' : '') + '" data-ep="' + e.no + '">' +
+             '<span class="n">' + e.no + '</span>' +
+             '<span class="t"><b>' + esc(e.title) + '</b><span>' + esc(e.arc) + ' · ' + e.panels.length + '컷</span></span>' +
+             st +
+           '</button>';
+    });
+    h += '<div class="soon-item">⏳ 제' + (ep.no + 1) + '화 「' + esc(ep.next.title) + '」 — 준비 중</div>';
+    h += '<div class="soon-item">📅 고조선부터 근현대까지, 시대 순서로 한 편씩 이어서 올려요</div>';
+    $('listBody').innerHTML = h;
+    Array.prototype.forEach.call($('listBody').querySelectorAll('.ep-item'), function(btn){
+      btn.addEventListener('click', function(){
+        var no = Number(btn.dataset.ep);
+        if (!D.episodes.filter(function(x){ return x.no === no; })[0]) return;
+        closeList();
+        if (no === curEp) { gotoPanel(0); return; }
+        openEp(no);
+      });
+    });
+  }
+
+  function openEp(no){
+    var target = D.episodes.filter(function(x){ return x.no === no; })[0];
+    if (!target) { toast('아직 ' + no + '화는 없어요. 곧 만나요!'); return; }
+    ep = target; curEp = ep.no;
+    if (view !== 'read') setView('read');
+    render(); renderList();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (store.progress && store.progress.ep === ep.no && !isRead(ep.no) && store.progress.y > 200) {
+      setTimeout(function(){ window.scrollTo({ top: store.progress.y, behavior: 'auto' }); }, 240);
+    }
+  }
+
+  $('btnTop').addEventListener('click', function(){ closeList(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('btnFont').addEventListener('click', function(){
+    store.big = !store.big; document.body.classList.toggle('big', store.big); save();
+    this.textContent = store.big ? '🔍 글씨 보통' : '🔍 글씨 크게';
+    toast(store.big ? '글씨를 크게 했어요' : '글씨를 보통으로 했어요');
+  });
+  $('btnReset').addEventListener('click', function(){
+    store.read = []; store.bookmark = null; store.progress = null; store.quiz = {}; save();
+    updateChips(); renderList(); refreshQuiz(); toast('읽은 기록과 퀴즈를 지웠어요');
+  });
+  $('btnInstall').addEventListener('click', function(){
+    if (window.__deferredPrompt) { window.__deferredPrompt.prompt(); window.__deferredPrompt = null; }
+    else { toast('브라우저 메뉴 → “홈 화면에 추가”를 눌러 주세요'); }
+  });
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__deferredPrompt = e; });
+
+  /* ============================================================
+     📚 인물 백과
+     ============================================================ */
+  function renderBook(){
+    var list = bookList();
+    $('bookCount').textContent = list.length;
+
+    var chips = '<button class="fchip' + (curFilter === 'all' ? ' on' : '') + '" data-f="all" style="--c:#C0703A;--soft:#FFF3DB">전체 <b>' + list.length + '</b></button>';
+    C.eras.filter(function(f){ return f.chip; }).forEach(function(f){
+      var n = list.filter(function(c){ return c.era === f.id; }).length;
+      var locked = (f.appearEp || 1) > latestEp;
+      chips += '<button class="fchip' + (curFilter === f.id ? ' on' : '') + (locked ? ' locked' : '') + '" data-f="' + f.id + '"' +
+                 ' style="--c:' + f.color + ';--soft:' + f.soft + '">' + (locked ? '🔒 ' : '') + esc(f.name) +
+                 (locked ? '' : ' <b>' + n + '</b>') + '</button>';
+    });
+    $('fchips').innerHTML = chips;
+    Array.prototype.forEach.call($('fchips').querySelectorAll('.fchip'), function(b){
+      b.addEventListener('click', function(){
+        var id = b.dataset.f;
+        var f = C.eras.filter(function(x){ return x.id === id; })[0];
+        if (f && (f.appearEp || 1) > latestEp) { toast((f.hint || '아직 등장하지 않았어요') + ' 🔒'); return; }
+        curFilter = id; renderBook();
+      });
+    });
+
+    var shown = curFilter === 'all' ? list : list.filter(function(c){ return c.era === curFilter; });
+    if (!shown.length) {
+      var ff = C.eras.filter(function(x){ return x.id === curFilter; })[0];
+      $('charCards').innerHTML = '<div class="grow-note" style="grid-column:1/-1;text-align:center">🔒 ' + esc(ff ? ff.name : '') + ' 인물은 아직 만화에 나오지 않았어요.<br>새 화가 올라오면 이 자리에 나타나요!</div>';
+      return;
+    }
+    var html = shown.map(function(c){
+      var f = eraOf(c.era);
+      return '<button class="ccard" data-id="' + c.id + '" style="--c:' + f.color + ';--soft:' + f.soft + ';--ink2:' + f.ink + '">' +
+               '<span class="cpor">' + (c.portrait ? '<img src="' + c.portrait + '" alt="' + esc(c.name) + ' 초상화" loading="lazy">' : '<em>' + esc(c.emoji || c.name.charAt(0)) + '</em>') + '</span>' +
+               '<span class="cname">' + esc(c.name) + (c.alias ? '<i>' + esc(c.alias) + '</i>' : '') + '</span>' +
+               '<span class="cbadge">' + esc(f.name) + '</span>' +
+               '<span class="crole">' + esc(c.role) + '</span>' +
+             '</button>';
+    }).join('');
+
+    if (curFilter === 'all') {
+      C.eras.filter(function(f){ return f.chip && (f.appearEp || 1) > latestEp; }).forEach(function(f){
+        html += '<div class="ccard locked" style="--c:' + f.color + '">' +
+                  '<span class="cpor">🔒</span>' +
+                  '<span class="cname">' + esc(f.name) + ' 인물</span>' +
+                  '<span class="crole">' + esc(f.hint || '곧 등장 예정') + '</span>' +
+                '</div>';
+      });
+    }
+    $('charCards').innerHTML = html;
+    Array.prototype.forEach.call($('charCards').querySelectorAll('.ccard[data-id]'), function(el){
+      el.addEventListener('click', function(){ openChar(el.dataset.id); });
+    });
+  }
+
+  function openChar(id){
+    var c = charById(id);
+    if (!c) return;
+    var f = eraOf(c.era);
+    var rels = C.relations.filter(function(r){
+      return (r.from === c.id || r.to === c.id) && (r.appearEp || 1) <= latestEp;
+    });
+
+    var h = '<div class="mhead">' +
+              '<span class="mpor" style="--c:' + f.color + ';--soft:' + f.soft + '">' +
+                (c.portrait ? '<img src="' + c.portrait + '" alt="' + esc(c.name) + ' 초상화">' : '<em>' + esc(c.emoji || c.name.charAt(0)) + '</em>') +
+              '</span>' +
+              '<div>' +
+                '<span class="cbadge" style="--c:' + f.color + ';--soft:' + f.soft + ';--ink2:' + f.ink + '">' + esc(f.name) + '</span>' +
+                '<h3>' + esc(c.name) + (c.alias ? '<small>' + esc(c.alias) + '</small>' : '') + '</h3>' +
+                '<p class="mrole">' + esc(c.role) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="mfacts">' +
+              '<div><span>첫 등장</span><b>' + (c.appearEp || 1) + '화</b></div>' +
+              '<div><span>시대</span><b>' + esc(f.short || f.name) + '</b></div>' +
+              '<div><span>대표 유물</span><b>' + esc(c.heritage || '—') + '</b></div>' +
+            '</div>' +
+            (c.quote ? '<p class="mquote">' + esc(c.quote) + '</p>' : '') +
+            '<h4 class="msec">이런 사람이에요</h4>' +
+            '<p class="mstory">' + esc(c.story || c.desc || '') + '</p>';
+
+    if (rels.length) {
+      h += '<h4 class="msec">맺어진 인연</h4><div class="mrels">';
+      rels.forEach(function(r){
+        var other = charById(r.from === c.id ? r.to : r.from);
+        if (!other) return;
+        var of = eraOf(other.era);
+        var k = C.kinds[r.kind] || { name: r.kind, color: '#7A6248', soft: '#F1EAE0' };
+        var say = r.say || ((r.from === c.id ? c.name + ' → ' + other.name : other.name + ' → ' + c.name));
+        h += '<button class="mrel" data-id="' + other.id + '" style="--fc:' + of.color + ';--kc:' + k.color + ';--ks:' + (k.soft || '#F1EAE0') + '">' +
+               '<span class="rp">' + (other.portrait ? '<img src="' + other.portrait + '" alt="">' : esc(other.emoji || other.name.charAt(0))) + '</span>' +
+               '<span class="rt"><b>' + esc(other.name) + '</b><span>' + esc(say) + '</span></span>' +
+               '<span class="rk">' + esc(r.label) + '</span>' +
+             '</button>';
+      });
+      h += '</div>';
+    }
+
+    h += '<button class="btn ghost mclose" id="mClose">닫기</button>';
+    $('mBody').innerHTML = h;
+    $('mSheet').classList.add('on');
+    $('mBg').classList.add('on');
+    $('mSheet').scrollTop = 0;
+    $('mClose').addEventListener('click', closeChar);
+    Array.prototype.forEach.call($('mBody').querySelectorAll('.mrel'), function(el){
+      el.addEventListener('click', function(){ openChar(el.dataset.id); });
+    });
+  }
+  function closeChar(){ $('mSheet').classList.remove('on'); $('mBg').classList.remove('on'); }
+  $('mBg').addEventListener('click', closeChar);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeChar(); closePlace(); } });
+
+  /* ============================================================
+     🕸️ 드라마식 인물 관계도
+     ============================================================ */
+  var GW = 360, GH = 620;
+  function renderGraph(){
+    var chars = C.characters.filter(appeared);
+    var byId = {};
+    chars.forEach(function(c){ byId[c.id] = c; });
+    var rels = C.relations.filter(function(r){
+      return (r.appearEp || 1) <= latestEp && byId[r.from] && byId[r.to] &&
+             byId[r.from].layout && byId[r.to].layout;
+    });
+
+    var lines = '', labels = '', nodes = '';
+    rels.forEach(function(r){
+      var a = byId[r.from].layout, b = byId[r.to].layout;
+      var x1 = a.x * GW / 100, y1 = a.y * GH / 100, x2 = b.x * GW / 100, y2 = b.y * GH / 100;
+      var k = C.kinds[r.kind] || C.kinds.kin;
+      lines += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"' +
+               ' stroke="' + k.color + '" stroke-width="2.6" stroke-linecap="round"' +
+               (k.dash ? ' stroke-dasharray="' + k.dash + '"' : '') + ' opacity=".62"/>';
+
+      var lp = r.labelAt;
+      if (!lp) {
+        var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+        lp = { x: mx + (dy / len) * 7, y: my - (dx / len) * 7 };
+      }
+      labels += '<span class="glabel" style="left:' + lp.x + '%;top:' + lp.y + '%;--c:' + k.color + '">' +
+                esc(r.label) + '</span>';
+    });
+
+    chars.forEach(function(c){
+      if (!c.layout) return;
+      var f = eraOf(c.era);
+      nodes += '<button class="gnode" data-id="' + c.id + '" style="left:' + c.layout.x + '%;top:' + c.layout.y + '%;--c:' + f.color + ';--soft:' + f.soft + ';--ink2:' + f.ink + '">' +
+                 '<span class="gp">' + (c.portrait ? '<img src="' + c.portrait + '" alt="' + esc(c.name) + ' 초상화">' : '<em>' + esc(c.emoji || c.name.charAt(0)) + '</em>') + '</span>' +
+                 '<b>' + esc(c.name) + '</b>' +
+               '</button>';
+    });
+
+    $('graph').innerHTML = '<svg class="gl" viewBox="0 0 ' + GW + ' ' + GH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + lines + '</svg>' + labels + nodes;
+    $('graphTitle').textContent = '제' + latestEp + '화 · ' + chars.length + '개의 관계';
+    Array.prototype.forEach.call($('graph').querySelectorAll('.gnode'), function(el){
+      el.addEventListener('click', function(){ openChar(el.dataset.id); });
+    });
+  }
+  function renderLegend(){
+    var h = '';
+    Object.keys(C.kinds || {}).forEach(function(key){
+      var k = C.kinds[key];
+      h += '<span class="lg" style="--c:' + k.color + '"><i class="' + (k.dash ? 'dash' : '') + '"></i>' + esc(k.name) + '</span>';
+    });
+    $('legend').innerHTML = h;
+  }
+
+  /* ============================================================
+     🗺️ 옛 지도
+     ============================================================ */
+  function renderMap(){
+    var h = '';
+    (M.places || []).forEach(function(p){
+      var k = (M.kinds && M.kinds[p.kind]) || { color: '#A5703C' };
+      var major = (p.kind === 'myth' || p.kind === 'capital');
+      h += '<button class="pin' + (major ? ' major' : '') + '" data-pid="' + p.id + '" style="left:' + p.x + '%;top:' + p.y + '%;--c:' + k.color + '">' +
+             '<span class="dot">' + (p.kind === 'myth' ? '🌳' : p.kind === 'capital' ? '🏛️' : p.kind === 'later' ? '•' : '⛰️') + '</span>' +
+             '<span class="plabel">' + esc(p.name) + '</span>' +
+           '</button>';
+    });
+    $('pins').innerHTML = h;
+    Array.prototype.forEach.call($('pins').querySelectorAll('.pin'), function(el){
+      el.addEventListener('click', function(){ openPlace(el.dataset.pid); });
+    });
+
+    var lg = '';
+    Object.keys(M.kinds || {}).forEach(function(key){
+      var k = M.kinds[key];
+      lg += '<span class="lg" style="--c:' + k.color + '"><i style="border-top-style:solid"></i>' + esc(k.name) + '</span>';
+    });
+    $('mapLegend').innerHTML = lg;
+  }
+
+  function openPlace(id){
+    var p = (M.places || []).filter(function(x){ return x.id === id; })[0];
+    if (!p) return;
+    var k = (M.kinds && M.kinds[p.kind]) || { name: '', color: '#A5703C', soft: '#FBEECB' };
+    $('pBody').innerHTML =
+      '<span class="pkind" style="--c:' + k.color + ';--soft:' + k.soft + '">' + esc(k.name) + '</span>' +
+      '<h3>' + esc(p.name) + '</h3>' +
+      '<div class="pnow"><span>지금은 어디일까요?</span><b>' + esc(p.now) + '</b></div>' +
+      '<h4 class="msec">이곳의 이야기</h4>' +
+      '<p class="pstory">' + esc(p.story) + '</p>' +
+      '<button class="btn ghost mclose" id="pClose">닫기</button>';
+    $('pSheet').classList.add('on');
+    $('pBg').classList.add('on');
+    $('pSheet').scrollTop = 0;
+    $('pClose').addEventListener('click', closePlace);
+  }
+  function closePlace(){ $('pSheet').classList.remove('on'); $('pBg').classList.remove('on'); }
+  $('pBg').addEventListener('click', closePlace);
+
+  /* ============================================================
+     🏺 유물 도감
+     ============================================================ */
+  function unlockedArtifacts(){
+    return (A.artifacts || []).filter(function(a){ return (a.ep || 1) <= latestEp && a.img; });
+  }
+  function renderRelic(){
+    var list = (A.artifacts || []);
+    var open = unlockedArtifacts();
+    $('relicCount').textContent = open.length;
+
+    $('relicCards').innerHTML = list.map(function(a){
+      var f = (A.eras || []).filter(function(e){ return e.id === a.era; })[0] || { color: '#A5703C', soft: '#FBEECB' };
+      var unlocked = (a.ep || 1) <= latestEp && !!a.img;
+      if (!unlocked) {
+        return '<article class="acard locked">' +
+                 '<div class="aimg"><span>🔒</span></div>' +
+                 '<div class="abody">' +
+                   '<h3>' + esc(a.name) + '<small>제' + (a.ep || 1) + '화에서 열려요</small></h3>' +
+                   '<div class="achips"><span class="achip" style="--c:' + f.color + ';--soft:' + f.soft + '">' + esc(a.eraName || '') + '</span>' +
+                     '<span class="achip" style="--c:' + f.color + ';--soft:' + f.soft + '">' + esc(a.period) + '</span></div>' +
+                   '<p class="astory">아직 잠겨 있어요. 제' + (a.ep || 1) + '화가 올라오면 이 유물의 그림과 이야기가 열린답니다!</p>' +
+                 '</div>' +
+               '</article>';
+      }
+      return '<article class="acard" data-aid="' + a.id + '" style="--c:' + f.color + ';--soft:' + f.soft + '">' +
+               '<div class="aimg"><span class="aep">제' + a.ep + '화</span><img src="' + a.img + '" alt="' + esc(a.name) + '" loading="lazy" decoding="async"></div>' +
+               '<div class="abody">' +
+                 '<h3>' + esc(a.name) + '<small>' + esc(a.period) + '</small></h3>' +
+                 '<div class="achips">' +
+                   '<span class="achip" style="--c:' + f.color + ';--soft:' + f.soft + '">' + esc(a.eraName || '') + '</span>' +
+                   '<span class="achip" style="--c:' + f.color + ';--soft:' + f.soft + '">' + esc(a.period) + '</span>' +
+                   '<span class="achip" style="--c:' + f.color + ';--soft:' + f.soft + '">' + a.ep + '화 등장</span>' +
+                 '</div>' +
+                 '<dl class="afacts">' +
+                   '<div><dt>누가 만들었나요</dt><dd>' + esc(a.madeBy) + '</dd></div>' +
+                   '<div><dt>무엇에 썼나요</dt><dd>' + esc(a.purpose) + '</dd></div>' +
+                 '</dl>' +
+                 '<p class="astory">' + esc(a.story) + '</p>' +
+                 '<p class="awhere"><span class="lbl">📍 지금 볼 수 있는 곳</span>' +
+                   '<span class="place">' + esc(a.where) + '</span>' +
+                   (a.whereNote ? '<span class="tip">' + esc(a.whereNote) + '</span>' : '') +
+                 '</p>' +
+               '</div>' +
+             '</article>';
+    }).join('');
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  function setView(v){
+    view = v;
+    ['read', 'book', 'graph', 'map', 'relic'].forEach(function(k){ $('view-' + k).hidden = (k !== v); });
+    Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function(b){
+      b.classList.toggle('on', b.dataset.view === v);
+    });
+    $('dock').hidden = (v !== 'read');
+    $('btnMark').hidden = (v !== 'read');
+    document.body.classList.toggle('nodock', v !== 'read');
+    if (v === 'book') renderBook();
+    if (v === 'graph') renderGraph();
+    if (v === 'map') renderMap();
+    if (v === 'relic') renderRelic();
+    updateTopbar();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function(b){
+    b.addEventListener('click', function(){ setView(b.dataset.view); });
+  });
+
+  /* ---------- toast ---------- */
+  var tTimer;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(tTimer); tTimer = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+  }
+
+  window.HS = {
+    toTop: function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); },
+    openList: openList,
+    openBook: function(){ setView('book'); },
+    openGraph: function(){ setView('graph'); },
+    openMap: function(){ setView('map'); },
+    openRelic: function(){ setView('relic'); },
+    openChar: openChar,
+    openPlace: openPlace
+  };
+
+  /* ---------- boot ---------- */
+  if (store.big) { document.body.classList.add('big'); }
+  render(); renderList(); renderBook(); renderGraph(); renderLegend(); renderMap(); renderRelic(); setView('read');
+  if (store.big) $('btnFont').textContent = '🔍 글씨 보통';
+  if (store.progress && store.progress.ep === ep.no && !isRead(ep.no)) {
+    var y = store.progress.y;
+    if (y > 200) {
+      setTimeout(function(){ window.scrollTo({ top: y, behavior: 'auto' }); toast('읽던 자리에서 이어 볼게요'); }, 320);
+    }
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>

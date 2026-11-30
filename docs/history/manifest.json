@@ -1,0 +1,17 @@
+{
+  "name": "한국사 만화 — 어린이 한국사",
+  "short_name": "한국사 만화",
+  "description": "아이들이 매일 한 편씩 읽는 어린이 한국사 만화. 고조선부터 근현대까지 만화·인물·관계도·지도·유물 도감을 한 곳에!",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#F5E2C0",
+  "background_color": "#FFF8EA",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
