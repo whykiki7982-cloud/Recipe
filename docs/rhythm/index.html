@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#06060d">
-<meta name="description" content="가사에 딱 맞춰 치는 4레인 랩 리듬게임. 내 음원과 가사를 넣으면 음절 타이밍을 자동 분석해 바로 플레이할 수 있어요.">
+<meta name="description" content="가사 한 글자에 한 번 톡톡, 1버튼 랩 리듬게임. 내 음원과 가사를 넣으면 음절 타이밍을 자동 분석해 바로 플레이할 수 있어요.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RAP SYNC">
@@ -21,7 +21,7 @@
   <section id="scr-home" class="screen show">
     <div class="brand">
       <div class="logo">RAP SYNC <em>가사 맞춤</em></div>
-      <p>가사에 딱 맞춰 치는 4레인 랩 리듬게임</p>
+      <p>가사 한 글자에 한 번 톡톡 · 1버튼 랩 리듬게임</p>
       <div class="mic">🎤</div>
     </div>
 
@@ -30,6 +30,14 @@
 
     <div class="section-title"><h2>플레이 설정</h2><span>SETTINGS</span></div>
     <div class="card opts-panel">
+      <div class="speed-block">
+        <div class="speed-head"><span>플레이 모드</span><b id="playModeVal">👆 1버튼 연습</b></div>
+        <div class="seg seg2" id="playModeSeg">
+          <button data-mode="one">👆 1버튼 연습</button>
+          <button data-mode="lane4">🎹 4레인 게임</button>
+        </div>
+        <p class="tiny speed-hint">1버튼은 가사 한 글자(음절)마다 딱 한 번! 「나나 나비야」면 세 번만 치면 돼요</p>
+      </div>
       <div class="speed-block">
         <div class="speed-head"><span>노트 낙하 속도</span><b id="noteSpeedVal">1.0x</b></div>
         <div class="seg seg5" id="speedSeg">
@@ -94,7 +102,7 @@
     </div>
 
     <button class="btn ghost wide" id="openHelp">❓ 플레이 방법 · 판정 기준</button>
-    <p class="foot-note">모바일은 화면 아래 4개 패드를, PC는 <b>D F J K</b> 키를 눌러요.<br>대표곡 <b>🔥 OTL</b>은 현호 님 보컬 음원을 그대로 틀면서 음절 타이밍에 맞춰 플레이합니다.</p>
+    <p class="foot-note">👆 1버튼 모드는 화면 아무 곳이나 톡톡, PC는 <b>Space · Enter</b> 아무 키나 눌러요.<br>🎹 4레인 모드는 아래 4개 패드 / <b>D F J K</b> 키를 써요.<br>대표곡 <b>🔥 OTL</b>은 현호 님 보컬 음원을 그대로 틀면서 음절 타이밍에 맞춰 플레이합니다.</p>
   </section>
 
   <!-- ================= 플레이 ================= -->
@@ -124,6 +132,7 @@
         <div class="lane"><div class="glow"></div><div class="padflash"></div></div>
         <div class="lane"><div class="glow"></div><div class="padflash"></div></div>
       </div>
+      <div class="one-hint" id="oneHint">가사 한 글자마다 한 번씩 · 화면을 톡!</div>
       <div class="notes-layer" id="notesLayer"></div>
       <div class="fx-layer" id="fxLayer"></div>
       <div class="hitline"></div>
@@ -139,11 +148,16 @@
       <div class="lyric-bottom"></div>
     </div>
 
-    <div class="pads">
-      <button class="pad" data-lane="0"><span class="k">D</span><span class="dot"></span></button>
-      <button class="pad" data-lane="1"><span class="k">F</span><span class="dot"></span></button>
-      <button class="pad" data-lane="2"><span class="k">J</span><span class="dot"></span></button>
-      <button class="pad" data-lane="3"><span class="k">K</span><span class="dot"></span></button>
+    <div class="pads" id="padsWrap">
+      <button class="pad lane-pad" data-lane="0"><span class="k">D</span><span class="dot"></span></button>
+      <button class="pad lane-pad" data-lane="1"><span class="k">F</span><span class="dot"></span></button>
+      <button class="pad lane-pad" data-lane="2"><span class="k">J</span><span class="dot"></span></button>
+      <button class="pad lane-pad" data-lane="3"><span class="k">K</span><span class="dot"></span></button>
+      <button class="pad tap-big" id="onePad" data-lane="0">
+        <span class="k">👆 TAP</span>
+        <span class="tap-sub">가사 한 글자마다 한 번 · 화면 어디든 OK</span>
+        <span class="tap-key">PC: Space / Enter</span>
+      </button>
     </div>
   </section>
 
@@ -288,17 +302,18 @@
   <div class="modal" id="helpModal">
     <div class="sheet">
       <h3>🎤 이렇게 플레이해요</h3>
-      <p>가사 음절이 담긴 네온 노트가 아래로 떨어져요. 판정선에 닿는 순간 해당 레인을 치면 됩니다.</p>
+      <p>가사 음절이 담긴 네온 노트가 아래로 떨어져요. 판정선에 닿는 순간 치면 됩니다.</p>
       <ul class="help-list">
-        <li><i>📱</i><span>모바일: 화면 아래 <b>4개 패드</b>를 엄지로 누르세요. 패드나 레인 아무 곳이나 터치해도 돼요.</span></li>
-        <li><i>⌨️</i><span>PC: <span class="kbd">D</span> <span class="kbd">F</span> <span class="kbd">J</span> <span class="kbd">K</span> 키, 일시정지는 <span class="kbd">Esc</span></span></li>
+        <li><i>👆</i><span><b>1버튼 연습</b>(기본): 노트가 <b>가운데 한 줄</b>로 내려와요. 큰 <b>TAP 버튼</b>이나 화면 아무 곳이나 <b>한 글자에 한 번</b> 톡톡 누르면 돼요. 「나나 나비야」면 세 번!</span></li>
+        <li><i>📱</i><span>모바일: 화면 아래 패드를 엄지로 누르세요. 패드나 레인 아무 곳이나 터치해도 돼요.</span></li>
+        <li><i>⌨️</i><span>PC: 1버튼 모드는 <span class="kbd">Space</span> <span class="kbd">Enter</span> (또는 <span class="kbd">D</span> <span class="kbd">F</span> <span class="kbd">J</span> <span class="kbd">K</span> 아무 키), 4레인 모드는 <span class="kbd">D</span> <span class="kbd">F</span> <span class="kbd">J</span> <span class="kbd">K</span>. 일시정지는 <span class="kbd">Esc</span></span></li>
         <li><i>📝</i><span>아래 가사 트랙에서 <b>지금 쳐야 할 음절</b>이 네온으로 빛나요. 가사를 따라가며 리듬을 타 보세요.</span></li>
         <li><i>🎚️</i><span>홈·일시정지 화면에서 <b>노트 낙하 속도</b>(0.75~2.0x)와 <b>음악 속도</b>(0.8/1.0/1.2x 연습 모드)를 따로 조절할 수 있어요.</span></li>
         <li><i>🎯</i><span>판정: <b>PERFECT ±45ms</b> · <b>GREAT ±95ms</b> · <b>GOOD ±145ms</b> · MISS</span></li>
         <li><i>🏆</i><span>정확도 95% 이상 <b>S</b>, 88% <b>A</b>, 78% <b>B</b>, 65% <b>C</b></span></li>
       </ul>
       <p>노트가 늦게/빨리 느껴지면 홈의 <b>싱크 오프셋</b>을 ±10ms씩 조절해 보세요. 일시정지 화면에서도 바로 바꿀 수 있어요.</p>
-      <p class="tiny" style="color:#8f9ab8">노트 낙하 속도는 판정에 영향이 없고(보기 편한 속도), 음악 속도는 곡 전체를 느리게/빠르게 트는 연습용이에요. 음악 속도를 바꾸면 노트 타이밍도 같은 비율로 정확히 따라갑니다.</p>
+      <p class="tiny" style="color:#8f9ab8">노트 낙하 속도는 판정에 영향이 없고(보기 편한 속도), 음악 속도는 곡 전체를 느리게/빠르게 트는 연습용이에요. 음악 속도를 바꾸면 노트 타이밍도 같은 비율로 정확히 따라갑니다. 플레이 모드(1버튼/4레인)는 홈이나 일시정지 화면에서 언제든 바꿀 수 있어요.</p>
       <button class="btn primary wide" id="helpClose">알겠어요!</button>
     </div>
   </div>
@@ -308,6 +323,14 @@
     <div class="sheet">
       <h3>일시정지</h3>
       <p id="pauseInfo">곡</p>
+      <div class="speed-block" id="pauseModeBlock" style="margin-bottom:12px">
+        <div class="speed-head"><span>플레이 모드</span><b id="pauseModeVal">👆 1버튼 연습</b></div>
+        <div class="seg seg2" id="pauseModeSeg">
+          <button data-mode="one">👆 1버튼 연습</button>
+          <button data-mode="lane4">🎹 4레인 게임</button>
+        </div>
+        <p class="tiny speed-hint">바로 적용돼요 · 지금 떠 있는 노트부터 1줄/4레인으로 바뀝니다</p>
+      </div>
       <div class="speed-block" id="pauseSourceBlock" style="margin-bottom:12px">
         <div class="speed-head"><span>음원 모드</span><b id="pauseSourceVal">🎤 원곡</b></div>
         <div class="seg seg3 src-seg" id="pauseSourceSeg">

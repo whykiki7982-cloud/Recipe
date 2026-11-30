@@ -7,7 +7,7 @@
   const U = RG.util;
   const $ = s => document.querySelector(s);
 
-  const DEFAULT_SETTINGS = { noteSpeed: 1, musicRate: 1, offset: 0, sfx: true, bgm: 0.8, vol: 0.8, otlMode: 'original', metronome: false };
+  const DEFAULT_SETTINGS = { noteSpeed: 1, musicRate: 1, offset: 0, sfx: true, bgm: 0.8, vol: 0.8, otlMode: 'original', metronome: false, playMode: 'one' };
   const SRC_LABEL = { original: '🎤 원곡', inst: '🎹 인스트만', vocal: '🎙️ 보컬 온리' };
 
   const App = RG.app = {
@@ -33,6 +33,7 @@
         this.settings = Object.assign({}, DEFAULT_SETTINGS, s);
         if (s.noteSpeed == null && s.speed) this.settings.noteSpeed = s.speed; // 이전 버전 호칭
         if (!this.settings.musicRate) this.settings.musicRate = 1;
+        if (this.settings.playMode !== 'lane4') this.settings.playMode = 'one'; // 기본은 1버튼 연습
       } catch (e) { this.settings = Object.assign({}, DEFAULT_SETTINGS); }
     },
 
@@ -45,6 +46,9 @@
     applySettings() {
       RG.audio.sfxOn = !!this.settings.sfx;
       RG.audio.setVolumes(this.settings.bgm, this.settings.vol);
+      if (RG.game && RG.game.setPlayMode) {
+        RG.game.setPlayMode(this.settings.playMode === 'lane4' ? 'lane4' : 'one', { fromSettings: true, silent: true });
+      }
       Array.from(document.querySelectorAll('#speedSeg button')).forEach(b => {
         b.classList.toggle('on', parseFloat(b.dataset.speed) === this.settings.noteSpeed);
       });
@@ -89,6 +93,11 @@
     },
 
     bindHome() {
+      Array.from(document.querySelectorAll('#playModeSeg button')).forEach(b => {
+        b.addEventListener('click', () => {
+          RG.game.setPlayMode(b.dataset.mode);
+        });
+      });
       Array.from(document.querySelectorAll('#speedSeg button')).forEach(b => {
         b.addEventListener('click', () => {
           this.saveSettings({ noteSpeed: parseFloat(b.dataset.speed) });

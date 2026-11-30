@@ -6,7 +6,10 @@
   const RG = (window.RG = window.RG || {});
   const U = RG.util;
   const LANE_COLORS = ['#38bdf8', '#a855f7', '#f472b6', '#34d399'];
+  const ONE_COLOR = '#7dd3fc';
   const KEYMAP = { KeyD: 0, KeyF: 1, KeyJ: 2, KeyK: 3 };
+  // 1버튼 모드: Space / Enter / D F J K 모두 같은 한 버튼
+  const ONE_KEYS = { Space: 1, Enter: 1, NumpadEnter: 1, KeyD: 1, KeyF: 1, KeyJ: 1, KeyK: 1 };
 
   const W_PERFECT = 45, W_GREAT = 95, W_GOOD = 145;
   const BASE = { perfect: 300, great: 200, good: 100 };
@@ -39,6 +42,7 @@
     hitY: 0,
     travel: 400,
     opts: {},
+    playMode: 'one',
     onFinish: null,
     autoTimer: null,
 
@@ -62,7 +66,10 @@
         lyricMeta: $('#lyricMeta'),
         countdown: $('#countdown'),
         cdText: $('#countdownText'),
-        pads: Array.from(document.querySelectorAll('#scr-play .pad')),
+        pads: Array.from(document.querySelectorAll('#scr-play .pads .lane-pad')),
+        onePad: $('#onePad'),
+        padsWrap: $('#padsWrap'),
+        laneCols: $('#laneCols'),
         laneEls: Array.from(document.querySelectorAll('#scr-play .lane')),
         pauseModal: $('#pauseModal'),
         pauseInfo: $('#pauseInfo')
@@ -76,12 +83,21 @@
         if (e.repeat) return;
         if (!this.el.screen.classList.contains('show')) return;
         if (e.code === 'Escape') { this.togglePause(); return; }
+        if (this.paused) {
+          if (ONE_KEYS[e.code] || e.code === 'Space') { e.preventDefault(); this.resume(); }
+          return;
+        }
+        if (this.playMode === 'one') {
+          if (!ONE_KEYS[e.code]) return;
+          e.preventDefault();
+          this.press(0);
+          return;
+        }
         const lane = KEYMAP[e.code];
         if (lane != null) {
           e.preventDefault();
           this.press(lane);
         }
-        if (e.code === 'Space' && this.paused) { e.preventDefault(); this.resume(); }
       });
 
       const padDown = (i, ev) => {
@@ -91,9 +107,21 @@
       this.el.pads.forEach((p, i) => {
         p.addEventListener('pointerdown', ev => padDown(i, ev));
       });
+      if (this.el.onePad) {
+        this.el.onePad.addEventListener('pointerdown', ev => padDown(0, ev));
+      }
       this.el.laneEls.forEach((l, i) => {
-        l.addEventListener('pointerdown', ev => padDown(i, ev));
+        l.addEventListener('pointerdown', ev => padDown(this.playMode === 'one' ? 0 : i, ev));
       });
+      // 1버튼 모드에서는 스테이지 빈 곳을 탭해도 같은 입력
+      if (this.el.stage) {
+        this.el.stage.addEventListener('pointerdown', ev => {
+          if (this.playMode !== 'one') return;
+          if (ev.target.closest && ev.target.closest('.pad, .lane')) return;
+          ev.preventDefault();
+          this.press(0, true);
+        });
+      }
 
       window.addEventListener('resize', () => {
         if (this.song && !this.finished) this.layout();
@@ -151,6 +179,12 @@
           b.addEventListener('click', () => this.setAudioMode(b.dataset.mode));
         });
       }
+      const pauseMode = $('#pauseModeSeg');
+      if (pauseMode) {
+        Array.from(pauseMode.querySelectorAll('button')).forEach(b => {
+          b.addEventListener('click', () => this.setPlayMode(b.dataset.mode));
+        });
+      }
       const pauseMetro = $('#pauseMetroToggle');
       if (pauseMetro) {
         pauseMetro.addEventListener('click', () => {
@@ -196,9 +230,11 @@
         audioId: opts.audioId || null,
         fromMs: opts.fromMs || 0,
         audioMode: opts.audioMode || (RG.app && RG.app.settings.otlMode) || 'original',
+        playMode: opts.playMode || (RG.app && RG.app.settings.playMode) || 'one',
         custom: !!opts.custom
       };
       this.speed = this.opts.speed;
+      this.playMode = this.opts.playMode === 'lane4' ? 'lane4' : 'one';
       this.noteSpeed = this.opts.noteSpeed;
       this.approachMs = U.clamp(Math.round(this.BASE_APPROACH / this.noteSpeed), 480, 3200);
       this.offsetMs = this.opts.offset;
@@ -214,13 +250,16 @@
 
       // 노트 상태 초기화 (중간부터 시작하면 지난 노트는 판정에서 제외)
       const startMs = this.opts.fromMs || 0;
+      const one = this.playMode === 'one';
       this.notes = song.notes.map(n => Object.assign({}, n, {
+        baseLane: n.lane, lane: one ? 0 : n.lane,
         state: (n.timeMs < startMs - 250) ? 'skip' : 'idle', delta: 0
       }));
       this.laneNotes = [[], [], [], []];
       this.notes.forEach(n => { if (n.state === 'idle' && n.lane >= 0 && n.lane < 4) this.laneNotes[n.lane].push(n); });
       this.lanePtr = [0, 0, 0, 0];
       this.missCursor = 0;
+      this.applyModeDom();
 
       const playable = this.notes.filter(n => n.state === 'idle').length;
       this.stats = {
@@ -232,6 +271,7 @@
 
       this.el.notes.innerHTML = '';
       this.el.fx.innerHTML = '';
+      if (this.el.stage) this.el.stage.classList.remove('hint-off');
       this.el.judge.className = 'judge';
       this.el.combo.classList.remove('show');
       this.el.lyrics.innerHTML = '';
@@ -239,9 +279,7 @@
       this.el.score.textContent = '0';
       this.el.acc.textContent = '100.0%';
       this.el.title.textContent = song.title;
-      this.el.sub.textContent = (song.bpm || 0) + ' BPM · ' + (song.diffLabel || (song.builtin ? '보통' : '커스텀'))
-        + (this.opts.audioMode === 'inst' ? ' · 🎹 인스트' : this.opts.audioMode === 'vocal' ? ' · 🎙️ 보컬' : '')
-        + (this.speed !== 1 ? ' · 음악 ' + this.speed + 'x' : '') + (this.noteSpeed !== 1 ? ' · 노트 ' + this.noteSpeed + 'x' : '');
+      this.el.sub.textContent = this.subText();
       this.el.progress.style.width = '0%';
       this.el.pauseInfo.textContent = song.title;
 
@@ -288,6 +326,12 @@
         const b = el.getBoundingClientRect();
         return { x: b.left - r.left, w: b.width, h: b.height };
       });
+      // 1버튼 모드는 숨겨진 레인 대신 넓은 한 줄 트랙을 쓴다
+      if (this.playMode === 'one' && this.el.laneEls[0]) {
+        const b = this.el.laneEls[0].getBoundingClientRect();
+        const one = { x: b.left - r.left, w: b.width || r.width - 48, h: b.height };
+        this.lanes = [one, one, one, one];
+      }
       this.hitY = r.height - 8;
       this.travel = Math.max(160, r.height - 64);
       // 이미 떠 있는 노트 크기 갱신
@@ -313,6 +357,9 @@
       if (!this.running || this.paused) return;
       const jt = this.judgeMs();
       this.updateCountdown(jt);
+      if (jt > 4500 && this.el.stage && !this.el.stage.classList.contains('hint-off')) {
+        this.el.stage.classList.add('hint-off');
+      }
       this.updateNotes(jt);
       this.updateMisses(jt);
       this.updateLyrics(jt);
@@ -365,8 +412,9 @@
         }
         if (!n.el) {
           const el = document.createElement('div');
-          el.className = 'note';
-          el.style.setProperty('--lc', LANE_COLORS[n.lane]);
+          const oneMode = this.playMode === 'one';
+          el.className = 'note' + (oneMode ? ' one' : '');
+          el.style.setProperty('--lc', oneMode ? ONE_COLOR : LANE_COLORS[n.lane]);
           const b = document.createElement('b');
           b.textContent = n.syllable;
           if (String(n.syllable).length > 3) el.classList.add('long');
@@ -379,8 +427,9 @@
           n.el = el;
         }
         const L = this.lanes[n.lane] || { x: 0, w: 60 };
-        const y = this.hitY - 26 - (dt / approach) * this.travel;
-        n.el.style.transform = 'translate3d(' + (L.x + 3) + 'px,' + (y - 21) + 'px,0)';
+        const nh = this.playMode === 'one' ? 46 : 42;
+        const yTop = this.hitY - 5 - nh - (dt / approach) * this.travel;
+        n.el.style.transform = 'translate3d(' + (L.x + 3) + 'px,' + yTop + 'px,0)';
         n.el.style.opacity = dt < -120 ? '0.35' : '1';
       }
     },
@@ -627,12 +676,16 @@
     },
 
     flashLane(lane, strong) {
-      const l = this.el.laneEls[lane], p = this.el.pads[lane];
-      if (!l) return;
-      l.classList.add('hit');
+      const one = this.playMode === 'one';
+      const l = this.el.laneEls[one ? 0 : lane];
+      const p = one ? this.el.onePad : this.el.pads[lane];
+      if (l) {
+        l.classList.add('hit');
+        clearTimeout(l._t);
+        l._t = setTimeout(() => l.classList.remove('hit'), 110);
+      }
+      if (!p) return;
       p.classList.add('press');
-      clearTimeout(l._t);
-      l._t = setTimeout(() => l.classList.remove('hit'), 110);
       clearTimeout(p._t);
       p._t = setTimeout(() => p.classList.remove('press'), 95);
     },
@@ -641,7 +694,7 @@
       const L = this.lanes[n.lane] || { x: 0, w: 60 };
       const x = L.x + L.w / 2;
       const y = this.hitY;
-      const color = LANE_COLORS[n.lane];
+      const color = this.playMode === 'one' ? ONE_COLOR : LANE_COLORS[n.lane];
       const ring = document.createElement('div');
       ring.className = 'fx-ring';
       ring.style.left = x + 'px';
@@ -753,9 +806,74 @@
 
     updateSub() {
       const song = this.song; if (!song) return;
-      this.el.sub.textContent = (song.bpm || 0) + ' BPM · ' + (song.diffLabel || (song.builtin ? '보통' : '커스텀'))
+      this.el.sub.textContent = this.subText();
+    },
+
+    subText() {
+      const song = this.song || {};
+      return (song.bpm || 0) + ' BPM · ' + (song.diffLabel || (song.builtin ? '보통' : '커스텀'))
+        + (this.playMode === 'one' ? ' · 👆 1버튼' : ' · 🎹 4레인')
         + (this.opts.audioMode === 'inst' ? ' · 🎹 인스트' : this.opts.audioMode === 'vocal' ? ' · 🎙️ 보컬' : '')
         + (this.speed !== 1 ? ' · 음악 ' + this.speed + 'x' : '') + (this.noteSpeed !== 1 ? ' · 노트 ' + this.noteSpeed + 'x' : '');
+    },
+
+    /* ---------- 플레이 모드 (👆 1버튼 / 🎹 4레인) ---------- */
+    setPlayMode(mode, opts) {
+      opts = opts || {};
+      const next = mode === 'lane4' ? 'lane4' : 'one';
+      const changed = this.playMode !== next;
+      this.playMode = next;
+      this.opts.playMode = next;
+      this.applyModeDom();
+      if (changed && this.song && !this.finished) {
+        // 재시작 없이 지금 흐르는 노트부터 바꿔 준다
+        this.remapLanes();
+        this.layout();
+        this.updateSub();
+        this.el.countdown.classList.remove('show');
+      }
+      if (!opts.fromSettings && RG.app) {
+        RG.app.saveSettings({ playMode: next });
+        if (changed && !opts.silent) {
+          RG.app.toast(next === 'one' ? '👆 1버튼 연습 · 가사 한 글자마다 딱 한 번!' : '🎹 4레인 게임 · 흐르는 레인을 쳐요');
+        }
+      }
+    },
+
+    applyModeDom() {
+      const one = this.playMode === 'one';
+      if (this.el.laneCols) this.el.laneCols.classList.toggle('mode-one', one);
+      if (this.el.padsWrap) this.el.padsWrap.classList.toggle('mode-one', one);
+      if (this.el.stage) this.el.stage.classList.toggle('mode-one', one);
+      if (this.el.laneEls && this.el.laneEls[0]) {
+        this.el.laneEls[0].style.setProperty('--lc', one ? ONE_COLOR : LANE_COLORS[0]);
+      }
+      Array.from(document.querySelectorAll('#playModeSeg button')).forEach(b => {
+        b.classList.toggle('on', b.dataset.mode === this.playMode);
+      });
+      Array.from(document.querySelectorAll('#pauseModeSeg button')).forEach(b => {
+        b.classList.toggle('on', b.dataset.mode === this.playMode);
+      });
+      const hv = document.getElementById('playModeVal');
+      if (hv) hv.textContent = one ? '👆 1버튼 연습' : '🎹 4레인 게임';
+      const pv = document.getElementById('pauseModeVal');
+      if (pv) pv.textContent = one ? '👆 1버튼 연습' : '🎹 4레인 게임';
+    },
+
+    remapLanes() {
+      const one = this.playMode === 'one';
+      this.notes.forEach(n => {
+        if (n.baseLane == null) n.baseLane = n.lane;
+        n.lane = one ? 0 : n.baseLane;
+        if (n.el) { n.el.remove(); n.el = null; }
+      });
+      this.laneNotes = [[], [], [], []];
+      this.notes.forEach(n => {
+        if (n.state === 'idle' && n.lane >= 0 && n.lane < 4) this.laneNotes[n.lane].push(n);
+      });
+      this.lanePtr = [0, 0, 0, 0];
+      this.el.notes.innerHTML = '';
+      this.el.fx.innerHTML = '';
     },
 
     setNoteSpeed(v) {
@@ -782,6 +900,7 @@
       RG.audio.stop();
       this.closePause();
       this.el.countdown.classList.remove('show');
+      if (this.el.stage) this.el.stage.classList.remove('hint-off');
       this.el.notes.innerHTML = '';
       this.el.fx.innerHTML = '';
     },
