@@ -227,6 +227,99 @@ body.big .qtext{font-size:16.5px}
 body.big .qopt{font-size:15.5px}
 body.big .qfeed{font-size:14px}
 
+/* ---------- 🗺️ 삼국지 지도 ---------- */
+.mapcard{margin:10px 0 0; border-radius:24px; background:linear-gradient(175deg,#FDF2DC,#F9E7C9); border:1.5px solid #E7CDA2; box-shadow:0 8px 22px rgba(150,110,60,.13); overflow:hidden}
+.maptop{display:flex; align-items:center; gap:7px; padding:9px 13px 7px; font-size:11.5px; font-weight:900; color:#96683A; letter-spacing:-.01em}
+.maptop b{color:#B4701F}
+.maptop .grow{flex:1 1 auto}
+.maptag{font-size:10.5px; font-weight:900; color:#A5703C; background:#FFF6E4; border:1px solid #EFD9B4; border-radius:999px; padding:2px 8px}
+.mapbox{position:relative; width:100%; aspect-ratio:380/416; --k:1; overflow:hidden}
+.mapsvg{position:absolute; inset:0; width:100%; height:100%; display:block}
+.map-land{fill:url(#mapParch); stroke:#C9A87A; stroke-width:1.1; stroke-linejoin:round}
+.map-prov path{fill:none; stroke:#D6BA8C; stroke-width:.8; stroke-dasharray:3 2.6; opacity:.75}
+.map-river path{fill:none; stroke:#7FB3C0; stroke-linecap:round; opacity:.95}
+.map-river .halo{stroke:#A8D2D8; stroke-width:4.4; opacity:.4}
+.map-river .main{stroke-width:2.1}
+.map-mount{fill:none; stroke:#C39A63; stroke-width:1.1; stroke-linejoin:round; opacity:.6}
+.map-wave{fill:none; stroke:#9CC7CB; stroke-width:1.2; stroke-linecap:round; opacity:.65}
+.map-prov-lbl{font-family:var(--ui); font-weight:900; fill:#B08A57; opacity:.85}
+.map-water-lbl{font-family:var(--ui); font-weight:900; fill:#6FA3B2; opacity:.9}
+.map-town{fill:#FFFDF7; stroke:#B08A57; stroke-width:1.1}
+.map-town-lbl{font-family:var(--ui); font-weight:800; fill:#A8885C; font-size:7.8px}
+#mapLeads line{stroke:#B08A57; stroke-width:1.1; stroke-dasharray:2 1.8; opacity:.8}
+#mapLeads circle{fill:#B08A57; opacity:.75}
+.mapbox .pins{position:absolute; inset:0}
+.pin{position:absolute; transform:translate(-50%,-100%); border:none; background:none; padding:0; cursor:pointer; z-index:3}
+.pin .bub{
+  position:relative; display:grid; place-items:center; width:calc(31px * var(--k)); height:calc(31px * var(--k)); border-radius:50%;
+  background:#FFFDF6; border:calc(2.5px * var(--k)) solid var(--c,#B4701F); font-size:calc(15px * var(--k)); line-height:1;
+  box-shadow:0 3px 7px rgba(110,70,30,.3); transition:transform .15s, box-shadow .15s;
+}
+.pin .bub:after{content:""; position:absolute; left:50%; bottom:calc(-5.5px * var(--k)); width:calc(8px * var(--k)); height:calc(8px * var(--k)); background:var(--c,#B4701F); transform:translateX(-50%) rotate(45deg); border-radius:1px}
+.pin .num{
+  position:absolute; right:calc(-5px * var(--k)); top:calc(-6px * var(--k)); min-width:calc(15px * var(--k)); height:calc(15px * var(--k));
+  padding:0 1px; border-radius:999px; background:var(--c,#B4701F); color:#fff; font-size:calc(10px * var(--k));
+  font-weight:900; display:grid; place-items:center; line-height:1; border:calc(1.5px * var(--k)) solid #FFFDF6;
+}
+.pin .plabel{
+  position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; padding:2px 7px; border-radius:999px;
+  background:rgba(255,253,247,.95); border:1px solid #E2C9A3; color:#7A5A34; font-size:calc(10.5px * var(--k));
+  font-weight:900; letter-spacing:-.04em; box-shadow:0 2px 5px rgba(140,95,50,.14);
+}
+.pin .plabel.bottom{top:calc(100% + 5px * var(--k))}
+.pin .plabel.top{bottom:calc(100% + 7px * var(--k))}
+.pin .plabel.left{left:auto; right:calc(100% + 4px * var(--k)); top:50%; transform:translateY(-50%)}
+.pin .plabel.right{left:calc(100% + 4px * var(--k)); top:50%; transform:translateY(-50%)}
+.pin.on{z-index:5}
+.pin.on .bub{transform:scale(1.16); box-shadow:0 6px 14px rgba(110,70,30,.34)}
+.pin.on .plabel{background:var(--c,#B4701F); color:#fff; border-color:var(--c,#B4701F)}
+.pin .ring{
+  position:absolute; left:50%; bottom:50%; width:calc(31px * var(--k)); height:calc(31px * var(--k));
+  margin:0 0 calc(-15.5px * var(--k)) calc(-15.5px * var(--k)); border-radius:50%;
+  border:calc(2.5px * var(--k)) solid var(--c,#B4701F); opacity:0; pointer-events:none;
+}
+.pin.on .ring{animation:ping 1.6s ease-out infinite}
+@keyframes ping{0%{transform:scale(.9); opacity:.7}80%{transform:scale(2.1); opacity:0}100%{opacity:0}}
+.maploc{
+  position:absolute; right:7px; top:7px; width:calc(104px * var(--k)); padding:4px; border-radius:12px;
+  background:rgba(255,252,244,.9); border:1px solid #E7CDA2; box-shadow:0 3px 10px rgba(140,95,50,.14); text-align:center;
+}
+.maploc svg{display:block; width:100%; height:auto}
+.maploc .map-loc-land{fill:#F3E4C4; stroke:#B08A57; stroke-width:1.1; stroke-linejoin:round}
+.maploc .map-loc-box{fill:rgba(224,169,62,.28); stroke:#B4701F; stroke-width:1.6}
+.maploc span{display:block; margin-top:1px; font-size:calc(8.5px * var(--k)); font-weight:900; color:#A08356; letter-spacing:-.03em}
+.maplegend{position:absolute; left:7px; bottom:7px; display:flex; flex-direction:column; gap:3px; font-size:calc(9.5px * var(--k)); font-weight:900; color:#96774E; pointer-events:none}
+.maplegend span{display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:999px; background:rgba(255,252,244,.86); border:1px solid #E7CDA2}
+.maplegend i{width:14px; height:3px; border-radius:2px; background:#7FB3C0; display:inline-block}
+.maplegend i.dash{background:none; border-top:2px dashed #D6BA8C; height:0}
+.mapdetail{margin:12px 0 0}
+.mcard{padding:15px 16px 14px; border-radius:22px; background:linear-gradient(180deg,#FFFDF7,#FFF6E6); border:1.5px solid #E7CDA2; box-shadow:0 6px 16px rgba(150,110,60,.11)}
+.mcard .mchips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+.mbadge{display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; background:#FFF1D8; border:1px solid #EFD9B4; font-size:10.5px; font-weight:900; color:#B4701F}
+.mbadge.now{background:#E7F2E9; border-color:#CBE3D2; color:#2F6B4C}
+.mcard h3{margin:0 0 2px; font-size:19px; font-weight:900; letter-spacing:-.03em; line-height:1.32}
+.mcard h3 small{font-size:12.5px; font-weight:900; color:#A98A63; margin-left:5px}
+.mcard .mnow{margin:0; font-size:13px; font-weight:900; color:#2F6B4C}
+.mcard .mnow b{color:#8A5520}
+.mcard .mdesc{margin:8px 0 0; font-size:13.8px; font-weight:700; color:#5B4632; line-height:1.7}
+.mcard .btn{margin-top:11px}
+.mempty{padding:15px 16px; border-radius:20px; background:#FFFDF7; border:1.5px dashed #E7CDA2; text-align:center; font-size:13px; font-weight:800; color:#8A7052; line-height:1.65}
+.maplist{display:grid; gap:8px}
+.mrow{display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:11px 12px; border-radius:16px; background:#FFFDF7; border:1.5px solid #EED9B8; cursor:pointer; transition:.14s}
+.mrow.on{border-color:var(--c,#E9C48C); background:#FFF8EC; box-shadow:0 3px 10px rgba(150,110,60,.12)}
+.mrow .n{flex:0 0 auto; width:30px; height:30px; border-radius:10px; display:grid; place-items:center; font-size:14px; font-weight:900; background:#FFF1D8; border:1px solid #EFD9B4; color:#B4701F}
+.mrow.on .n{background:var(--c,#E9C48C); border-color:var(--c,#E9C48C); color:#fff}
+.mrow .t{flex:1 1 auto; min-width:0}
+.mrow .t b{display:block; font-size:13.8px; font-weight:900; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mrow .t span{display:block; font-size:11.5px; font-weight:800; color:#9A8064; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px}
+.mrow .ep{flex:0 0 auto; font-size:10.5px; font-weight:900; padding:3px 8px; border-radius:999px; background:#F1E6F7; color:#7A5A9C}
+.epmaplink{
+  display:inline-flex; align-items:center; gap:4px; height:24px; padding:0 10px; border-radius:999px;
+  background:#FFF6E4; border:1px solid #E7CDA2; color:#A5703C; font-size:11px; font-weight:900; cursor:pointer;
+}
+.epmaplink:active{transform:scale(.97)}
+body.big .mcard .mdesc{font-size:15px}
+
 /* ---------- bottom nav ---------- */
 .dock{
   position:fixed; left:0; right:0; bottom:0; z-index:44; padding:9px 12px calc(9px + env(safe-area-inset-bottom));
@@ -283,14 +376,14 @@ body.big .qfeed{font-size:14px}
 }
 .toast.on{opacity:1; transform:translate(-50%,0)}
 
-/* ---------- 상단 탭 (만화 · 백과사전 · 관계도) ---------- */
-.tabs{display:flex; gap:6px; max-width:720px; margin:0 auto; padding:0 12px 9px}
+/* ---------- 상단 탭 (만화 · 백과사전 · 관계도 · 지도) ---------- */
+.tabs{display:flex; gap:5px; max-width:720px; margin:0 auto; padding:0 10px 9px}
 .tabs button{
-  flex:1 1 0; min-width:0; height:40px; border-radius:13px; border:1.5px solid #EBD6B4; background:#FFFDF7;
-  font-size:12.5px; font-weight:900; color:#8A6A46; letter-spacing:-.02em; cursor:pointer; transition:.16s;
-  display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; padding:0 6px;
+  flex:1 1 0; min-width:0; height:38px; border-radius:12px; border:1.5px solid #EBD6B4; background:#FFFDF7;
+  font-size:11.8px; font-weight:900; color:#8A6A46; letter-spacing:-.03em; cursor:pointer; transition:.16s;
+  display:inline-flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; padding:0 3px;
 }
-.tabs button span{font-size:13.5px; line-height:1}
+.tabs button span{font-size:12.5px; line-height:1}
 .tabs button.on{background:linear-gradient(180deg,#FFF3DB,#FBE5BF); border-color:#E9C48C; color:#8A5520; box-shadow:0 2px 0 rgba(140,90,59,.10)}
 .tabs button:active{transform:scale(.97)}
 
@@ -446,6 +539,7 @@ body.big .bubble{max-width:94%}
     <button data-view="read" class="on"><span>📖</span>만화</button>
     <button data-view="book"><span>📚</span>인물 백과</button>
     <button data-view="graph"><span>🕸️</span>관계도</button>
+    <button data-view="map"><span>🗺️</span>지도</button>
   </nav>
 </div>
 
@@ -500,6 +594,35 @@ body.big .bubble{max-width:94%}
     <p class="lg-hint">👆 얼굴을 눌러 인물을 만나 보세요</p>
     <p class="grow-note">🌱 새 화가 연재될 때마다 인물과 관계가 추가돼요!</p>
   </section>
+
+  <section id="view-map" hidden>
+    <div class="page-head">
+      <span class="ph-kicker">🗺️ 삼국지 지도</span>
+      <h1>이야기는 <b>어디서</b> 일어났을까?</h1>
+      <p>옛 지명을 지금 중국 어디인지 찾아보고, 깃발을 콕 누르면 그 사건이 열려요.</p>
+    </div>
+    <div class="fchips" id="mapChips"></div>
+    <div class="mapcard">
+      <div class="maptop">
+        <span>🗺️ <b>사건 무대</b> · <span id="mapRegion">화베이</span></span>
+        <span class="grow"></span>
+        <span class="maptag" id="mapCount">6곳</span>
+      </div>
+      <div class="mapbox" id="mapBox">
+        <svg class="mapsvg" id="mapSvg" aria-hidden="true"></svg>
+        <div class="pins" id="mapPins"></div>
+        <div class="maploc" id="mapLoc"></div>
+        <div class="maplegend">
+          <span><i></i>강</span>
+          <span><i class="dash"></i>지금의 성 경계</span>
+        </div>
+      </div>
+    </div>
+    <div class="mapdetail" id="mapDetail"></div>
+    <div class="sec-title">📍 사건 목록</div>
+    <div class="maplist" id="mapList"></div>
+    <p class="grow-note">🌱 새 화가 올라오면 그 무대도 지도에 깃발로 하나씩 늘어나요!</p>
+  </section>
 </div>
 
 <nav class="dock" id="dock">
@@ -539,6 +662,7 @@ body.big .bubble{max-width:94%}
 
 <script src="episodes-data.js"></script>
 <script src="characters-data.js"></script>
+<script src="map-data.js"></script>
 <script>
 (function(){
   "use strict";
@@ -581,6 +705,9 @@ body.big .bubble{max-width:94%}
     } else if (view === 'book') {
       $('tbTitle').textContent = '📚 인물 백과사전';
       $('tbSub').textContent = '제' + latestEp + '화까지 ' + C.characters.filter(appeared).length + '명';
+    } else if (view === 'map') {
+      $('tbTitle').textContent = '🗺️ 삼국지 지도';
+      $('tbSub').textContent = (mapEp === 'all' ? '전체' : '제' + mapEp + '화') + ' · 사건 ' + mapPlaces().length + '곳';
     } else {
       $('tbTitle').textContent = '🕸️ 인물 관계도';
       $('tbSub').textContent = '제' + latestEp + '화 기준';
@@ -675,11 +802,18 @@ body.big .bubble{max-width:94%}
     else toast('다시 골라 보세요 🤔');
   }
 
+  /* 회차 머리에 붙는 「🗺️ 무대 N곳」 버튼 */
+  function mapChipFor(no){
+    var n = (M.places || []).filter(function(p){ return p.ep === no; }).length;
+    if (!n) return '';
+    return '<button class="epmaplink" data-map="' + no + '">🗺️ 무대 ' + n + '곳</button>';
+  }
+
   function render(){
     var h = '';
     h += '<div class="ep-head">' +
           '<div class="row"><span class="ep-no"><b>' + ep.no + '</b>화</span>' +
-          '<span class="chip">' + esc(ep.arc) + '</span></div>' +
+          '<span class="chip">' + esc(ep.arc) + '</span>' + mapChipFor(ep.no) + '</div>' +
           '<h2>' + esc(ep.title) + '</h2>' +
           '<p>' + esc(ep.subtitle) + '</p>' +
          '</div>';
@@ -719,6 +853,7 @@ body.big .bubble{max-width:94%}
              '<div class="soon">⏳ 내일 아침에 올라와요</div>' +
            '</div>' +
            '<div class="end-actions">' +
+             (mapChipFor(ep.no) ? '<button class="btn ghost" onclick="window.SG.openMap(' + ep.no + ')">🗺️ 이 화의 무대, 지도에서 보기</button>' : '') +
              '<button class="btn gold" onclick="window.SG.toTop()">⬆️ 처음으로 돌아가기</button>' +
              '<button class="btn ghost" onclick="window.SG.openBook()">📚 인물 백과사전에서 더 보기</button>' +
              '<button class="btn ghost" onclick="window.SG.openList()">☰ 다른 회차 보기</button>' +
@@ -828,7 +963,10 @@ body.big .bubble{max-width:94%}
 
   /* 🎯 퀴즈 보기 누르기 (엔드 카드 안) */
   reader.addEventListener('click', function(e){
-    var t = e.target, btn = (t && t.closest) ? t.closest('.qopt') : null;
+    var t = e.target;
+    var mapBtn = (t && t.closest) ? t.closest('.epmaplink') : null;
+    if (mapBtn) { openMapFor(Number(mapBtn.getAttribute('data-map'))); return; }
+    var btn = (t && t.closest) ? t.closest('.qopt') : null;
     if (!btn || btn.disabled) return;
     quizPick(Number(btn.getAttribute('data-qi')), Number(btn.getAttribute('data-oj')));
   });
@@ -1066,10 +1204,225 @@ body.big .bubble{max-width:94%}
     $('legend').innerHTML = h;
   }
 
+  /* ============================================================
+     🗺️ 삼국지 지도 (map-data.js)
+     ============================================================ */
+  var M = window.SAMGUKJI_MAP || { places: [], viewBox: { w: 380, h: 416 } };
+  var mapEp = (store.mapEp === undefined) ? 'all' : store.mapEp;
+  var mapSel = null, mapBuilt = false;
+
+  function mapPlaces(){ return (M.places || []).filter(function(p){ return mapEp === 'all' || p.ep === mapEp; }); }
+  function mapPlace(id){ return (M.places || []).filter(function(p){ return p.id === id; })[0]; }
+  function mapProj(lat, lon){
+    var P = M.proj;
+    return [ (lon - P.lon0) * P.cosk * P.scale + P.pad, (P.latMax - lat) * P.scale + P.pad ];
+  }
+  function mapPct(c){ return [ (c[0] / M.viewBox.w * 100).toFixed(2) + '%', (c[1] / M.viewBox.h * 100).toFixed(2) + '%' ]; }
+  function mapLabel(p, cls, size, txt, extra){
+    var c = mapProj(p.lat, p.lon);
+    return '<text class="' + cls + '" x="' + c[0].toFixed(1) + '" y="' + c[1].toFixed(1) + '" font-size="' + size + '"' +
+      (extra || '') + '>' + esc(txt) + '</text>';
+  }
+
+  function buildMapSvg(){
+    var G = M.geo, v = M.viewBox, svg = $('mapSvg');
+    if (!G) { svg.innerHTML = ''; return; }
+    var h = '<defs>' +
+      '<linearGradient id="mapSea" x1="0" y1="0" x2="0.35" y2="1">' +
+        '<stop offset="0" stop-color="#DCEFEA"/><stop offset="1" stop-color="#C7E2E0"/></linearGradient>' +
+      '<radialGradient id="mapParch" cx="0.32" cy="0.22" r="0.92">' +
+        '<stop offset="0" stop-color="#FFFDF3"/><stop offset="0.55" stop-color="#F8E9CB"/><stop offset="1" stop-color="#EFD9B2"/></radialGradient>' +
+      '</defs>' +
+      '<rect x="0" y="0" width="' + v.w + '" height="' + v.h + '" fill="url(#mapSea)"/>' +
+      '<path class="map-wave" d="' + G.wave + '"/>' +
+      '<path class="map-land" d="' + G.land + '"/>' +
+      '<g class="map-prov">' + G.province.map(function(p){ return '<path d="' + p.d + '"/>'; }).join('') + '</g>' +
+      '<path class="map-mount" d="' + G.mount + '"/>' +
+      '<g class="map-river">' + G.river.map(function(r){ return '<path class="halo" d="' + r.d + '"/><path class="main" d="' + r.d + '"/>'; }).join('') + '</g>' +
+      '<g id="mapLeads"></g>';
+    h += (M.provLabels || []).map(function(p){
+      return mapLabel(p, 'map-prov-lbl', 10.5, p.n, ' text-anchor="middle" letter-spacing="-0.6"');
+    }).join('');
+    h += (M.water || []).map(function(p){
+      return mapLabel(p, 'map-water-lbl', 7.6, p.n, ' text-anchor="middle" letter-spacing="1"');
+    }).join('');
+    h += (M.towns || []).map(function(t){
+      var c = mapProj(t.lat, t.lon), right = t.side !== 'l';
+      return '<circle class="map-town" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="2.1"/>' +
+        '<text class="map-town-lbl" x="' + (c[0] + (right ? 3.6 : -3.6)).toFixed(1) + '" y="' + (c[1] + 2.6).toFixed(1) + '"' +
+        (right ? '' : ' text-anchor="end"') + '>' + esc(t.n) + '</text>';
+    }).join('');
+    svg.setAttribute('viewBox', '0 0 ' + v.w + ' ' + v.h);
+    svg.innerHTML = h;
+
+    var L = G.locator;
+    $('mapLoc').innerHTML = '<svg viewBox="0 0 ' + L.w + ' ' + L.h + '" aria-hidden="true">' +
+      '<path class="map-loc-land" d="' + L.land + '"/>' +
+      '<rect class="map-loc-box" x="' + L.box[0] + '" y="' + L.box[1] + '" width="' + L.box[2] + '" height="' + L.box[3] + '" rx="2.5"/>' +
+      '</svg><span>중국 전체에서 보면</span>';
+    $('mapRegion').textContent = M.region || '화베이';
+    mapBuilt = true;
+  }
+
+  function mapChips(){
+    var eps = [];
+    (M.places || []).forEach(function(p){ if (eps.indexOf(p.ep) < 0) eps.push(p.ep); });
+    eps.sort(function(a, b){ return a - b; });
+    var h = '<button class="fchip' + (mapEp === 'all' ? ' on' : '') + '" data-mep="all" style="--c:#C0703A;--soft:#FFF3DB">전체 <b>' + (M.places || []).length + '</b></button>';
+    eps.forEach(function(e){
+      var n = (M.places || []).filter(function(p){ return p.ep === e; }).length;
+      h += '<button class="fchip' + (mapEp === e ? ' on' : '') + '" data-mep="' + e + '">제' + e + '화 <b>' + n + '</b></button>';
+    });
+    var nx = (eps.length ? eps[eps.length - 1] : 1) + 1;
+    h += '<button class="fchip locked" data-mep="lock">🔒 제' + nx + '화</button>';
+    $('mapChips').innerHTML = h;
+    Array.prototype.forEach.call($('mapChips').querySelectorAll('.fchip'), function(b){
+      b.addEventListener('click', function(){
+        var v = b.getAttribute('data-mep');
+        if (v === 'lock') { toast('제' + nx + '화 무대는 새 화가 올라오면 지도에 나타나요 🔒'); return; }
+        mapEp = (v === 'all') ? 'all' : Number(v);
+        store.mapEp = mapEp; save();
+        if (mapSel) {
+          var sp = mapPlace(mapSel);
+          if (sp && mapEp !== 'all' && sp.ep !== mapEp) mapSel = null;
+        }
+        renderMapChips(); renderMapPins(); renderMapDetail(); renderMapList();
+      });
+    });
+  }
+  function renderMapChips(){
+    mapChips();
+    $('mapCount').textContent = mapPlaces().length + '곳';
+    updateTopbar();
+  }
+
+  function mapPinsHtml(){
+    return mapPlaces().map(function(p, i){
+      var c = mapProj(p.lat, p.lon);
+      if (p.nudge) { c = [c[0] + p.nudge[0], c[1] + p.nudge[1]]; }
+      var q = mapPct(c);
+      return '<button class="pin' + (mapSel === p.id ? ' on' : '') + '" data-id="' + p.id + '" style="--c:' + p.color + ';left:' + q[0] + ';top:' + q[1] + '"' +
+               ' aria-label="' + esc(p.name + ' ' + p.event) + ' · 제' + p.ep + '화">' +
+               '<span class="ring"></span><span class="bub">' + p.icon + '</span>' +
+               '<span class="num">' + (i + 1) + '</span>' +
+               '<span class="plabel ' + (p.label || 'bottom') + '">' + esc(p.name) + '</span></button>';
+    }).join('');
+  }
+  function mapLeads(){
+    var g = $('mapLeads');
+    if (!g) return;
+    g.innerHTML = mapPlaces().filter(function(p){ return p.nudge; }).map(function(p){
+      var c = mapProj(p.lat, p.lon);
+      var n = [c[0] + p.nudge[0], c[1] + p.nudge[1] - 2];
+      return '<line x1="' + c[0].toFixed(1) + '" y1="' + c[1].toFixed(1) + '" x2="' + n[0].toFixed(1) + '" y2="' + n[1].toFixed(1) + '"/>' +
+             '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="2.2"/>';
+    }).join('');
+  }
+  function renderMapPins(){
+    $('mapPins').innerHTML = mapPinsHtml();
+    mapLeads();
+    Array.prototype.forEach.call($('mapPins').querySelectorAll('.pin'), function(b){
+      b.addEventListener('click', function(){ selectPlace(b.getAttribute('data-id'), false); });
+    });
+  }
+
+  function selectPlace(id, scroll){
+    mapSel = id;
+    renderMapPins(); renderMapDetail(); renderMapList();
+    if (scroll) {
+      var el = document.querySelector('.mapcard');
+      if (el) {
+        var top = $('topstack') ? $('topstack').getBoundingClientRect().height : 78;
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - top - 8, behavior: 'smooth' });
+      }
+    } else {
+      revealDetail();
+    }
+  }
+  /* 깃발을 눌렀을 때 상세 카드가 화면 밖이면 살짝 내려서 보여 줍니다 */
+  function revealDetail(){
+    var el = document.querySelector('.mapdetail');
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    var room = window.innerHeight - r.top;
+    if (room < 160) {
+      var by = Math.min(170 - room, Math.max(0, r.top - 70));
+      if (by > 0) window.scrollBy({ top: by, behavior: 'smooth' });
+    }
+  }
+
+  function renderMapDetail(){
+    var box = $('mapDetail');
+    var p = mapSel ? mapPlace(mapSel) : null;
+    if (!p) {
+      box.innerHTML = '<div class="mempty">👆 지도의 <b>깃발</b>을 눌러 보세요!<br>어디서 무슨 일이 있었는지 알려 줄게요.</div>';
+      return;
+    }
+    box.innerHTML = '<div class="mcard" style="border-color:' + p.color + '66">' +
+      '<div class="mchips">' +
+        '<span class="mbadge">📍 ' + esc(p.hanja) + '</span>' +
+        '<span class="mbadge">제' + p.ep + '화</span>' +
+        (p.hint ? '<span class="mbadge now">' + esc(p.hint) + '</span>' : '') +
+      '</div>' +
+      '<h3>' + p.icon + ' ' + esc(p.event) + '<small>' + esc(p.name) + '</small></h3>' +
+      '<p class="mnow">지금은 <b>' + esc(p.now) + '</b></p>' +
+      '<p class="mdesc">' + esc(p.desc) + '</p>' +
+      '<button class="btn gold" data-mgo="' + p.ep + '">📖 ' + p.ep + '화 보러가기</button></div>';
+    var go = box.querySelector('[data-mgo]');
+    if (go) go.addEventListener('click', function(){ var n = Number(go.getAttribute('data-mgo')); switchToList(n); });
+  }
+
+  function renderMapList(){
+    $('mapList').innerHTML = mapPlaces().map(function(p, i){
+      return '<button class="mrow' + (mapSel === p.id ? ' on' : '') + '" data-id="' + p.id + '" style="--c:' + p.color + '">' +
+        '<span class="n">' + (i + 1) + '</span>' +
+        '<span class="t"><b>' + p.icon + ' ' + esc(p.event) + '</b><span>' + esc(p.name) + ' · ' + esc(p.now) + '</span></span>' +
+        '<span class="ep">' + p.ep + '화</span></button>';
+    }).join('');
+    Array.prototype.forEach.call($('mapList').querySelectorAll('.mrow'), function(b){
+      b.addEventListener('click', function(){ selectPlace(b.getAttribute('data-id'), true); });
+    });
+  }
+
+  function setMapScale(){
+    var b = $('mapBox');
+    if (!b || !b.clientWidth) return;
+    b.style.setProperty('--k', (b.clientWidth / M.viewBox.w).toFixed(3));
+  }
+  function renderMap(){
+    if (!mapBuilt) buildMapSvg();
+    renderMapChips(); renderMapPins(); renderMapDetail(); renderMapList();
+    setMapScale();
+  }
+
+  /* 화면에서 ‘지도’를 열면 그 화의 무대를 골라 보여 줍니다 */
+  function openMapFor(no, placeId){
+    if (no !== undefined && no !== null) {
+      mapEp = Number(no);
+      store.mapEp = mapEp; save();
+    }
+    mapSel = placeId !== undefined ? placeId : (mapPlaces()[0] ? mapPlaces()[0].id : null);
+    setView('map');
+    var el = document.querySelector('.mapcard');
+    if (el) {
+      var top = $('topstack') ? $('topstack').getBoundingClientRect().height : 78;
+      setTimeout(function(){ window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - top - 8, behavior: 'auto' }); }, 60);
+    }
+  }
+  /* 지도 카드의 「N화 보러가기」 */
+  function switchToList(no){
+    var target = D.episodes.filter(function(x){ return x.no === no; })[0];
+    if (!target) { toast('아직 ' + no + '화는 없어요. 곧 만나요!'); return; }
+    if (view !== 'read') setView('read');
+    openEp(no);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    toast('제' + no + '화로 왔어요 🗺️');
+  }
+
   /* ---------- 화면 전환 ---------- */
   function setView(v){
     view = v;
-    ['read', 'book', 'graph'].forEach(function(k){ $('view-' + k).hidden = (k !== v); });
+    ['read', 'book', 'graph', 'map'].forEach(function(k){ $('view-' + k).hidden = (k !== v); });
     Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function(b){
       b.classList.toggle('on', b.dataset.view === v);
     });
@@ -1078,6 +1431,7 @@ body.big .bubble{max-width:94%}
     document.body.classList.toggle('nodock', v !== 'read');
     if (v === 'book') renderBook();
     if (v === 'graph') renderGraph();
+    if (v === 'map') { renderMap(); requestAnimationFrame(setMapScale); }
     updateTopbar();
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -1097,8 +1451,11 @@ body.big .bubble{max-width:94%}
     openList: openList,
     openBook: function(){ setView('book'); },
     openGraph: function(){ setView('graph'); },
+    openMap: function(no){ openMapFor(no); },
     openChar: openChar
   };
+
+  window.addEventListener('resize', function(){ if (mapBuilt) setMapScale(); });
 
   /* ---------- boot ---------- */
   if (store.big) { document.body.classList.add('big'); }
