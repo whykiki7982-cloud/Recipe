@@ -240,7 +240,7 @@
       this.el.acc.textContent = '100.0%';
       this.el.title.textContent = song.title;
       this.el.sub.textContent = (song.bpm || 0) + ' BPM · ' + (song.diffLabel || (song.builtin ? '보통' : '커스텀'))
-        + (this.opts.audioMode === 'inst' ? ' · 🎹 인스트' : '')
+        + (this.opts.audioMode === 'inst' ? ' · 🎹 인스트' : this.opts.audioMode === 'vocal' ? ' · 🎙️ 보컬' : '')
         + (this.speed !== 1 ? ' · 음악 ' + this.speed + 'x' : '') + (this.noteSpeed !== 1 ? ' · 노트 ' + this.noteSpeed + 'x' : '');
       this.el.progress.style.width = '0%';
       this.el.pauseInfo.textContent = song.title;
@@ -754,7 +754,7 @@
     updateSub() {
       const song = this.song; if (!song) return;
       this.el.sub.textContent = (song.bpm || 0) + ' BPM · ' + (song.diffLabel || (song.builtin ? '보통' : '커스텀'))
-        + (this.opts.audioMode === 'inst' ? ' · 🎹 인스트' : '')
+        + (this.opts.audioMode === 'inst' ? ' · 🎹 인스트' : this.opts.audioMode === 'vocal' ? ' · 🎙️ 보컬' : '')
         + (this.speed !== 1 ? ' · 음악 ' + this.speed + 'x' : '') + (this.noteSpeed !== 1 ? ' · 노트 ' + this.noteSpeed + 'x' : '');
     },
 
