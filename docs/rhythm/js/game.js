@@ -426,6 +426,15 @@
         wmap = RG.util.wordIndexOf(text);
       }
       let word = null, curWi = -2;
+      // 노트별 글자 구간(OTL)이 있으면 음절 단위로 비춘다
+      let umap = null;
+      if (line.notes && line.notes.length && line.notes[0].charStart != null) {
+        umap = new Int32Array(text.length).fill(-1);
+        line.notes.forEach((n, k) => {
+          const a = Math.max(0, n.charStart | 0), b = Math.min(text.length, (n.charEnd != null ? n.charEnd : a + 1));
+          for (let i = a; i < b; i++) umap[i] = (n.indexInLine != null ? n.indexInLine : k);
+        });
+      }
       for (let i = 0; i < text.length; i++) {
         const ch = text[i];
         if (/\s/.test(ch)) { word = null; curWi = -2; continue; }
@@ -440,7 +449,11 @@
         const sp = document.createElement('span');
         sp.className = 'syl' + (isSyl ? '' : ' punct');
         sp.textContent = ch;
-        if (isSyl) { sp.dataset.w = wi; spans.push(sp); }
+        if (isSyl) {
+          sp.dataset.w = wi;
+          if (umap && umap[i] >= 0) sp.dataset.u = umap[i];
+          spans.push(sp);
+        }
         word.appendChild(sp);
       }
       return spans;
@@ -479,12 +492,26 @@
       if (actChanged || this.lineChanged) {
         const spans = this.lyricSpans[ci] || [];
         const actW = (act && act.lineIndex === ci) ? act.wordIndex : -1;
-        // 이미 지나간 시각 기준 마지막 노트의 단어
-        let doneW = -1;
+        const actU = (act && act.lineIndex === ci && act.indexInLine != null) ? act.indexInLine : -1;
+        // 이미 지나간 시각 기준 마지막 노트
+        let doneW = -1, doneU = -1;
         const ln = cur.notes || [];
-        for (let i = 0; i < ln.length; i++) { if (ln[i].timeMs < jt) doneW = ln[i].wordIndex; else break; }
+        for (let i = 0; i < ln.length; i++) {
+          if (ln[i].timeMs < jt) { doneW = ln[i].wordIndex; doneU = ln[i].indexInLine; } else break;
+        }
         spans.forEach(sp => {
           sp.classList.remove('now', 'done');
+          const hasU = sp.dataset.u != null && sp.dataset.u !== '';
+          if (hasU) {
+            const u = parseInt(sp.dataset.u, 10);
+            if (actU >= 0) {
+              if (u < actU) sp.classList.add('done');
+              else if (u === actU) sp.classList.add('now');
+            } else if (doneU >= 0 && u <= doneU) {
+              sp.classList.add('done');
+            }
+            return;
+          }
           const w = parseInt(sp.dataset.w, 10);
           if (w < 0) return;
           if (actW >= 0) {

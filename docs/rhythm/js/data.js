@@ -363,7 +363,9 @@
       syllable: String(n.syllable == null ? '·' : n.syllable),
       lineIndex: n.lineIndex | 0,
       indexInLine: n.indexInLine != null ? n.indexInLine : i,
-      wordIndex: n.wordIndex != null ? n.wordIndex : 0
+      wordIndex: n.wordIndex != null ? n.wordIndex : 0,
+      charStart: n.charStart != null ? n.charStart : null,
+      charEnd: n.charEnd != null ? n.charEnd : null
     })).sort((a, b) => a.timeMs - b.timeMs);
     const lines = (def.lines || def.lyrics || []).map((l, i) => {
       const text = typeof l === 'string' ? l : (l.text || '');
