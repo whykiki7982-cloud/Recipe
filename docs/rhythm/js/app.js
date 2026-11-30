@@ -176,7 +176,7 @@
           '<span class="sub">' +
           '<span class="chip ' + song.difficulty + '">' + song.diffLabel + '</span>' +
           '<small>' + (song.artist ? U.esc(song.artist) + ' · ' : '') + song.bpm + ' BPM · ' + song.notes.length + '노트 · ' + U.fmtTime(song.durationMs)
-            + (song.audioUrls ? ' · ' + ((this.settings.otlMode === 'inst') ? '🎹 인스트' : '🎤 원곡') : '') + '</small>' +
+            + '</small>' +
           '</span></span>' +
           (best ? '<span class="best">BEST ' + best.rank + ' ' + Math.round(best.acc) + '%</span>' : '') +
           '<span class="go">▶</span>';
