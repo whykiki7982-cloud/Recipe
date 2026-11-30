@@ -14,7 +14,7 @@
    ============================================================ */
 
 window.SAMGUKJI_CHAR = {
-  updated: "2026-11-30",
+  updated: "2026-12-01",
 
   /* ---------- 나라·세력 ---------- */
   factions: [
@@ -22,6 +22,7 @@ window.SAMGUKJI_CHAR = {
     { id: "hwang", name: "황건적·군웅", short: "황건", color: "#B08709", soft: "#FCF1C8", ink: "#8A6A05", chip: true,  appearEp: 1 },
     { id: "wi",    name: "위",         short: "위",   color: "#2E5E8C", soft: "#E4ECF6", ink: "#24507A", chip: true,  appearEp: 2, hint: "2화에서 조조가 나타나요" },
     { id: "o",     name: "오",         short: "오",   color: "#A03B3B", soft: "#F8E0E0", ink: "#8A2F2F", chip: true,  appearEp: 2, hint: "2화부터 손권의 오나라가 열려요" },
+    { id: "seoryang", name: "서량(동탁)", short: "서량", color: "#4B3B57", soft: "#EAE3F0", ink: "#3A2C46", chip: true, appearEp: 3, hint: "3화부터 동탁과 여포가 나타나요" },
     { id: "han",   name: "후한",       short: "한",   color: "#8A63A8", soft: "#F1E6F7", ink: "#6F4C8C", chip: false, appearEp: 1 }
   ],
 
@@ -48,7 +49,7 @@ window.SAMGUKJI_CHAR = {
       quote: "백성이 편히 사는 세상… 꼭 만들고 말 거야.",
       desc: "짚신과 돗자리를 짜며 어머니를 모시던 착한 청년. 백성을 구하겠다는 꿈을 품었어요.",
       story: "가난하지만 마음이 곱고 효성스러운 청년이에요. 나라가 어지러워지자 “백성이 편히 사는 세상을 만들겠다”며 의병을 일으켰지요. 힘보다 사람의 마음을 먼저 보는, 세 형제의 든든한 맏형이에요.",
-      layout: { x: 50, y: 51 }
+      layout: { x: 52, y: 62 }
     },
     {
       id: "guanyu",
@@ -64,7 +65,7 @@ window.SAMGUKJI_CHAR = {
       quote: "의로운 일이라면 이 관우, 목숨을 아끼지 않겠소.",
       desc: "붉은 얼굴에 긴 수염이 멋진 장수. 한번 약속하면 끝까지 지키는 의리파예요.",
       story: "붉은 얼굴과 긴 수염, 초록 두건이 트레이드마크인 장수예요. 말수가 적지만 한번 한 약속은 절대 어기지 않아요. 형 유비를 하늘처럼 따르는 의리의 사나이랍니다.",
-      layout: { x: 23.5, y: 79 }
+      layout: { x: 32, y: 86 }
     },
     {
       id: "zhangfei",
@@ -80,7 +81,7 @@ window.SAMGUKJI_CHAR = {
       quote: "좋아! 그럼 오늘부터 우리 셋은 한몸이다!",
       desc: "목소리 우렁차고 힘이 센 호탕한 사나이. 화가 빨리 나지만 금방 웃어요.",
       story: "우렁찬 목소리에 힘도 장사예요. 복숭아밭에서 맹세하자고 먼저 나선 것도 장비였어요. 다혈질이라 가끔 앞서가지만, 형들을 위해서라면 물불을 가리지 않는 막내랍니다.",
-      layout: { x: 76.5, y: 79 }
+      layout: { x: 74, y: 84 }
     },
     {
       id: "zhangjue",
@@ -96,7 +97,7 @@ window.SAMGUKJI_CHAR = {
       quote: "노란 두건을 쓰면 굶지 않는다! 나를 따르라!",
       desc: "굶주린 백성들에게 노란 두건을 나눠 주며 무리를 모은 도술사예요.",
       story: "가뭄과 세금에 지친 백성들에게 “하늘은 죽고 땅은 살아난다”고 외치며 노란 두건을 나눠 주었어요. 처음엔 백성을 돕는 것처럼 보였지만, 점점 나라를 흔드는 큰 난이 되었답니다.",
-      layout: { x: 50, y: 15.5 }
+      layout: { x: 46, y: 8 }
     },
     {
       id: "caocao",
@@ -112,7 +113,86 @@ window.SAMGUKJI_CHAR = {
       quote: "난세에 영웅이 나기 마련이지!",
       desc: "황건적을 무찌르며 이름을 떨친 젊은 장수. 머리가 아주 좋고 야심이 커요.",
       story: "유비와 같은 때에 황건적을 무찌르며 이름을 알린 젊은 장수예요. 파란 옷과 의천검을 좋아하고, 세상을 보는 눈이 남다르지요. “난세에 영웅이 나기 마련이지!”라고 말하던 그는 훗날 위나라의 기초를 세우는 큰 인물이 된답니다.",
-      layout: { x: 80, y: 20 }
+      layout: { x: 84, y: 30 }
+    },
+    {
+      id: "hejin",
+      name: "하진",
+      courtesyName: "수고",
+      faction: "han",
+      role: "고집 센 대장군",
+      tag: "대장군",
+      appearEp: 3,
+      debut: "제3화 「수도에 부는 검은 바람」",
+      portrait: "portraits/hejin.webp",
+      weapon: "큰 칼",
+      quote: "내가 천하의 대권을 쥐고 있는데, 저들이 나를 어쩌겠나!",
+      desc: "황제의 외삼촌으로 대장군이 된 사람. 십상시를 없애려다 오히려 목숨을 잃었어요.",
+      story: "어린 황제의 외삼촌으로 나라의 군사를 쥔 대장군이에요. 나라를 어지럽히는 십상시를 없애려 했지만, 조조가 “외지 군사를 부르면 안 됩니다” 하고 만류하는 말을 듣지 않았어요. 결국 궁으로 불려 들어가 십상시에게 죽임을 당했답니다."
+    },
+    {
+      id: "yuanshao",
+      name: "원소",
+      courtesyName: "본초",
+      faction: "hwang",
+      role: "명문가의 젊은 장수",
+      tag: "본초",
+      appearEp: 3,
+      debut: "제3화 「수도에 부는 검은 바람」",
+      portrait: "portraits/yuanshao.webp",
+      weapon: "긴 칼",
+      quote: "환관들이 대신을 해쳤다! 의로운 자는 나와 함께하라!",
+      desc: "사대 명문가 원씨 집안의 장수. 하진이 죽자 궁으로 쳐들어가 십상시를 토벌했어요.",
+      story: "대대로 높은 벼슬을 지낸 원씨 집안의 젊은 장수예요. 하진이 십상시에게 죽자 군사를 이끌고 궁으로 쳐들어가 환관들을 토벌했어요. 훗날에는 동탁에 맞서 군사들을 모으는 지도자가 된답니다.",
+      layout: { x: 76, y: 6 }
+    },
+    {
+      id: "dongzhuo",
+      name: "동탁",
+      courtesyName: "중영",
+      faction: "seoryang",
+      role: "서량의 욕심 많은 장수",
+      tag: "서량",
+      appearEp: 3,
+      debut: "제3화 「수도에 부는 검은 바람」",
+      portrait: "portraits/dongzhuo.webp",
+      weapon: "큰 칼과 철갑기병",
+      quote: "나를 따르는 자는 살고, 거스르는 자는 죽는다.",
+      desc: "서량에서 군사를 키운 거친 장수. 황제를 지키러 왔다가 오히려 황제를 바꾸려 했어요.",
+      story: "서량의 거친 장수로, 하진의 부름을 받고 이십만 대군을 이끌고 낙양에 들어왔어요. 황제를 지키는 대신 오히려 황제를 바꾸려 하고, 여포를 양아들로 삼아 권세를 휘둘렀답니다. 백성들은 그를 두려워했어요.",
+      layout: { x: 14, y: 20 }
+    },
+    {
+      id: "dingyuan",
+      name: "정원",
+      courtesyName: "건양",
+      faction: "hwang",
+      role: "황제를 지킨 장수",
+      tag: "건양",
+      appearEp: 3,
+      debut: "제3화 「수도에 부는 검은 바람」",
+      portrait: "portraits/dingyuan.webp",
+      weapon: "긴 창",
+      quote: "천자는 선제의 아들이요, 아무 잘못도 없으시다!",
+      desc: "동탁의 폐위에 맞선 장수. 양아들 여포를 앞세워 동탁의 군대를 크게 이겼어요.",
+      story: "형주를 다스리던 장수예요. 동탁이 황제를 폐하려 하자 연회 자리에서 “안 된다!” 하고 맞섰고, 양아들 여포를 앞세워 동탁의 군대를 크게 이겼어요. 하지만 양아들 여포의 배신으로 목숨을 잃었답니다.",
+      layout: { x: 12, y: 66 }
+    },
+    {
+      id: "lvbu",
+      name: "여포",
+      courtesyName: "봉선",
+      faction: "seoryang",
+      role: "천하무적의 장수",
+      tag: "봉선",
+      appearEp: 3,
+      debut: "제3화 「수도에 부는 검은 바람」",
+      portrait: "portraits/lvbu.webp",
+      weapon: "방천화극",
+      quote: "나를 알아주는 분은 동공뿐이로구나.",
+      desc: "방천화극을 휘두르는 천하무적의 장수. 적토마에 마음이 흔들려 양아버지를 배신했어요.",
+      story: "방천화극을 휘두르는 천하무적의 장수예요. 정원의 양아들이었지만, 동탁이 준 적토마와 금은보화에 마음이 흔들려 정원을 배신했어요. '인중여포, 마중적토'라는 말이 있을 만큼 무서운 장수였답니다.",
+      layout: { x: 14, y: 43 }
     }
   ],
 
@@ -122,31 +202,55 @@ window.SAMGUKJI_CHAR = {
       from: "liubei", to: "guanyu",
       label: "의형제", kind: "bond", appearEp: 1,
       say: "복숭아밭에서 형과 아우를 맺었어요. 유비가 형, 관우가 둘째예요.",
-      labelAt: { x: 36.8, y: 64.4 }
+      labelAt: { x: 42, y: 74 }
     },
     {
       from: "liubei", to: "zhangfei",
       label: "의형제", kind: "bond", appearEp: 1,
       say: "한뜻으로 맹세한 사이예요. 유비가 형, 장비가 막내예요.",
-      labelAt: { x: 63.2, y: 64.4 }
+      labelAt: { x: 63, y: 73 }
     },
     {
       from: "guanyu", to: "zhangfei",
       label: "도원결의", kind: "bond", appearEp: 1,
       say: "성격은 달라도 마음이 통하는 단짝. 늘 나란히 싸워요.",
-      labelAt: { x: 50, y: 78.9 }
+      labelAt: { x: 53, y: 85 }
     },
     {
       from: "liubei", to: "zhangjue",
       label: "황건적 토벌", kind: "foe", appearEp: 1,
       say: "유비 삼형제가 황건적을 물리쳤어요. 세 영웅의 첫 출정 상대예요.",
-      labelAt: { x: 50, y: 33.3 }
+      labelAt: { x: 49, y: 35 }
     },
     {
       from: "liubei", to: "caocao",
       label: "함께 싸운 장수", kind: "bond", appearEp: 2,
       say: "같은 때 황건적과 싸운 젊은 영웅이에요. 지금은 한마음으로 나라를 지키지만, 훗날에는 서로를 가장 경계하는 라이벌이 된답니다.",
-      labelAt: { x: 62, y: 38 }
+      labelAt: { x: 68, y: 46 }
+    },
+    {
+      from: "caocao", to: "yuanshao",
+      label: "함께 환관 토벌", kind: "bond", appearEp: 3,
+      say: "하진이 죽자 원소와 조조가 힘을 합쳐 궁으로 쳐들어가 십상시를 토벌했어요.",
+      labelAt: { x: 80, y: 18 }
+    },
+    {
+      from: "dongzhuo", to: "dingyuan",
+      label: "폐위 대립", kind: "foe", appearEp: 3,
+      say: "동탁이 황제를 바꾸려 하자 정원이 연회 자리에서 맞섰어요. 두 사람은 결국 군사로 부딪쳤답니다.",
+      labelAt: { x: 32, y: 58 }
+    },
+    {
+      from: "dongzhuo", to: "lvbu",
+      label: "의부자", kind: "kin", appearEp: 3,
+      say: "동탁이 적토마와 재물로 여포의 마음을 얻어 새 양아들로 삼았어요.",
+      labelAt: { x: 14, y: 31.3 }
+    },
+    {
+      from: "dingyuan", to: "lvbu",
+      label: "양아들", kind: "kin", appearEp: 3,
+      say: "여포는 정원의 양아들이었어요. 정원은 여포를 앞세워 동탁과 싸웠지만, 끝내 배신을 당했답니다.",
+      labelAt: { x: 13, y: 54.7 }
     }
   ]
 };
