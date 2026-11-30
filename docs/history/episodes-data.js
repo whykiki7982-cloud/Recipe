@@ -210,6 +210,8 @@ window.HISTORY = {
       arc: "제1권 · 고조선",
       title: "위만 조선과 철기 시대, 그리고 여러 나라의 성장",
       subtitle: "쇠가 세상을 바꾸고, 고조선의 마지막 성문이 열렸어요",
+      cover: "ep02/cover.webp",
+      coverAlt: "왕검성 성벽에 선 임금과 대장간, 강에 떠 있는 배들",
       date: "2026-12-01",
       minutes: 9,
       intro: {

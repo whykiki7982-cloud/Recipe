@@ -962,6 +962,8 @@ body.big .bubble{max-width:94%}
     $('heroVol').textContent = ep.arc;
     $('heroTitle').textContent = ep.title;
     $('heroSub').textContent = ep.subtitle;
+    $('heroImg').src = ep.cover || 'cover.webp';
+    $('heroImg').alt = ep.coverAlt || (ep.title + ' 표지 그림');
     $('chipCut').textContent = ep.panels.length + '컷';
     $('chipMin').textContent = '약 ' + ep.minutes + '분';
     if (ep.intro) {
