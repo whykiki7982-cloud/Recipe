@@ -459,10 +459,12 @@
     });
     const acc = targets.length ? (sum / targets.length) * 100 : 0;
     const avg = hits ? dsum / hits : 0;
+    const accR = Math.round(acc);
     return {
       acc: acc, avg: avg, hits: hits, counts: counts,
       total: targets.length, targets: targets, taps: cyc.taps.slice(),
-      pass: acc >= 80, stars: starsFor(acc)
+      /* 화면에 보이는 퍼센트(반올림)와 PASS 판정을 일치시킨다 */
+      pass: accR >= 80, stars: starsFor(accR)
     };
   }
 
