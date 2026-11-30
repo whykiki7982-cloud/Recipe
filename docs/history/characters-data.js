@@ -230,7 +230,7 @@ window.HISTORY_CHAR = {
       from: "dangun", to: "gojoseon",
       label: "나라를 세움", kind: "nation", appearEp: 1,
       say: "단군왕검이 아사달에 도읍을 정하고 고조선을 세웠어요.",
-      labelAt: { x: 50, y: 87 }
+      labelAt: { x: 38, y: 86 }
     }
   ]
 };
