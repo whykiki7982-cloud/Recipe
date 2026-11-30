@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#06070d">
+<meta name="description" content="랩 박자 훈련소 — 20가지 랩 쪼개기를 듣고(CALL) 바로 따라 치며(RESPONSE) 즉시 채점받는 박자 훈련 웹앱.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="박자 훈련소">
+<title>🥁 랩 박자 훈련소 · Call &amp; Response 20</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 홈 ================= -->
+  <section id="scr-home" class="screen show">
+    <header class="home-head">
+      <div class="logo"><span class="drum">🥁</span> 랩 박자 훈련소</div>
+      <p class="sub">듣고 → 바로 따라 치고 → 즉시 채점 · 쪼개기 20</p>
+      <div class="prog">
+        <span id="progStars"></span>
+        <span id="progClear">클리어 0 / 20</span>
+      </div>
+    </header>
+
+    <div class="card setup">
+      <div class="row">
+        <span class="lbl">🥁 템포</span>
+        <div class="bpm-ctl">
+          <button id="bpmDown" aria-label="템포 내리기">−</button>
+          <b id="bpmVal">90</b><small>BPM</small>
+          <button id="bpmUp" aria-label="템포 올리기">+</button>
+        </div>
+      </div>
+      <input type="range" id="bpmRange" min="70" max="130" step="1" value="90" aria-label="템포">
+      <div class="range-ends"><span>70</span><span>연습은 느리게, 실전은 90~100</span><span>130</span></div>
+      <div class="row opt">
+        <span class="lbl">👁️ 가이드 눈으로 보기</span>
+        <button class="toggle on" id="guideToggle" aria-label="가이드 보기"></button>
+      </div>
+      <div class="row opt">
+        <span class="lbl">🔁 무한 루프 연습</span>
+        <button class="toggle" id="loopToggle" aria-label="무한 루프"></button>
+      </div>
+    </div>
+
+    <div class="chips" id="levelChips">
+      <button class="chip on" data-lv="0">전체 20</button>
+      <button class="chip" data-lv="1">Lv1 기초</button>
+      <button class="chip" data-lv="2">Lv2 중급</button>
+      <button class="chip" data-lv="3">Lv3 실전</button>
+    </div>
+
+    <div class="plist" id="patternList"></div>
+
+    <p class="foot-note">
+      👂 <b>CALL</b> 1~2마디를 듣고 → 👆 바로 이어지는 <b>RESPONSE</b> 마디를 그대로 따라 치면 돼요.<br>
+      화면 아무 곳이나 톡톡 (PC는 <b>Space</b>·<b>Enter</b> 아무 키). 판정 <b>PERFECT ±35ms</b> · <b>GOOD ±70ms</b>, 정확도 80% 이상이면 PASS!
+    </p>
+    <p class="foot-note tiny"><button id="btnReset" class="linkbtn">저장된 기록 지우기</button></p>
+  </section>
+
+  <!-- ================= 플레이 ================= -->
+  <section id="scr-play" class="screen">
+    <div class="top">
+      <button class="icon" id="btnQuit" aria-label="나가기">←</button>
+      <div class="t"><b id="pName">패턴</b><small id="pMeta">Lv1 · 90 BPM</small></div>
+      <button class="icon on" id="btnGuide2" aria-label="가이드 토글">👁️</button>
+      <button class="icon" id="btnLoop2" aria-label="무한 루프 토글">🔁</button>
+    </div>
+
+    <div class="phase wait" id="phaseBanner"><b>준비…</b><span>START</span></div>
+
+    <div class="tl-wrap" id="tlWrap"></div>
+    <div class="cyclebar"><i id="cycleFill"></i></div>
+
+    <div class="stage" id="tapZone">
+      <div class="beatpulse" id="beatPulse"><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      <div class="stagetext" id="stageText">카운트를 기다려요</div>
+      <div class="livemeter" id="liveMeter">
+        <span class="lm-side">빠름</span>
+        <div class="lm-track"><i class="lm-mid"></i><i class="lm-needle" id="lmNeedle"></i></div>
+        <span class="lm-side">늦음</span>
+      </div>
+      <div class="lm-val" id="lmVal">±0ms</div>
+      <div class="bigcue" id="bigCue"><b>READY</b><span>카운트 1 · 2 · 3 · 4</span></div>
+      <div class="judge" id="judgePop"></div>
+      <button class="tapbtn" id="tapBtn" aria-label="따라 치기">
+        <span class="hand">👆</span>
+        <span class="tt">TAP</span>
+        <span class="ts">응답 마디에 맞춰 톡톡</span>
+      </button>
+      <div class="hint" id="playHint">카운트 1·2·3·4 뒤 패턴이 나와요</div>
+      <div class="loop-toast" id="loopToast"></div>
+    </div>
+
+    <div class="pl-foot">
+      <span class="badge-loop" id="loopBadge" hidden>🔁 무한 루프</span>
+      <button class="mini-btn" id="btnRestart">↺ 처음부터</button>
+    </div>
+  </section>
+
+  <!-- ================= 결과 ================= -->
+  <section id="scr-result" class="screen">
+    <div class="res-hero">
+      <div class="verdict pass" id="verdict">PASS</div>
+      <div class="acc" id="resAcc">0<small>%</small></div>
+      <div class="stars-wrap" id="resStars"></div>
+      <p class="res-avg" id="resAvg"></p>
+      <p class="res-name" id="resPattern"></p>
+    </div>
+
+    <div class="card counts-card">
+      <div class="counts" id="resCounts"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>목표 vs 내 타이밍</h3><span class="lg"><i class="stem-l"></i>목표 <i class="dot-l"></i>내 타격</span></div>
+      <div class="res-tl" id="resTimeline"></div>
+      <p class="res-tip">막대에서 점이 오른쪽으로 밀리면 늦게, 왼쪽으로 가면 빨리 친 거예요.</p>
+    </div>
+
+    <div class="res-actions">
+      <button class="btn primary wide" id="btnNext"><b>▶ 다음 단계</b><small id="nextName"></small></button>
+      <button class="btn ghost" id="btnRetry">🔁 한 번 더</button>
+      <button class="btn ghost" id="btnHome">📋 목록으로</button>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+</div>
+
+<script src="./js/patterns.js"></script>
+<script src="./js/engine.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
