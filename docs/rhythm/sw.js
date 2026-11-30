@@ -1,5 +1,5 @@
 /* RAP SYNC — 네트워크 우선 · 오프라인 캐시 대체 */
-var CACHE = 'rapsync-pwa-2026-11-30-3';
+var CACHE = 'rapsync-pwa-2026-11-30-4';
 var ASSETS = [
   './', './index.html', './manifest.json',
   './css/style.css',
@@ -32,8 +32,10 @@ self.addEventListener('fetch', function (e) {
 
   var isNav = req.mode === 'navigate';
   var isAudio = /\.(mp3|m4a|wav|ogg)$/i.test(url.pathname);
+  // 음원만 HTTP 캐시를 쓰고, 코드·화면은 항상 네트워크에서 새로 받는다(배포 직후 옛 버전 방지)
+  var netInit = isAudio ? undefined : { cache: 'no-store' };
   e.respondWith(
-    fetch(req, isNav ? { cache: 'no-store' } : undefined).then(function (res) {
+    fetch(req, netInit).then(function (res) {
       // 음원(otl.mp3)은 용량이 커서 설치 시점이 아니라 처음 재생할 때 런타임 캐시에 담는다
       if (res && res.ok) {
         var copy = res.clone();
