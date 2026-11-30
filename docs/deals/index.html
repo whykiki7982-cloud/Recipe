@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘의 알뜰 장보기 · 특가 모음</title>
-<meta name="description" content="마켓컬리·네이버·떠리몰·오아시스에서 오늘 확인한 특가 밀키트·식재료만 모았어요. (쿠팡 제외)">
+<meta name="description" content="마켓컬리·네이버·떠리몰·오아시스에서 오늘 확인한 특가 밀키트·식재료만 모았어요. 샀던 상품은 구매 기록에 남겨 두고 다시 사러 갈 수 있어요. (쿠팡 제외)">
 <meta name="theme-color" content="#2FBF9B">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -35,20 +35,24 @@
     padding:calc(10px + env(safe-area-inset-top)) 0 10px;
     box-shadow:0 8px 14px -12px rgba(34,50,46,.4);
   }
-  .brandline{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.3px}
-  .brand .bag{font-size:20px}
-  .topbtns{display:flex;align-items:center;gap:6px}
-  .wishbtn{
-    display:inline-flex;align-items:center;gap:5px;
-    background:var(--paper);border:1.5px solid var(--coral);
-    color:var(--coral);font-weight:800;font-size:13px;
-    border-radius:999px;padding:8px 12px;box-shadow:var(--shadow);
+  .brandline{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0}
+  .brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15.5px;letter-spacing:-.4px;min-width:0;white-space:nowrap}
+  .brand .bag{font-size:19px;flex:0 0 auto;line-height:1}
+  .brand .bt{overflow:hidden;text-overflow:ellipsis}
+  .topbtns{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+  .wishbtn,.buybtn{
+    display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+    background:var(--paper);font-weight:800;font-size:11.5px;letter-spacing:-.3px;
+    border-radius:999px;padding:7px 9px;box-shadow:var(--shadow);line-height:1.2;
   }
+  .wishbtn{border:1.5px solid var(--coral);color:var(--coral)}
   .wishbtn.has{border-color:var(--coral);background:var(--coral);color:#fff}
+  .buybtn{border:1.5px solid var(--mint);color:var(--mint-deep)}
+  .buybtn.has{border-color:var(--mint);background:var(--mint);color:#fff}
+  .wishbtn .cnt,.buybtn .cnt{font-weight:900;font-size:11px}
   .refreshbtn{
     background:var(--paper);border:1.5px solid var(--line);color:var(--ink-2);
-    font-weight:700;font-size:13px;border-radius:999px;padding:8px 11px;box-shadow:var(--shadow);
+    font-weight:700;font-size:12px;border-radius:999px;padding:7px 9px;box-shadow:var(--shadow);line-height:1.2;
   }
   .headline{margin:12px 0 0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
   .headline .hl-mint{color:var(--mint-deep)}
@@ -100,23 +104,28 @@
   .unit{font-size:11.5px;color:var(--ink-3);margin-top:2px}
   .reason{margin:8px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.45;padding-left:8px;border-left:2.5px solid var(--mint-soft)}
   .meta{margin:6px 0 0;font-size:11px;color:var(--ink-3);line-height:1.4}
-  .actions{display:flex;gap:7px;margin-top:10px}
+  .actions{display:flex;gap:6px;margin-top:10px}
   .btn-buy{
     flex:1 1 auto;text-align:center;text-decoration:none;
     background:var(--mint);color:#fff;font-weight:800;font-size:14px;
     border-radius:12px;padding:11px 8px;border:0;box-shadow:0 3px 10px rgba(47,191,155,.26)
   }
   .btn-buy:active{transform:translateY(1px)}
+  .btn-bought{
+    flex:0 0 auto;background:#fff;border:1.5px solid var(--mint);color:var(--mint-deep);
+    border-radius:12px;padding:11px 11px;font-size:12.5px;font-weight:800;white-space:nowrap;letter-spacing:-.3px
+  }
+  .btn-bought.on{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-deep)}
   .btn-like{
     flex:0 0 auto;background:#fff;border:1.5px solid var(--line);color:var(--ink-2);
-    border-radius:12px;padding:11px 14px;font-size:14px;font-weight:800
+    border-radius:12px;padding:11px 12px;font-size:13px;font-weight:800;white-space:nowrap;letter-spacing:-.3px
   }
   .btn-like.on{background:var(--coral-soft);border-color:var(--coral);color:var(--coral)}
   .empty{text-align:center;color:var(--ink-3);font-size:13px;padding:46px 10px}
   .empty .big{font-size:34px;display:block;margin-bottom:8px}
   footer{margin:26px 0 6px;font-size:11px;color:var(--ink-3);line-height:1.6;text-align:center}
   footer b{color:var(--ink-2)}
-  /* ---------- wish sheet ---------- */
+  /* ---------- sheets ---------- */
   .overlay{position:fixed;inset:0;background:rgba(19,32,29,.42);opacity:0;pointer-events:none;transition:opacity .22s;z-index:40}
   .overlay.on{opacity:1;pointer-events:auto}
   .sheet{
@@ -127,28 +136,68 @@
   }
   .sheet.on{transform:translateY(0)}
   .sheet-head{padding:16px 18px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-  .sheet-head h2{margin:0;font-size:16px;font-weight:800}
+  .sheet-head h2{margin:0;font-size:16px;font-weight:800;display:flex;align-items:baseline;gap:5px}
+  .sheet-head h2 .hcount{font-size:12px;color:var(--ink-3);font-weight:800}
   .sheet-head .close{background:none;border:0;font-size:20px;color:var(--ink-3);padding:2px 6px}
   .sheet-body{overflow-y:auto;padding:12px 18px 4px;flex:1 1 auto}
-  .pickrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
-  .pickrow img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--mint-soft)}
+  .pickrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .pickrow img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--mint-soft);flex:0 0 auto}
   .pickrow .pn{flex:1 1 auto;min-width:0}
-  .pickrow .pn b{display:block;font-size:12.5px;font-weight:700;line-height:1.35;
+  .pickrow .pn b{font-size:12.5px;font-weight:700;line-height:1.35;
      overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .pickrow .pn span{font-size:11px;color:var(--ink-3)}
+  .pickrow .pn span{display:block;font-size:11px;color:var(--ink-3)}
   .pickrow .pp{font-size:12.5px;font-weight:800;white-space:nowrap}
-  .pickrow .rm{background:none;border:0;color:var(--ink-3);font-size:16px;padding:2px 4px}
+  .pickrow .rm{background:none;border:0;color:var(--ink-3);font-size:16px;padding:2px 4px;line-height:1}
+  .mini-buy{
+    margin-top:4px;background:#fff;border:1.5px solid var(--mint);color:var(--mint-deep);
+    border-radius:8px;padding:3px 8px;font-size:10.5px;font-weight:800;letter-spacing:-.2px
+  }
+  .mini-buy.on{background:var(--mint-soft)}
+  .prem{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}
   .sheet-foot{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
   .sum{flex:0 0 auto;font-size:12px;color:var(--ink-2);font-weight:700;line-height:1.3}
   .sum b{display:block;font-size:15px;color:var(--ink);font-weight:900}
   .btn-copy{flex:1 1 auto;background:var(--coral);color:#fff;border:0;border-radius:12px;
     padding:13px 10px;font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(255,111,94,.3)}
+  /* ---------- 구매 기록 시트 ---------- */
+  .buy-tools{padding:10px 18px 8px;border-bottom:1px solid var(--line)}
+  .buy-tools .chips{padding-bottom:2px}
+  .search{
+    width:100%;margin-top:5px;border:1.5px solid var(--line);background:var(--paper);
+    border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--ink);font-family:inherit;
+    -webkit-appearance:none;appearance:none
+  }
+  .search:focus{outline:none;border-color:var(--mint)}
+  .brow{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .brow img{width:54px;height:54px;border-radius:10px;object-fit:cover;background:var(--mint-soft);flex:0 0 auto}
+  .binfo{flex:1 1 auto;min-width:0}
+  .bmeta{display:flex;align-items:center;gap:5px;margin-bottom:3px;flex-wrap:wrap}
+  .bdate{font-size:10.5px;color:var(--ink-3);font-weight:800}
+  .btitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:12.5px;font-weight:800;line-height:1.35;letter-spacing:-.2px}
+  .bprice{margin-top:2px;font-size:12.5px;font-weight:900;letter-spacing:-.2px}
+  .bprice span{font-size:10.5px;color:var(--ink-3);font-weight:700;margin-left:2px}
+  .bacts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:3px;border:1.5px solid var(--line);background:var(--paper);
+    color:var(--ink-2);border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;
+    text-decoration:none;white-space:nowrap;letter-spacing:-.2px
+  }
+  .pill.rebuy.on{background:var(--coral-soft);border-color:var(--coral);color:var(--coral)}
+  .pill.go{border-color:var(--mint);color:var(--mint-deep)}
+  .brow .rm{flex:0 0 auto;background:none;border:0;color:var(--ink-3);font-size:16px;padding:0 2px;line-height:1}
   .toast{
     position:fixed;left:50%;top:calc(78px + env(safe-area-inset-top));transform:translate(-50%,-16px);
     background:rgba(34,50,46,.94);color:#fff;font-size:12.5px;font-weight:700;
     padding:10px 16px;border-radius:999px;opacity:0;transition:.24s;z-index:60;pointer-events:none;white-space:nowrap
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
+  /* 좁은 화면(360px 등)에서도 헤더 버튼이 한 줄에 들어가게 */
+  @media (max-width:380px){
+    .brand{font-size:14.5px}
+    .wishbtn,.buybtn{font-size:10.8px;padding:6px 7px;gap:2px}
+    .refreshbtn{padding:6px 8px;font-size:11.5px}
+  }
   @media (max-width:359px){
     .price{font-size:18px}
   }
@@ -158,10 +207,11 @@
 <header>
   <div class="wrap">
     <div class="brandline">
-      <div class="brand"><span class="bag">🛒</span><span>오늘의 알뜰 장보기</span></div>
+      <div class="brand" title="오늘의 알뜰 장보기"><span class="bag">🛒</span><span class="bt">알뜰 장보기</span></div>
       <div class="topbtns">
-        <button class="wishbtn" id="wishBtn">❤️ 찜한 상품 <span id="wishCount">0</span></button>
-        <button class="refreshbtn" id="refreshBtn" title="새 특가 확인">↻</button>
+        <button class="wishbtn" id="wishBtn">❤️ 찜한 상품 <span class="cnt" id="wishCount">(0)</span></button>
+        <button class="buybtn" id="buyBtn">🛍️ 구매 기록 <span class="cnt" id="buyCount">(0)</span></button>
+        <button class="refreshbtn" id="refreshBtn" title="새 특가 확인" aria-label="새 특가 확인">↻</button>
       </div>
     </div>
 
@@ -196,9 +246,10 @@
 </main>
 
 <div class="overlay" id="overlay"></div>
+
 <section class="sheet" id="sheet" aria-hidden="true">
   <div class="sheet-head">
-    <h2>❤️ 찜한 상품</h2>
+    <h2>❤️ 찜한 상품 <span class="hcount" id="wishHeadCount"></span></h2>
     <button class="close" id="sheetClose" aria-label="닫기">✕</button>
   </div>
   <div class="sheet-body" id="sheetBody"></div>
@@ -207,6 +258,22 @@
     <button class="btn-copy" id="copyBtn">📋 장보기 메모로 복사</button>
   </div>
 </section>
+
+<section class="sheet" id="buySheet" aria-hidden="true">
+  <div class="sheet-head">
+    <h2>🛍️ 구매 기록 <span class="hcount" id="buyHeadCount"></span></h2>
+    <button class="close" id="buyClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="buy-tools">
+    <div class="chips" id="buySiteChips"></div>
+    <input class="search" id="buySearch" type="search" placeholder="상품명으로 찾기" autocomplete="off">
+  </div>
+  <div class="sheet-body" id="buyBody"></div>
+  <div class="sheet-foot">
+    <div class="sum" id="buySum"></div>
+  </div>
+</section>
+
 <div class="toast" id="toast"></div>
 
 <script src="deals-data.js"></script>
@@ -227,24 +294,22 @@
     snack:   "간식·기타"
   };
   var PICK_KEY = "deals-picks-v1";
+  var BUY_KEY  = "minjeong-deals-purchased-v1";
 
   var D = (window.DEALS_DATA && window.DEALS_DATA.deals) ? window.DEALS_DATA : { deals: [], headline: "오늘의 특가", notice: "" };
   var deals = D.deals.slice();
 
   var state = { site: "all", cat: "all", sort: "reco" };
-
-  /* ---------- 찜 저장 ---------- */
-  function loadPicks(){
-    try { return JSON.parse(localStorage.getItem(PICK_KEY) || "{}") || {}; }
-    catch(e){ return {}; }
-  }
-  function savePicks(p){
-    try { localStorage.setItem(PICK_KEY, JSON.stringify(p)); } catch(e){}
-  }
-  var picks = loadPicks();
+  var buyState = { site: "all", q: "" };
 
   /* ---------- helpers ---------- */
-  function won(n){ return (n == null) ? "-" : Number(n).toLocaleString("ko-KR"); }
+  function pad2(x){ return (x < 10 ? "0" : "") + x; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function nowISO(){ return new Date().toISOString(); }
+  function won(n){ return (n == null || n === "") ? "-" : Number(n).toLocaleString("ko-KR"); }
   function el(tag, cls, html){
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -255,20 +320,132 @@
     return String(s == null ? "" : s)
       .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
+  function siteName(k){ return (SITES[k] && SITES[k].name) || k || "기타"; }
+  function siteCls(k){ return (SITES[k] && SITES[k].cls) || ""; }
   function toast(msg){
     var t = document.getElementById("toast");
     t.textContent = msg; t.classList.add("on");
     clearTimeout(toast._tm);
-    toast._tm = setTimeout(function(){ t.classList.remove("on"); }, 1800);
+    toast._tm = setTimeout(function(){ t.classList.remove("on"); }, 1900);
   }
   function updatedText(){
     var s = D.updatedAt || "";
     if (!s) return "";
     var d = new Date(s);
     if (isNaN(d.getTime())) return s;
-    var pad = function(x){ return (x < 10 ? "0" : "") + x; };
-    return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate())
-      + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + " 기준";
+    return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate())
+      + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + " 기준";
+  }
+
+  /* ---------- 저장: 찜 ---------- */
+  /* 상품 객체 스냅샷을 통째로 저장해서, 내일 deals-data.js가 통째로 바뀌어도
+     찜한 상품의 이름·가격·사진·링크가 그대로 남습니다. */
+  function snapshot(d, extra){
+    var o = {
+      id: d.id || "",
+      title: d.title || d.name || "",
+      site: d.site || "",
+      siteName: siteName(d.site),
+      price: (d.price == null ? null : d.price),
+      originalPrice: (d.originalPrice == null ? null : d.originalPrice),
+      unit: d.unit || "",
+      category: d.category || "",
+      url: d.url || "",
+      image: d.image || ""
+    };
+    if (extra) Object.keys(extra).forEach(function(k){ o[k] = extra[k]; });
+    return o;
+  }
+  function normalizeSaved(p, fallbackId){
+    p = p || {};
+    return {
+      id: p.id || fallbackId || "",
+      title: p.title || p.name || "",
+      site: p.site || "",
+      siteName: p.siteName || siteName(p.site),
+      price: (p.price == null ? null : p.price),
+      originalPrice: (p.originalPrice == null ? null : p.originalPrice),
+      unit: p.unit || "",
+      category: p.category || "",
+      url: p.url || "",
+      image: p.image || "",
+      pickedAt: p.pickedAt || "",
+      boughtAt: p.boughtAt || "",
+      rebuyTag: !!p.rebuyTag,
+      savedAt: p.savedAt || ""
+    };
+  }
+
+  /* 찜은 상품 링크(url)를 열쇠로 씁니다. 내일 id가 다시 k1로 와도 다른 상품과 섞이지 않아요. */
+  function pickKey(d){ return d.url || d.id || d.title || ""; }
+
+  var picks = loadPicks();
+  function loadPicks(){
+    var raw = {};
+    try { raw = JSON.parse(localStorage.getItem(PICK_KEY) || "{}") || {}; } catch(e){ raw = {}; }
+    var out = {};
+    if (Array.isArray(raw)){
+      raw.forEach(function(p){ var n = normalizeSaved(p); if (n.id) out[n.id] = n; });
+      return out;
+    }
+    Object.keys(raw).forEach(function(id){
+      var n = normalizeSaved(raw[id], id);
+      out[pickKey(n) || id] = n;
+    });
+    return out;
+  }
+  function savePicks(){
+    try { localStorage.setItem(PICK_KEY, JSON.stringify(picks)); } catch(e){}
+  }
+
+  /* ---------- 저장: 구매 기록 ---------- */
+  var purchases = loadPurchases();
+  function loadPurchases(){
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem(BUY_KEY) || "[]"); } catch(e){ arr = []; }
+    if (!Array.isArray(arr)) return [];
+    return arr.map(function(p){ return normalizeSaved(p); })
+      .filter(function(p){ return p.id || p.url || p.title; });
+  }
+  function savePurchases(){
+    try { localStorage.setItem(BUY_KEY, JSON.stringify(purchases)); }
+    catch(e){ toast("저장 공간이 부족해 기록을 저장하지 못했어요"); }
+  }
+
+  /* 같은 상품인지: 상품 링크(url)가 있으면 링크로, 없으면 id로 비교.
+     (id는 날마다 다시 쓰일 수 있어 링크를 우선합니다) */
+  function sameProduct(a, b){
+    if (a.url && b.url) return a.url === b.url;
+    return !!(a.id && b.id && a.id === b.id);
+  }
+  function buyEntriesFor(d){
+    return purchases.filter(function(p){ return sameProduct(p, d); });
+  }
+  function isBoughtToday(d){
+    var t = todayStr();
+    return buyEntriesFor(d).some(function(p){ return p.boughtAt === t; });
+  }
+  function recordBuy(d){
+    var t = todayStr();
+    var entries = buyEntriesFor(d);
+    if (entries.some(function(p){ return p.boughtAt === t; })){
+      toast("오늘은 이미 기록했어요 · " + t);
+      return;
+    }
+    var again = entries.length > 0;
+    var entry = snapshot(d, { boughtAt: t, savedAt: nowISO(), rebuyTag: false });
+    /* 이전에 「또 살래요」를 눌러 둔 상품이면 그 마음을 이어 갑니다 */
+    if (entries.some(function(p){ return p.rebuyTag; })) entry.rebuyTag = true;
+    purchases.unshift(entry);
+    savePurchases();
+    toast(again ? "🛍️ 오늘 날짜로 다시 기록했어요!" : "🛍️ 구매 기록에 저장했어요!");
+    afterRecordChange();
+  }
+  function afterRecordChange(){
+    updateCounts();
+    render();
+    if (buySheetOpen) renderBuySheet();
+    if (wishSheetOpen) renderSheet();
   }
 
   /* ---------- 헤더 ---------- */
@@ -377,21 +554,34 @@
     buy.href = d.url; buy.target = "_blank"; buy.rel = "noopener noreferrer";
     acts.appendChild(buy);
 
-    var like = el("button", "btn-like" + (picks[d.id] ? " on" : ""), picks[d.id] ? "❤️ 찜함" : "🤍 찜");
+    var bought = buyEntriesFor(d);
+    var bbtn = el("button", "btn-bought" + (bought.length ? " on" : ""), bought.length ? "🛍️ 구매함" : "✅ 샀어요");
+    bbtn.type = "button";
+    bbtn.setAttribute("aria-label", "이 상품 구매 기록에 남기기");
+    bbtn.addEventListener("click", function(){
+      if (isBoughtToday(d)){
+        toast("오늘은 이미 기록했어요 🛍️");
+        return;
+      }
+      recordBuy(d);
+    });
+    acts.appendChild(bbtn);
+
+    var pk = pickKey(d);
+    var like = el("button", "btn-like" + (picks[pk] ? " on" : ""), picks[pk] ? "❤️ 찜함" : "🤍 찜");
     like.type = "button";
     like.addEventListener("click", function(){
-      if (picks[d.id]){
-        delete picks[d.id];
+      if (picks[pk]){
+        delete picks[pk];
         like.classList.remove("on"); like.textContent = "🤍 찜";
         toast("찜에서 뺐어요");
       } else {
-        picks[d.id] = {
-          name: d.name, price: d.price, site: d.site, url: d.url, image: d.image, unit: d.unit
-        };
+        picks[pk] = snapshot(d, { pickedAt: todayStr() });
         like.classList.add("on"); like.textContent = "❤️ 찜함";
         toast("찜한 상품에 담았어요");
       }
-      savePicks(picks); updateWishCount();
+      savePicks(); updateCounts();
+      if (wishSheetOpen) renderSheet();
     });
     acts.appendChild(like);
     b.appendChild(acts);
@@ -413,20 +603,60 @@
     document.getElementById("countLine").textContent = arr.length + "개 특가";
   }
 
-  /* ---------- 찜 목록 ---------- */
+  /* ---------- 시트 공통 ---------- */
   var overlay = document.getElementById("overlay");
   var sheet = document.getElementById("sheet");
+  var buySheet = document.getElementById("buySheet");
+  var wishSheetOpen = false;
+  var buySheetOpen = false;
 
-  function updateWishCount(){
+  function updateCounts(){
     var n = Object.keys(picks).length;
-    document.getElementById("wishCount").textContent = n;
+    document.getElementById("wishCount").textContent = "(" + n + ")";
+    document.getElementById("wishHeadCount").textContent = n ? n + "개" : "";
     var btn = document.getElementById("wishBtn");
     if (n > 0) btn.classList.add("has"); else btn.classList.remove("has");
+
+    var m = purchases.length;
+    document.getElementById("buyCount").textContent = "(" + m + ")";
+    document.getElementById("buyHeadCount").textContent = m ? m + "건" : "";
+    var bbtn = document.getElementById("buyBtn");
+    if (m > 0) bbtn.classList.add("has"); else bbtn.classList.remove("has");
   }
 
+  function lockScroll(on){ document.body.style.overflow = on ? "hidden" : ""; }
+
+  function openSheet(which){
+    if (which === "wish"){
+      closeBuySheet();
+      renderSheet(); wishSheetOpen = true;
+      sheet.classList.add("on"); sheet.setAttribute("aria-hidden", "false");
+    } else {
+      closeWishSheet();
+      renderBuySheet(); buySheetOpen = true;
+      buySheet.classList.add("on"); buySheet.setAttribute("aria-hidden", "false");
+    }
+    overlay.classList.add("on");
+    lockScroll(true);
+  }
+  function closeWishSheet(){
+    wishSheetOpen = false;
+    sheet.classList.remove("on"); sheet.setAttribute("aria-hidden", "true");
+  }
+  function closeBuySheet(){
+    buySheetOpen = false;
+    buySheet.classList.remove("on"); buySheet.setAttribute("aria-hidden", "true");
+  }
+  function closeAll(){
+    closeWishSheet(); closeBuySheet();
+    overlay.classList.remove("on");
+    lockScroll(false);
+  }
+
+  /* ---------- 찜 목록 ---------- */
   function pickList(){
-    return Object.keys(picks).map(function(id){
-      var p = picks[id]; p.id = id; return p;
+    return Object.keys(picks).map(function(k){
+      var p = picks[k]; p.key = k; return p;
     });
   }
 
@@ -439,18 +669,27 @@
     } else {
       items.forEach(function(p){
         var row = el("div", "pickrow");
-        var site = SITES[p.site] ? SITES[p.site].name : p.site;
         var img = p.image ? '<img src="' + esc(p.image) + '" alt="">' : '<img alt="">';
         row.innerHTML = img +
-          '<div class="pn"><b>' + esc(p.name) + '</b><span>' + esc(site) + (p.unit ? " · " + esc(p.unit) : "") + '</span></div>' +
-          '<div class="pp">' + won(p.price) + '원</div>';
+          '<div class="pn"><b>' + esc(p.title) + '</b><span>' + esc(p.siteName) + (p.unit ? " · " + esc(p.unit) : "") + '</span></div>' +
+          '<div class="prem"><div class="pp">' + won(p.price) + '원</div></div>';
+        var prem = row.querySelector(".prem");
+        var already = buyEntriesFor(p).length > 0;
+        var mb = el("button", "mini-buy" + (already ? " on" : ""), already ? "🛍️ 구매함" : "✅ 샀어요");
+        mb.type = "button";
+        mb.setAttribute("aria-label", "이 상품 구매 기록에 남기기");
+        mb.addEventListener("click", function(){
+          if (isBoughtToday(p)){ toast("오늘은 이미 기록했어요 🛍️"); return; }
+          recordBuy(p);
+        });
+        prem.appendChild(mb);
         var rm = el("button", "rm", "✕");
         rm.type = "button";
         rm.setAttribute("aria-label", "찜에서 빼기");
         rm.addEventListener("click", function(){
-          delete picks[p.id]; savePicks(picks); updateWishCount(); renderSheet(); render();
+          delete picks[p.key]; savePicks(); updateCounts(); renderSheet(); render();
         });
-        row.appendChild(rm);
+        prem.appendChild(rm);
         body.appendChild(row);
       });
     }
@@ -460,22 +699,108 @@
     document.getElementById("copyBtn").style.opacity = items.length ? "1" : ".45";
   }
 
-  function openSheet(){
-    renderSheet();
-    overlay.classList.add("on");
-    sheet.classList.add("on");
-    sheet.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+  /* ---------- 구매 기록 ---------- */
+  var buySiteChips = document.getElementById("buySiteChips");
+  var buySearch = document.getElementById("buySearch");
+
+  function buildBuySiteChips(){
+    var defs = [{k:"all", t:"전체"}].concat(Object.keys(SITES).map(function(k){ return {k:k, t:SITES[k].name}; }));
+    buySiteChips.innerHTML = "";
+    defs.forEach(function(d){
+      var b = el("button", "chip" + (buyState.site === d.k ? " on" : "") + (d.k !== "all" ? " site-" + d.k : ""), esc(d.t));
+      b.type = "button";
+      b.addEventListener("click", function(){
+        buyState.site = d.k; buildBuySiteChips(); renderBuySheet();
+      });
+      buySiteChips.appendChild(b);
+    });
   }
-  function closeSheet(){
-    overlay.classList.remove("on");
-    sheet.classList.remove("on");
-    sheet.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+
+  function buyList(){
+    var q = (buyState.q || "").trim().toLowerCase();
+    var rows = purchases.map(function(p, i){ return { p: p, i: i }; })
+      .filter(function(r){
+        if (buyState.site !== "all" && r.p.site !== buyState.site) return false;
+        if (q && String(r.p.title).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+    rows.sort(function(a, b){
+      var da = a.p.boughtAt || "", db = b.p.boughtAt || "";
+      if (da !== db) return db < da ? -1 : 1;              /* 최신 구매일 먼저 */
+      var sa = a.p.savedAt || "", sb = b.p.savedAt || "";
+      if (sa !== sb) return sb < sa ? -1 : 1;              /* 같은 날이면 나중에 저장한 것 먼저 */
+      return a.i - b.i;
+    });
+    return rows;
   }
-  document.getElementById("wishBtn").addEventListener("click", openSheet);
-  document.getElementById("sheetClose").addEventListener("click", closeSheet);
-  overlay.addEventListener("click", closeSheet);
+
+  function renderBuySheet(){
+    var body = document.getElementById("buyBody");
+    var rows = buyList();
+    body.innerHTML = "";
+    if (!purchases.length){
+      body.innerHTML = '<div class="empty" style="padding:38px 6px"><span class="big">🛍️</span>아직 구매 기록이 없어요.<br>상품 카드에서 <b>✅ 샀어요</b>를 누르면<br>여기에 차곡차곡 쌓여요.</div>';
+    } else if (!rows.length){
+      body.innerHTML = '<div class="empty" style="padding:38px 6px"><span class="big">🔍</span>조건에 맞는 기록이 없어요.<br>사이트나 검색어를 바꿔 보세요.</div>';
+    } else {
+      rows.forEach(function(r){
+        var p = r.p;
+        var row = el("div", "brow");
+        row.innerHTML =
+          (p.image ? '<img src="' + esc(p.image) + '" alt="">' : '<img alt="">') +
+          '<div class="binfo">' +
+            '<div class="bmeta"><span class="sitebadge ' + siteCls(p.site) + '">' + esc(p.siteName) + '</span>' +
+              '<span class="bdate">' + esc(p.boughtAt || "-") + '</span>' +
+            '</div>' +
+            '<div class="btitle">' + esc(p.title) + '</div>' +
+            '<div class="bprice">' + won(p.price) + '원 <span>당시 구매가</span>' + (p.unit ? ' <span>· ' + esc(p.unit) + '</span>' : '') + '</div>' +
+            '<div class="bacts">' +
+              '<button class="pill rebuy' + (p.rebuyTag ? " on" : "") + '" type="button">👍 또 살래요</button>' +
+              (p.url ? '<a class="pill go" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">🔁 다시 사러 가기</a>'
+                     : '<span class="pill" style="opacity:.5">🔁 링크 없음</span>') +
+            '</div>' +
+          '</div>';
+        var rb = row.querySelector(".rebuy");
+        rb.setAttribute("aria-pressed", p.rebuyTag ? "true" : "false");
+        rb.addEventListener("click", function(){
+          var idx = purchases.indexOf(p);
+          if (idx < 0) return;
+          purchases[idx].rebuyTag = !purchases[idx].rebuyTag;
+          savePurchases();
+          toast(purchases[idx].rebuyTag ? "👍 또 살래요에 담았어요" : "또 살래요에서 뺐어요");
+          renderBuySheet();
+        });
+        var rm = el("button", "rm", "✕");
+        rm.type = "button";
+        rm.setAttribute("aria-label", "구매 기록에서 지우기");
+        rm.addEventListener("click", function(){
+          var idx = purchases.indexOf(p);
+          if (idx < 0) return;
+          purchases.splice(idx, 1);
+          savePurchases();
+          toast("기록에서 지웠어요");
+          updateCounts(); renderBuySheet(); render();
+        });
+        row.appendChild(rm);
+        body.appendChild(row);
+      });
+    }
+
+    var total = rows.reduce(function(s, r){ return s + (Number(r.p.price) || 0); }, 0);
+    var rebuyN = rows.filter(function(r){ return r.p.rebuyTag; }).length;
+    var sumEl = document.getElementById("buySum");
+    sumEl.innerHTML = rows.length + "건<b>" + won(total) + "원</b>" +
+      (rebuyN ? '<span style="display:block;font-size:11px;color:#FF6F5E">👍 또 살래요 ' + rebuyN + "개</span>" : "");
+    document.getElementById("buyHeadCount").textContent = purchases.length ? purchases.length + "건" : "";
+  }
+
+  document.getElementById("wishBtn").addEventListener("click", function(){ openSheet("wish"); });
+  document.getElementById("buyBtn").addEventListener("click", function(){ openSheet("buy"); });
+  document.getElementById("sheetClose").addEventListener("click", closeAll);
+  document.getElementById("buyClose").addEventListener("click", closeAll);
+  overlay.addEventListener("click", closeAll);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeAll(); });
+  buySearch.addEventListener("input", function(){ buyState.q = buySearch.value; renderBuySheet(); });
 
   /* ---------- 복사 ---------- */
   function memoText(){
@@ -484,8 +809,7 @@
     lines.push("🛒 오늘의 장보기 메모" + (D.date ? " (" + D.date + ")" : ""));
     lines.push("— 쿠팡 제외 특가 " + items.length + "개");
     items.forEach(function(p, i){
-      var site = SITES[p.site] ? SITES[p.site].name : p.site;
-      lines.push((i + 1) + ". [" + site + "] " + p.name + " — " + won(p.price) + "원");
+      lines.push((i + 1) + ". [" + p.siteName + "] " + p.title + " — " + won(p.price) + "원");
       if (p.url) lines.push("   " + p.url);
     });
     var total = items.reduce(function(s, p){ return s + (Number(p.price) || 0); }, 0);
@@ -523,7 +847,8 @@
   /* ---------- 부팅 ---------- */
   buildSiteChips();
   buildCatChips();
-  updateWishCount();
+  buildBuySiteChips();
+  updateCounts();
   render();
 
   if ("serviceWorker" in navigator){
