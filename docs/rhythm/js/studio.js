@@ -84,6 +84,7 @@
         catch (err) { RG.app.toast('JSON 오류: ' + err.message); }
       });
       E.title.addEventListener('input', () => { this.title = E.title.value; if (this.fileBlob) { } });
+      E.artist.addEventListener('input', () => { this.artist = E.artist.value; });
       E.preview = $('#btnPreview');
       E.preview.addEventListener('click', () => {
         if (this.play.on) this.stopPlay(); else this.previewPlay();
