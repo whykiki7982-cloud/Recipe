@@ -1,49 +1,52 @@
 /* ============================================================
-   랩 박자 훈련소 — app.js
-   화면 · 타임라인 렌더 · 실시간 판정 · 채점/기록
+   랩 박자 훈련소 v2 — app.js
+   홈 · 커리큘럼/중간 테스트 · 흐르는 노트 · 실시간 판정 · 정오답 분석
    ============================================================ */
 (function () {
   const FLOW = (window.FLOW = window.FLOW || {});
   const E = FLOW.engine;
+  const NOTE = FLOW.notation;
   const PATS = FLOW.patterns;
+  const TESTS = FLOW.tests;
 
   const $ = s => document.querySelector(s);
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const div = (cls) => { const d = document.createElement('div'); if (cls) d.className = cls; return d; };
+  const mk = (tag, cls, html) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  };
 
-  const GRADE_KO = { perfect: 'PERFECT', good: 'GOOD', fast: '빠름', slow: '늦음', miss: 'MISS' };
-  const GRADE_COLOR = { perfect: '#4dd0f7', good: '#34d399', fast: '#fbbf24', slow: '#a78bfa', miss: '#fb7185' };
-  const W = { perfect: 1, good: 0.72, fast: 0.32, slow: 0.32, miss: 0 };
+  const W = { perfect: 1, good: 0.72, fast: 0.3, slow: 0.3, miss: 0 };
+  const GRADE_KO = { perfect: 'PERFECT', good: 'GOOD', fast: '빠름', slow: '늦음', miss: '놓침' };
+
+  const DEF = {
+    bpm: 90, loop: false, beat: true, beatVol: 65,
+    beatStyle: 'boombap', guideSound: 'wood', scroll: 'fall', lyric: 'ko', click: false
+  };
 
   const S = {
-    settings: { bpm: 90, guide: true, loop: false, filter: 0 },
-    pattern: null,
+    settings: Object.assign({}, DEF),
     playing: false,
+    show: null,
     cycle: null,
-    taps: [],
-    raf: 0,
     phase: '',
-    rowIndex: -1,
-    countDigit: 0,
+    slotIdx: -1,
+    notation: null,
+    laneEls: [],
+    targets: null,
+    raf: 0,
+    extraTaps: 0,
     result: null,
-    rows: []
+    wasTest: false,
+    filter: 0
   };
 
   /* ---------------- 저장 ---------------- */
   function loadProgress() {
     try { return JSON.parse(localStorage.getItem('flow.progress.v1') || '{}') || {}; } catch (e) { return {}; }
-  }
-  function loadSettings() {
-    try {
-      const s = JSON.parse(localStorage.getItem('flow.settings.v1') || '{}') || {};
-      S.settings.bpm = clamp(Number(s.bpm) || 90, 70, 130);
-      S.settings.guide = s.guide == null ? true : !!s.guide;
-      S.settings.loop = !!s.loop;
-    } catch (e) { }
-  }
-  function saveSettings() {
-    try { localStorage.setItem('flow.settings.v1', JSON.stringify(S.settings)); } catch (e) { }
   }
   function saveProgress(id, acc, stars, pass) {
     const all = loadProgress();
@@ -55,14 +58,38 @@
     all[id] = rec;
     try { localStorage.setItem('flow.progress.v1', JSON.stringify(all)); } catch (e) { }
   }
+  function loadSettings() {
+    try {
+      const s = JSON.parse(localStorage.getItem('flow.settings.v1') || '{}') || {};
+      if (s.bpm != null) S.settings.bpm = clamp(Number(s.bpm) || 90, 60, 150);
+      if (s.loop != null) S.settings.loop = !!s.loop;
+      ['beat', 'click'].forEach(k => { if (s[k] != null) S.settings[k] = !!s[k]; });
+      if (s.beatVol != null) S.settings.beatVol = clamp(Number(s.beatVol), 0, 100);
+      if (s.beatStyle) S.settings.beatStyle = s.beatStyle;
+      if (s.guideSound) S.settings.guideSound = s.guideSound;
+      if (s.scroll) S.settings.scroll = s.scroll;
+      if (s.lyric) S.settings.lyric = s.lyric;
+    } catch (e) { }
+    E.setBeats({
+      bpm: S.settings.bpm,
+      beatOn: S.settings.beat,
+      beatVol: S.settings.beatVol / 100,
+      beatStyle: S.settings.beatStyle,
+      guideSound: S.settings.guideSound,
+      click: S.settings.click
+    });
+  }
+  function saveSettings() {
+    try { localStorage.setItem('flow.settings.v1', JSON.stringify(S.settings)); } catch (e) { }
+  }
   function starsFor(acc) { return acc >= 96 ? 3 : acc >= 88 ? 2 : acc >= 80 ? 1 : 0; }
-  function starsHtml(n, cls) {
+  function starsHtml(n) {
     let s = '';
     for (let i = 0; i < 3; i++) s += '<i class="' + (i < n ? 'on' : '') + '">★</i>';
-    return '<span class="stars ' + (cls || '') + '">' + s + '</span>';
+    return '<span class="stars">' + s + '</span>';
   }
 
-  /* ---------------- 화면 전환 ---------------- */
+  /* ---------------- 화면 ---------------- */
   function show(name) {
     ['home', 'play', 'result'].forEach(k => {
       const el = document.getElementById('scr-' + k);
@@ -71,105 +98,52 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------------- 타임라인 렌더 ---------------- */
-  /* 한 마디(4박) 행: 박마다 칸 수가 패턴에 맞춰 달라집니다 (16분=4칸, 3연음=3칸, 5연음=5칸) */
-  function buildBarRow(pat, barIdx, opts) {
-    opts = opts || {};
-    const row = div('tl-bar');
-    const track = div('tl-track');
-    const cellsAll = [];
-    for (let b = 0; b < 4; b++) {
-      const beatIdx = barIdx * 4 + b;
-      const sub = pat.subs[beatIdx] || 4;
-      const beat = div('tl-beat');
-      const cells = div('tl-cells');
-      for (let c = 0; c < sub; c++) {
-        const cell = document.createElement('i');
-        cell.className = 'cell';
-        cell.dataset.p = String(b + c / sub);
-        cell.dataset.t = String(beatIdx + c / sub);
-        cells.appendChild(cell);
-        cellsAll.push(cell);
-      }
-      beat.appendChild(cells);
-      const bn = document.createElement('span');
-      bn.className = 'bn';
-      bn.textContent = String(b + 1);
-      beat.appendChild(bn);
-      track.appendChild(beat);
-    }
-    row.appendChild(track);
-
-    /* 패턴 노트 표시 */
-    const noteCells = [];
-    pat.notes.forEach((nt, i) => {
-      const bi = Math.floor(nt.p / 4 + 1e-9);
-      if (bi !== barIdx) return;
-      const frac = nt.p - bi * 4;
-      let bestCell = null, bestErr = 1e9;
-      cellsAll.forEach(cell => {
-        const err = Math.abs(parseFloat(cell.dataset.p) - frac);
-        if (err < bestErr) { bestErr = err; bestCell = cell; }
-      });
-      if (bestCell && bestErr < 0.001 + 1e-6) {
-        bestCell.classList.add('on');
-        bestCell.dataset.note = String(i);
-        if (nt.acc >= 0.8) bestCell.classList.add('acc');
-        noteCells.push({ cell: bestCell, note: nt });
-      }
-    });
-
-    const out = { row: row, track: track, cells: cellsAll, noteCells: noteCells };
-    if (!opts.mini) {
-      out.marks = div('tl-marks');
-      row.appendChild(out.marks);
-      out.head = div('tl-head');
-      row.appendChild(out.head);
-      if (pat.bars > 1) {
-        const tag = div('tl-tag');
-        tag.textContent = (barIdx + 1) + '마디';
-        row.appendChild(tag);
-      }
-    }
-    return out;
-  }
-
-  function buildTimeline(container, pat, opts) {
-    container.innerHTML = '';
-    const rows = [];
-    for (let b = 0; b < pat.bars; b++) rows.push(buildBarRow(pat, b, opts));
-    rows.forEach(r => container.appendChild(r.row));
-    return rows;
-  }
-
   /* ---------------- 홈 ---------------- */
   function renderHome() {
     const prog = loadProgress();
     let cleared = 0, stars = 0;
-    PATS.forEach(p => {
-      const r = prog[p.id];
+    FLOW.items.forEach(it => {
+      const r = prog[it.id];
       if (r && r.stars) { cleared++; stars += r.stars; }
     });
-    $('#progClear').textContent = '클리어 ' + cleared + ' / 20';
-    $('#progStars').innerHTML = '<span class="pstar">★</span> <b>' + stars + '</b><small>/ 60</small>';
+    $('#homeStars').textContent = '★ ' + stars + ' / ' + (FLOW.items.length * 3);
+    $('#homeClear').textContent = '클리어 ' + cleared + ' / ' + FLOW.items.length;
+
+    const tl = $('#testList');
+    tl.innerHTML = '';
+    TESTS.forEach(t => {
+      const rec = prog[t.id];
+      const b = mk('button', 'tcard' + (rec && rec.stars ? ' cleared' : ''));
+      b.dataset.id = t.id;
+      const head = mk('div', 'tc-top');
+      head.innerHTML = '<span class="tc-no">' + t.no + '</span><b>' + esc(t.ko) + '</b>' +
+        '<span class="tc-meta">' + t.bars + '마디</span>' +
+        '<span class="tc-stat">' + (rec && rec.stars ? starsHtml(rec.stars) : '<em class="tc-go">▶</em>') + '</span>';
+      b.appendChild(head);
+      const miniWrap = mk('div', 'tc-mini');
+      miniWrap.appendChild(NOTE.barsMini(t.slots));
+      b.appendChild(miniWrap);
+      const lyTxt = t.slots.slice(0, 3).map(sl => (sl.pat.lyricByBar[S.settings.lyric][sl.idx] || []).join(' ')).join('  ·  ');
+      const ly = mk('div', 'tc-ly', esc(lyTxt + (t.slots.length > 3 ? ' …' : '')));
+      b.appendChild(ly);
+      b.addEventListener('click', () => startTest(t));
+      tl.appendChild(b);
+    });
 
     const list = $('#patternList');
     list.innerHTML = '';
-    PATS.filter(p => !S.settings.filter || p.lv === S.settings.filter).forEach(p => {
+    PATS.filter(p => !S.filter || p.lv === S.filter).forEach(p => {
       const rec = prog[p.id];
-      const card = document.createElement('button');
-      card.className = 'pcard' + (rec && rec.stars ? ' cleared' : '');
-      card.dataset.id = p.id;
-      const miniWrap = div('pc-mini');
-      buildTimeline(miniWrap, p, { mini: true });
-      card.innerHTML =
-        '<div class="pc-top">' +
-        '<span class="pc-no">' + p.no + '</span>' +
+      const card = mk('button', 'pcard' + (rec && rec.stars ? ' cleared' : ''));
+      const top = mk('div', 'pc-top');
+      top.innerHTML = '<span class="pc-no">' + p.no + '</span>' +
         '<span class="pc-name"><b>' + esc(p.ko) + '</b><small>' + esc(p.en) + ' · ' + p.count + '타</small></span>' +
-        '<span class="lv lv' + p.lv + '">' + p.lvLabel + '</span>' +
-        '</div>';
+        '<span class="lv lv' + p.lv + '">' + p.lvLabel + '</span>';
+      card.appendChild(top);
+      const miniWrap = mk('div', 'pc-mini');
+      miniWrap.appendChild(NOTE.mini(p));
       card.appendChild(miniWrap);
-      const bot = div('pc-bot');
+      const bot = mk('div', 'pc-bot');
       bot.innerHTML = '<span class="pc-tip">' + esc(p.tip) + '</span>' +
         '<span class="pc-stat">' + starsHtml(rec ? rec.stars : 0) +
         (rec && rec.best ? '<em>' + Math.round(rec.best) + '%</em>' : '') + '</span>';
@@ -179,271 +153,337 @@
     });
 
     Array.from(document.querySelectorAll('#levelChips .chip')).forEach(b => {
-      b.classList.toggle('on', Number(b.dataset.lv) === S.settings.filter);
+      b.classList.toggle('on', Number(b.dataset.lv) === S.filter);
     });
+
     $('#bpmVal').textContent = S.settings.bpm;
     $('#bpmRange').value = S.settings.bpm;
-    $('#guideToggle').classList.toggle('on', S.settings.guide);
-    $('#loopToggle').classList.toggle('on', S.settings.loop);
+    $('#beatVol').value = S.settings.beatVol;
+    syncSeg('#beatStyle', S.settings.beat ? S.settings.beatStyle : 'none');
+    syncSeg('#guideSound', S.settings.guideSound);
+    syncSeg('#scrollMode', S.settings.scroll);
+    $('#clickToggle').classList.toggle('on', S.settings.click);
   }
 
-  /* ---------------- 플레이 ---------------- */
-  function startPattern(p) {
-    S.pattern = p;
-    S.taps = [];
+  function syncSeg(sel, val) {
+    Array.from(document.querySelectorAll(sel + ' button')).forEach(b => {
+      b.classList.toggle('on', b.dataset.v === val);
+    });
+  }
+
+  /* ---------------- 시작 ---------------- */
+  function showForPattern(p) {
+    const slots = [];
+    for (let b = 0; b < p.bars; b++) slots.push({ pat: p, idx: b });
+    return {
+      kind: 'pattern', id: p.id, title: p.ko,
+      meta: p.lvLabel + ' · ' + p.count + '타', slots: slots
+    };
+  }
+  function showForTest(t) {
+    return {
+      kind: 'test', id: t.id, title: t.ko,
+      meta: '중간 테스트 · ' + t.bars + '마디', slots: t.slots.slice()
+    };
+  }
+
+  function startPattern(p) { launch(showForPattern(p)); }
+  function startTest(t) { launch(showForTest(t)); }
+
+  function launch(showDef) {
+    E.ensure();
+    S.show = showDef;
+    S.wasTest = showDef.kind === 'test';
+    S.playing = true;
     S.cycle = null;
     S.phase = '';
-    S.rowIndex = -1;
-    E.ensure();
-    $('#pName').textContent = p.ko;
-    $('#pMeta').textContent = p.lvLabel + ' · ' + p.count + '타 · ' + S.settings.bpm + ' BPM';
-    S.rows = buildTimeline($('#tlWrap'), p, {});
-    $('#tlWrap').classList.toggle('hide-guide', !S.settings.guide);
-    $('#btnGuide2').classList.toggle('on', S.settings.guide);
+    S.slotIdx = -1;
+    S.notation = null;
+    S.extraTaps = 0;
+    S.laneEls = [];
+
+    $('#pName').textContent = showDef.title;
+    $('#pMeta').textContent = showDef.meta;
+    $('#bpmVal2').textContent = S.settings.bpm;
     $('#btnLoop2').classList.toggle('on', S.settings.loop);
-    $('#loopBadge').hidden = !S.settings.loop;
-    $('#judgePop').className = 'judge';
-    $('#playHint').textContent = '카운트 1·2·3·4 뒤 패턴이 나와요';
-    resetMeter();
+    $('#btnLyric').textContent = S.settings.lyric === 'ko' ? '가사 KO' : '가사 EN';
+    $('#judgeTxt').className = 'judge-txt';
+    $('#judgeTxt').textContent = '';
+    $('#laneNotes').innerHTML = '';
+    $('#fx').innerHTML = '';
+    $('#phaseChip').textContent = '준비';
+    $('#phaseChip').className = 'phase-chip';
+    $('#lane').classList.toggle('flow', S.settings.scroll === 'flow');
+
+    buildBarStrip();
+    renderNotation(0);
     show('play');
-    E.bpm = S.settings.bpm;
-    E.start(p, { bpm: S.settings.bpm, loop: S.settings.loop, lead: 0.75 });
-    S.playing = true;
-    setPhase('wait');
+
+    E.setBeats({
+      bpm: S.settings.bpm, beatOn: S.settings.beat, beatVol: S.settings.beatVol / 100,
+      beatStyle: S.settings.beatStyle, guideSound: S.settings.guideSound, click: S.settings.click
+    });
+    E.beatOn = S.settings.beat;
+    E.start(showDef, { bpm: S.settings.bpm, loop: S.settings.loop, lead: 0.5 });
     cancelAnimationFrame(S.raf);
     S.raf = requestAnimationFrame(frame);
   }
 
-  function setPhase(phase) {
-    if (S.phase === phase) return;
-    S.phase = phase;
-    const b = $('#phaseBanner');
-    b.className = 'phase ' + phase;
-    if (phase === 'wait') b.innerHTML = '<b>준비…</b><span>START</span>';
-    else if (phase === 'countin') b.innerHTML = '<b>👂 잘 들으세요</b><span>COUNT IN</span>';
-    else if (phase === 'call') b.innerHTML = '<b>👂 잘 들으세요</b><span>CALL</span>';
-    else if (phase === 'response') b.innerHTML = '<b>👆 따라 치세요!</b><span>RESPONSE</span>';
-    const stage = $('#scr-play');
-    stage.classList.toggle('is-response', phase === 'response');
-    stage.classList.toggle('is-call', phase === 'call' || phase === 'countin');
-    $('#beatPulse').classList.toggle('count', phase === 'countin');
-    const st = $('#stageText');
-    if (st) {
-      st.textContent = phase === 'countin' ? '카운트 1 · 2 · 3 · 4'
-        : phase === 'call' ? '잘 듣고 있어요 — 다음은 내 차례!'
-          : phase === 'response' ? '지금 내 차례! 방금 들은 그대로'
-            : '카운트를 기다려요';
-    }
-    const cue = $('#bigCue');
-    if (cue) {
-      const b = cue.querySelector('b');
-      const s = cue.querySelector('span');
-      if (phase === 'call') { b.textContent = 'LISTEN'; s.textContent = '잘 듣고 그대로'; }
-      else if (phase === 'response') { b.textContent = 'YOUR TURN'; s.textContent = '지금 내 차례'; }
-      else { b.textContent = 'READY'; s.textContent = '카운트 1 · 2 · 3 · 4'; }
+  function buildBarStrip() {
+    const strip = $('#barStrip');
+    strip.innerHTML = '';
+    S.show.slots.forEach((sl, i) => {
+      const d = mk('i', 'seg');
+      d.style.flex = String(Math.max(1, 1));
+      d.title = sl.pat.ko;
+      strip.appendChild(d);
+    });
+  }
+
+  /* ---------------- 악보 ---------------- */
+  function renderNotation(si) {
+    if (!S.show) return;
+    const slot = S.show.slots[si] || S.show.slots[0];
+    const wrap = $('#notation');
+    wrap.innerHTML = '';
+    const nb = NOTE.renderBar(
+      { pat: slot.pat, idx: slot.idx },
+      {
+        lyric: S.settings.lyric,
+        barLabel: S.show.slots.length > 1 ? (si + 1) + '/' + S.show.slots.length : null
+      }
+    );
+    wrap.appendChild(nb.svg);
+    S.notation = nb;
+    S.slotIdx = si;
+    Array.from(document.querySelectorAll('#barStrip .seg')).forEach((d, i) => {
+      d.className = 'seg' + (i === si ? ' on' : (i < si ? ' past' : ''));
+    });
+  }
+
+  /* ---------------- 노트 레인 ---------------- */
+  function buildLane(cyc) {
+    const box = $('#laneNotes');
+    box.innerHTML = '';
+    S.laneEls = [];
+    const targets = E.targetsFor(cyc);
+    targets.forEach(tg => {
+      const slot = S.show.slots[tg.slot];
+      const lines = slot.pat.lyricByBar[S.settings.lyric] || [];
+      const idxInBar = slot.pat.byBar[slot.idx].findIndex(it => it.i === tg.noteIdx);
+      const syl = (lines[slot.idx] || [])[idxInBar] || ''; /* 가사 음절 */
+      const el = mk('i', 'ln');
+      el.dataset.i = String(tg.i);
+      el.innerHTML = '<b>' + esc(syl) + '</b>';
+      box.appendChild(el);
+      S.laneEls[tg.i] = el;
+    });
+  }
+
+  function updateLane(cyc, barF, phase) {
+    const lane = $('#lane');
+    const H = lane.clientHeight;
+    const Wd = lane.clientWidth;
+    const now = E.ctx.currentTime - E.latency;
+    const n = S.show.slots.length;
+    const shift = (phase === 'resp') ? 0 : n * E.barSec();
+    const look = Math.max(1.1, 3 * E.beatSec());
+    const fall = S.settings.scroll !== 'flow';
+
+    for (let i = 0; i < S.laneEls.length; i++) {
+      const tg = S.targets[i];
+      const el = S.laneEls[i];
+      if (!el) continue;
+      const tVis = tg.t - shift;
+      const dt = tVis - now;
+      if (dt > look + 0.1 || dt < -0.34) {
+        if (el.style.display !== 'none') el.style.display = 'none';
+        continue;
+      }
+      if (el.style.display === 'none') el.style.display = '';
+      const prog = 1 - dt / look;
+      if (fall) {
+        const y = 14 + prog * (H - 40);
+        el.style.transform = 'translate3d(' + (Wd / 2) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-50%)';
+      } else {
+        const x = 18 + prog * (Wd - 40);
+        el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (H * 0.6).toFixed(1) + 'px,0) translate(-50%,-50%)';
+      }
+      el.classList.toggle('near', Math.abs(dt) < 0.1 && phase === 'resp');
+      el.classList.toggle('dim', phase !== 'resp');
     }
   }
 
-  function updateBeatPulse(beat) {
-    const bp = $('#beatPulse');
-    if (!bp) return;
-    const items = bp.children;
-    for (let i = 0; i < items.length; i++) {
-      items[i].classList.toggle('on', i === beat);
-      items[i].classList.toggle('first', i === 0 && i === beat);
-    }
+  function resetLane() {
+    S.laneEls.forEach(el => { if (el) el.className = 'ln'; });
   }
 
+  /* ---------------- 프레임 ---------------- */
   function frame() {
     if (!S.playing) return;
     const barF = E.nowBar();
     const cyc = E.cycleAt(barF);
     if (cyc) {
-      S.cycle = cyc;
+      if (!S.cycle || S.cycle !== cyc) {
+        S.cycle = cyc;
+        S.targets = E.targetsFor(cyc);
+        buildLane(cyc);
+        S.phase = '';
+      }
       paint(cyc, barF);
     } else if (barF < 0) {
-      setPhase('wait');
+      $('#phaseChip').textContent = '준비';
     }
 
-    /* 응답 마디가 끝난 사이클은 반드시 한 번 채점한다 */
-    let ended = null;
     for (let i = 0; i < E.cycles.length; i++) {
       const c = E.cycles[i];
-      if (!c.dispatched && barF >= c.endBar + 0.18) { ended = c; break; }
+      if (!c.dispatched && barF >= c.endBar + 0.12) {
+        c.dispatched = true;
+        finishCycle(c);
+        if (!S.playing) return;
+      }
     }
-    if (ended) {
-      ended.dispatched = true;
-      finishCycle(ended);
-    }
-    if (S.playing) S.raf = requestAnimationFrame(frame);
+    S.raf = requestAnimationFrame(frame);
   }
 
   function paint(cyc, barF) {
+    const n = S.show.slots.length;
     const inCount = barF < cyc.callStart;
     const inCall = barF >= cyc.callStart && barF < cyc.respStart;
-    const inResp = barF >= cyc.respStart;
-    setPhase(inCount ? 'countin' : inCall ? 'call' : 'response');
+    const phase = inCount ? 'count' : (inCall ? 'call' : 'resp');
 
-    const frac = barF - Math.floor(barF);
-    updateBeatPulse(Math.min(3, Math.floor(frac * 4 + 1e-9)));
-    const rowIdx = inCount ? 0 : clamp(Math.floor(barF) - (inCall ? cyc.callStart : cyc.respStart), 0, S.pattern.bars - 1);
-    const headFrac = frac;
-
-    /* 행 활성/플레이헤드 */
-    if (S.rowIndex !== rowIdx) {
-      S.rowIndex = rowIdx;
-      S.rows.forEach((r, i) => {
-        r.row.classList.toggle('live', i === rowIdx);
-        if (i !== rowIdx) r.row.classList.remove('lit-row');
-      });
-      if (inCall) clearLit();
-    }
-    S.rows.forEach((r, i) => {
-      if (!r.head) return;
-      const on = i === rowIdx;
-      r.head.style.opacity = on ? '1' : '0';
-      if (on) r.head.style.left = (headFrac * 100).toFixed(2) + '%';
-    });
-
-    /* CALL: 지나간 칸을 켜 준다 */
-    if (inCall && S.settings.guide) {
-      const elapsed = (barF - cyc.callStart) * 4; /* 패턴 전체 박 기준 */
-      S.rows.forEach((r, i) => {
-        r.cells.forEach(cell => {
-          const t = parseFloat(cell.dataset.t);
-          const should = t <= elapsed + 1e-6 && t > elapsed - 4 - 1e-6;
-          if (should && cell.classList.contains('on')) cell.classList.add('lit');
-          else if (!should) cell.classList.remove('lit');
-        });
-      });
-    } else if (inResp) {
-      clearLit();
+    if (phase !== S.phase) {
+      S.phase = phase;
+      const chip = $('#phaseChip');
+      chip.textContent = phase === 'count' ? '준비' : phase === 'call' ? '듣기' : '따라 치기';
+      chip.className = 'phase-chip ' + phase;
+      if (phase === 'resp') { resetLane(); S.extraTaps = 0; }
     }
 
-    /* 사이클 진행 바 */
-    const pr = clamp((barF - cyc.startBar) / (cyc.endBar - cyc.startBar), 0, 1);
-    $('#cycleFill').style.width = (pr * 100).toFixed(2) + '%';
+    const baseBar = phase === 'resp' ? cyc.respStart : cyc.callStart;
+    const si = Math.floor(barF - baseBar);
+    const slotIdx = phase === 'count' ? 0 : ((si % n) + n) % n;
+    if (slotIdx !== S.slotIdx) renderNotation(slotIdx);
 
-    /* 안내 문구 */
-    const hint = $('#playHint');
-    if (inCount) hint.textContent = '카운트에 맞춰 준비하세요';
-    else if (inCall) hint.textContent = S.settings.guide ? '빛나는 칸을 눈으로도 기억해 두세요' : '귀로만 듣고 기억하세요';
-    else hint.textContent = S.taps.length ? '좋아요, 계속!' : '방금 들은 그대로!';
+    updateLane(cyc, barF, phase);
+    updateBeats(barF);
+    updateNotation(cyc, phase, barF, slotIdx);
   }
 
-  function clearLit() {
-    S.rows.forEach(r => r.cells.forEach(c => c.classList.remove('lit')));
+  function updateBeats(barF) {
+    const beat = Math.floor((barF - Math.floor(barF)) * 4 + 1e-9);
+    const dots = $('#beatDots').children;
+    for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === beat);
+    const cn = $('#countNum');
+    if (S.phase === 'count') {
+      cn.textContent = String(beat + 1);
+      cn.classList.add('show');
+    } else {
+      cn.classList.remove('show');
+    }
   }
 
-  function clearMarks() {
-    S.rows.forEach(r => { if (r.marks) r.marks.innerHTML = ''; });
-  }
-
-  /* 화면에 내가 친 위치 점 찍기 */
-  function markTap(tap) {
-    if (!S.rows.length) return;
-    const pos = clamp(tap.pos, 0, S.pattern.bars * 4 - 0.001);
-    const rowIdx = Math.floor(pos / 4);
-    const row = S.rows[rowIdx];
-    if (!row || !row.marks) return;
-    const d = div('tap-dot ' + (tap.grade || 'extra'));
-    d.style.left = (((pos - rowIdx * 4) / 4) * 100).toFixed(2) + '%';
-    row.marks.appendChild(d);
+  function updateNotation(cyc, phase, barF, slotIdx) {
+    if (!S.notation) return;
+    const slot = S.show.slots[slotIdx];
+    const items = slot.pat.byBar[slot.idx] || [];
+    const beatInBar = (barF - Math.floor(barF)) * 4;
+    let active = null;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].pInBar <= beatInBar + 1e-6) active = items[i].i;
+    }
+    if (phase === 'count') active = null;
+    S.notation.setActive(active);
   }
 
   /* ---------------- 입력 ---------------- */
-  function tap() {
+  function posLabel(pInBar) {
+    const beat = Math.floor(pInBar + 1e-6) + 1;
+    const frac = pInBar - Math.floor(pInBar + 1e-6);
+    if (frac < 0.02) return beat + '박';
+    if (Math.abs(frac - 0.5) < 0.03) return beat + '박 &';
+    if (Math.abs(frac - 0.25) < 0.03) return beat + '박 e';
+    if (Math.abs(frac - 0.75) < 0.03) return beat + '박 a';
+    if (Math.abs(frac - 1 / 3) < 0.04) return beat + '박 두 번째';
+    if (Math.abs(frac - 2 / 3) < 0.04) return beat + '박 세 번째';
+    return beat + '박';
+  }
+
+  function tap(x, y) {
     if (!S.playing || !S.cycle || !E.ctx) return;
     if (E.ctx.state === 'suspended') E.ctx.resume().catch(function () { });
     const cyc = S.cycle;
     const tNow = E.tapTime();
-    const barF = (tNow - E.t0) / E.barSec();
-    if (barF < cyc.respStart - 0.06) {
-      flashHint('지금은 듣는 시간이에요 👂');
+    const respT0 = E.barTime(cyc.respStart);
+    if (tNow < respT0 - 0.05) {
+      flashJudge('wait', 0);
       return;
     }
-    if (barF > cyc.endBar + 0.3) return;
-
     const targets = E.targetsFor(cyc);
     let best = null, bd = 1e9;
     for (let i = 0; i < targets.length; i++) {
       const tg = targets[i];
-      if (tg.d !== null) continue;
+      if (tg.grade) continue;
       const d = (tNow - tg.t) * 1000;
       if (Math.abs(d) <= 175 && Math.abs(d) < Math.abs(bd)) { bd = d; best = tg; }
     }
-    const pos = (barF - cyc.respStart) * 4;
+    E.tapHit(1);
+    ripple(x, y);
+    padFlash();
     if (!best) {
-      const rec = { pos: pos, d: null, grade: 'extra', p: pos };
-      cyc.taps.push(rec);
-      markTap(rec);
+      S.extraTaps++;
+      flashJudge('extra', 0);
       return;
     }
     const ad = Math.abs(bd);
     const grade = ad <= 35 ? 'perfect' : ad <= 70 ? 'good' : (bd < 0 ? 'fast' : 'slow');
     best.d = Math.round(bd);
     best.grade = grade;
-    const rec = { pos: pos, d: Math.round(bd), grade: grade, p: best.p, target: best.i };
-    cyc.taps.push(rec);
-    markTap(rec);
+    const el = S.laneEls[best.i];
+    if (el) {
+      el.classList.add('hit', 'g-' + grade);
+      setTimeout(() => { if (el) el.classList.remove('hit'); }, 260);
+    }
     showJudge(grade, bd);
-    pulseTap();
   }
 
   function showJudge(grade, d) {
-    const el = $('#judgePop');
-    const label = grade === 'perfect' ? 'PERFECT' : grade === 'good' ? 'GOOD' : grade === 'fast' ? '빠름' : '늦음';
+    const el = $('#judgeTxt');
+    const label = GRADE_KO[grade] || '';
     const ms = (d > 0 ? '+' : '') + Math.round(d) + 'ms';
     el.innerHTML = '<b>' + label + '</b><small>' + ms + '</small>';
-    el.className = 'judge ' + grade;
-    void el.offsetWidth;
-    el.classList.add('pop');
-    setMeter(d, grade);
+    el.className = 'judge-txt ' + grade + ' show';
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.className = 'judge-txt ' + grade; }, 620);
   }
 
-  /* 타이밍 미터: 왼쪽(빠름) ↔ 오른쪽(늦음) */
-  function setMeter(d, grade) {
-    const n = $('#lmNeedle');
-    const v = $('#lmVal');
-    if (!n || !v) return;
-    const pct = 50 + clamp(d / 150, -1, 1) * 50;
-    n.style.left = pct.toFixed(1) + '%';
-    n.className = 'lm-needle ' + (grade || '');
-    const word = grade === 'perfect' ? '딱 붙었어요'
-      : grade === 'good' ? '좋아요'
-        : grade === 'fast' ? '조금 빨라요'
-          : grade === 'slow' ? '조금 늦어요' : '';
-    v.textContent = (d > 0 ? '+' : '') + Math.round(d) + 'ms · ' + word;
-    v.classList.add('hit');
-    clearTimeout(v._t);
-    v._t = setTimeout(() => {
-      v.textContent = '';
-      v.classList.remove('hit');
-      n.style.left = '50%';
-      n.className = 'lm-needle';
-    }, 1600);
+  function flashJudge(kind, d) {
+    const el = $('#judgeTxt');
+    if (kind === 'wait') {
+      el.innerHTML = '<small>아직 듣는 중</small>';
+    } else {
+      el.innerHTML = '<small>여분 타격</small>';
+    }
+    el.className = 'judge-txt extra show';
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.className = 'judge-txt extra'; }, 520);
   }
 
-  function resetMeter() {
-    const n = $('#lmNeedle');
-    const v = $('#lmVal');
-    if (n) { n.style.left = '50%'; n.className = 'lm-needle'; }
-    if (v) { v.textContent = ''; v.classList.remove('hit'); }
+  function ripple(x, y) {
+    const lane = $('#lane');
+    const r = lane.getBoundingClientRect();
+    const d = mk('i', 'ripple');
+    d.style.left = (x - r.left) + 'px';
+    d.style.top = (y - r.top) + 'px';
+    $('#fx').appendChild(d);
+    setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 420);
   }
 
-  function flashHint(msg) {
-    const h = $('#playHint');
-    h.textContent = msg;
-    h.classList.add('flash');
-    clearTimeout(h._t);
-    h._t = setTimeout(() => h.classList.remove('flash'), 600);
-  }
-
-  function pulseTap() {
-    const b = $('#tapBtn');
-    b.classList.remove('pulse');
-    void b.offsetWidth;
-    b.classList.add('pulse');
+  function padFlash() {
+    const p = $('#pad');
+    p.classList.remove('hit');
+    void p.offsetWidth;
+    p.classList.add('hit');
   }
 
   /* ---------------- 채점 ---------------- */
@@ -458,36 +498,23 @@
       if (tg.grade) { hits++; dsum += tg.d; }
     });
     const acc = targets.length ? (sum / targets.length) * 100 : 0;
-    const avg = hits ? dsum / hits : 0;
     const accR = Math.round(acc);
     return {
-      acc: acc, avg: avg, hits: hits, counts: counts,
-      total: targets.length, targets: targets, taps: cyc.taps.slice(),
-      /* 화면에 보이는 퍼센트(반올림)와 PASS 판정을 일치시킨다 */
+      acc: acc, accR: accR, avg: hits ? dsum / hits : 0, hits: hits,
+      counts: counts, total: targets.length, targets: targets,
+      extra: S.extraTaps,
       pass: accR >= 80, stars: starsFor(accR)
     };
-  }
-
-  function avgText(avg, hits) {
-    if (!hits) return '한 번도 못 맞췄어요 — 다시 해 볼까요?';
-    const a = Math.round(avg);
-    const sign = (a > 0 ? '+' : '') + a + 'ms';
-    if (Math.abs(a) <= 12) return '평균 ' + sign + ' · 박자에 딱 붙었어요 👏';
-    if (Math.abs(a) <= 30) return '평균 ' + sign + ' · ' + (a > 0 ? '아주 살짝 늦지만 안정적이에요' : '아주 살짝 빠르지만 안정적이에요');
-    if (a > 0) return '평균 ' + sign + ' · 늦어요, 조금 앞에서 쳐 보세요';
-    return '평균 ' + sign + ' · 빨라요, 조금 기다렸다 치세요';
   }
 
   function finishCycle(cyc) {
     const r = scoreCycle(cyc);
     cyc.result = r;
-    saveProgress(S.pattern.id, r.acc, r.stars, r.pass);
+    saveProgress(S.show.id, r.acc, r.stars, r.pass);
     if (S.settings.loop) {
-      showLoopToast(r);
-      setTimeout(() => clearMarks(), 700);
-      S.rowIndex = -1;
-      S.taps = [];
-      resetMeter();
+      toast(r.pass ? '🎉 PASS' : '다시', r.accR + '%');
+      S.phase = '';
+      S.slotIdx = -1;
       return;
     }
     S.playing = false;
@@ -496,104 +523,205 @@
     showResult(r);
   }
 
-  function showLoopToast(r) {
-    const t = $('#loopToast');
-    t.innerHTML = '<b>' + (r.pass ? '🎉 PASS' : '🔁 다시') + '</b><span>' + Math.round(r.acc) + '%</span>';
-    t.className = 'loop-toast show ' + (r.pass ? 'pass' : 'fail');
+  function toast(a, b) {
+    const t = $('#toast');
+    t.innerHTML = '<b>' + a + '</b><span>' + b + '</span>';
+    t.className = 'show';
     clearTimeout(t._t);
-    t._t = setTimeout(() => t.classList.remove('show'), 1300);
+    t._t = setTimeout(() => { t.className = ''; }, 1200);
   }
 
-  /* ---------------- 결과 화면 ---------------- */
+  /* ---------------- 결과 ---------------- */
+  function avgText(avg, hits) {
+    if (!hits) return '한 번도 맞추지 못했어요';
+    const a = Math.round(avg);
+    if (Math.abs(a) <= 12) return '평균 ' + (a > 0 ? '+' : '') + a + 'ms · 박자에 딱 붙었어요';
+    if (Math.abs(a) <= 32) return '평균 ' + (a > 0 ? '+' : '') + a + 'ms · 안정적이에요';
+    return '평균 ' + (a > 0 ? '+' : '') + a + 'ms · ' + (a > 0 ? '조금 늦어요' : '조금 빨라요');
+  }
+
   function showResult(r) {
     S.result = r;
     const v = $('#verdict');
-    v.textContent = r.pass ? '🎉 PASS!' : '🔁 한 번 더';
+    v.textContent = r.pass ? 'PASS' : '한 번 더';
     v.className = 'verdict ' + (r.pass ? 'pass' : 'fail');
-    $('#resAcc').innerHTML = Math.round(r.acc) + '<small>%</small>';
+    $('#resAcc').innerHTML = r.accR + '<small>%</small>';
     $('#resStars').innerHTML = starsHtml(r.stars);
     $('#resAvg').textContent = avgText(r.avg, r.hits);
-    $('#resPattern').textContent = S.pattern.no + '. ' + S.pattern.ko + ' · ' + S.pattern.lvLabel;
+    $('#resName').textContent = (S.wasTest ? '🔥 ' : '') + S.show.title + ' · ' + S.settings.bpm + ' BPM';
 
     const order = ['perfect', 'good', 'fast', 'slow', 'miss'];
     $('#resCounts').innerHTML = order.map(k =>
       '<div class="cnt ' + k + '"><i></i><b>' + r.counts[k] + '</b><span>' + GRADE_KO[k] + '</span></div>'
     ).join('');
 
-    /* 목표 vs 내 타이밍 */
-    const wrap = $('#resTimeline');
-    wrap.innerHTML = '';
-    const rows = buildTimeline(wrap, S.pattern, {});
-    r.targets.forEach(tg => {
-      const bi = Math.floor(tg.p / 4 + 1e-9);
-      const frac = tg.p - bi * 4;
-      const row = rows[bi];
-      if (!row) return;
-      const g = tg.grade || 'miss';
-      const stem = div('tg-stem ' + g);
-      stem.style.left = ((frac / 4) * 100).toFixed(2) + '%';
-      if (tg.grade) stem.title = (tg.d > 0 ? '+' : '') + tg.d + 'ms';
-      row.marks.appendChild(stem);
-    });
-    r.taps.forEach(t2 => {
-      if (t2.grade === 'extra') return;
-      const bi = Math.floor(t2.pos / 4);
-      const frac = t2.pos - bi * 4;
-      const row = rows[bi];
-      if (!row) return;
-      const dot = div('tap-dot ' + t2.grade);
-      dot.style.left = ((frac / 4) * 100).toFixed(2) + '%';
-      row.marks.appendChild(dot);
-    });
+    renderAnalysis(r);
 
-    const nx = FLOW.next(S.pattern.id);
-    $('#btnNext').hidden = !nx;
+    const nx = S.wasTest ? TESTS.filter(t => t.no === (TESTS.filter(x => x.id === S.show.id)[0].no + 1))[0] : FLOW.next(S.show.id);
+    const btnNext = $('#btnNext'), btnRetry = $('#btnRetry');
     if (nx) {
-      $('#nextName').textContent = nx.no + '. ' + nx.ko + ' · ' + nx.lvLabel;
+      btnNext.hidden = false;
+      btnNext.innerHTML = '<b>' + (S.wasTest ? '▶ 다음 테스트' : '▶ 다음 패턴') + '</b><small>' + esc(nx.ko) + '</small>';
+    } else {
+      btnNext.hidden = true;
     }
-
-    /* PASS면 '다음 단계'가 큰 버튼, 아니면 '한 번 더'가 큰 버튼 */
-    const btnNext = $('#btnNext'), btnRetry = $('#btnRetry'), btnHome = $('#btnHome');
-    btnRetry.textContent = r.pass ? '🔁 한 번 더 (완벽하게)' : '🔁 한 번 더!';
-    if (r.pass) {
+    btnRetry.textContent = r.pass ? '한 번 더' : '한 번 더';
+    if (r.pass && nx) {
       btnNext.className = 'btn primary wide'; btnNext.style.order = 0;
       btnRetry.className = 'btn ghost'; btnRetry.style.order = 1;
     } else {
       btnRetry.className = 'btn primary wide'; btnRetry.style.order = 0;
-      btnNext.className = 'btn ghost'; btnNext.style.order = 1;
+      if (nx) { btnNext.className = 'btn ghost'; btnNext.style.order = 1; }
     }
-    btnHome.className = 'btn ghost'; btnHome.style.order = 2;
     show('result');
   }
 
-  /* ---------------- 이벤트 연결 ---------------- */
+  function renderAnalysis(r) {
+    const wrap = $('#resBars');
+    wrap.innerHTML = '';
+    const bySlot = {};
+    r.targets.forEach(tg => {
+      (bySlot[tg.slot] = bySlot[tg.slot] || []).push(tg);
+    });
+
+    const barsAcc = [];
+    S.show.slots.forEach((slot, si) => {
+      const list = bySlot[si] || [];
+      const grades = {};
+      list.forEach(tg => { grades[tg.noteIdx] = tg.grade || 'miss'; });
+      const sum = list.reduce((s, tg) => s + W[tg.grade || 'miss'], 0);
+      const acc = list.length ? Math.round((sum / list.length) * 100) : 0;
+      barsAcc.push(acc);
+
+      const row = mk('div', 'an-bar');
+      const head = mk('div', 'an-head');
+      head.innerHTML = (S.show.slots.length > 1 ? '<b>' + (si + 1) + '마디</b>' : '') +
+        '<span>' + esc(slot.pat.ko) + '</span>' +
+        '<em class="' + (acc >= 80 ? 'ok' : 'no') + '">' + acc + '%</em>';
+      row.appendChild(head);
+      const nb = NOTE.renderBar({ pat: slot.pat, idx: slot.idx }, { lyric: S.settings.lyric, small: true, grades: grades });
+      row.appendChild(nb.svg);
+      wrap.appendChild(row);
+    });
+
+    /* 무엇이 문제였나 — 문장 요약 */
+    const issues = [];
+    r.targets.forEach(tg => {
+      if (tg.grade === 'fast' || tg.grade === 'slow' || tg.grade === 'miss') {
+        issues.push({
+          slot: tg.slot, label: (tg.slot + 1) + '마디 ' + posLabel(tg.pInBar),
+          grade: tg.grade, d: tg.d
+        });
+      }
+    });
+    const box = $('#resIssues');
+    box.innerHTML = '';
+    const head = mk('div', 'iss-head');
+    head.textContent = issues.length ? '고칠 곳' : (r.counts.good ? '놓치거나 밀린 곳은 없어요' : '모두 PERFECT!');
+    box.appendChild(head);
+
+    if (issues.length) {
+      const ul = mk('ul', 'iss-list');
+      issues.slice(0, 8).forEach(is => {
+        const li = mk('li', is.grade);
+        li.innerHTML = '<b>' + is.label + '</b><span>' +
+          (is.grade === 'miss' ? '놓침' : (is.grade === 'fast' ? '빠름 ' : '늦음 ') + (is.d > 0 ? '+' : '') + is.d + 'ms') + '</span>';
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      if (issues.length > 8) {
+        const more = mk('p', 'iss-more');
+        more.textContent = '외 ' + (issues.length - 8) + '곳';
+        box.appendChild(more);
+      }
+      const tips = [];
+      const avg = Math.round(r.avg);
+      if (r.counts.miss) tips.push('놓친 음표 ' + r.counts.miss + '개 — 노트가 판정선에 닿는 순간을 보고 치세요');
+      if (r.counts.fast > r.counts.slow && r.counts.fast >= 2) tips.push('빠른 편이에요 — 반 박 더 기다렸다 치기');
+      if (r.counts.slow > r.counts.fast && r.counts.slow >= 2) tips.push('늦은 편이에요 — 손을 조금 먼저 들어 두기');
+      if (avg > 30) tips.push('전체적으로 늦어요 (평균 +' + avg + 'ms)');
+      if (avg < -30) tips.push('전체적으로 빨라요 (평균 ' + avg + 'ms)');
+      const worst = barsAcc.indexOf(Math.min.apply(null, barsAcc));
+      if (barsAcc.length > 1 && barsAcc[worst] < 85) tips.push((worst + 1) + '마디가 가장 약해요 — 한 번만 다시 들어보세요');
+      if (tips.length) {
+        const p = mk('p', 'iss-tip', tips.slice(0, 2).map(t => '· ' + t).join('<br>'));
+        box.appendChild(p);
+      }
+    } else {
+      const p = mk('p', 'iss-tip', r.counts.perfect === r.total ? '· 모든 음표를 PERFECT로 맞췄어요!' : '· GOOD ' + r.counts.good + '개 — 조금만 더 붙이면 별 3개예요');
+      box.appendChild(p);
+    }
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function setBpm(v) {
+    S.settings.bpm = clamp(Math.round(v), 60, 150);
+    saveSettings();
+    $('#bpmVal').textContent = S.settings.bpm;
+    $('#bpmRange').value = S.settings.bpm;
+    $('#bpmVal2').textContent = S.settings.bpm;
+    E.setBeats({ bpm: S.settings.bpm });
+    if (S.playing) {
+      E.start(S.show, { bpm: S.settings.bpm, loop: S.settings.loop, lead: 0.35 });
+      S.cycle = null;
+      S.phase = '';
+      S.slotIdx = -1;
+      S.extraTaps = 0;
+      $('#laneNotes').innerHTML = '';
+      $('#fx').innerHTML = '';
+      toast('속도', S.settings.bpm + ' BPM');
+    }
+  }
+
   function bind() {
-    /* 홈: BPM */
-    const setBpm = (v, quiet) => {
-      S.settings.bpm = clamp(Math.round(v), 70, 130);
-      saveSettings();
-      $('#bpmVal').textContent = S.settings.bpm;
-      if (!quiet) renderHome();
-    };
     $('#bpmDown').addEventListener('click', () => setBpm(S.settings.bpm - 5));
     $('#bpmUp').addEventListener('click', () => setBpm(S.settings.bpm + 5));
-    $('#bpmRange').addEventListener('input', e => setBpm(Number(e.target.value), true));
-    $('#bpmRange').addEventListener('change', () => renderHome());
+    $('#bpmRange').addEventListener('input', e => {
+      S.settings.bpm = clamp(Number(e.target.value), 60, 150);
+      $('#bpmVal').textContent = S.settings.bpm;
+      $('#bpmVal2').textContent = S.settings.bpm;
+      E.setBeats({ bpm: S.settings.bpm });
+    });
+    $('#bpmRange').addEventListener('change', () => { saveSettings(); renderHome(); });
 
-    $('#guideToggle').addEventListener('click', () => {
-      S.settings.guide = !S.settings.guide;
+    $('#bpmDown2').addEventListener('click', () => setBpm(S.settings.bpm - 5));
+    $('#bpmUp2').addEventListener('click', () => setBpm(S.settings.bpm + 5));
+
+    $('#beatVol').addEventListener('input', e => {
+      S.settings.beatVol = clamp(Number(e.target.value), 0, 100);
+      E.setBeats({ beatVol: S.settings.beatVol / 100 });
+    });
+    $('#beatVol').addEventListener('change', () => saveSettings());
+
+    $('#clickToggle').addEventListener('click', () => {
+      S.settings.click = !S.settings.click;
+      E.setBeats({ click: S.settings.click });
       saveSettings();
       renderHome();
     });
-    $('#loopToggle').addEventListener('click', () => {
-      S.settings.loop = !S.settings.loop;
-      saveSettings();
-      renderHome();
+
+    ['#beatStyle', '#guideSound', '#scrollMode'].forEach(sel => {
+      Array.from(document.querySelectorAll(sel + ' button')).forEach(b => {
+        b.addEventListener('click', () => {
+          const v = b.dataset.v;
+          if (sel === '#beatStyle') {
+            S.settings.beat = v !== 'none';
+            if (v !== 'none') S.settings.beatStyle = v;
+            E.setBeats({ beatOn: S.settings.beat, beatStyle: S.settings.beatStyle });
+          }
+          if (sel === '#guideSound') { S.settings.guideSound = v; E.setBeats({ guideSound: v }); }
+          if (sel === '#scrollMode') { S.settings.scroll = v; $('#lane').classList.toggle('flow', v === 'flow'); }
+          saveSettings();
+          syncSeg(sel, v);
+          if (sel === '#beatStyle') syncSeg('#beatStyle', S.settings.beat ? S.settings.beatStyle : 'none');
+          if (sel === '#guideSound') { E.ensure(); E.guide(E.ctx.currentTime + 0.03, true); }
+        });
+      });
     });
 
     Array.from(document.querySelectorAll('#levelChips .chip')).forEach(b => {
       b.addEventListener('click', () => {
-        S.settings.filter = Number(b.dataset.lv);
+        S.filter = Number(b.dataset.lv);
         renderHome();
       });
     });
@@ -606,53 +734,59 @@
 
     /* 플레이 */
     $('#btnQuit').addEventListener('click', quit);
-    $('#btnRestart').addEventListener('click', () => startPattern(S.pattern));
-    $('#btnGuide2').addEventListener('click', () => {
-      S.settings.guide = !S.settings.guide;
-      saveSettings();
-      $('#tlWrap').classList.toggle('hide-guide', !S.settings.guide);
-      $('#btnGuide2').classList.toggle('on', S.settings.guide);
-      clearLit();
-    });
     $('#btnLoop2').addEventListener('click', () => {
       S.settings.loop = !S.settings.loop;
       saveSettings();
       $('#btnLoop2').classList.toggle('on', S.settings.loop);
-      $('#loopBadge').hidden = !S.settings.loop;
       E.loop = S.settings.loop;
-      flashHint(S.settings.loop ? '🔁 무한 루프 ON — 계속 이어져요' : '🔁 무한 루프 OFF — 한 번만 채점해요');
+      toast('반복', S.settings.loop ? '켜짐' : '꺼짐');
     });
+    $('#btnLyric').addEventListener('click', () => {
+      S.settings.lyric = S.settings.lyric === 'ko' ? 'en' : 'ko';
+      saveSettings();
+      $('#btnLyric').textContent = S.settings.lyric === 'ko' ? '가사 KO' : '가사 EN';
+      renderNotation(S.slotIdx < 0 ? 0 : S.slotIdx);
+      if (S.cycle) buildLane(S.cycle);
+      resetLane();
+    });
+    $('#btnRestart').addEventListener('click', () => { if (S.show) launch(S.show); });
 
-    const play = $('#scr-play');
-    play.addEventListener('pointerdown', e => {
-      if (e.target.closest('button:not(.tapbtn), a, input, .no-tap')) return;
+    const playEl = $('#scr-play');
+    playEl.addEventListener('pointerdown', e => {
+      if (e.target.closest('.top') || e.target.closest('.bpm-row') || e.target.closest('button')) return;
       e.preventDefault();
-      tap();
+      tap(e.clientX, e.clientY);
     }, { passive: false });
 
     document.addEventListener('keydown', e => {
-      if (!play.classList.contains('show')) return;
+      if (!playEl.classList.contains('show')) return;
       if (e.code === 'Escape') { quit(); return; }
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.repeat) return;
-      if (e.code === 'Tab') return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.code === 'Tab') return;
       e.preventDefault();
-      tap();
+      tap(window.innerWidth / 2, window.innerHeight * 0.75);
     });
 
-    $('#btnRetry').addEventListener('click', () => startPattern(S.pattern));
+    /* 결과 */
+    $('#btnRetry').addEventListener('click', () => { if (S.show) launch(S.show); });
     $('#btnNext').addEventListener('click', () => {
-      const nx = FLOW.next(S.pattern.id);
-      if (nx) startPattern(nx);
+      const nx = S.wasTest
+        ? TESTS.filter(t => t.no === (TESTS.filter(x => x.id === S.show.id)[0].no + 1))[0]
+        : FLOW.next(S.show.id);
+      if (nx) launch(S.wasTest ? showForTest(nx) : showForPattern(nx));
     });
     $('#btnHome').addEventListener('click', () => { show('home'); renderHome(); });
+
+    /* 모든 버튼 = 마림바 */
+    document.addEventListener('pointerdown', e => {
+      if (e.target.closest('button, .chip, .seg button')) E.ui();
+    }, true);
   }
 
   function quit() {
     S.playing = false;
     cancelAnimationFrame(S.raf);
     E.stop();
-    clearLit();
+    resetLane();
     show('home');
     renderHome();
   }
@@ -662,8 +796,6 @@
     loadSettings();
     bind();
     renderHome();
-    $('#btnGuide2').classList.toggle('on', S.settings.guide);
-    $('#btnLoop2').classList.toggle('on', S.settings.loop);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && S.playing) quit();
     });
@@ -673,44 +805,60 @@
   }
   window.addEventListener('load', boot);
 
-  /* ---------------- 테스트/검수용 ---------------- */
+  /* ---------------- 검수용 ---------------- */
   FLOW.debug = {
-    tapNow() { tap(); },
     state() {
       return {
-        playing: S.playing, phase: S.phase, bpm: S.settings.bpm, loop: S.settings.loop,
-        pattern: S.pattern ? S.pattern.id : null,
-        bar: Math.round(E.nowBar() * 100) / 100,
-        cycle: S.cycle ? { start: S.cycle.startBar, call: S.cycle.callStart, resp: S.cycle.respStart, end: S.cycle.endBar } : null,
-        taps: S.cycle ? S.cycle.taps.length : 0,
-        latency: Math.round(E.latency * 1000)
+        playing: S.playing, phase: S.phase, bpm: S.settings.bpm,
+        slot: S.slotIdx, bar: E.nowBar(), targets: S.targets ? S.targets.length : 0,
+        graded: S.targets ? S.targets.filter(t => t.grade).length : 0
       };
     },
-    /* 응답 구간을 기다렸다가 지정 오차로 전부 채점 (스크린샷용) */
-    fill(offset, jitter) {
+    open(kind, id) {
+      if (kind === 'test') startTest(TESTS.filter(t => t.id === id)[0]);
+      else startPattern(PATS.filter(p => p.id === id)[0]);
+    },
+    /* 지정 오차로 자동 연주 (음수=빠름, 양수=늦음) */
+    auto(offset, jitter) {
+      const cyc = S.cycle;
+      if (!cyc) return 0;
+      const now = E.tapTime();
+      const targets = E.targetsFor(cyc);
+      let n = 0;
+      targets.forEach((tg, i) => {
+        if (tg.grade) return;
+        const off = (offset || 0) + (jitter ? Math.sin(i * 1.7) * jitter : 0);
+        const delay = (tg.t - now) * 1000 - off;
+        if (delay < -150) return;
+        n++;
+        setTimeout(() => {
+          if (S.cycle !== cyc) return;
+          tap(window.innerWidth / 2 + (i % 5) * 6, window.innerHeight * 0.72);
+        }, Math.max(0, delay));
+      });
+      return n;
+    },
+    /* 남은 노트를 전부 즉시 지정 오차로 채점 (결과 화면 확인용) */
+    fill(offset) {
       const cyc = S.cycle;
       if (!cyc) return 0;
       const targets = E.targetsFor(cyc);
       let n = 0;
       targets.forEach((tg, i) => {
-        if (tg.d !== null) return;
-        const d = (offset || 0) + (jitter ? Math.sin(i * 1.9) * jitter : 0);
-        const ab = Math.abs(d);
-        const grade = ab <= 35 ? 'perfect' : ab <= 70 ? 'good' : (d < 0 ? 'fast' : 'slow');
-        tg.d = Math.round(d);
-        tg.grade = grade;
-        const rec = { pos: tg.p, d: Math.round(d), grade: grade, p: tg.p, target: i };
-        cyc.taps.push(rec);
-        markTap(rec);
+        if (tg.grade) return;
+        const d = (offset || 0) + Math.sin(i * 2.1) * 45;
+        const ad = Math.abs(d);
+        const grade = ad <= 35 ? 'perfect' : ad <= 70 ? 'good' : (d < 0 ? 'fast' : 'slow');
+        tg.d = Math.round(d); tg.grade = grade;
+        if (S.laneEls[tg.i]) S.laneEls[tg.i].classList.add('g-' + grade);
         n++;
       });
       return n;
     },
-    jumpToResponse() {
+    skipToResp() {
       const cyc = S.cycle;
-      if (!cyc) return false;
-      /* 디버그: 응답 구간 시작으로 즉시 이동 */
-      E.t0 -= (E.nowBar() - cyc.respStart) * E.barSec();
+      if (!cyc || !E.ctx) return false;
+      E.t0 -= (E.nowBar() - cyc.respStart - 0.05) * E.barSec();
       return true;
     }
   };
