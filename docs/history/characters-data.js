@@ -366,7 +366,7 @@ window.HISTORY_CHAR = {
       from: "jumong", to: "onjo",
       label: "아버지와 아들", kind: "kin", appearEp: 3,
       say: "『삼국사기』에는 온조를 주몽의 아들이라고 적었어요. 다른 기록에는 아버지를 우태라고도 해요.",
-      labelAt: { x: 57, y: 58 }
+      labelAt: { x: 66, y: 58 }
     },
     {
       from: "onjo", to: "baekje",
@@ -384,7 +384,7 @@ window.HISTORY_CHAR = {
       from: "suro", to: "gaya",
       label: "나라를 세움", kind: "nation", appearEp: 3,
       say: "김수로가 김해에 금관가야를 세웠다고 전해져요.",
-      labelAt: { x: 57, y: 78 }
+      labelAt: { x: 30, y: 78 }
     }
   ]
 };
