@@ -43,9 +43,9 @@
   }
   function paintAccent(el, hex) {
     el.style.setProperty('--pc', hex);
-    el.style.setProperty('--pct', rgbaOf(hex, 0.1));
-    el.style.setProperty('--pcb', rgbaOf(hex, 0.45));
-    el.style.setProperty('--pcd', inkOf(hex, 0.22));
+    el.style.setProperty('--pct', rgbaOf(hex, 0.14));
+    el.style.setProperty('--pcb', rgbaOf(hex, 0.52));
+    el.style.setProperty('--pcd', inkOf(hex, 0.3));
   }
 
   const DEF = {
@@ -456,7 +456,7 @@
       const lines = slot.pat.lyricByBar[S.settings.lyric] || [];
       const idxInBar = slot.pat.byBar[slot.idx].findIndex(it => it.i === tg.noteIdx);
       const syl = (lines[slot.idx] || [])[idxInBar] || ''; /* 가사 음절 */
-      const el = mk('i', 'ln');
+      const el = mk('i', 'ln' + (tg.acc >= 0.9 ? ' acc' : ''));
       el.dataset.i = String(tg.i);
       el.innerHTML = '<b>' + esc(syl) + '</b>';
       paintAccent(el, patColor(slot.pat));      /* 노트 = 그 마디 패턴 색 */
@@ -539,7 +539,11 @@
   }
 
   function resetLane() {
-    S.laneEls.forEach(el => { if (el) el.className = 'ln'; });
+    S.laneEls.forEach((el, i) => {
+      if (!el) return;
+      const tg = S.targets && S.targets[i];
+      el.className = 'ln' + (tg && tg.acc >= 0.9 ? ' acc' : '');
+    });
   }
 
   /* ---------------- 프레임 ---------------- */
@@ -858,10 +862,11 @@
     /* 무엇이 문제였나 — 문장 요약 */
     const issues = [];
     r.targets.forEach(tg => {
-      if (tg.grade === 'fast' || tg.grade === 'slow' || tg.grade === 'miss') {
+      const g = tg.grade || 'miss';
+      if (g === 'fast' || g === 'slow' || g === 'miss') {
         issues.push({
           slot: tg.slot, label: (tg.slot + 1) + '마디 ' + posLabel(tg.pInBar),
-          grade: tg.grade, d: tg.d
+          grade: g, d: tg.d
         });
       }
     });
