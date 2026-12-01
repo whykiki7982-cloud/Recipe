@@ -22,6 +22,32 @@
   const W = { perfect: 1, good: 0.72, fast: 0.3, slow: 0.3, miss: 0 };
   const GRADE_KO = { perfect: 'PERFECT', good: 'GOOD', fast: '빠름', slow: '늦음', miss: '놓침' };
 
+  /* 패턴별 색 — 화이트·골드·퍼플 무드에 맞춘 차분한 6색 (판정색과 구분) */
+  const PATC = ['#7b5cd6', '#2e8f88', '#c0577f', '#8a8b2e', '#b06a38', '#5a6b8c'];
+  const INK_RGB = [36, 29, 49];
+  function patColor(pat) {
+    const no = pat && pat.no ? pat.no : 1;
+    return PATC[(no - 1) % PATC.length];
+  }
+  function hex2rgb(h) {
+    const n = parseInt(String(h).replace('#', ''), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbaOf(hex, a) {
+    const c = hex2rgb(hex);
+    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+  }
+  function inkOf(hex, t) {
+    const c = hex2rgb(hex);
+    return 'rgb(' + [0, 1, 2].map(i => Math.round(c[i] * (1 - t) + INK_RGB[i] * t)).join(',') + ')';
+  }
+  function paintAccent(el, hex) {
+    el.style.setProperty('--pc', hex);
+    el.style.setProperty('--pct', rgbaOf(hex, 0.1));
+    el.style.setProperty('--pcb', rgbaOf(hex, 0.45));
+    el.style.setProperty('--pcd', inkOf(hex, 0.22));
+  }
+
   const DEF = {
     bpm: 90, loop: false, beat: true, beatVol: 65,
     beatStyle: 'boombap', guideSound: 'wood', scroll: 'fall', lyric: 'ko', click: false
@@ -41,7 +67,9 @@
     extraTaps: 0,
     result: null,
     wasTest: false,
-    filter: 0
+    filter: 1,
+    barMarks: [],
+    cdN: -1
   };
 
   /* ---------------- 저장 ---------------- */
@@ -82,6 +110,117 @@
   function saveSettings() {
     try { localStorage.setItem('flow.settings.v1', JSON.stringify(S.settings)); } catch (e) { }
   }
+
+  /* ---------------- 내 프로필 · 진도 ---------------- */
+  const PF_KEY = 'flow.profile.v1';
+  function loadProfile() {
+    try { return JSON.parse(localStorage.getItem(PF_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProfile(p) {
+    try { localStorage.setItem(PF_KEY, JSON.stringify(p)); } catch (e) { }
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dayKey(d) {
+    const x = d || new Date();
+    return x.getFullYear() + '-' + pad2(x.getMonth() + 1) + '-' + pad2(x.getDate());
+  }
+  function streakOf(days) {
+    let n = 0;
+    const d = new Date();
+    if (!days[dayKey(d)]) d.setDate(d.getDate() - 1);
+    while (days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  const TIERS = [
+    { min: 0, ko: '비기너' }, { min: 3, ko: '루키' }, { min: 9, ko: '그루브' },
+    { min: 21, ko: '플로우' }, { min: 39, ko: '프로' }, { min: 59, ko: '마스터' }
+  ];
+  function tierFor(stars) {
+    let i = 0;
+    for (let k = 0; k < TIERS.length; k++) if (stars >= TIERS[k].min) i = k;
+    return { i: i + 1, ko: TIERS[i].ko };
+  }
+  function recordPlay(acc) {
+    const p = loadProfile();
+    const k = dayKey();
+    p.plays = (p.plays || 0) + 1;
+    p.accSum = (p.accSum || 0) + (acc || 0);
+    p.accN = (p.accN || 0) + 1;
+    p.days = p.days || {};
+    p.days[k] = (p.days[k] || 0) + 1;
+    p.bestStreak = Math.max(p.bestStreak || 0, streakOf(p.days));
+    saveProfile(p);
+  }
+  function computeProfile() {
+    const prog = loadProgress();
+    const pf = loadProfile();
+    let cleared = 0, stars = 0;
+    FLOW.items.forEach(it => {
+      const r = prog[it.id];
+      if (r && r.stars) { cleared++; stars += r.stars; }
+    });
+    const total = FLOW.items.length;
+    const days = pf.days || {};
+    const streak = streakOf(days);
+    const levels = [1, 2, 3].map(lv => {
+      const pats = PATS.filter(p => p.lv === lv);
+      const tests = TESTS.filter(t => t.lv === lv);
+      return {
+        lv: lv,
+        pats: pats.length, pc: pats.filter(p => prog[p.id] && prog[p.id].stars).length,
+        tests: tests.length, tc: tests.filter(t => prog[t.id] && prog[t.id].stars).length
+      };
+    });
+    return {
+      cleared: cleared, total: total,
+      pct: total ? Math.round((cleared / total) * 100) : 0,
+      stars: stars, maxStars: total * 3,
+      tier: tierFor(stars),
+      streak: streak,
+      bestStreak: Math.max(pf.bestStreak || 0, streak),
+      plays: pf.plays || 0,
+      avgAcc: pf.accN ? Math.round(pf.accSum / pf.accN) : 0,
+      levels: levels
+    };
+  }
+  function updateProfCard() {
+    const st = computeProfile();
+    $('#pfLv').textContent = 'Lv.' + st.tier.i + ' ' + st.tier.ko;
+    $('#pfProg').textContent = '완료 ' + st.cleared + ' / ' + st.total + ' · ' + st.pct + '%';
+    $('#pfStreak').textContent = st.streak > 0 ? '🔥 ' + st.streak + '일 연속' : '🔥 0일';
+    $('#pfBar').style.width = st.pct + '%';
+    $('#profCard').classList.toggle('has-streak', st.streak > 0);
+  }
+  function renderProfileSheet() {
+    const st = computeProfile();
+    const cell = (k, v) => '<div class="pf-cell"><span>' + k + '</span><b>' + v + '</b></div>';
+    $('#profBody').innerHTML =
+      '<div class="pf-hero">' +
+        '<b>' + st.cleared + '<small>/' + st.total + '</small></b>' +
+        '<span class="pf-hero-lb">전체 진도 ' + st.pct + '% · ★ ' + st.stars + ' / ' + st.maxStars + '</span>' +
+      '</div>' +
+      '<div class="pf-bar big"><i style="width:' + st.pct + '%"></i></div>' +
+      '<div class="pf-grid">' +
+        cell('총 연습', st.plays + '회') +
+        cell('평균 정확도', st.avgAcc + '%') +
+        cell('연속 연습', st.streak + '일') +
+        cell('최장 연속', st.bestStreak + '일') +
+      '</div>' +
+      '<div class="pf-levels">' +
+        st.levels.map(l =>
+          '<div class="pf-lvrow">' +
+            '<b>Lv' + l.lv + '</b>' +
+            '<span>패턴 <i>' + l.pc + '/' + l.pats + '</i></span>' +
+            '<span>테스트 <i>' + l.tc + '/' + l.tests + '</i></span>' +
+            '<em>' + Math.round(((l.pc + l.tc) / Math.max(1, l.pats + l.tests)) * 100) + '%</em>' +
+          '</div>').join('') +
+      '</div>' +
+      '<p class="sheet-foot">' + st.tier.i + '단계 ' + st.tier.ko + ' · ' +
+        (st.stars < TIERS[Math.min(TIERS.length - 1, st.tier.i)].min
+          ? '다음 단계까지 ★ ' + (TIERS[Math.min(TIERS.length - 1, st.tier.i)].min - st.stars) + '개'
+          : '최고 단계예요') +
+      '</p>';
+  }
   function starsFor(acc) { return acc >= 96 ? 3 : acc >= 88 ? 2 : acc >= 80 ? 1 : 0; }
   function starsHtml(n) {
     let s = '';
@@ -101,55 +240,29 @@
   /* ---------------- 홈 ---------------- */
   function renderHome() {
     const prog = loadProgress();
-    let cleared = 0, stars = 0;
-    FLOW.items.forEach(it => {
-      const r = prog[it.id];
-      if (r && r.stars) { cleared++; stars += r.stars; }
-    });
-    $('#homeStars').textContent = '★ ' + stars + ' / ' + (FLOW.items.length * 3);
-    $('#homeClear').textContent = '클리어 ' + cleared + ' / ' + FLOW.items.length;
 
-    const tl = $('#testList');
-    tl.innerHTML = '';
-    TESTS.forEach(t => {
-      const rec = prog[t.id];
-      const b = mk('button', 'tcard' + (rec && rec.stars ? ' cleared' : ''));
-      b.dataset.id = t.id;
-      const head = mk('div', 'tc-top');
-      head.innerHTML = '<span class="tc-no">' + t.no + '</span><b>' + esc(t.ko) + '</b>' +
-        '<span class="tc-meta">' + t.bars + '마디</span>' +
-        '<span class="tc-stat">' + (rec && rec.stars ? starsHtml(rec.stars) : '<em class="tc-go">▶</em>') + '</span>';
-      b.appendChild(head);
-      const miniWrap = mk('div', 'tc-mini');
-      miniWrap.appendChild(NOTE.barsMini(t.slots));
-      b.appendChild(miniWrap);
-      const lyTxt = t.slots.slice(0, 3).map(sl => (sl.pat.lyricByBar[S.settings.lyric][sl.idx] || []).join(' ')).join('  ·  ');
-      const ly = mk('div', 'tc-ly', esc(lyTxt + (t.slots.length > 3 ? ' …' : '')));
-      b.appendChild(ly);
-      b.addEventListener('click', () => startTest(t));
-      tl.appendChild(b);
-    });
+    /* 레벨별로 — 패턴 먼저, 그 아래에 그 레벨의 중간 테스트 */
+    const wrap = $('#lessonList');
+    wrap.innerHTML = '';
+    const levels = S.filter ? [S.filter] : [1, 2, 3];
+    levels.forEach(lv => {
+      const pats = PATS.filter(p => p.lv === lv);
+      const tests = TESTS.filter(t => t.lv === lv);
+      if (!pats.length && !tests.length) return;
 
-    const list = $('#patternList');
-    list.innerHTML = '';
-    PATS.filter(p => !S.filter || p.lv === S.filter).forEach(p => {
-      const rec = prog[p.id];
-      const card = mk('button', 'pcard' + (rec && rec.stars ? ' cleared' : ''));
-      const top = mk('div', 'pc-top');
-      top.innerHTML = '<span class="pc-no">' + p.no + '</span>' +
-        '<span class="pc-name"><b>' + esc(p.ko) + '</b><small>' + esc(p.en) + ' · ' + p.count + '타</small></span>' +
-        '<span class="lv lv' + p.lv + '">' + p.lvLabel + '</span>';
-      card.appendChild(top);
-      const miniWrap = mk('div', 'pc-mini');
-      miniWrap.appendChild(NOTE.mini(p));
-      card.appendChild(miniWrap);
-      const bot = mk('div', 'pc-bot');
-      bot.innerHTML = '<span class="pc-tip">' + esc(p.tip) + '</span>' +
-        '<span class="pc-stat">' + starsHtml(rec ? rec.stars : 0) +
-        (rec && rec.best ? '<em>' + Math.round(rec.best) + '%</em>' : '') + '</span>';
-      card.appendChild(bot);
-      card.addEventListener('click', () => startPattern(p));
-      list.appendChild(card);
+      const head = mk('div', 'lv-head');
+      head.innerHTML = '<b>Lv' + lv + '</b><span>' + esc(LV_NAME[lv] || '') + '</span>' +
+        '<em>' + pats.length + '개 패턴</em>';
+      wrap.appendChild(head);
+
+      pats.forEach(p => wrap.appendChild(patternCard(p, prog)));
+
+      if (tests.length) {
+        const th = mk('div', 'grp-head');
+        th.innerHTML = '<b>🔥 중간 테스트</b><span>배운 패턴을 이어서</span>';
+        wrap.appendChild(th);
+        tests.forEach(t => wrap.appendChild(testCard(t, prog)));
+      }
     });
 
     Array.from(document.querySelectorAll('#levelChips .chip')).forEach(b => {
@@ -163,6 +276,49 @@
     syncSeg('#guideSound', S.settings.guideSound);
     syncSeg('#scrollMode', S.settings.scroll);
     $('#clickToggle').classList.toggle('on', S.settings.click);
+    updateProfCard();
+  }
+
+  const LV_NAME = { 1: '기초', 2: '중급', 3: '실전' };
+
+  function patternCard(p, prog) {
+    const rec = prog[p.id];
+    const card = mk('button', 'pcard' + (rec && rec.stars ? ' cleared' : ''));
+    paintAccent(card, patColor(p));
+    const top = mk('div', 'pc-top');
+    top.innerHTML = '<span class="pc-no">' + p.no + '</span>' +
+      '<span class="pc-name"><b>' + esc(p.ko) + '</b><small>' + esc(p.en) + ' · ' + p.count + '타</small></span>' +
+      '<span class="lv lv' + p.lv + '">' + p.lvLabel + '</span>';
+    card.appendChild(top);
+    const miniWrap = mk('div', 'pc-mini');
+    miniWrap.appendChild(NOTE.mini(p));
+    card.appendChild(miniWrap);
+    const bot = mk('div', 'pc-bot');
+    bot.innerHTML = '<span class="pc-tip">' + esc(p.tip) + '</span>' +
+      '<span class="pc-stat">' + starsHtml(rec ? rec.stars : 0) +
+      (rec && rec.best ? '<em>' + Math.round(rec.best) + '%</em>' : '') + '</span>';
+    card.appendChild(bot);
+    card.addEventListener('click', () => startPattern(p));
+    return card;
+  }
+
+  function testCard(t, prog) {
+    const rec = prog[t.id];
+    const b = mk('button', 'tcard' + (rec && rec.stars ? ' cleared' : ''));
+    b.dataset.id = t.id;
+    const head = mk('div', 'tc-top');
+    head.innerHTML = '<span class="tc-no">' + t.no + '</span><b>' + esc(t.ko) + '</b>' +
+      '<span class="tc-meta">' + t.bars + '마디</span>' +
+      '<span class="tc-stat">' + (rec && rec.stars ? starsHtml(rec.stars) : '<em class="tc-go">▶</em>') + '</span>';
+    b.appendChild(head);
+    const miniWrap = mk('div', 'tc-mini');
+    miniWrap.appendChild(NOTE.barsMini(t.slots));
+    b.appendChild(miniWrap);
+    const lyTxt = t.slots.slice(0, 3).map(sl => (sl.pat.lyricByBar[S.settings.lyric][sl.idx] || []).join(' ')).join('  ·  ');
+    const ly = mk('div', 'tc-ly', esc(lyTxt + (t.slots.length > 3 ? ' …' : '')));
+    b.appendChild(ly);
+    b.addEventListener('click', () => startTest(t));
+    return b;
   }
 
   function syncSeg(sel, val) {
@@ -201,6 +357,8 @@
     S.notation = null;
     S.extraTaps = 0;
     S.laneEls = [];
+    S.barMarks = [];
+    S.cdN = -1;
 
     $('#pName').textContent = showDef.title;
     $('#pMeta').textContent = showDef.meta;
@@ -213,6 +371,7 @@
     $('#fx').innerHTML = '';
     $('#phaseChip').textContent = '준비';
     $('#phaseChip').className = 'phase-chip';
+    $('#countDown').classList.remove('show');
     $('#lane').classList.toggle('flow', S.settings.scroll === 'flow');
 
     buildBarStrip();
@@ -235,7 +394,8 @@
     S.show.slots.forEach((sl, i) => {
       const d = mk('i', 'seg');
       d.style.flex = String(Math.max(1, 1));
-      d.title = sl.pat.ko;
+      d.title = (i + 1) + '마디 · ' + sl.pat.ko;
+      d.style.setProperty('--pc', patColor(sl.pat));
       strip.appendChild(d);
     });
   }
@@ -243,6 +403,7 @@
   /* ---------------- 악보 ---------------- */
   function renderNotation(si) {
     if (!S.show) return;
+    const n = S.show.slots.length;
     const slot = S.show.slots[si] || S.show.slots[0];
     const wrap = $('#notation');
     wrap.innerHTML = '';
@@ -250,15 +411,37 @@
       { pat: slot.pat, idx: slot.idx },
       {
         lyric: S.settings.lyric,
-        barLabel: S.show.slots.length > 1 ? (si + 1) + '/' + S.show.slots.length : null
+        color: patColor(slot.pat),
+        barLabel: n > 1 ? (si + 1) + '/' + n : null
       }
     );
     wrap.appendChild(nb.svg);
+    wrap.classList.remove('swap');
+    void wrap.offsetWidth;
+    wrap.classList.add('swap');
     S.notation = nb;
     S.slotIdx = si;
+    renderStaffHead(si);
     Array.from(document.querySelectorAll('#barStrip .seg')).forEach((d, i) => {
       d.className = 'seg' + (i === si ? ' on' : (i < si ? ' past' : ''));
     });
+  }
+
+  /* 악보 위 머리말 — 지금 마디 / 다음 마디를 색으로 구분 */
+  function renderStaffHead(si) {
+    const el = $('#staffHead');
+    if (!el || !S.show) return;
+    const n = S.show.slots.length;
+    const cur = S.show.slots[si];
+    if (!cur) { el.innerHTML = ''; return; }
+    const nx = S.show.slots[(si + 1) % n];
+    el.innerHTML =
+      '<span class="sh-bar" style="--pc:' + patColor(cur.pat) + '"><i></i><b>' + (si + 1) + '마디</b>' +
+      '<span>' + esc(cur.pat.ko) + '</span></span>' +
+      (n > 1
+        ? '<span class="sh-next" style="--pc:' + patColor(nx.pat) + '"><i></i>다음 <b>' +
+          (((si + 1) % n) + 1) + '마디</b> <span>' + esc(nx.pat.ko) + '</span></span>'
+        : '');
   }
 
   /* ---------------- 노트 레인 ---------------- */
@@ -266,6 +449,7 @@
     const box = $('#laneNotes');
     box.innerHTML = '';
     S.laneEls = [];
+    S.barMarks = [];
     const targets = E.targetsFor(cyc);
     targets.forEach(tg => {
       const slot = S.show.slots[tg.slot];
@@ -275,33 +459,53 @@
       const el = mk('i', 'ln');
       el.dataset.i = String(tg.i);
       el.innerHTML = '<b>' + esc(syl) + '</b>';
+      paintAccent(el, patColor(slot.pat));      /* 노트 = 그 마디 패턴 색 */
       box.appendChild(el);
       S.laneEls[tg.i] = el;
     });
+    /* 마디 경계 표시 — 노트와 같은 타임라인으로 함께 흘러간다 */
+    S.show.slots.forEach((sl, si) => {
+      const m = mk('i', 'lbmark');
+      m.innerHTML = '<b>' + (si + 1) + '마디</b>';
+      paintAccent(m, patColor(sl.pat));
+      box.appendChild(m);
+      S.barMarks[si] = m;
+    });
+  }
+
+  /* 미리보기 길이(초) — 다음 마디가 화면에 미리 보이도록 한 마디 가까이 잡는다 */
+  function lookSec() {
+    const n = Math.max(1, S.show ? S.show.slots.length : 1);
+    const barSec = E.barSec();
+    return Math.max(0.7, Math.min(barSec * 0.92, n * barSec - 0.45));
+  }
+
+  /* 듣기 사본 / 따라치기 사본 중 지금 화면에 들어오는 쪽의 시각 (연속 타임라인) */
+  function dispTime(tResp, now, look, n) {
+    return (tResp - now > look) ? tResp - n * E.barSec() : tResp;
   }
 
   function updateLane(cyc, barF, phase) {
     const lane = $('#lane');
     const H = lane.clientHeight;
     const Wd = lane.clientWidth;
-    const now = E.ctx.currentTime - E.latency;
-    const n = S.show.slots.length;
-    const shift = (phase === 'resp') ? 0 : n * E.barSec();
-    const look = Math.max(1.1, 3 * E.beatSec());
+    const now = E.tapTime();
+    const n = Math.max(1, S.show.slots.length);
+    const look = lookSec();
     const fall = S.settings.scroll !== 'flow';
 
     for (let i = 0; i < S.laneEls.length; i++) {
       const tg = S.targets[i];
       const el = S.laneEls[i];
-      if (!el) continue;
-      const tVis = tg.t - shift;
-      const dt = tVis - now;
-      if (dt > look + 0.1 || dt < -0.3) {
+      if (!el || !tg) continue;
+      /* 마디 경계와 무관하게, 전체 마디를 하나의 절대 시간으로 이어서 보여 준다 */
+      const dt = dispTime(tg.t, now, look, n) - now;
+      if (dt > look + 0.08 || dt < -0.28) {
         if (el.style.display !== 'none') el.style.display = 'none';
         continue;
       }
       if (el.style.display === 'none') el.style.display = '';
-      const prog = Math.min(1, 1 - dt / look);
+      const prog = clamp(1 - dt / look, 0, 1);
       el.classList.toggle('past', dt < -0.04);
       if (fall) {
         const y = 14 + prog * (H - 40);
@@ -312,6 +516,25 @@
       }
       el.classList.toggle('near', Math.abs(dt) < 0.1 && phase === 'resp');
       el.classList.toggle('dim', phase !== 'resp');
+    }
+
+    /* 마디 경계 표시도 같은 규칙으로 */
+    const marks = S.barMarks || [];
+    for (let si = 0; si < marks.length; si++) {
+      const m = marks[si];
+      if (!m) continue;
+      const dt = dispTime(E.barTime(cyc.respStart + si), now, look, n) - now;
+      if (dt > look + 0.08 || dt < -0.28) {
+        if (m.style.display !== 'none') m.style.display = 'none';
+        continue;
+      }
+      if (m.style.display === 'none') m.style.display = '';
+      const prog = clamp(1 - dt / look, 0, 1);
+      if (fall) {
+        m.style.transform = 'translate3d(0,' + (14 + prog * (H - 40)).toFixed(1) + 'px,0)';
+      } else {
+        m.style.transform = 'translate3d(' + (18 + prog * (Wd - 40)).toFixed(1) + 'px,0,0)';
+      }
     }
   }
 
@@ -368,7 +591,32 @@
 
     updateLane(cyc, barF, phase);
     updateBeats(barF);
+    updateCountdown(cyc, barF, phase);
     updateNotation(cyc, phase, barF, slotIdx);
+  }
+
+  /* 듣기 마지막 3박 → 따라치기: 3 · 2 · 1 카운트다운 */
+  function updateCountdown(cyc, barF, phase) {
+    const box = $('#countDown');
+    if (!box) return;
+    let n = 0;
+    if (phase === 'call') {
+      const left = (cyc.respStart - barF) * 4;   /* 남은 박 */
+      if (left <= 3.02 && left > 0.002) n = Math.ceil(left - 1e-6);
+    }
+    if (n <= 0) {
+      if (S.cdN !== 0) { box.classList.remove('show'); S.cdN = 0; }
+      return;
+    }
+    if (n !== S.cdN) {
+      S.cdN = n;
+      const b = $('#cdNum');
+      b.textContent = String(n);
+      b.classList.remove('pop');
+      void b.offsetWidth;
+      b.classList.add('pop');
+      box.classList.add('show');
+    }
   }
 
   function updateBeats(barF) {
@@ -512,6 +760,7 @@
     const r = scoreCycle(cyc);
     cyc.result = r;
     saveProgress(S.show.id, r.acc, r.stars, r.pass);
+    if (!S.settings.loop) recordPlay(r.acc);
     if (S.settings.loop) {
       toast(r.pass ? '🎉 PASS' : '다시', r.accR + '%');
       S.phase = '';
@@ -595,6 +844,7 @@
       barsAcc.push(acc);
 
       const row = mk('div', 'an-bar');
+      paintAccent(row, patColor(slot.pat));
       const head = mk('div', 'an-head');
       head.innerHTML = (S.show.slots.length > 1 ? '<b>' + (si + 1) + '마디</b>' : '') +
         '<span>' + esc(slot.pat.ko) + '</span>' +
@@ -675,6 +925,26 @@
   }
 
   function bind() {
+    /* 설정 시트 (⚙) */
+    const sheet = $('#settingsSheet');
+    const openSheet = () => { sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false'); };
+    const closeSheet = () => { sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); };
+    $('#btnSettings').addEventListener('click', openSheet);
+    $('#btnSettingsClose').addEventListener('click', closeSheet);
+    sheet.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheet(); });
+
+    /* 내 프로필 시트 */
+    const psheet = $('#profileSheet');
+    const openProf = () => {
+      renderProfileSheet();
+      psheet.classList.add('open');
+      psheet.setAttribute('aria-hidden', 'false');
+    };
+    const closeProf = () => { psheet.classList.remove('open'); psheet.setAttribute('aria-hidden', 'true'); };
+    $('#profCard').addEventListener('click', openProf);
+    $('#btnProfileClose').addEventListener('click', closeProf);
+    psheet.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeProf(); });
+
     $('#bpmDown').addEventListener('click', () => setBpm(S.settings.bpm - 5));
     $('#bpmUp').addEventListener('click', () => setBpm(S.settings.bpm + 5));
     $('#bpmRange').addEventListener('input', e => {

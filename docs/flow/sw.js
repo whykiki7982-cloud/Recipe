@@ -1,5 +1,5 @@
 /* 랩 박자 훈련소 — 네트워크 우선 · 오프라인 캐시 대체 */
-var CACHE = 'flow-pwa-2026-12-01-v2';
+var CACHE = 'flow-pwa-2026-12-01-v3';
 var ASSETS = [
   './', './index.html', './manifest.json',
   './css/style.css',

@@ -333,6 +333,8 @@
     });
     t.bars = t.slots.length;
     t.count = t.slots.reduce((s, sl) => s + sl.pat.byBar[sl.idx].length, 0);
+    /* 이 테스트가 속한 레벨 = 구성 패턴 중 가장 높은 레벨 */
+    t.lv = t.ids.reduce((m, id) => Math.max(m, byId(id).lv), 1);
   });
 
   FLOW.patterns = P;

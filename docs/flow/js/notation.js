@@ -38,6 +38,7 @@
       role: 'img',
       'aria-label': pat.ko + ' ' + (bi + 1) + '마디 악보'
     });
+    if (o.color) svg.style.setProperty('--pc', o.color);
 
     /* 오선 */
     const gStaff = el('g', { class: 'st-lines' });
@@ -207,20 +208,25 @@
   }
 
   /* ---------- 테스트 카드용 마디 줄 ---------- */
+  const BARC = ['#7b5cd6', '#2e8f88', '#c0577f', '#8a8b2e', '#b06a38', '#5a6b8c'];
   function barsMini(slots) {
     const w = 300, h = 22, barW = w / slots.length;
     const svg = el('svg', { viewBox: '0 0 ' + w + ' ' + h, class: 'mini-svg bars', 'aria-hidden': 'true' });
     slots.forEach((sl, si) => {
       const x = si * barW;
+      const col = BARC[((sl.pat.no || 1) - 1) % BARC.length];
       if (si) svg.appendChild(el('line', { x1: x, y1: 4, x2: x, y2: h - 4, class: 'mini-bar' }));
       const notes = sl.pat.byBar[sl.idx] || [];
       notes.forEach(it => {
-        svg.appendChild(el('circle', {
+        const c = el('circle', {
           cx: x + 2 + (it.pInBar / 4) * (barW - 4),
           cy: h / 2,
           r: it.note.acc >= 0.9 ? 2.9 : 1.9,
           class: 'mini-nt' + (it.note.acc >= 0.9 ? ' acc' : '')
-        }));
+        });
+        c.style.fill = col;
+        c.style.opacity = it.note.acc >= 0.9 ? '.95' : '.5';
+        svg.appendChild(c);
       });
       const t = el('text', { x: x + 3, y: h - 1, class: 'mini-lb' });
       t.textContent = String(si + 1);
