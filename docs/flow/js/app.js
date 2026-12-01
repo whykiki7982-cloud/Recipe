@@ -500,12 +500,14 @@
       if (!el || !tg) continue;
       /* 마디 경계와 무관하게, 전체 마디를 하나의 절대 시간으로 이어서 보여 준다 */
       const dt = dispTime(tg.t, now, look, n) - now;
-      if (dt > look + 0.08 || dt < -0.28) {
+      if (dt > look + 0.08 || dt < -0.13) {
         if (el.style.display !== 'none') el.style.display = 'none';
         continue;
       }
       if (el.style.display === 'none') el.style.display = '';
       const prog = clamp(1 - dt / look, 0, 1);
+      /* 판정선을 지난 노트는 바로 사라져 다음 노트를 가리지 않게 */
+      el.style.opacity = dt < 0 ? String(Math.max(0, 1 + dt / 0.13).toFixed(2)) : '';
       el.classList.toggle('past', dt < -0.04);
       if (fall) {
         const y = 14 + prog * (H - 40);
@@ -524,7 +526,7 @@
       const m = marks[si];
       if (!m) continue;
       const dt = dispTime(E.barTime(cyc.respStart + si), now, look, n) - now;
-      if (dt > look + 0.08 || dt < -0.28) {
+      if (dt > look + 0.08 || dt < -0.13) {
         if (m.style.display !== 'none') m.style.display = 'none';
         continue;
       }
