@@ -296,12 +296,13 @@
       if (!el) continue;
       const tVis = tg.t - shift;
       const dt = tVis - now;
-      if (dt > look + 0.1 || dt < -0.34) {
+      if (dt > look + 0.1 || dt < -0.3) {
         if (el.style.display !== 'none') el.style.display = 'none';
         continue;
       }
       if (el.style.display === 'none') el.style.display = '';
-      const prog = 1 - dt / look;
+      const prog = Math.min(1, 1 - dt / look);
+      el.classList.toggle('past', dt < -0.04);
       if (fall) {
         const y = 14 + prog * (H - 40);
         el.style.transform = 'translate3d(' + (Wd / 2) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-50%)';
