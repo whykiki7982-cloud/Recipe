@@ -1,13 +1,14 @@
 /* 삼국지 만화 — 오프라인에서도 읽히도록 컷 그림을 미리 담아 둡니다.
    새 회차를 올릴 때는 아래 CACHE 이름의 날짜/번호를 꼭 바꿔 주세요. */
-var CACHE = 'samgukji-2026-12-01-13';
+var CACHE = 'samgukji-2026-12-02-1';
 
 var CORE = [
   './', './index.html', './episodes-data.js', './characters-data.js', './map-data.js', './manifest.json', './cover.webp',
   './icon-180.png', './icon-192.png', './icon-512.png',
   './portraits/liubei.webp', './portraits/guanyu.webp', './portraits/zhangfei.webp', './portraits/zhangjue.webp',
   './portraits/caocao.webp', './portraits/hejin.webp', './portraits/yuanshao.webp', './portraits/dongzhuo.webp',
-  './portraits/dingyuan.webp', './portraits/lvbu.webp'
+  './portraits/dingyuan.webp', './portraits/lvbu.webp',
+  './portraits/wangyun.webp', './portraits/xiandi.webp', './portraits/chengong.webp'
 ];
 
 var EP1 = [];
@@ -22,7 +23,11 @@ var EP3 = [];
 for (var k = 1; k <= 12; k++) {
   EP3.push('./ep03/panel' + (k < 10 ? '0' + k : k) + '.webp');
 }
-var ASSETS = CORE.concat(EP1).concat(EP2).concat(EP3);
+var EP4 = [];
+for (var m = 1; m <= 12; m++) {
+  EP4.push('./ep04/panel' + (m < 10 ? '0' + m : m) + '.webp');
+}
+var ASSETS = CORE.concat(EP1).concat(EP2).concat(EP3).concat(EP4);
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

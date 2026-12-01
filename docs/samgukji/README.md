@@ -13,8 +13,9 @@
 | 1화 | 난세의 시작과 복숭아밭의 맹세 | 12컷 | `ep01/panel01.webp` ~ `panel12.webp` |
 | 2화 | 유비의 첫 승리와 유현덕의 의리 | 12컷 | `ep02/panel01.webp` ~ `panel12.webp` |
 | 3화 | 수도에 부는 검은 바람 | 12컷 | `ep03/panel01.webp` ~ `panel12.webp` |
+| 4화 | 황제를 끌어내린 밤 | 12컷 | `ep04/panel01.webp` ~ `panel12.webp` |
 
-세 회차 모두 맨 아래에 **🎯 오늘의 삼국지 퀴즈**(객관식 2문제)가 들어 있습니다.
+네 회차 모두 맨 아래에 **🎯 오늘의 삼국지 퀴즈**(객관식 2문제)가 들어 있습니다.
 
 ## 화면 네 개
 
@@ -91,7 +92,7 @@
   얼굴이 가장자리에 닿으면 잘려 보입니다. 512×512 WebP(품질 85 전후, 40~60KB)면 충분해요.
 - **`layout` 정하는 법** — 관계도는 가로 360 × 세로 700 칸입니다. `x`는 0~100(가로 %), `y`는 0~100(세로 %).
   같은 세력끼리 한쪽에 모으고, 적은 반대편에 두면 드라마처럼 보여요.
-  (지금 3화: 장각 46/8 · 원소 76/6 · 조조 84/30 · 동탁 14/20 · 여포 14/43 · 정원 12/66 · 유비 52/62 · 관우 32/86 · 장비 74/84)
+  (지금 4화: 장각 12/8 · 헌제 37/8 · 왕윤 62/8 · 원소 87/8 · 동탁 12/36 · 조조 62/36 · 진궁 87/36 · 여포 12/63 · 유비 37/63 · 정원 12/90 · 관우 37/90 · 장비 62/90)
 - 초상화가 아직 없으면 `portrait` 를 빼도 됩니다. 이름 첫 글자가 들어간 동그라미로 대신 나와요.
 
 ### 2) 나라(세력) — `factions` 배열
@@ -123,8 +124,6 @@
 
 `sw.js` 의 `CACHE` 이름 끝 번호를 올리고, 새 초상화가 있으면 `CORE` 목록에 `./portraits/xxx.webp` 를 더한 뒤
 `git add docs/samgukji && git commit -m "2화 인물 추가" && git push` 하면 됩니다.
-
-## 지도에 사건 자리 추가하는 법 (약 3분)
 
 ## 지도에 사건 자리 추가하는 법 (약 3분)
 
@@ -172,10 +171,11 @@ docs/samgukji/
 ├─ sw.js               오프라인 캐시
 ├─ cover.webp          표지 그림
 ├─ icon-180/192/512.png 앱 아이콘
-├─ portraits/           인물 초상화 (liubei·guanyu·zhangfei·zhangjue·caocao·hejin·yuanshao·dongzhuo·dingyuan·lvbu.webp, 512×512)
+├─ portraits/           인물 초상화 (liubei·guanyu·zhangfei·zhangjue·caocao·hejin·yuanshao·dongzhuo·dingyuan·lvbu·wangyun·xiandi·chengong.webp, 512×512)
 ├─ ep01/panel01~12.webp 1화 컷 그림
 ├─ ep02/panel01~12.webp 2화 컷 그림
-└─ ep03/panel01~12.webp 3화 컷 그림
+├─ ep03/panel01~12.webp 3화 컷 그림
+└─ ep04/panel01~12.webp 4화 컷 그림
 ```
 
 ## 아이들을 위한 장치
