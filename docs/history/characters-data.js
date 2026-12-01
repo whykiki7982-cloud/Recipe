@@ -306,55 +306,85 @@ window.HISTORY_CHAR = {
       from: "hwanin", to: "hwanung",
       label: "아버지와 아들", kind: "kin", appearEp: 1,
       say: "하늘 나라 임금 환인이 아들 환웅을 하늘 아래로 보냈어요.",
-      labelAt: { x: 37, y: 17 }
+      labelAt: { x: 37, y: 8 }
     },
     {
       from: "hwanung", to: "ungnyeo",
       label: "부부", kind: "bond", appearEp: 1,
       say: "환웅이 잠시 사람의 모습으로 웅녀와 함께 살았어요.",
-      labelAt: { x: 50, y: 26 }
+      labelAt: { x: 50, y: 13 }
     },
     {
       from: "hwanung", to: "dangun",
       label: "아버지", kind: "kin", appearEp: 1,
       say: "하늘의 아들 환웅은 단군왕검의 아버지예요.",
-      labelAt: { x: 35, y: 35 }
+      labelAt: { x: 36, y: 18 }
     },
     {
       from: "ungnyeo", to: "dangun",
       label: "어머니", kind: "kin", appearEp: 1,
       say: "곰에서 태어난 웅녀는 단군왕검의 어머니예요.",
-      labelAt: { x: 65, y: 35 }
+      labelAt: { x: 64, y: 18 }
     },
     {
       from: "dangun", to: "junwang",
       label: "고조선의 임금들", kind: "nation", appearEp: 2,
       say: "단군왕검이 세운 고조선은 여러 임금을 거쳐 준왕 대에 이르렀어요.",
-      labelAt: { x: 33, y: 54 }
+      labelAt: { x: 32, y: 28 }
     },
     {
       from: "junwang", to: "wiman",
       label: "왕위를 빼앗김", kind: "rival", appearEp: 2,
       say: "위만이 준왕을 공격해 조선의 왕이 되었어요.",
-      labelAt: { x: 47, y: 62 }
+      labelAt: { x: 34, y: 30 }
     },
     {
       from: "wiman", to: "ugeo",
       label: "할아버지와 손자", kind: "kin", appearEp: 2,
       say: "우거왕은 위만의 손자예요.",
-      labelAt: { x: 78, y: 71 }
+      labelAt: { x: 57, y: 38 }
     },
     {
       from: "ugeo", to: "hanwudi",
       label: "한나라의 침략", kind: "rival", appearEp: 2,
       say: "한 무제가 기원전 109년 조선을 공격했어요.",
-      labelAt: { x: 47, y: 80 }
+      labelAt: { x: 32, y: 43 }
     },
     {
       from: "dangun", to: "gojoseon",
       label: "나라를 세움", kind: "nation", appearEp: 1,
       say: "단군왕검이 아사달에 도읍을 정하고 고조선을 세웠어요.",
-      labelAt: { x: 38, y: 86 }
+      labelAt: { x: 62, y: 28 }
+    },
+    {
+      from: "jumong", to: "goguryeo",
+      label: "나라를 세움", kind: "nation", appearEp: 3,
+      say: "주몽이 졸본에 고구려를 세웠어요(기원전 37년).",
+      labelAt: { x: 30, y: 58 }
+    },
+    {
+      from: "jumong", to: "onjo",
+      label: "아버지와 아들", kind: "kin", appearEp: 3,
+      say: "『삼국사기』에는 온조를 주몽의 아들이라고 적었어요. 다른 기록에는 아버지를 우태라고도 해요.",
+      labelAt: { x: 57, y: 58 }
+    },
+    {
+      from: "onjo", to: "baekje",
+      label: "나라를 세움", kind: "nation", appearEp: 3,
+      say: "온조가 한강 남쪽 위례성에 백제를 세웠어요(기원전 18년).",
+      labelAt: { x: 30, y: 68 }
+    },
+    {
+      from: "hyeokgeose", to: "silla",
+      label: "나라를 세움", kind: "nation", appearEp: 3,
+      say: "박혁거세가 서라벌에 신라를 열었어요(기원전 57년).",
+      labelAt: { x: 74, y: 68 }
+    },
+    {
+      from: "suro", to: "gaya",
+      label: "나라를 세움", kind: "nation", appearEp: 3,
+      say: "김수로가 김해에 금관가야를 세웠다고 전해져요.",
+      labelAt: { x: 57, y: 78 }
     }
   ]
 };
