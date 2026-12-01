@@ -346,7 +346,7 @@ body.big .qfeed{font-size:14px}
 /* ---------- 관계도 ---------- */
 .gwrap{position:relative; margin:14px auto 0; max-width:440px; padding:10px 4px 4px; border-radius:28px; border:1px solid #EED9B8; background:linear-gradient(170deg,#FFFBF1,#FDF1DC); box-shadow:var(--shadow); overflow:hidden}
 .gwrap:before{content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(196,160,110,.18) 1px, transparent 1.2px); background-size:16px 16px; pointer-events:none}
-.graph{position:relative; width:100%; aspect-ratio:360/900}
+.graph{position:relative; width:100%; aspect-ratio:360/1200}
 .gl{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
 .gnode{
   position:absolute; transform:translate(-50%,-50%); width:25%; padding:0; border:none; background:none; cursor:pointer;
@@ -596,11 +596,11 @@ body.big .bubble{max-width:94%}
   <section id="view-map" hidden>
     <div class="page-head">
       <span class="ph-kicker">🗺️ 옛 지도</span>
-      <h1>고조선과 여러 나라는 어디에 있었을까?</h1>
+      <h1>삼국은 어디에서 시작되었을까?</h1>
       <p>핀을 콕 누르면 옛 이름, 지금 위치, 그곳의 이야기가 열려요.</p>
     </div>
     <div class="mapwrap" id="mapwrap">
-      <svg class="map-art" id="mapSvg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="고조선과 여러 나라의 땅, 한반도 지도">
+      <svg class="map-art" id="mapSvg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="고조선에서 삼국까지, 한반도와 만주의 옛 지도">
         <defs>
           <linearGradient id="seaG" x1="0" y1="0" x2="0.2" y2="1">
             <stop offset="0" stop-color="#E7F0EA"/><stop offset="1" stop-color="#D8E7E4"/>
@@ -684,7 +684,7 @@ body.big .bubble{max-width:94%}
 
           <!-- 지도 제목 -->
           <g font-family="'Nanum Myeongjo',Batang,serif" font-size="13" fill="#8A6432" letter-spacing="2" opacity="0.75">
-            <text x="24" y="42">고조선과 여러 나라의 땅</text>
+            <text x="24" y="42">고조선에서 삼국까지</text>
           </g>
           <path d="M24 50 H 108" stroke="#B99A63" stroke-width="1" opacity="0.6"/>
 
@@ -704,7 +704,7 @@ body.big .bubble{max-width:94%}
     </div>
     <div class="legend" id="mapLegend"></div>
     <p class="map-cap">지도는 이해를 돕기 위한 그림이에요. 실제 거리와 모양은 조금 달라요.</p>
-    <p class="map-cap" style="margin-top:4px">📍 <b>고조선은 지금의 평양과 만주 일대에 걸쳐 있었어요.</b> 아사달이 정확히 어디였는지는 아직 연구 중이랍니다.</p>
+    <p class="map-cap" style="margin-top:4px">📍 <b>고구려는 압록강 중류, 백제는 한강 유역, 신라는 경주 분지에서 시작했어요.</b> 도읍이 정확히 어디였는지는 아직 연구 중인 곳도 있답니다.</p>
   </section>
 
   <section id="view-relic" hidden>
@@ -1248,7 +1248,7 @@ body.big .bubble{max-width:94%}
   /* ============================================================
      🕸️ 드라마식 인물 관계도
      ============================================================ */
-  var GW = 360, GH = 900;
+  var GW = 360, GH = 1200;
   function renderGraph(){
     var chars = C.characters.filter(appeared);
     var byId = {};
@@ -1308,9 +1308,9 @@ body.big .bubble{max-width:94%}
     var h = '';
     (M.places || []).forEach(function(p){
       var k = (M.kinds && M.kinds[p.kind]) || { color: '#A5703C' };
-      var major = (p.kind === 'myth' || p.kind === 'capital' || p.kind === 'country');
+      var major = (p.kind === 'myth' || p.kind === 'capital' || p.kind === 'country' || p.kind === 'samguk');
       h += '<button class="pin' + (major ? ' major' : '') + '" data-pid="' + p.id + '" style="left:' + p.x + '%;top:' + p.y + '%;--c:' + k.color + '">' +
-             '<span class="dot">' + (p.kind === 'myth' ? '🌳' : p.kind === 'capital' ? '🏛️' : p.kind === 'country' ? '🏘️' : p.kind === 'later' ? '•' : '⛰️') + '</span>' +
+             '<span class="dot">' + (p.kind === 'myth' ? '🌳' : p.kind === 'capital' ? '🏛️' : p.kind === 'samguk' ? '🏯' : p.kind === 'country' ? '🏘️' : p.kind === 'later' ? '•' : '⛰️') + '</span>' +
              '<span class="plabel">' + esc(p.name) + '</span>' +
            '</button>';
     });
