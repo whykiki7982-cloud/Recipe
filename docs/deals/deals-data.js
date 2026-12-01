@@ -12,21 +12,6 @@ window.DEALS_DATA = {
   "notice": "가격·할인율은 2026-12-01 오전에 각 사이트 상품 페이지에서 직접 확인한 값입니다. 특가는 수량·시간에 따라 바뀔 수 있으니 결제 전에 상품 페이지에서 한 번 더 확인해 주세요.",
   "deals": [
     {
-      "id": "t1",
-      "site": "thirtymall",
-      "category": "produce",
-      "name": "고당도 타이벡 조생 감귤 10kg 가정용 (못생겨도 괜찮아)",
-      "price": 8400,
-      "originalPrice": null,
-      "discountRate": 58,
-      "unit": "1박스 10kg (가정용)",
-      "reason": "감귤 10kg을 8,400원에 — 아이들 간식으로 한 겨울 넉넉하게 두고 먹을 양이에요.",
-      "memo": "겉모양 못난이(가정용) 선별 상품 · 떠리몰 표시 할인율 58%",
-      "shipping": "무료배송",
-      "url": "https://thirtymall.com/detail?id=132162181",
-      "image": null
-    },
-    {
       "id": "k1",
       "site": "kurly",
       "category": "meal",
@@ -70,6 +55,21 @@ window.DEALS_DATA = {
       "shipping": "배송비 3,000원 (4만원 이상 무료)",
       "url": "https://www.kurly.com/goods/1001066081",
       "image": "img/k5.webp"
+    },
+    {
+      "id": "t1",
+      "site": "thirtymall",
+      "category": "produce",
+      "name": "고당도 타이벡 조생 감귤 10kg 가정용 (못생겨도 괜찮아)",
+      "price": 8400,
+      "originalPrice": null,
+      "discountRate": 58,
+      "unit": "1박스 10kg (가정용)",
+      "reason": "감귤 10kg을 8,400원에 — 아이들 간식으로 한 겨울 넉넉하게 두고 먹을 양이에요.",
+      "memo": "겉모양 못난이(가정용) 선별 상품 · 떠리몰 표시 할인율 58%",
+      "shipping": "무료배송",
+      "url": "https://thirtymall.com/detail?id=132162181",
+      "image": null
     },
     {
       "id": "o1",
@@ -216,7 +216,7 @@ window.DEALS_DATA = {
       "discountRate": 12,
       "unit": "250g",
       "reason": "밥·국물에 한 숟갈이면 되는 멸치 다대기 — 아침 반찬 없을 때 요긴해요.",
-      "memo": "청양고추가 들어가 아이에겐 조금만 · 배송비 3,500원",
+      "memo": "청양고추가 들어가 아이에겐 조금만 두기",
       "shipping": "배송비 3,500원",
       "url": "https://shopping.naver.com/fresh/homemeal/stores/101047550/products/13754905695",
       "image": null
