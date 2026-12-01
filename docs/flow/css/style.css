@@ -410,8 +410,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:2px solid var(
   will-change:transform;
 }
 .ln.dim{opacity:.72;box-shadow:none}
-.ln.acc{border-width:2px;font-weight:900}
-.ln.acc b{font-weight:900}
+.ln.nacc{border-width:2px;font-weight:900}
+.ln.nacc b{font-weight:900}
 .ln.past{opacity:.5}
 .ln.past.hit{opacity:1}
 .ln.near{border-color:var(--pc,var(--purple));box-shadow:0 0 0 3px var(--pct,rgba(107,75,196,.14))}

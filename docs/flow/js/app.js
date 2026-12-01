@@ -456,7 +456,7 @@
       const lines = slot.pat.lyricByBar[S.settings.lyric] || [];
       const idxInBar = slot.pat.byBar[slot.idx].findIndex(it => it.i === tg.noteIdx);
       const syl = (lines[slot.idx] || [])[idxInBar] || ''; /* 가사 음절 */
-      const el = mk('i', 'ln' + (tg.acc >= 0.9 ? ' acc' : ''));
+      const el = mk('i', 'ln' + (tg.acc >= 0.9 ? ' nacc' : ''));
       el.dataset.i = String(tg.i);
       el.innerHTML = '<b>' + esc(syl) + '</b>';
       paintAccent(el, patColor(slot.pat));      /* 노트 = 그 마디 패턴 색 */
@@ -544,7 +544,7 @@
     S.laneEls.forEach((el, i) => {
       if (!el) return;
       const tg = S.targets && S.targets[i];
-      el.className = 'ln' + (tg && tg.acc >= 0.9 ? ' acc' : '');
+      el.className = 'ln' + (tg && tg.acc >= 0.9 ? ' nacc' : '');
     });
   }
 
