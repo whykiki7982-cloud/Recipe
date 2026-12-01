@@ -2,7 +2,7 @@
    · 화면/아이콘/이미지: 캐시 먼저 (빠르게 뜨고 오프라인에서도 보임)
    · deals-data.js 와 페이지 이동: 네트워크 먼저 (새 특가가 바로 반영)
 */
-var CACHE = 'deals-pwa-2026-11-30-2';
+var CACHE = 'deals-pwa-2026-12-01-1';
 
 var ASSETS = [
   './',
@@ -12,8 +12,8 @@ var ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './img/k1.webp', './img/k2.webp', './img/k3.webp', './img/k4.webp',
-  './img/n1.webp', './img/n2.webp', './img/n3.webp',
-  './img/t1.webp', './img/t2.webp', './img/t3.webp', './img/t4.webp',
+  './img/k5.webp', './img/k6.webp',
+  './img/t2.webp', './img/t3.webp', './img/t4.webp',
   './img/o1.webp', './img/o2.webp', './img/o3.webp', './img/o4.webp'
 ];
 
