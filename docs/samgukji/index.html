@@ -1190,7 +1190,7 @@ body.big .bubble{max-width:94%}
     });
 
     $('graph').innerHTML = '<svg class="gl" viewBox="0 0 ' + GW + ' ' + GH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + lines + '</svg>' + labels + nodes;
-    $('graphTitle').textContent = '제' + latestEp + '화 · ' + chars.length + '명의 관계';
+    $('graphTitle').textContent = '제' + latestEp + '화 · ' + chars.filter(function(c){ return c.layout; }).length + '명의 관계';
     Array.prototype.forEach.call($('graph').querySelectorAll('.gnode'), function(el){
       el.addEventListener('click', function(){ openChar(el.dataset.id); });
     });
