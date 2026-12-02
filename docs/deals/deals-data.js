@@ -36,7 +36,7 @@ window.DEALS_DATA = {
       "discountRate": 50,
       "unit": "1kg (6종 중 택1)",
       "reason": "1kg 반찬을 4,990원에 — 저녁 반찬 하나 아쉬울 때 바로 꺼내 쓰는 넉넉한 양이에요.",
-      "memo": "떠리몰 표시 할인율 50% · 6종 중 고르는 상품 · 무료배송",
+      "memo": "떠리몰 표시 할인율 50% · 6종 중 고르는 상품",
       "shipping": "무료배송",
       "url": "https://thirtymall.com/detail?id=138389408",
       "image": null
@@ -126,7 +126,7 @@ window.DEALS_DATA = {
       "discountRate": 45,
       "unit": "꼬치어묵 22개 + 소스 증정",
       "reason": "연육 75% 꼬치어묵 22개 — 국물에 넣기만 하면 아이들 간식·어묵탕이 돼요.",
-      "memo": "떠리몰 표시 할인율 45% · 무료배송",
+      "memo": "떠리몰 표시 할인율 45%",
       "shipping": "무료배송",
       "url": "https://thirtymall.com/detail?id=138389525",
       "image": "img/t2.webp"
