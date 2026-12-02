@@ -7,8 +7,9 @@
 <meta name="description" content="마켓컬리·네이버·떠리몰·오아시스에서 오늘 확인한 특가 밀키트·식재료만 모았어요. 샀던 상품은 구매 기록에 남겨 두고 다시 사러 갈 수 있어요. (쿠팡 제외)">
 <meta name="theme-color" content="#2FBF9B">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
   :root{
     --mint:#2FBF9B; --mint-deep:#1E9C7C; --mint-soft:#E4F7F1;
@@ -37,7 +38,8 @@
   }
   .brandline{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0}
   .brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15.5px;letter-spacing:-.4px;min-width:0;white-space:nowrap}
-  .brand .bag{font-size:19px;flex:0 0 auto;line-height:1}
+  .brand .bagico{width:22px;height:22px;border-radius:7px;flex:0 0 auto;display:block;
+    box-shadow:0 1px 3px rgba(34,50,46,.22)}
   .brand .bt{overflow:hidden;text-overflow:ellipsis}
   .topbtns{display:flex;align-items:center;gap:5px;flex:0 0 auto}
   .wishbtn,.buybtn{
@@ -71,9 +73,10 @@
   .chip.on.site-naver{background:#03C75A;border-color:#03C75A;box-shadow:0 3px 10px rgba(3,199,90,.28)}
   .chip.on.site-thirtymall{background:#FF7A1A;border-color:#FF7A1A;box-shadow:0 3px 10px rgba(255,122,26,.28)}
   .chip.on.site-oasis{background:#2E9E5B;border-color:#2E9E5B;box-shadow:0 3px 10px rgba(46,158,91,.28)}
-  .sortrow{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
-  .sortchips{display:flex;gap:6px}
-  .sortchip{background:none;border:0;color:var(--ink-3);font-size:12.5px;font-weight:700;padding:6px 4px;position:relative}
+  .sortrow{display:block;margin-top:2px}
+  .sortchips{display:flex;gap:5px;overflow-x:auto;padding:0 0 2px;scrollbar-width:none}
+  .sortchips::-webkit-scrollbar{display:none}
+  .sortchip{flex:0 0 auto;background:none;border:0;color:var(--ink-3);font-size:12px;font-weight:700;padding:6px 3px;position:relative;letter-spacing:-.2px}
   .sortchip.on{color:var(--ink)}
   .sortchip.on::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:2px;border-radius:2px;background:var(--coral)}
   .countline{font-size:12px;color:var(--ink-3);font-weight:700}
@@ -102,6 +105,11 @@
   .price .won{font-size:13px;font-weight:800;margin-left:1px}
   .was{font-size:12px;color:var(--ink-3);text-decoration:line-through}
   .unit{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .per100{display:inline-flex;align-items:baseline;font-size:11px;font-weight:800;
+    color:var(--mint-deep);background:var(--mint-soft);border-radius:6px;padding:2.5px 6px;
+    letter-spacing:-.2px;align-self:center}
+  .per100 b{font-size:12px;font-weight:900;margin:0 2px}
+  .per100.na{background:#F4F7F6;color:var(--ink-3);font-weight:700}
   .reason{margin:8px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.45;padding-left:8px;border-left:2.5px solid var(--mint-soft)}
   .meta{margin:6px 0 0;font-size:11px;color:var(--ink-3);line-height:1.4}
   .actions{display:flex;gap:6px;margin-top:10px}
@@ -207,7 +215,7 @@
 <header>
   <div class="wrap">
     <div class="brandline">
-      <div class="brand" title="오늘의 알뜰 장보기"><span class="bag">🛒</span><span class="bt">알뜰 장보기</span></div>
+      <div class="brand" title="오늘의 알뜰 장보기"><img class="bagico" src="icon-192.png" alt="" width="22" height="22"><span class="bt">알뜰 장보기</span></div>
       <div class="topbtns">
         <button class="wishbtn" id="wishBtn">❤️ 찜한 상품 <span class="cnt" id="wishCount">(0)</span></button>
         <button class="buybtn" id="buyBtn">🛍️ 구매 기록 <span class="cnt" id="buyCount">(0)</span></button>
@@ -218,6 +226,8 @@
     <h1 class="headline" id="headline">오늘의 특가</h1>
     <div class="subline">
       <span id="updatedAt">불러오는 중…</span>
+      <span class="dot"></span>
+      <span class="countline" id="countLine"></span>
       <span class="dot"></span>
       <span style="color:#E0553F;font-weight:800">쿠팡 제외</span>
     </div>
@@ -230,8 +240,9 @@
           <button class="sortchip on" data-sort="reco">추천순</button>
           <button class="sortchip" data-sort="discount">할인율 높은순</button>
           <button class="sortchip" data-sort="price">낮은 가격순</button>
+          <button class="sortchip" data-sort="unit-asc">100g당 낮은순</button>
+          <button class="sortchip" data-sort="unit-desc">100g당 높은순</button>
         </div>
-        <span class="countline" id="countLine"></span>
       </div>
     </div>
   </div>
@@ -288,10 +299,12 @@
     oasis:      { name: "오아시스", cls: "oasis" }
   };
   var CATS = {
-    meal:    "밀키트·반찬",
-    meat:    "고기·수산",
+    meat:    "고기류",
+    seafood: "수산·해산물",
+    mealkit: "밀키트",
+    side:    "반찬·국",
     produce: "채소·과일",
-    snack:   "간식·기타"
+    snack:   "간식·음료"
   };
   var PICK_KEY = "deals-picks-v1";
   var BUY_KEY  = "minjeong-deals-purchased-v1";
@@ -310,6 +323,17 @@
   }
   function nowISO(){ return new Date().toISOString(); }
   function won(n){ return (n == null || n === "") ? "-" : Number(n).toLocaleString("ko-KR"); }
+  /* 100g당 가격(원). 중량이 확인되지 않은 상품은 null → 그램당 정렬에서 맨 뒤로. */
+  function per100(d){
+    var w = Number(d && d.weightGrams);
+    if (!(w > 0) || d.price == null) return null;
+    return Number(d.price) / (w / 100);
+  }
+  function per100Pill(d){
+    var v = per100(d);
+    if (v == null) return el("span", "per100 na", "100g당 미확인");
+    return el("span", "per100", "100g당 <b>" + won(Math.round(v)) + "</b>원");
+  }
   function el(tag, cls, html){
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -503,6 +527,15 @@
       arr.sort(function(a,b){ return (b.discountRate||0) - (a.discountRate||0) || a.__i - b.__i; });
     } else if (state.sort === "price"){
       arr.sort(function(a,b){ return (a.price||0) - (b.price||0) || a.__i - b.__i; });
+    } else if (state.sort === "unit-asc" || state.sort === "unit-desc"){
+      var dir = state.sort === "unit-asc" ? 1 : -1;
+      arr.sort(function(a,b){
+        var va = per100(a), vb = per100(b);
+        if (va == null && vb == null) return a.__i - b.__i;   /* 둘 다 중량 미확인 → 추천순 유지 */
+        if (va == null) return 1;                             /* 중량 미확인은 항상 맨 뒤 */
+        if (vb == null) return -1;
+        return (va - vb) * dir || a.__i - b.__i;
+      });
     } else {
       arr.sort(function(a,b){ return a.__i - b.__i; });
     }
@@ -539,6 +572,7 @@
     var pl = el("div", "priceline");
     pl.appendChild(el("span", "price", won(d.price) + '<span class="won">원</span>'));
     if (d.originalPrice && d.originalPrice > d.price) pl.appendChild(el("span", "was", won(d.originalPrice) + "원"));
+    pl.appendChild(per100Pill(d));
     b.appendChild(pl);
 
     if (d.unit) b.appendChild(el("div", "unit", esc(d.unit)));
