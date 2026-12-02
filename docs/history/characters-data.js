@@ -15,7 +15,7 @@
    ============================================================ */
 
 window.HISTORY_CHAR = {
-  updated: "2026-12-02",
+  updated: "2026-12-03",
 
   /* ---------- 시대 ---------- */
   eras: [
@@ -235,6 +235,66 @@ window.HISTORY_CHAR = {
       layout: { x: 50, y: 73 }
     },
     {
+      id: "geunchogo",
+      name: "근초고왕",
+      alias: "백제의 전성기를 연 임금",
+      era: "three",
+      role: "백제의 임금 (재위 346~375년)",
+      tag: "백제 전성기",
+      appearEp: 4,
+      portrait: "portraits/geunchogo.webp",
+      heritage: "칠지도",
+      quote: "여러 마을의 어른들, 이제 우리는 한 나라로 힘을 모읍시다.",
+      desc: "마한을 아우르고 평양성까지 쳐들어가 백제를 크게 키운 임금이에요.",
+      story: "4세기 후반 백제를 이끈 임금이에요. 369년 한강 이남의 마한 여러 나라를 아우르고 가야 지역에도 손을 뻗었으며, 바다 건너 요서·산둥 지방과 왜에도 사람을 보내 교류했어요. 371년에는 고구려의 도읍 평양성을 공격해 고국원왕을 전사시켰고, 375년에는 박사 고흥에게 나라의 역사서 『서기』를 짓게 했답니다. 다만 백제가 요서 지방을 실제로 다스렸는지는 학계에서 견해가 갈려요.",
+      layout: { x: 14, y: 93 }
+    },
+    {
+      id: "sosurim",
+      name: "소수림왕",
+      alias: "고구려를 다시 세운 임금",
+      era: "three",
+      role: "고구려의 임금 (재위 371~384년)",
+      tag: "고구려 중흥",
+      appearEp: 4,
+      portrait: "portraits/sosurim.webp",
+      heritage: "태학 · 율령",
+      quote: "이제 나라를 다스리는 법을 글로 정하겠다.",
+      desc: "아버지를 잃은 뒤 율령·태학·불교로 고구려의 틀을 바로 세웠어요.",
+      story: "고국원왕의 아들로, 371년 평양성에서 아버지가 전사한 뒤 고구려를 이어받았어요. 372년에 율령을 반포해 나라의 법과 제도를 갖추고, 태학을 세워 귀족의 자제를 가르쳤으며, 중국에서 온 순도가 전한 불교를 나라의 가르침으로 인정했답니다. 이렇게 다진 힘이 훗날 아우 고국양왕의 아들인 광개토대왕 때 큰 나라로 이어졌어요.",
+      layout: { x: 30, y: 63 }
+    },
+    {
+      id: "gwanggaeto",
+      name: "광개토대왕",
+      alias: "만주 벌판을 넓힌 대왕",
+      era: "three",
+      role: "고구려의 임금 (재위 391~412년)",
+      tag: "영토 확장",
+      appearEp: 4,
+      portrait: "portraits/gwanggaeto.webp",
+      heritage: "광개토대왕릉비",
+      quote: "올해부터는 큰 임금의 세상, 영락이다!",
+      desc: "영락 연호를 세우고 고구려를 만주와 한반도에 걸친 큰 나라로 넓혔어요.",
+      story: "이름은 담덕, 고국양왕의 아들이에요. 391년 왕이 되어 '영락'이라는 연호를 세우고 392년에는 백제를, 395년에는 거란을 쳤으며, 396년에는 백제의 한성까지 밀고 들어가 아신왕을 굴복시켰어요. 400년에는 왜의 공격을 받은 신라를 도우려 보병과 기병 5만을 보냈고, 404년에는 왜 군을 물리쳤답니다. 이 업적은 아들 장수왕이 414년에 세운 광개토대왕릉비에 자세히 새겨져 있어요.",
+      layout: { x: 30, y: 73 }
+    },
+    {
+      id: "jangsu",
+      name: "장수왕",
+      alias: "평양으로 도읍을 옮긴 임금",
+      era: "three",
+      role: "고구려의 임금 (재위 413~491년)",
+      tag: "남하 정책",
+      appearEp: 4,
+      portrait: "portraits/jangsu.webp",
+      heritage: "평양성",
+      quote: "남쪽을 향해 나라의 힘을 모으겠다.",
+      desc: "414년 광개토대왕릉비를 세우고 427년 평양으로 도읍을 옮겼어요.",
+      story: "광개토대왕의 아들로, 78년 동안 고구려를 다스린 오래 산 임금이에요. 414년 아버지의 업적을 기리는 광개토대왕릉비를 세웠고, 427년에는 도읍을 국내성에서 평양성으로 옮겨 남쪽으로 힘을 뻗는 남하 정책을 시작했어요. 475년에는 백제의 한성을 함락시켜 백제가 웅진으로 도읍을 옮기게 했답니다.",
+      layout: { x: 30, y: 83 }
+    },
+    {
       id: "goguryeo",
       name: "고구려",
       alias: "압록강 중류에서 일어난 나라",
@@ -385,6 +445,42 @@ window.HISTORY_CHAR = {
       label: "나라를 세움", kind: "nation", appearEp: 3,
       say: "김수로가 김해에 금관가야를 세웠다고 전해져요.",
       labelAt: { x: 30, y: 78 }
+    },
+    {
+      from: "baekje", to: "geunchogo",
+      label: "전성기를 연 임금", kind: "nation", appearEp: 4,
+      say: "근초고왕 때 백제가 마한을 아우르고 크게 자랐어요.",
+      labelAt: { x: 22, y: 84.5 }
+    },
+    {
+      from: "goguryeo", to: "sosurim",
+      label: "나라를 다시 세움", kind: "nation", appearEp: 4,
+      say: "소수림왕이 율령·태학·불교로 고구려를 다시 일으켰어요.",
+      labelAt: { x: 22, y: 58.5 }
+    },
+    {
+      from: "sosurim", to: "gwanggaeto",
+      label: "큰아버지와 조카", kind: "kin", appearEp: 4,
+      say: "광개토대왕은 소수림왕의 동생 고국양왕의 아들이에요.",
+      labelAt: { x: 38, y: 68 }
+    },
+    {
+      from: "gwanggaeto", to: "jangsu",
+      label: "아버지와 아들", kind: "kin", appearEp: 4,
+      say: "장수왕은 광개토대왕의 아들이에요.",
+      labelAt: { x: 21.5, y: 78 }
+    },
+    {
+      from: "geunchogo", to: "gwanggaeto",
+      label: "백제와 고구려의 다툼", kind: "rival", appearEp: 4,
+      say: "371년 백제가 평양성을 쳤고, 396년에는 고구려가 한성을 쳤어요.",
+      labelAt: { x: 25, y: 88 }
+    },
+    {
+      from: "gwanggaeto", to: "gaya",
+      label: "금관가야를 침", kind: "rival", appearEp: 4,
+      say: "400년 고구려의 공격으로 금관가야가 큰 타격을 입었어요.",
+      labelAt: { x: 42.5, y: 80 }
     }
   ]
 };

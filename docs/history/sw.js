@@ -1,6 +1,6 @@
 /* 한국사 만화 — 오프라인에서도 읽히도록 그림을 미리 담아 둡니다.
    새 회차를 올릴 때는 아래 CACHE 이름의 날짜/번호를 꼭 바꿔 주세요. */
-var CACHE = 'history-2026-12-02-6';
+var CACHE = 'history-2026-12-03-1';
 
 var CORE = [
   './', './index.html',
@@ -10,9 +10,11 @@ var CORE = [
   './portraits/hwanung.webp', './portraits/ungnyeo.webp', './portraits/dangun.webp',
   './portraits/junwang.webp', './portraits/wiman.webp', './portraits/ugeo.webp', './portraits/hanwudi.webp',
   './portraits/jumong.webp', './portraits/onjo.webp', './portraits/hyeokgeose.webp', './portraits/suro.webp',
+  './portraits/geunchogo.webp', './portraits/sosurim.webp', './portraits/gwanggaeto.webp', './portraits/jangsu.webp',
   './artifacts/bipah-donggeom.webp', './artifacts/goindol.webp', './artifacts/misongni-pot.webp',
   './artifacts/sehyung-sword.webp', './artifacts/janmunui-mirror.webp', './artifacts/iron-farmtool.webp',
-  './artifacts/howu-bowl.webp', './artifacts/naju-crown.webp', './artifacts/cheonmachong-crown.webp'
+  './artifacts/howu-bowl.webp', './artifacts/naju-crown.webp', './artifacts/cheonmachong-crown.webp',
+  './artifacts/gwanggaeto-stele.webp', './artifacts/chiljido.webp', './artifacts/muyongchong-hunting.webp'
 ];
 
 var EP1 = [];
@@ -27,7 +29,12 @@ var EP3 = [];
 for (var i = 1; i <= 12; i++) {
   EP3.push('./ep03/panel' + (i < 10 ? '0' + i : i) + '.webp');
 }
-var ASSETS = CORE.concat(EP1).concat(EP2).concat(EP3);
+var EP4 = [];
+for (var i = 1; i <= 12; i++) {
+  EP4.push('./ep04/panel' + (i < 10 ? '0' + i : i) + '.webp');
+}
+EP4.push('./ep04/cover.webp');
+var ASSETS = CORE.concat(EP1).concat(EP2).concat(EP3).concat(EP4);
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

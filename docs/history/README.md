@@ -13,6 +13,7 @@
 | 1화 | 단군왕검과 하늘 아래 첫 나라, 고조선 | 12컷 | `ep01/panel01.webp` ~ `panel12.webp` |
 | 2화 | 위만 조선과 철기 시대, 그리고 여러 나라의 성장 | 12컷 | `ep02/panel01.webp` ~ `panel12.webp` |
 | 3화 | 고구려·백제·신라, 삼국이 열리다 | 12컷 | `ep03/panel01.webp` ~ `panel12.webp` |
+| 4화 | 광개토대왕과 근초고왕, 삼국이 맞붙다 | 12컷 | `ep04/panel01.webp` ~ `panel12.webp` |
 
 각 회차 맨 아래에 **🎯 오늘의 한국사 퀴즈**(객관식 2문제)가 들어 있습니다.
 
@@ -201,6 +202,7 @@ docs/history/
 ├── ep01/panel01~12.webp  1화 컷 그림 (1024×1536)
 ├── ep02/panel01~12.webp  2화 컷 그림 (1024×1536)
 ├── ep03/panel01~12.webp  3화 컷 그림 (1024×1536) · cover.webp 3화 표지
+├── ep04/panel01~12.webp  4화 컷 그림 (1024×1536) · cover.webp 4화 표지
 ├── portraits/            인물 초상화 (512×512)
 ├── artifacts/            유물 그림 (720×720)
 ├── manifest.json         PWA 설정
