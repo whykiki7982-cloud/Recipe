@@ -2,7 +2,7 @@
    · 화면/아이콘/이미지: 캐시 먼저 (빠르게 뜨고 오프라인에서도 보임)
    · deals-data.js 와 페이지 이동: 네트워크 먼저 (새 특가가 바로 반영)
 */
-var CACHE = 'deals-pwa-2026-12-02-2';
+var CACHE = 'deals-pwa-2026-12-03-1';
 
 var ASSETS = [
   './',
@@ -13,6 +13,13 @@ var ASSETS = [
   './icon-512.png',
   './favicon-32.png',
   './apple-touch-icon.png',
+  /* 오늘(2026-12-03) 상품 사진 */
+  './img/20261203-01.webp', './img/20261203-02.webp', './img/20261203-03.webp',
+  './img/20261203-04.webp', './img/20261203-05.webp', './img/20261203-06.webp',
+  './img/20261203-07.webp', './img/20261203-08.webp', './img/20261203-09.webp',
+  './img/20261203-10.webp', './img/20261203-11.webp', './img/20261203-12.webp',
+  './img/20261203-13.webp', './img/20261203-14.webp',
+  /* 지난 특가 사진 (찜·구매 기록에 남은 옛 상품용) */
   './img/k1.webp', './img/k2.webp', './img/k3.webp', './img/k4.webp',
   './img/k5.webp', './img/k6.webp', './img/k7.webp',
   './img/o1.webp', './img/o2.webp', './img/o3.webp',
