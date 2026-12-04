@@ -736,6 +736,19 @@
     box-shadow: 0 4px 10px rgba(157, 38, 255, 0.38);
   }
   body.dark-mode .cal-day.today { color: #ffffff; text-shadow: none; }
+
+  /* 좁은 폰(≤380px): 달력 버튼과 오른쪽 버튼이 겹치지 않게 폭을 줄인다 */
+  @media (max-width: 380px) {
+    .top-title { font-size: 16px; }
+    .top-bar { padding: 0 10px; }
+    .sync-pill { padding: 4px 7px; font-size: 10px; gap: 4px; }
+    .t-btn { width: 32px; }
+    .top-btns { gap: 3px; }
+  }
+  /* 아주 좁은 폰(≤340px): 동기화 배지는 점만 남긴다 */
+  @media (max-width: 340px) {
+    .sync-pill #syncText { display: none; }
+  }
 </style>
 </head>
 <body class="fold-auto">
