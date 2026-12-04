@@ -1,236 +1,2083 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>연호 스튜디오 레슨 시간표</title>
-<meta name="description" content="연호 스튜디오의 주간 레슨 시간표. 설치해서 홈 화면에서 바로 열고, 김재호 선생님과 실시간으로 함께 봅니다." />
+<meta charset="UTF-8" />
+<meta name="description" content="연호 스튜디오 주간 레슨 시간표. 수업 등록·수정과 실시간 클라우드 동기화, 홈 화면 앱 설치를 지원합니다." />
 <meta name="theme-color" content="#ffffff" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="연호 시간표" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<link rel="icon" href="./icons/favicon-32.png" sizes="32x32" />
-<link rel="apple-touch-icon" href="./icons/icon-180.png" />
-<link rel="stylesheet" href="./css/style.css" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>연호 스튜디오</title>
+<style>
+  :root {
+    --card-bg: rgba(255, 255, 255, 1);
+    --hdr-bg: rgba(255, 255, 255, 0.98);
+    --txt-main: #111827;
+    --txt-sub: #8c939d;
+    --line-v: rgba(203, 213, 225, 0.45);
+    --line-h: rgba(203, 213, 225, 0.8);
+    --line-half: rgba(203, 213, 225, 0.42);
+    --time-w: 38px;
+    --hour-h: 50px;
+    --font-blk: 11px;
+    --font-spl: 9.5px;
+    --slot-odd: #ffffff;
+    --slot-even: #f1f3f5;
+  }
+  body.dark-mode {
+    --txt-main: #ffffff;
+    --slot-odd: rgba(255, 255, 255, 0.035);
+    --slot-even: rgba(255, 255, 255, 0.085);
+    --txt-sub: rgba(255, 255, 255, 0.88);
+    --line-v: rgba(255, 255, 255, 0.25);
+    --line-h: rgba(255, 255, 255, 0.45);
+    --line-half: rgba(255, 255, 255, 0.2);
+  }
+  @media (min-width: 640px) {
+    body.fold-auto {
+      --time-w: 48px;
+      --hour-h: 58px;
+      --font-blk: 12px;
+      --font-spl: 10.5px;
+    }
+  }
+  body.fold-wide {
+    --time-w: 48px;
+    --hour-h: 58px;
+    --font-blk: 12px;
+    --font-spl: 10.5px;
+  }
+  body.fold-compact {
+    --time-w: 36px;
+    --hour-h: 48px;
+    --font-blk: 10.5px;
+    --font-spl: 9px;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #f1f5f9;
+    color: var(--txt-main);
+    overflow-x: hidden;
+  }
+  #bgWall {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  #app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 900px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--card-bg);
+    box-shadow: 0 0 24px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  body.fold-compact #app { max-width: 430px; }
+  body.fold-wide #app { max-width: 940px; }
+
+  /* 상단 헤더: 단색 보라색 동그라미(22px) + 연호 스튜디오(17px, 500) + 실시간 동기화 배지 */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 48px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--hdr-bg);
+    border-bottom: 1px solid var(--line-v);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .top-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .purple-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #9D26FF;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+  .top-title {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--txt-main);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  body.dark-mode .top-title,
+  body.dark-mode .day-cell,
+  body.dark-mode .time-cell {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  }
+  .top-btns {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 99px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #059669;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  body.dark-mode .sync-pill {
+    background: rgba(16, 185, 129, 0.22);
+    color: #6ee7b7;
+  }
+  .sync-pill.offline {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.3);
+    color: #d97706;
+  }
+  .sync-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: pulseDot 1.8s infinite;
+  }
+  .sync-pill.offline .sync-dot {
+    background: #f59e0b;
+    animation: none;
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
+  }
+  .t-btn {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--txt-main);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .t-btn:active { background: rgba(148, 163, 184, 0.25); }
+  .badge {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    min-width: 14px;
+    height: 14px;
+    padding: 0 3.5px;
+    border-radius: 99px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 요일 바 */
+  .days-bar {
+    position: sticky;
+    top: 48px;
+    z-index: 25;
+    display: flex;
+    width: 100%;
+    background: var(--hdr-bg);
+    border-bottom: 1px solid var(--line-h);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .corner {
+    width: var(--time-w);
+    flex-shrink: 0;
+    border-right: 1px solid var(--line-v);
+  }
+  .days-wrap {
+    flex: 1;
+    display: flex;
+  }
+  .day-cell {
+    flex: 1;
+    height: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--txt-main);
+    border-right: 1px solid var(--line-v);
+  }
+  .day-cell:last-child { border-right: none; }
+  .day-cell.sat { color: #0284c7; }
+  .day-cell.sun { color: #e11d48; }
+  body.dark-mode .day-cell.sat { color: #38bdf8; }
+  body.dark-mode .day-cell.sun { color: #fb7185; }
+
+  /* 그리드 본문 */
+  .grid-body {
+    flex: 1;
+    display: flex;
+    width: 100%;
+    padding-bottom: 76px;
+  }
+  .time-col {
+    width: var(--time-w);
+    flex-shrink: 0;
+    border-right: 1px solid var(--line-v);
+  }
+  .time-cell {
+    height: var(--hour-h);
+    border-bottom: 1px solid var(--line-h);
+    padding: 3px 4px 0 0;
+    text-align: right;
+    color: var(--txt-sub);
+    line-height: 1.12;
+    display: flex;
+    flex-direction: column;
+  }
+  .t-num { font-size: 10px; font-weight: 500; }
+  .t-ampm { font-size: 7.5px; font-weight: 400; }
+  .t-sub { font-size: 8.5px; font-weight: 400; }
+
+  .cols-wrap {
+    flex: 1;
+    display: flex;
+  }
+  .day-col {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    border-right: 1px solid var(--line-v);
+  }
+  .day-col:last-child { border-right: none; }
+  .hr-slot {
+    height: var(--hour-h);
+    border-bottom: 1px solid var(--line-h);
+    display: flex;
+    flex-direction: column;
+  }
+  .half-hit {
+    flex: 1;
+    width: 100%;
+    cursor: pointer;
+  }
+  .half-hit:first-child {
+    border-bottom: 1px dashed var(--line-half);
+  }
+  .half-hit:active { background: rgba(169, 125, 245, 0.22); }
+
+  /* 수업 블록 (네이버 시간표 스타일: 슬림 400 폰트, 11px) */
+  .blk {
+    position: absolute;
+    border-radius: 4px;
+    padding: 2.5px 3.5px;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 6;
+    display: flex;
+    align-items: flex-start;
+  }
+  .blk.split {
+    padding: 2.5px 2px;
+    border-radius: 3px;
+  }
+  .blk-txt {
+    font-size: var(--font-blk);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .blk.split .blk-txt {
+    font-size: var(--font-spl);
+    letter-spacing: -0.05em;
+  }
+
+  /* 우측 하단 + 플로팅 버튼 */
+  .fab-add {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 40;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: #9D26FF;
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(157, 38, 255, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .fab-add:active { transform: scale(0.95); }
+
+  /* 상단 무음 알림 배너 */
+  #toast {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-160%);
+    width: 92%;
+    max-width: 420px;
+    z-index: 120;
+    background: rgba(17, 24, 39, 0.96);
+    color: #fff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.32);
+    transition: transform 0.25s ease;
+    cursor: pointer;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* 모달 공통 */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal.open { display: flex; }
+  @media (min-width: 600px) {
+    .modal { align-items: center; padding: 16px; }
+  }
+  .sheet {
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    background: #ffffff;
+    color: #111827;
+    border-radius: 22px 22px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  }
+  @media (min-width: 600px) { .sheet { border-radius: 20px; } }
+  .s-hdr {
+    height: 52px;
+    padding: 0 14px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .s-title { font-size: 16px; font-weight: 700; }
+  .s-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+  .s-ftr { padding: 12px 18px 16px; border-top: 1px solid #f1f5f9; flex-shrink: 0; }
+
+  .main-btn {
+    width: 100%;
+    height: 45px;
+    border: none;
+    border-radius: 13px;
+    background: #111827;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .inp-name {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding: 6px 2px 10px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #111827;
+    outline: none;
+  }
+  .inp-name:focus { border-bottom-color: #9D26FF; }
+  .chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 0 2px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 13px;
+    margin-top: 12px;
+  }
+  .days-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .d-pill {
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .d-pill.on { background: #111827; color: #fff; border-color: #111827; }
+  .t-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 11px;
+  }
+  .t-pick {
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    cursor: pointer;
+  }
+
+  /* 35색 팔레트 */
+  .pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    max-width: 310px;
+    margin: 0 auto;
+  }
+  .sw-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: none;
+    margin: 0 auto;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sw-btn.on { outline: 2.5px solid #111827; outline-offset: 2px; }
+
+  /* 3열 터치 휠 피커 */
+  #wheelModal { z-index: 95; }
+  .w-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #fff;
+  }
+  .w-bar {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 50%;
+    height: 40px;
+    transform: translateY(-50%);
+    background: #f1f5f9;
+    border-radius: 11px;
+    border: 1px solid #e2e8f0;
+    pointer-events: none;
+  }
+  .w-col { flex: 1; display: flex; flex-direction: column; align-items: center; z-index: 1; }
+  .w-nav {
+    width: 100%;
+    height: 26px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .w-list {
+    width: 100%;
+    height: 200px;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+  }
+  .w-list::-webkit-scrollbar { display: none; }
+  .w-item {
+    height: 40px;
+    scroll-snap-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #94a3b8;
+    cursor: pointer;
+  }
+  .w-item.on { font-size: 17px; font-weight: 700; color: #111827; }
+
+  .seg-row { display: flex; gap: 6px; margin-top: 9px; }
+  .seg-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg-btn.on { background: #111827; color: #fff; border-color: #111827; }
+
+  /* ── 홀수/짝수 교시 바탕 (1·3·5교시 흰색, 2·4·6교시 연한 회색) ──
+     학생 수업 카드 색은 그대로 두고 뒤쪽 바탕만 번갈아 칠한다. */
+  .time-cell:nth-child(odd),
+  .hr-slot:nth-child(odd) { background: var(--slot-odd); }
+  .time-cell:nth-child(even),
+  .hr-slot:nth-child(even) { background: var(--slot-even); }
+  .time-cell { border-bottom: 1px solid var(--line-h); }
+
+  /* ── 헤더 달력 버튼 ── */
+  .cal-btn {
+    width: 30px;
+    height: 30px;
+    margin-left: -3px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--txt-main);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .cal-btn:hover { background: rgba(157, 38, 255, 0.10); color: #7e22ce; }
+  .cal-btn:active { background: rgba(148, 163, 184, 0.25); }
+  .cal-btn[aria-expanded="true"] {
+    background: rgba(157, 38, 255, 0.14);
+    color: #7e22ce;
+  }
+  body.dark-mode .cal-btn:hover,
+  body.dark-mode .cal-btn[aria-expanded="true"] {
+    background: rgba(157, 38, 255, 0.28);
+    color: #d8b4fe;
+  }
+
+  /* ── 달력 팝업 ── */
+  .cal-pop {
+    position: absolute;
+    top: 54px;
+    left: 10px;
+    z-index: 60;
+    width: 272px;
+    padding: 12px 12px 10px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(203, 213, 225, 0.85);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+    color: #111827;
+    transform-origin: 24px 0;
+    animation: calIn 0.14s ease-out;
+  }
+  .cal-pop[hidden] { display: none; }
+  @keyframes calIn {
+    from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+  body.dark-mode .cal-pop {
+    background: #1b2333;
+    border-color: rgba(255, 255, 255, 0.18);
+    color: var(--txt-main);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  }
+  .cal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cal-today {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  body.dark-mode .cal-today { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75); }
+  .cal-x {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 12.5px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .cal-x:hover { background: rgba(148, 163, 184, 0.18); color: #475569; }
+  body.dark-mode .cal-x:hover { color: #e2e8f0; }
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(203, 213, 225, 0.65);
+  }
+  body.dark-mode .cal-nav { border-top-color: rgba(255, 255, 255, 0.16); }
+  .cal-month { font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .cal-nav button {
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cal-nav button:hover { background: rgba(148, 163, 184, 0.18); }
+  body.dark-mode .cal-nav button { color: rgba(255, 255, 255, 0.72); }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 5px;
+  }
+  .cal-dow {
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #94a3b8;
+  }
+  .cal-dow.sun { color: #e11d48; }
+  .cal-dow.sat { color: #0284c7; }
+  .cal-day {
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #334155;
+    border-radius: 9px;
+  }
+  body.dark-mode .cal-day { color: var(--txt-main); }
+  .cal-day.out { color: rgba(148, 163, 184, 0.42); }
+  body.dark-mode .cal-day.out { color: rgba(255, 255, 255, 0.25); }
+  .cal-day.sun { color: #e11d48; }
+  .cal-day.sat { color: #0284c7; }
+  body.dark-mode .cal-day.sun { color: #fb7185; }
+  body.dark-mode .cal-day.sat { color: #38bdf8; }
+  .cal-day.today {
+    background: #9D26FF;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(157, 38, 255, 0.38);
+  }
+  body.dark-mode .cal-day.today { color: #ffffff; text-shadow: none; }
+</style>
 </head>
-<body>
+<body class="fold-auto">
+  <div id="bgWall"></div>
 
-<div class="app">
-  <header class="topbar" id="topbar">
-    <div class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <h1 class="brand-title">연호 스튜디오</h1>
-      <button class="cal-btn" id="calBtn" type="button" aria-label="달력 열기" aria-haspopup="dialog" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="15.2" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.4 9.6h17.2" stroke="currentColor" stroke-width="1.8"/><path d="M8 3.4v3M16 3.4v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.4" cy="13.4" r="1.15" fill="currentColor"/><circle cx="12" cy="13.4" r="1.15" fill="currentColor"/><circle cx="15.6" cy="13.4" r="1.15" fill="currentColor"/><circle cx="8.4" cy="17" r="1.15" fill="currentColor"/><circle cx="12" cy="17" r="1.15" fill="currentColor"/></svg>
-      </button>
+  <div id="app">
+    <!-- 상단 헤더: 단색 보라색 동그라미(22px) + 연호 스튜디오 + 실시간 동기화 배지 -->
+    <header class="top-bar">
+      <div class="top-left">
+        <span class="purple-dot" aria-hidden="true"></span>
+        <h1 class="top-title">연호 스튜디오</h1>
+        <button type="button" class="cal-btn" id="calBtn" aria-label="달력 열기" aria-haspopup="dialog" aria-expanded="false" title="달력">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.2" y="4.8" width="17.6" height="15.4" rx="3.2"/>
+            <path d="M3.4 9.6h17.2"/>
+            <path d="M8 3.2v3.2M16 3.2v3.2"/>
+            <circle cx="8.4" cy="13.5" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="15.6" cy="13.5" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="8.4" cy="17.1" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="17.1" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="top-btns">
+        <button type="button" class="sync-pill" id="syncPill" title="클라우드 실시간 동기화 상태">
+          <span class="sync-dot"></span>
+          <span id="syncText">실시간 동기화</span>
+        </button>
+
+        <button type="button" class="t-btn" id="btnNotif" aria-label="알림">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="badge" id="notifBadge">1</span>
+        </button>
+
+        <button type="button" class="t-btn" id="btnWidget" aria-label="설정">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 달력 팝업: 오늘 날짜 + 월간 달력 -->
+    <div class="cal-pop" id="calPop" role="dialog" aria-label="달력" hidden>
+      <div class="cal-head">
+        <div class="cal-today" id="calToday">오늘</div>
+        <button type="button" class="cal-x" id="calClose" aria-label="달력 닫기">✕</button>
+      </div>
+      <div class="cal-nav">
+        <button type="button" id="calPrev" aria-label="이전 달">‹</button>
+        <div class="cal-month" id="calMonth"></div>
+        <button type="button" id="calNext" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
     </div>
 
-    <div class="topbar-right">
-      <button class="sync-badge" id="syncBadge" type="button" title="동기화 상태" aria-label="동기화 상태: 로컬 저장">
-        <span class="dot" aria-hidden="true"></span>
-        <span class="sync-text" id="syncText">로컬 저장</span>
-      </button>
-      <button class="icon-btn bell-btn" id="bellBtn" type="button" aria-label="알림 내역" aria-haspopup="dialog" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M6.2 9.4a5.8 5.8 0 0 1 11.6 0c0 3.3.7 4.7 1.5 5.6.4.5.1 1.3-.6 1.3H5.3c-.7 0-1-.8-.6-1.3.8-.9 1.5-2.3 1.5-5.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 18.6a2.1 2.1 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <span class="bell-count" id="bellCount" hidden>0</span>
-      </button>
-      <button class="icon-btn" id="settingsBtn" type="button" aria-label="설정">
-        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.3 14.6a1.5 1.5 0 0 0 .3 1.7l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.5 1.5 0 0 0-2.6 1v.3a1.9 1.9 0 1 1-3.8 0v-.2a1.5 1.5 0 0 0-2.6-1l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.5 1.5 0 0 0-1-2.6h-.2a1.9 1.9 0 1 1 0-3.8h.3a1.5 1.5 0 0 0 1-2.6l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.5 1.5 0 0 0 1.7.3h.1a1.5 1.5 0 0 0 .9-1.4v-.3a1.9 1.9 0 1 1 3.8 0v.2a1.5 1.5 0 0 0 2.6 1l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.5 1.5 0 0 0 1 2.6h.2a1.9 1.9 0 1 1 0 3.8h-.3a1.5 1.5 0 0 0-1.4.9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-      </button>
+    <!-- 요일 헤더 -->
+    <div class="days-bar">
+      <div class="corner"></div>
+      <div class="days-wrap">
+        <div class="day-cell">월</div>
+        <div class="day-cell">화</div>
+        <div class="day-cell">수</div>
+        <div class="day-cell">목</div>
+        <div class="day-cell">금</div>
+        <div class="day-cell sat">토</div>
+        <div class="day-cell sun">일</div>
+      </div>
     </div>
-  </header>
 
-  <div class="start-hint" id="startHint" hidden>
-    <div class="sh-body">
-      <b>빈 칸을 눌러 수업을 등록해 보세요</b>
-      <span>⚙️ 설정에서 Firebase 주소를 넣으면 김재호 선생님과 실시간으로 함께 봅니다.</span>
-    </div>
-    <button class="sh-btn" id="startSample" type="button">예시로 보기</button>
+    <!-- 시간표 본문 -->
+    <main class="grid-body">
+      <div class="time-col" id="timeAxis"></div>
+      <div class="cols-wrap" id="colsWrap">
+        <div class="day-col" data-d="0"></div>
+        <div class="day-col" data-d="1"></div>
+        <div class="day-col" data-d="2"></div>
+        <div class="day-col" data-d="3"></div>
+        <div class="day-col" data-d="4"></div>
+        <div class="day-col" data-d="5"></div>
+        <div class="day-col" data-d="6"></div>
+      </div>
+    </main>
   </div>
 
-  <main class="board" id="board" aria-label="주간 레슨 시간표">
-    <div class="board-head" id="boardHead"></div>
-    <div class="board-body" id="boardBody"></div>
-  </main>
-
-  <button class="fab" id="fab" type="button" aria-label="수업 추가">
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 5.4v13.2M5.4 12h13.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+  <!-- 우측 하단 + 등록 플로팅 버튼 -->
+  <button type="button" class="fab-add" id="btnAddFab" aria-label="수업 등록">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+      <line x1="12" y1="5" x2="12" y2="19"/>
+      <line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
   </button>
-</div>
 
-<!-- ── 월간 달력 팝업 ───────────────────────────────────────── -->
-<div class="popover cal-pop" id="calPop" hidden role="dialog" aria-label="월간 달력">
-  <div class="cal-head">
-    <button class="cal-nav" id="calPrev" type="button" aria-label="이전 달">‹</button>
-    <div class="cal-label" id="calLabel">2026년 12월</div>
-    <button class="cal-nav" id="calNext" type="button" aria-label="다음 달">›</button>
-    <button class="cal-today" id="calToday" type="button">오늘</button>
-    <button class="cal-close" id="calClose" type="button" aria-label="달력 닫기">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-    </button>
+  <!-- 상단 무음 알림 배너 -->
+  <div id="toast">
+    <div id="toastTitle" style="font-size:11px;color:#94a3b8;font-weight:600;">[일정 변경]</div>
+    <div id="toastMsg" style="font-size:13px;font-weight:600;margin-top:2px;"></div>
   </div>
-  <div class="cal-week" id="calWeek"></div>
-  <div class="cal-grid" id="calGrid"></div>
-  <div class="cal-foot"><span id="calTodayText"></span></div>
-</div>
 
-<!-- ── 알림 내역 팝업 ───────────────────────────────────────── -->
-<div class="popover bell-pop" id="bellPop" hidden role="dialog" aria-label="알림 내역">
-  <div class="pop-head">
-    <strong>알림 내역</strong>
-    <button class="pop-action" id="bellClear" type="button">모두 읽음</button>
-  </div>
-  <div class="log-list" id="logList"></div>
-</div>
+  <!-- 모달 1: 수업 등록 / 수정 -->
+  <div class="modal" id="editModal">
+    <div class="sheet">
+      <div id="viewMain" style="display:flex;flex-direction:column;height:100%;">
+        <div class="s-hdr">
+          <button type="button" class="t-btn" id="btnCloseEdit" aria-label="닫기">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <span class="s-title" id="editTitle">수업 등록</span>
+          <button type="button" class="t-btn" id="btnSaveTop" aria-label="저장">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.3">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </button>
+        </div>
 
-<!-- ── 수업 등록/수정 ───────────────────────────────────────── -->
-<div class="modal" id="lessonModal" hidden>
-  <div class="modal-scrim" data-close="lessonModal"></div>
-  <div class="sheet lesson-sheet" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
-    <div class="sheet-top">
-      <button class="icon-btn" id="lessonBack" type="button" aria-label="닫기">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="sheet-title" id="lessonTitle">수업 등록</div>
-      <button class="icon-btn check" id="lessonDone" type="button" aria-label="저장">
-        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4.8 12.6l4.6 4.6L19.2 7.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
+        <div class="s-body">
+          <div style="font-size:13.5px;font-weight:700;">연호 스튜디오</div>
+          <div id="editSub" style="font-size:12px;color:#64748b;margin-top:2px;">매주 월요일 · 30분 수업</div>
 
-    <div class="sheet-body">
-      <div class="studio-line">
-        <strong>연호 스튜디오</strong>
-        <div class="studio-sub" id="lessonSub">매주 월요일 · 30분 수업</div>
+          <div style="margin-top:14px;">
+            <input type="text" id="inpName" class="inp-name" placeholder="학생 이름을 입력하세요." />
+            <div class="chips" id="studentChips"></div>
+          </div>
+
+          <div class="box">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;">
+              <span style="font-size:12px;font-weight:700;color:#475569;">요일 및 수업 시간</span>
+              <span id="ruleTag" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f3e8ff;color:#7e22ce;">보라 계열 · +30분</span>
+            </div>
+
+            <div class="days-pills" id="dayPills">
+              <button type="button" class="d-pill" data-d="0">월</button>
+              <button type="button" class="d-pill" data-d="1">화</button>
+              <button type="button" class="d-pill" data-d="2">수</button>
+              <button type="button" class="d-pill" data-d="3">목</button>
+              <button type="button" class="d-pill" data-d="4">금</button>
+              <button type="button" class="d-pill" data-d="5">토</button>
+              <button type="button" class="d-pill" data-d="6">일</button>
+            </div>
+
+            <div class="t-row">
+              <button type="button" class="t-pick" id="btnStart">오후 04:00</button>
+              <span style="font-size:12px;color:#64748b;">부터</span>
+              <button type="button" class="t-pick" id="btnEnd">오후 04:30</button>
+              <span style="font-size:12px;color:#64748b;">까지</span>
+              <span id="durText" style="font-size:12px;font-weight:700;color:#7c3aed;">(30분)</span>
+            </div>
+          </div>
+
+          <div id="rowColor" style="display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+            <span style="font-size:14.5px;font-weight:600;color:#334155;">색상</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="colorDot" style="width:22px;height:22px;border-radius:7px;border:1px solid rgba(0,0,0,0.15);background:#A97DF5;"></span>
+              <span id="colorName" style="font-size:12.5px;font-weight:600;color:#475569;">연보라 (+30분)</span>
+              <span style="color:#94a3b8;">›</span>
+            </div>
+          </div>
+
+          <div style="padding-top:12px;">
+            <textarea id="inpNote" rows="2" placeholder="설명을 입력하세요." style="width:100%;border:1px solid #e2e8f0;background:#f8fafc;border-radius:11px;padding:10px;font-size:13px;resize:none;outline:none;"></textarea>
+          </div>
+
+          <div id="delWrap" style="display:none;margin-top:12px;">
+            <button type="button" id="btnDel" style="width:100%;height:40px;border-radius:11px;border:none;background:#fff1f2;color:#e11d48;font-size:13px;font-weight:700;cursor:pointer;">삭제하기</button>
+          </div>
+        </div>
+
+        <div class="s-ftr">
+          <button type="button" class="main-btn" id="btnSaveBottom">저장하기</button>
+        </div>
       </div>
 
-      <input class="name-input" id="lessonName" type="text" placeholder="학생 이름을 입력하세요." autocomplete="off" spellcheck="false" maxlength="24" />
-      <div class="chips" id="recentChips"></div>
-
-      <section class="box">
-        <div class="box-head">
-          <span class="box-title">요일 및 수업 시간</span>
-          <span class="family-badge" id="familyBadge">보라 계열 · +30분</span>
+      <!-- 35색 팔레트 서브 뷰 -->
+      <div id="viewColor" style="display:none;flex-direction:column;height:100%;">
+        <div class="s-hdr">
+          <button type="button" class="t-btn" id="btnBackColor" aria-label="뒤로">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <span class="s-title">색상</span>
+          <div style="width:36px;"></div>
         </div>
-        <div class="day-picker" id="dayPicker"></div>
-        <div class="time-row">
-          <select class="time-pill" id="startSel" aria-label="시작 시간"></select>
-          <span class="time-sep">부터</span>
-          <select class="time-pill" id="endSel" aria-label="종료 시간"></select>
-          <span class="time-sep">까지</span>
-          <span class="dur-label" id="durLabel">(30분)</span>
+        <div class="s-body" style="display:flex;flex-direction:column;justify-content:center;">
+          <div style="max-width:310px;width:100%;margin:0 auto 14px;padding:9px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#475569;">
+            <span>보라 = +30분</span>
+            <span>주황 = +40분</span>
+            <span>녹색 = +1시간</span>
+          </div>
+          <div class="pal-grid" id="palGrid"></div>
         </div>
-        <div class="dur-chips" id="durChips">
-          <button class="dur-chip" data-dur="30" type="button">30분</button>
-          <button class="dur-chip" data-dur="40" type="button">40분</button>
-          <button class="dur-chip" data-dur="60" type="button">1시간</button>
-        </div>
-      </section>
-
-      <button class="row-line" id="colorRow" type="button">
-        <span class="row-label">색상</span>
-        <span class="color-pick">
-          <span class="sw" id="colorSw"></span>
-          <span class="color-text" id="colorText">선택 색상 (+30분)</span>
-          <span class="chev">›</span>
-        </span>
-      </button>
-
-      <textarea class="note-input" id="lessonNote" rows="3" placeholder="설명을 입력하세요." maxlength="200"></textarea>
-    </div>
-
-    <div class="sheet-foot">
-      <button class="primary" id="lessonSave" type="button">저장하기</button>
-      <button class="danger-ghost" id="lessonDelete" type="button">삭제</button>
-    </div>
-  </div>
-</div>
-
-<!-- ── 색상 팔레트 ──────────────────────────────────────────── -->
-<div class="modal" id="colorModal" hidden>
-  <div class="modal-scrim" data-close="colorModal"></div>
-  <div class="sheet palette-sheet" role="dialog" aria-modal="true" aria-labelledby="colorTitle">
-    <div class="sheet-top">
-      <button class="icon-btn" id="colorBack" type="button" aria-label="닫기">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="sheet-title" id="colorTitle">색상</div>
-      <span class="sheet-top-spacer"></span>
-    </div>
-    <div class="sheet-body">
-      <div class="guide">
-        <span>보라 = +30분</span><span>주황 = +40분</span><span>녹색 = +1시간</span>
       </div>
-      <div class="palette" id="palette"></div>
-      <button class="none-swatch" id="colorNone" type="button" aria-label="색상 없음">
-        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19L19 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
     </div>
   </div>
-</div>
 
-<!-- ── 설정 ────────────────────────────────────────────────── -->
-<div class="modal" id="settingsModal" hidden>
-  <div class="modal-scrim" data-close="settingsModal"></div>
-  <div class="sheet settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="sheet-top">
-      <span class="sheet-top-spacer"></span>
-      <div class="sheet-title" id="settingsTitle">설정</div>
-      <button class="icon-btn" id="settingsClose" type="button" aria-label="닫기">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="sheet-body">
-      <section class="settings-block">
-        <h2>실시간 동기화</h2>
-        <p class="hint">김재호 선생님과 <b>같은 Firebase 주소</b>를 넣으면 서로 고친 내용이 바로 보입니다.</p>
-        <label class="field">
-          <span>Realtime Database URL</span>
-          <input id="dbUrl" type="url" inputmode="url" placeholder="https://my-studio-default-rtdb.firebaseio.com" autocomplete="off" spellcheck="false" />
-        </label>
-        <label class="field">
-          <span>데이터 경로</span>
-          <input id="dbPath" type="text" placeholder="lessons" autocomplete="off" spellcheck="false" />
-        </label>
-        <details class="cfg-details">
-          <summary>config JSON 붙여넣기</summary>
-          <textarea id="dbConfig" rows="4" placeholder='{ "databaseURL": "https://....firebaseio.com" }'></textarea>
-          <button class="mini-btn" id="applyConfig" type="button">JSON에서 주소 읽기</button>
-        </details>
-        <div class="btn-row">
-          <button class="primary small" id="connectBtn" type="button">연결하기</button>
-          <button class="ghost small" id="disconnectBtn" type="button">연결 해제</button>
+  <!-- 모달 2: 3열 터치 휠 피커 -->
+  <div class="modal" id="wheelModal">
+    <div class="sheet" style="max-width:400px;">
+      <div class="s-hdr">
+        <button type="button" id="wCancel" style="border:none;background:none;font-size:13.5px;color:#64748b;cursor:pointer;">취소</button>
+        <div style="text-align:center;">
+          <div class="s-title" id="wTitle">시간 선택</div>
+          <div id="wLive" style="font-size:11.5px;font-weight:700;color:#7c3aed;">오후 04:00</div>
         </div>
-        <div class="sync-state" id="syncStateLine">아직 연결하지 않았습니다 · 이 기기에만 저장 중</div>
-      </section>
+        <button type="button" id="wOk" style="border:none;background:none;font-size:13.5px;font-weight:700;color:#111827;cursor:pointer;">완료</button>
+      </div>
 
-      <section class="settings-block">
-        <h2>데이터</h2>
-        <p class="hint">수업은 이 기기에 먼저 저장되고, 연결하면 서버와 함께 맞춰집니다.</p>
-        <div class="btn-grid">
-          <button class="ghost" id="backupBtn" type="button">JSON 백업</button>
-          <button class="ghost" id="restoreBtn" type="button">JSON 복원</button>
-          <button class="ghost" id="sampleBtn" type="button">예시로 채우기</button>
-          <button class="ghost danger" id="wipeBtn" type="button">전체 삭제</button>
+      <div class="w-stage">
+        <div class="w-bar"></div>
+        <div class="w-col">
+          <button type="button" class="w-nav" data-c="p" data-s="-1">▲</button>
+          <div class="w-list" id="wPeriod"></div>
+          <button type="button" class="w-nav" data-c="p" data-s="1">▼</button>
         </div>
-        <input id="restoreFile" type="file" accept="application/json,.json" hidden />
-      </section>
+        <div class="w-col">
+          <button type="button" class="w-nav" data-c="h" data-s="-1">▲</button>
+          <div class="w-list" id="wHour"></div>
+          <button type="button" class="w-nav" data-c="h" data-s="1">▼</button>
+        </div>
+        <div class="w-col">
+          <button type="button" class="w-nav" data-c="m" data-s="-1">▲</button>
+          <div class="w-list" id="wMinute"></div>
+          <button type="button" class="w-nav" data-c="m" data-s="1">▼</button>
+        </div>
+      </div>
 
-      <section class="settings-block">
-        <h2>앱</h2>
-        <div class="btn-row">
-          <button class="primary small" id="installBtn" type="button">홈 화면에 설치</button>
-        </div>
-        <p class="hint" id="installHint">Android Chrome이라면 오른쪽 위 ⋮ → ‘앱 설치’로도 설치할 수 있어요.</p>
-        <p class="version">연호 스튜디오 레슨 시간표 · v1.0 · 오프라인에서도 열립니다</p>
-      </section>
+      <div class="s-ftr">
+        <button type="button" class="main-btn" id="wApply">시간 적용하기</button>
+      </div>
     </div>
   </div>
-</div>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <!-- 모달 3: 투명 위젯 · 폴드 · 클라우드 동기화 설정 -->
+  <div class="modal" id="widgetModal">
+    <div class="sheet">
+      <div class="s-hdr">
+        <span class="s-title">설정 · 실시간 동기화 · 투명 위젯</span>
+        <button type="button" class="t-btn" id="btnCloseWidget">✕</button>
+      </div>
+      <div class="s-body">
+        <div class="box" style="margin-top:0;background:#ecfdf5;border-color:#a7f3d0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="font-size:13px;font-weight:700;color:#065f46;">Firebase 실시간 클라우드 동기화</div>
+            <span id="dbStatusBadge" style="font-size:11px;font-weight:700;color:#059669;">연결됨</span>
+          </div>
+          <div style="font-size:11px;color:#047857;line-height:1.45;margin-top:4px;">
+            원장님과 선생님 기기에서 일정을 등록·수정·삭제하면 1초 만에 자동으로 양쪽 화면과 알림이 동기화됩니다.
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button type="button" id="btnForceSync" style="flex:1;padding:8px;border-radius:9px;border:1px solid #6ee7b7;background:#fff;font-size:12px;font-weight:700;color:#065f46;cursor:pointer;">
+              지금 즉시 동기화
+            </button>
+          </div>
+        </div>
 
-<script src="./js/app.js"></script>
+        <div class="box">
+          <div style="font-size:13px;font-weight:700;">갤럭시 Z 폴드 7 화면 비율</div>
+          <div class="seg-row" id="foldRow">
+            <button type="button" class="seg-btn on" data-f="auto">자동 감지</button>
+            <button type="button" class="seg-btn" data-f="wide">폴드 펼침</button>
+            <button type="button" class="seg-btn" data-f="compact">폴드 접힘·일반</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:13px;font-weight:700;">매일 낮 12시 첫 수업 무음 알림</div>
+              <div style="font-size:11px;color:#64748b;margin-top:2px;">소리 없이 상단 배너로 오늘 첫 수업 시작 시각 안내</div>
+            </div>
+            <input type="checkbox" id="chkNoon" style="width:18px;height:18px;accent-color:#9D26FF;" />
+          </div>
+          <button type="button" id="btnTestNoonSet" style="width:100%;margin-top:10px;padding:8px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;font-size:12px;font-weight:700;color:#334155;cursor:pointer;">
+            12시 알림 테스트 (미리보기)
+          </button>
+        </div>
+
+        <div class="box">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;font-weight:700;">바탕화면 투명 위젯 모드</span>
+            <input type="checkbox" id="chkTrans" style="width:18px;height:18px;accent-color:#9D26FF;" />
+          </div>
+          <div style="margin-top:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#475569;">
+              <span>배경 불투명도 (0% = 완전 투명)</span>
+              <span id="lblOpac">100%</span>
+            </div>
+            <input type="range" id="rngOpac" min="0" max="100" value="100" style="width:100%;margin-top:6px;accent-color:#9D26FF;" />
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <label style="flex:1;padding:9px;border-radius:10px;background:#111827;color:#fff;font-size:12px;font-weight:700;text-align:center;cursor:pointer;">
+              바탕화면 사진 넣기
+              <input type="file" id="inpWall" accept="image/*" style="display:none;" />
+            </label>
+            <button type="button" id="btnClearWall" style="padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-size:12px;cursor:pointer;">지우기</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div style="font-size:13px;font-weight:700;">글자 테마</div>
+          <div class="seg-row" id="themeRow">
+            <button type="button" class="seg-btn on" data-t="light">라이트 (어두운 글씨)</button>
+            <button type="button" class="seg-btn" data-t="dark">다크 위젯 (흰 글씨)</button>
+          </div>
+        </div>
+
+        <button type="button" id="btnResetData" style="width:100%;margin-top:12px;padding:11px;border-radius:11px;border:1px solid #cbd5e1;background:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">
+          시간표 초기화 (원본 48개 복구 및 서버 반영)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달 4: 실시간 알림 내역 -->
+  <div class="modal" id="notifModal">
+    <div class="sheet">
+      <div class="s-hdr">
+        <span class="s-title">실시간 변경 알림 내역</span>
+        <div style="display:flex;gap:5px;">
+          <button type="button" id="btnTestNoon" style="padding:5px 8px;border-radius:8px;border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;font-size:11px;font-weight:700;cursor:pointer;">12시 알림 테스트</button>
+          <button type="button" class="t-btn" id="btnCloseNotif">✕</button>
+        </div>
+      </div>
+      <div class="s-body" id="notifList" style="padding:0;"></div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  // 사용자 Firebase Realtime Database REST & SSE 엔드포인트
+  var DB_URL = 'https://ynstudio-44906-default-rtdb.asia-southeast1.firebasedatabase.app/yeonho_studio_data.json';
+
+  var KEY_DATA = 'yeonho_studio_cloud_cache_v1';
+  var KEY_NOTIF = 'yeonho_studio_cloud_notif_v1';
+  var KEY_PREF = 'yeonho_studio_cloud_pref_v1';
+  var KEY_DEVICE = 'yeonho_studio_device_id_v1';
+  var KEY_NOON_DATE = 'yeonho_studio_noon_date_v1';
+
+  var DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+  var START_MIN = 540; // 09:00 (1교시)
+  var END_MIN = 1440;  // 24:00 (15교시)
+
+  var PALETTE = [
+    { fam: 'pink', name: '핑크', list: ['#D81B60', '#EC407A', '#FF6E91', '#FFC1D3', '#FFE4EC'] },
+    { fam: 'orange', name: '주황', list: ['#C6480C', '#E86A33', '#F6835F', '#FDE8D7', '#FFF3E6'] },
+    { fam: 'yellow', name: '노랑', list: ['#C58B00', '#E59F00', '#F2B71D', '#FFF59D', '#FFFDE7'] },
+    { fam: 'green', name: '녹색', list: ['#147A63', '#4CAF50', '#66BB6A', '#D5E3C8', '#E5F5E8'] },
+    { fam: 'blue', name: '파랑', list: ['#1D4ED8', '#3B76E1', '#69A1F8', '#BBD7FC', '#E3EFFD'] },
+    { fam: 'purple', name: '보라', list: ['#5E17EB', '#8A56E8', '#A97DF5', '#E5C2FA', '#F7EEFE'] },
+    { fam: 'gray', name: '회색', list: ['#4B5563', '#6B7280', '#9CA3AF', '#D1D5DB', '#ECECEC'] }
+  ];
+
+  // 48개 전체 원본 시간표 데이터 (토요일 오후 30분 교정본 포함)
+  var INITIAL_48 = [
+    // 월 (0) - 4개
+    { id: 'i1', n: '한서주2', d: 0, s: 780, e: 840, c: '#69A1F8', m: '' },
+    { id: 'i2', n: '홍주표1', d: 0, s: 840, e: 900, c: '#69A1F8', m: '' },
+    { id: 'i3', n: '효주21', d: 0, s: 1130, e: 1170, c: '#F6835F', m: '' },
+    { id: 'i4', n: '상훈21', d: 0, s: 1190, e: 1230, c: '#F6835F', m: '' },
+
+    // 수 (2) - 10개
+    { id: 'i5', n: '2*고병우', d: 2, s: 870, e: 930, c: '#69A1F8', m: '' },
+    { id: 'i6', n: '!유빈25', d: 2, s: 940, e: 980, c: '#F6835F', m: '' },
+    { id: 'i7', n: '식사', d: 2, s: 1020, e: 1080, c: '#F2B71D', isMeal: true, m: '' },
+    { id: 'i8', n: '박무경9', d: 2, s: 1110, e: 1140, c: '#A97DF5', m: '' },
+    { id: 'i9', n: '강건16', d: 2, s: 1140, e: 1170, c: '#A97DF5', m: '' },
+    { id: 'i10', n: '.', d: 2, s: 1170, e: 1200, c: '#69A1F8', m: '' },
+    { id: 'i11', n: '!이효정25', d: 2, s: 1200, e: 1230, c: '#A97DF5', m: '' },
+    { id: 'i12', n: '*이성은16', d: 2, s: 1230, e: 1260, c: '#A97DF5', m: '' },
+    { id: 'i13', n: '신제우15', d: 2, s: 1260, e: 1290, c: '#A97DF5', m: '' },
+    { id: 'i14', n: '권대규25', d: 2, s: 1290, e: 1320, c: '#E5C2FA', m: '' },
+
+    // 목 (3) - 11개 (16:30-17:00 정현17 | 오가언 좌우 반반 분할)
+    { id: 'i15', n: '!차예선26', d: 3, s: 900, e: 930, c: '#A97DF5', m: '' },
+    { id: 'i16', n: '*남해석10', d: 3, s: 930, e: 960, c: '#A97DF5', m: '' },
+    { id: 'i17', n: '!심민선17', d: 3, s: 960, e: 990, c: '#A97DF5', m: '' },
+    { id: 'i18', n: '정현17', d: 3, s: 990, e: 1020, c: '#E5C2FA', h: 'left', m: '' },
+    { id: 'i19', n: '오가언', d: 3, s: 990, e: 1020, c: '#5E17EB', h: 'right', m: '' },
+    { id: 'i20', n: '식사', d: 3, s: 1020, e: 1080, c: '#F2B71D', isMeal: true, m: '' },
+    { id: 'i21', n: '재호15', d: 3, s: 1140, e: 1170, c: '#69A1F8', m: '' },
+    { id: 'i22', n: '다연', d: 3, s: 1170, e: 1200, c: '#5E17EB', m: '' },
+    { id: 'i23', n: '이루사3', d: 3, s: 1200, e: 1230, c: '#E5C2FA', m: '' },
+    { id: 'i24', n: '강민혜17', d: 3, s: 1230, e: 1260, c: '#A97DF5', m: '' },
+    { id: 'i25', n: '서예찬10', d: 3, s: 1260, e: 1290, c: '#A97DF5', m: '' },
+
+    // 금 (4) - 9개
+    { id: 'i26', n: '남궁현4', d: 4, s: 900, e: 930, c: '#A97DF5', m: '' },
+    { id: 'i27', n: '허다연11', d: 4, s: 930, e: 960, c: '#A97DF5', m: '' },
+    { id: 'i28', n: '정현', d: 4, s: 960, e: 990, c: '#5E17EB', m: '' },
+    { id: 'i29', n: '!*민준27', d: 4, s: 990, e: 1020, c: '#A97DF5', m: '' },
+    { id: 'i30', n: '식사', d: 4, s: 1020, e: 1080, c: '#F2B71D', isMeal: true, m: '' },
+    { id: 'i31', n: '!조석준27', d: 4, s: 1140, e: 1170, c: '#A97DF5', m: '' },
+    { id: 'i32', n: '이찬행4', d: 4, s: 1170, e: 1200, c: '#A97DF5', m: '' },
+    { id: 'i33', n: '!대규27', d: 4, s: 1200, e: 1230, c: '#5E17EB', m: '' },
+    { id: 'i34', n: '!장한20', d: 4, s: 1230, e: 1260, c: '#A97DF5', m: '' },
+
+    // 토 (5) - 13개 (오후 14:00 시작 교정본)
+    { id: 'i35', n: '!*효원25', d: 5, s: 650, e: 690, c: '#F5EAD6', m: '' },
+    { id: 'i36', n: '재호루사보강', d: 5, s: 840, e: 870, c: '#F2B71D', m: '' },
+    { id: 'i37', n: '루사', d: 5, s: 870, e: 900, c: '#5E17EB', m: '' },
+    { id: 'i38', n: '*방흥의12', d: 5, s: 900, e: 930, c: '#A97DF5', m: '' },
+    { id: 'i39', n: '*박정민19', d: 5, s: 930, e: 960, c: '#A97DF5', m: '' },
+    { id: 'i40', n: '김인국12', d: 5, s: 960, e: 990, c: '#A97DF5', m: '' },
+    { id: 'i41', n: '!*박예솔', d: 5, s: 990, e: 1020, c: '#E5C2FA', m: '' },
+    { id: 'i42', n: '!도결이28', d: 5, s: 1020, e: 1050, c: '#A97DF5', m: '' },
+    { id: 'i43', n: '식사', d: 5, s: 1050, e: 1110, c: '#F2B71D', isMeal: true, m: '' },
+    { id: 'i44', n: '윤영준5', d: 5, s: 1140, e: 1170, c: '#A97DF5', m: '' },
+    { id: 'i45', n: '송석민형님15', d: 5, s: 1200, e: 1230, c: '#A97DF5', m: '' },
+    { id: 'i46', n: '14한결', d: 5, s: 1230, e: 1260, c: '#A97DF5', m: '' },
+    { id: 'i47', n: '*박찬우19', d: 5, s: 1260, e: 1290, c: '#A97DF5', m: '' },
+
+    // 일 (6) - 1개
+    { id: 'i48', n: '안도현13', d: 6, s: 1220, e: 1260, c: '#F6835F', m: '' }
+  ];
+
+  function loadJson(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed !== null && parsed !== undefined) return parsed;
+      }
+    } catch (e) {}
+    return fallback;
+  }
+
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  // 기기 고유 ID (타 기기에서 수정했을 때만 원격 알림 팝업 띄우기 위함)
+  var deviceId = '';
+  try {
+    deviceId = localStorage.getItem(KEY_DEVICE) || '';
+    if (!deviceId) {
+      deviceId = 'dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem(KEY_DEVICE, deviceId);
+    }
+  } catch (e) {
+    deviceId = 'dev-' + Math.random().toString(36).slice(2, 8);
+  }
+
+  var items = loadJson(KEY_DATA, null);
+  if (!Array.isArray(items) || items.length === 0) {
+    items = JSON.parse(JSON.stringify(INITIAL_48));
+    saveJson(KEY_DATA, items);
+  }
+
+  var notifs = loadJson(KEY_NOTIF, [{ type: 'update', text: '[일정 변경] 연호 스튜디오 클라우드 실시간 동기화가 준비되었습니다.' }]);
+  var pref = loadJson(KEY_PREF, { fold: 'auto', trans: false, opac: 100, theme: 'light', wall: '', noonAlert: true });
+  if (typeof pref.noonAlert === 'undefined') pref.noonAlert = true;
+
+  var unread = 1;
+  var form = null;
+  var wheel = null;
+  var toastTimer = null;
+  var lastHandledLogId = '';
+  var evtSource = null;
+
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function colorFamily(hex) {
+    if (!hex || hex === 'none') return 'none';
+    var u = hex.toUpperCase();
+    for (var i = 0; i < PALETTE.length; i++) {
+      if (PALETTE[i].list.indexOf(u) !== -1) return PALETTE[i].fam;
+    }
+    return 'purple';
+  }
+
+  function durByColor(hex) {
+    var f = colorFamily(hex);
+    if (f === 'orange') return 40;
+    if (f === 'green') return 60;
+    return 30;
+  }
+
+  // 배경 색상 명도 대비에 맞춘 정확한 글자색 (연살구 #F5EAD6 / 연보라 #E5C2FA 등은 어두운 글씨, 진한 색은 흰 글씨)
+  function textForBg(hex) {
+    if (!hex || hex === 'none') return '#222222';
+    var u = hex.toUpperCase();
+    if (u === '#F5EAD6' || u === '#E5C2FA') return '#222222';
+    for (var i = 0; i < PALETTE.length; i++) {
+      var idx = PALETTE[i].list.indexOf(u);
+      if (idx !== -1) return idx >= 3 ? '#222222' : '#FFFFFF';
+    }
+    return '#FFFFFF';
+  }
+
+  function fmtKr(mins) {
+    var h24 = Math.floor(mins / 60) % 24;
+    var m = mins % 60;
+    var ap = h24 < 12 ? '오전' : '오후';
+    var h12 = h24 === 0 ? 12 : h24 > 12 ? h24 - 12 : h24;
+    return ap + ' ' + String(h12).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  }
+
+  function fmtKrCompact(mins) {
+    var h24 = Math.floor(mins / 60) % 24;
+    var m = mins % 60;
+    var ap = h24 < 12 ? '오전' : '오후';
+    var h12 = h24 === 0 ? 12 : h24 > 12 ? h24 - 12 : h24;
+    return ap + ' ' + h12 + ':' + String(m).padStart(2, '0');
+  }
+
+  function fmt24(mins) {
+    var h24 = Math.floor(mins / 60) % 24;
+    var m = mins % 60;
+    return String(h24).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  }
+
+  function fmtDur(m) {
+    return m === 60 ? '1시간' : m + '분';
+  }
+
+  function setSyncState(isOnline, label) {
+    var pill = document.getElementById('syncPill');
+    var txt = document.getElementById('syncText');
+    var badge = document.getElementById('dbStatusBadge');
+    if (pill) pill.classList.toggle('offline', !isOnline);
+    if (txt) txt.textContent = label || (isOnline ? '실시간 동기화' : '오프라인 대기');
+    if (badge) {
+      badge.textContent = isOnline ? '연결됨' : '재연결 중';
+      badge.style.color = isOnline ? '#059669' : '#d97706';
+    }
+  }
+
+  // 상단 무음 알림 배너 & 알림함 기록
+  function notify(type, text, customTitle) {
+    notifs = [{ type: type, text: text }].concat(notifs).slice(0, 40);
+    saveJson(KEY_NOTIF, notifs);
+    unread += 1;
+    updateBadge();
+
+    var t = document.getElementById('toast');
+    var titleEl = document.getElementById('toastTitle');
+    if (titleEl) titleEl.textContent = customTitle || '[일정 변경]';
+    document.getElementById('toastMsg').textContent = text;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 4500);
+
+    try {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        new Notification(customTitle || '연호 스튜디오', {
+          body: text,
+          silent: true
+        });
+      }
+    } catch (e) {}
+  }
+
+  // Firebase Realtime Database REST PUT 업로드
+  function pushToCloud(logType, logText) {
+    saveJson(KEY_DATA, items);
+    var logId = 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+    lastHandledLogId = logId;
+
+    var payload = {
+      events: items,
+      updatedAt: Date.now(),
+      lastLog: {
+        id: logId,
+        by: deviceId,
+        type: logType || 'update',
+        text: logText || ''
+      }
+    };
+
+    setSyncState(true, '동기화 중...');
+    fetch(DB_URL, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        setSyncState(true, '실시간 동기화');
+      })
+      .catch(function () {
+        setSyncState(false, '오프라인 저장');
+      });
+  }
+
+  // 서버에서 수신된 최신 데이터 반영
+  function applyCloudPayload(data) {
+    if (!data || typeof data !== 'object') return;
+    if (Array.isArray(data.events) && data.events.length > 0) {
+      items = data.events;
+      saveJson(KEY_DATA, items);
+      renderBlocks();
+    }
+    var lg = data.lastLog;
+    if (lg && lg.id && lg.id !== lastHandledLogId) {
+      lastHandledLogId = lg.id;
+      if (lg.by && lg.by !== deviceId && lg.text) {
+        notify(lg.type || 'update', lg.text, '[일정 변경]');
+      }
+    }
+  }
+
+  // 초기 데이터 불러오기 (DB가 비어 있으면 48개 원본을 자동 업로드)
+  function pullFromCloud(showToastOnDone) {
+    fetch(DB_URL, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        setSyncState(true, '실시간 동기화');
+        if (!data || !Array.isArray(data.events) || data.events.length === 0) {
+          pushToCloud('update', '[일정 변경] 연호 스튜디오 초기 시간표 48개가 클라우드에 등록되었습니다.');
+        } else {
+          applyCloudPayload(data);
+        }
+        if (showToastOnDone) {
+          notify('update', '[일정 변경] 클라우드와 최신 시간표 동기화가 완료되었습니다.');
+        }
+      })
+      .catch(function () {
+        setSyncState(false, '연결 확인 필요');
+      });
+  }
+
+  // Server-Sent Events (EventSource) 기반 실시간 스트리밍 구독
+  function startRealtimeStream() {
+    if (evtSource) {
+      try { evtSource.close(); } catch (e) {}
+      evtSource = null;
+    }
+    if (typeof EventSource === 'undefined') return;
+    try {
+      evtSource = new EventSource(DB_URL);
+      evtSource.onopen = function () {
+        setSyncState(true, '실시간 동기화');
+      };
+      evtSource.addEventListener('put', function (ev) {
+        try {
+          var msg = JSON.parse(ev.data);
+          setSyncState(true, '실시간 동기화');
+          if (msg.path === '/' && msg.data) {
+            applyCloudPayload(msg.data);
+          } else if (msg.path && msg.path.indexOf('/events') === 0) {
+            pullFromCloud(false);
+          }
+        } catch (err) {}
+      });
+      evtSource.addEventListener('patch', function () {
+        pullFromCloud(false);
+      });
+      evtSource.onerror = function () {
+        setSyncState(false, '재연결 중');
+      };
+    } catch (e) {
+      setSyncState(false, '연결 대기');
+    }
+  }
+
+  // 매일 낮 12시 무음 첫 수업 안내 알림
+  function getTodayDateKey(now) {
+    var y = now.getFullYear();
+    var m = String(now.getMonth() + 1).padStart(2, '0');
+    var d = String(now.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + d;
+  }
+
+  function buildTodayFirstLessonMessage(now) {
+    var jsDay = now.getDay();
+    var monIdx = jsDay === 0 ? 6 : jsDay - 1;
+    var todayLessons = items
+      .filter(function (x) {
+        return Number(x.d) === monIdx && !x.isMeal && String(x.n || '').trim() !== '식사';
+      })
+      .sort(function (a, b) { return Number(a.s) - Number(b.s); });
+
+    if (todayLessons.length === 0) {
+      return '[오늘 수업 안내] 오늘은 예정된 수업이 없습니다.';
+    }
+    var first = todayLessons[0];
+    return '[오늘 수업 안내] 오늘은 ' + fmtKrCompact(Number(first.s)) + ' 시작 (' + first.n + ')';
+  }
+
+  function triggerNoonFirstLessonAlert(isManualPreview) {
+    var now = new Date();
+    var msg = buildTodayFirstLessonMessage(now);
+    notify('noon', msg, '[오늘 수업 안내]');
+    if (!isManualPreview) {
+      try { localStorage.setItem(KEY_NOON_DATE, getTodayDateKey(now)); } catch (e) {}
+    }
+  }
+
+  function checkDailyNoonReminder() {
+    if (!pref.noonAlert) return;
+    var now = new Date();
+    if (now.getHours() < 12) return;
+
+    var todayKey = getTodayDateKey(now);
+    var alreadyFired = '';
+    try { alreadyFired = localStorage.getItem(KEY_NOON_DATE) || ''; } catch (e) {}
+    if (alreadyFired === todayKey) return;
+
+    triggerNoonFirstLessonAlert(false);
+  }
+
+  // ── 달력 팝업 (오늘 날짜 + 월간 달력) ──
+  var CAL_DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  var calCursor = new Date();
+
+  function renderCalendar() {
+    var now = new Date();
+    var y = calCursor.getFullYear();
+    var mo = calCursor.getMonth();
+
+    document.getElementById('calToday').textContent =
+      (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + CAL_DOW[now.getDay()] + '요일';
+    document.getElementById('calMonth').textContent = y + '년 ' + (mo + 1) + '월';
+
+    var firstDow = new Date(y, mo, 1).getDay();
+    var daysInMonth = new Date(y, mo + 1, 0).getDate();
+    var totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+    var html = '';
+
+    for (var i = 0; i < 7; i++) {
+      html += '<div class="cal-dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + CAL_DOW[i] + '</div>';
+    }
+    for (var k = 0; k < totalCells; k++) {
+      var dayNum = k - firstDow + 1;
+      var out = dayNum < 1 || dayNum > daysInMonth;
+      var cellDate = new Date(y, mo, dayNum);
+      var dow = cellDate.getDay();
+      var isToday = !out && cellDate.getFullYear() === now.getFullYear() &&
+        cellDate.getMonth() === now.getMonth() && cellDate.getDate() === now.getDate();
+      var cls = 'cal-day';
+      if (out) cls += ' out';
+      if (dow === 0) cls += ' sun';
+      if (dow === 6) cls += ' sat';
+      if (isToday) cls += ' today';
+      html += '<div class="' + cls + '">' + cellDate.getDate() + '</div>';
+    }
+    document.getElementById('calGrid').innerHTML = html;
+  }
+
+  function openCalendar() {
+    calCursor = new Date();
+    renderCalendar();
+    document.getElementById('calPop').hidden = false;
+    document.getElementById('calBtn').setAttribute('aria-expanded', 'true');
+  }
+
+  function closeCalendar() {
+    document.getElementById('calPop').hidden = true;
+    document.getElementById('calBtn').setAttribute('aria-expanded', 'false');
+  }
+
+  // 1. 15교시 시간축 & 7일 그리드 생성
+  function buildGrid() {
+    var axisHtml = '';
+    for (var i = 0; i < 15; i++) {
+      var h24 = 9 + i;
+      var h12 = h24 === 12 ? 12 : h24 > 12 ? h24 - 12 : h24;
+      var ampm = h24 === 9 ? '<span class="t-ampm">오전</span>' : (h24 === 13 || h24 === 17 || h24 === 21) ? '<span class="t-ampm">오후</span>' : '';
+      axisHtml += '<div class="time-cell"><span class="t-num">' + (i + 1) + '</span>' + ampm + '<span class="t-sub">' + h12 + ':00</span></div>';
+    }
+    document.getElementById('timeAxis').innerHTML = axisHtml;
+
+    var cols = document.querySelectorAll('#colsWrap .day-col');
+    cols.forEach(function (col) {
+      var d = Number(col.getAttribute('data-d'));
+      var h = '<div>';
+      for (var m = START_MIN; m < END_MIN; m += 60) {
+        h += '<div class="hr-slot"><div class="half-hit" data-d="' + d + '" data-s="' + m + '"></div><div class="half-hit" data-d="' + d + '" data-s="' + (m + 30) + '"></div></div>';
+      }
+      h += '</div><div class="blocks-box"></div>';
+      col.innerHTML = h;
+    });
+  }
+
+  // 2. 수업 블록 렌더링
+  function renderBlocks() {
+    var span = END_MIN - START_MIN;
+    var cols = document.querySelectorAll('#colsWrap .day-col');
+    cols.forEach(function (col) {
+      var d = Number(col.getAttribute('data-d'));
+      var box = col.querySelector('.blocks-box');
+      var list = items.filter(function (x) { return Number(x.d) === d; }).sort(function (a, b) { return a.s - b.s; });
+      var html = '';
+
+      list.forEach(function (it) {
+        var s = Math.max(START_MIN, Number(it.s));
+        var e = Math.min(END_MIN, Number(it.e));
+        if (e <= s) return;
+
+        var topPct = ((s - START_MIN) / span) * 100;
+        var hPct = ((e - s) / span) * 100;
+        var lPct = 0;
+        var wPct = 100;
+        var isSplit = false;
+
+        if (it.h === 'left') {
+          lPct = 0; wPct = 50; isSplit = true;
+        } else if (it.h === 'right') {
+          lPct = 50; wPct = 50; isSplit = true;
+        } else {
+          var ov = list.filter(function (o) { return !o.h && it.s < o.e && it.e > o.s; });
+          if (ov.length > 1) {
+            var idx = ov.indexOf(it);
+            wPct = 100 / ov.length;
+            lPct = idx * wPct;
+            isSplit = true;
+          }
+        }
+
+        var noCol = !it.c || it.c === 'none';
+        var bg = noCol ? '#FFFFFF' : it.c;
+        var fg = textForBg(bg);
+        var bd = noCol ? 'border:1px solid #cbd5e1;' : '';
+
+        html += '<div class="blk' + (isSplit ? ' split' : '') + '" data-id="' + esc(it.id) + '" style="top:calc(' + topPct + '% + 0.5px);height:calc(' + hPct + '% - 1px);left:calc(' + lPct + '% + 0.5px);width:calc(' + wPct + '% - 1px);background:' + bg + ';color:' + fg + ';' + bd + '"><span class="blk-txt">' + esc(it.n) + '</span></div>';
+      });
+      box.innerHTML = html;
+    });
+  }
+
+  function updateBadge() {
+    var b = document.getElementById('notifBadge');
+    b.style.display = unread > 0 ? 'flex' : 'none';
+    b.textContent = unread > 99 ? '99+' : String(unread);
+  }
+
+  function renderNotifs() {
+    document.getElementById('notifList').innerHTML = notifs.map(function (n) {
+      var tag = n.type === 'noon' ? '오늘 수업' : '일정 변경';
+      var st = n.type === 'noon'
+        ? 'background:#f5f3ff;color:#6d28d9;'
+        : n.type === 'delete'
+        ? 'background:#fff1f2;color:#e11d48;'
+        : 'background:#fffbeb;color:#d97706;';
+      return '<div style="padding:13px 18px;border-bottom:1px solid #f1f5f9;"><span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;' + st + '">' + tag + '</span><div style="font-size:13px;font-weight:600;margin-top:4px;">' + esc(n.text) + '</div></div>';
+    }).join('');
+  }
+
+  // 4. 등록/수정 모달
+  function openEdit(cfg) {
+    form = {
+      isNew: cfg.isNew,
+      id: cfg.id || null,
+      n: cfg.n || '',
+      days: cfg.days ? cfg.days.slice() : [0],
+      s: cfg.s,
+      e: cfg.e,
+      c: cfg.c || '#A97DF5',
+      h: cfg.h || null,
+      m: cfg.m || ''
+    };
+    document.getElementById('viewMain').style.display = 'flex';
+    document.getElementById('viewColor').style.display = 'none';
+    document.getElementById('editTitle').textContent = form.isNew ? '수업 등록' : '수업 수정';
+    document.getElementById('delWrap').style.display = form.isNew ? 'none' : 'block';
+    document.getElementById('inpName').value = form.n;
+    document.getElementById('inpNote').value = form.m;
+
+    var seen = {};
+    var chips = [];
+    items.forEach(function (x) {
+      if (x.n && x.n !== '식사' && x.n !== '.' && !seen[x.n]) {
+        seen[x.n] = x.c;
+        chips.push({ n: x.n, c: x.c });
+      }
+    });
+    document.getElementById('studentChips').innerHTML = chips.slice(0, 12).map(function (ch) {
+      return '<button type="button" class="chip" data-n="' + esc(ch.n) + '" data-c="' + esc(ch.c) + '"><span style="width:8px;height:8px;border-radius:2px;background:' + (ch.c === 'none' ? '#fff' : ch.c) + ';border:1px solid rgba(0,0,0,0.15);"></span>' + esc(ch.n) + '</button>';
+    }).join('');
+
+    syncEdit();
+    document.getElementById('editModal').classList.add('open');
+  }
+
+  function syncEdit() {
+    var dur = Math.max(10, form.e - form.s);
+    var dStr = form.days.map(function (d) { return DAYS[d]; }).join('·');
+    document.getElementById('editSub').textContent = '매주 ' + dStr + '요일 · ' + fmtDur(dur) + ' 수업';
+
+    document.querySelectorAll('#dayPills .d-pill').forEach(function (p) {
+      var d = Number(p.getAttribute('data-d'));
+      if (form.days.indexOf(d) !== -1) p.classList.add('on');
+      else p.classList.remove('on');
+    });
+
+    document.getElementById('btnStart').textContent = fmtKr(form.s);
+    document.getElementById('btnEnd').textContent = fmtKr(form.e);
+    document.getElementById('durText').textContent = '(' + fmtDur(dur) + ')';
+
+    var fam = colorFamily(form.c);
+    var ruleDur = durByColor(form.c);
+    document.getElementById('ruleTag').textContent = (fam === 'orange' ? '주황 계열' : fam === 'green' ? '녹색 계열' : '보라 계열') + ' · +' + fmtDur(ruleDur);
+    document.getElementById('colorDot').style.background = form.c === 'none' ? '#ffffff' : form.c;
+    document.getElementById('colorName').textContent = (form.c === 'none' ? '색상 없음' : '선택 색상') + ' (+' + fmtDur(ruleDur) + ')';
+  }
+
+  function buildPalette() {
+    var h = '';
+    PALETTE.forEach(function (row) {
+      row.list.forEach(function (hex) {
+        var on = form && form.c.toUpperCase() === hex ? ' on' : '';
+        h += '<button type="button" class="sw-btn' + on + '" data-hex="' + hex + '" style="background:' + hex + ';"></button>';
+      });
+    });
+    var noOn = form && form.c === 'none' ? ' on' : '';
+    h += '<button type="button" class="sw-btn' + noOn + '" data-hex="none" style="background:#fff;border:1.5px solid #94a3b8;overflow:hidden;"><svg viewBox="0 0 42 42" style="width:100%;height:100%;stroke:#64748b;stroke-width:1.5;"><line x1="36" y1="6" x2="6" y2="36"/></svg></button>';
+    document.getElementById('palGrid').innerHTML = h;
+  }
+
+  function saveEdit() {
+    var name = document.getElementById('inpName').value.trim();
+    if (!name) {
+      notify('update', '[일정 변경] 학생 이름을 입력해 주세요.');
+      return;
+    }
+    var note = document.getElementById('inpNote').value.trim();
+    var msg = '';
+
+    if (form.isNew) {
+      var isMealItem = name === '식사';
+      form.days.forEach(function (d, idx) {
+        items.push({ id: 'u-' + Date.now() + '-' + idx, n: name, d: d, s: form.s, e: form.e, c: form.c, isMeal: isMealItem, m: note });
+      });
+      msg = '[일정 변경] ' + name + ' 등록 (' + form.days.map(function (d) { return DAYS[d]; }).join('·') + ' ' + fmtKrCompact(form.s) + '~' + fmt24(form.e) + ')';
+      notify('create', msg);
+      pushToCloud('create', msg);
+    } else {
+      var d0 = form.days[0];
+      var isMealEdit = name === '식사';
+      items = items.map(function (x) {
+        return x.id === form.id ? { id: x.id, n: name, d: d0, s: form.s, e: form.e, c: form.c, h: x.h || null, isMeal: isMealEdit, m: note } : x;
+      });
+      msg = '[일정 변경] ' + name + ' 수정 (' + DAYS[d0] + ' ' + fmtKrCompact(form.s) + '~' + fmt24(form.e) + ')';
+      notify('update', msg);
+      pushToCloud('update', msg);
+    }
+    document.getElementById('editModal').classList.remove('open');
+    renderBlocks();
+  }
+
+  // 5. 3열 터치 휠 피커
+  var P_LIST = ['오전', '오후'];
+  var H_LIST = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  var M_LIST = [0, 10, 20, 30, 40, 50];
+
+  function openWheel(mode) {
+    var mins = mode === 's' ? form.s : form.e;
+    var h24 = Math.floor(mins / 60) % 24;
+    var m = Math.round((mins % 60) / 10) * 10;
+    if (m >= 60) m = 50;
+    wheel = {
+      mode: mode,
+      p: h24 < 12 ? '오전' : '오후',
+      h: h24 === 0 ? 12 : h24 > 12 ? h24 - 12 : h24,
+      m: m
+    };
+    document.getElementById('wTitle').textContent = mode === 's' ? '시작 시간 선택' : '종료 시간 선택';
+    fillWheel('wPeriod', P_LIST, wheel.p, function (v) { return v; });
+    fillWheel('wHour', H_LIST, wheel.h, function (v) { return String(v).padStart(2, '0') + '시'; });
+    fillWheel('wMinute', M_LIST, wheel.m, function (v) { return String(v).padStart(2, '0') + '분'; });
+    updateWheelLive();
+    document.getElementById('wheelModal').classList.add('open');
+  }
+
+  function fillWheel(id, arr, cur, fmt) {
+    var el = document.getElementById(id);
+    var html = '<div style="height:80px;"></div>';
+    arr.forEach(function (v, idx) {
+      html += '<div class="w-item' + (v === cur ? ' on' : '') + '" data-idx="' + idx + '">' + fmt(v) + '</div>';
+    });
+    html += '<div style="height:80px;"></div>';
+    el.innerHTML = html;
+    var idx = arr.indexOf(cur);
+    if (idx >= 0) setTimeout(function () { el.scrollTop = idx * 40; }, 10);
+  }
+
+  function wheelMins() {
+    var h24 = wheel.h % 12;
+    if (wheel.p === '오후') h24 += 12;
+    var tot = h24 * 60 + wheel.m;
+    if (wheel.mode === 'e' && tot <= form.s) tot = form.s + 10;
+    return tot;
+  }
+
+  function updateWheelLive() {
+    document.getElementById('wLive').textContent = fmtKr(wheelMins());
+  }
+
+  function bindWheel(id, arr, key) {
+    var el = document.getElementById(id);
+    var tm = null;
+    el.addEventListener('scroll', function () {
+      if (tm) clearTimeout(tm);
+      tm = setTimeout(function () {
+        var idx = Math.max(0, Math.min(arr.length - 1, Math.round(el.scrollTop / 40)));
+        el.scrollTop = idx * 40;
+        wheel[key] = arr[idx];
+        el.querySelectorAll('.w-item').forEach(function (n, i) { n.classList.toggle('on', i === idx); });
+        updateWheelLive();
+      }, 60);
+    });
+    el.addEventListener('click', function (e) {
+      var it = e.target.closest('.w-item');
+      if (!it) return;
+      var idx = Number(it.getAttribute('data-idx'));
+      el.scrollTop = idx * 40;
+      wheel[key] = arr[idx];
+      el.querySelectorAll('.w-item').forEach(function (n, i) { n.classList.toggle('on', i === idx); });
+      updateWheelLive();
+    });
+  }
+
+  // 6. 투명 위젯 · 폴드 설정 적용
+  function applyPref() {
+    document.body.classList.remove('fold-auto', 'fold-wide', 'fold-compact');
+    document.body.classList.add('fold-' + (pref.fold || 'auto'));
+    document.body.classList.toggle('dark-mode', pref.theme === 'dark');
+
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', pref.theme === 'dark' ? '#111827' : '#ffffff');
+
+    var wall = document.getElementById('bgWall');
+    if (pref.wall) {
+      wall.style.backgroundImage = 'url("' + pref.wall + '")';
+    } else {
+      wall.style.backgroundImage = 'none';
+      wall.style.backgroundColor = pref.theme === 'dark' ? '#1c1917' : '#f1f5f9';
+    }
+
+    var op = pref.trans ? pref.opac : 100;
+    var a = Math.max(0, Math.min(1, op / 100));
+    var rgb = pref.theme === 'dark' ? '17,24,39' : '255,255,255';
+    document.documentElement.style.setProperty('--card-bg', 'rgba(' + rgb + ',' + a + ')');
+    document.documentElement.style.setProperty('--hdr-bg', 'rgba(' + rgb + ',' + Math.max(0.15, a) + ')');
+
+    document.getElementById('chkTrans').checked = !!pref.trans;
+    document.getElementById('chkNoon').checked = pref.noonAlert !== false;
+    document.getElementById('rngOpac').value = String(pref.opac);
+    document.getElementById('lblOpac').textContent = pref.opac + '%';
+
+    document.querySelectorAll('#foldRow .seg-btn').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-f') === pref.fold);
+    });
+    document.querySelectorAll('#themeRow .seg-btn').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-t') === pref.theme);
+    });
+  }
+
+  // 7. 이벤트 연결
+  function initEvents() {
+    document.getElementById('colsWrap').onclick = function (e) {
+      var blk = e.target.closest('.blk');
+      if (blk) {
+        var id = blk.getAttribute('data-id');
+        var found = items.find(function (x) { return x.id === id; });
+        if (found) openEdit({ isNew: false, id: found.id, n: found.n, days: [Number(found.d)], s: Number(found.s), e: Number(found.e), c: found.c, h: found.h || null, m: found.m || '' });
+        return;
+      }
+      var hit = e.target.closest('.half-hit');
+      if (hit) {
+        var d = Number(hit.getAttribute('data-d'));
+        var s = Number(hit.getAttribute('data-s'));
+        openEdit({ isNew: true, n: '', days: [d], s: s, e: s + 30, c: '#A97DF5', m: '' });
+      }
+    };
+
+    document.getElementById('btnAddFab').onclick = function () {
+      openEdit({ isNew: true, n: '', days: [0], s: 960, e: 990, c: '#A97DF5', m: '' });
+    };
+
+    document.getElementById('syncPill').onclick = function () {
+      pullFromCloud(true);
+      startRealtimeStream();
+    };
+
+    document.getElementById('btnCloseEdit').onclick = function () { document.getElementById('editModal').classList.remove('open'); };
+    document.getElementById('btnSaveTop').onclick = saveEdit;
+    document.getElementById('btnSaveBottom').onclick = saveEdit;
+
+    document.getElementById('btnDel').onclick = function () {
+      if (!form || form.isNew) return;
+      var target = items.find(function (x) { return x.id === form.id; });
+      items = items.filter(function (x) { return x.id !== form.id; });
+      document.getElementById('editModal').classList.remove('open');
+      renderBlocks();
+      if (target) {
+        var delMsg = '[일정 변경] ' + target.n + ' (' + DAYS[target.d] + ' ' + fmtKrCompact(target.s) + '~' + fmt24(target.e) + ') 수업이 삭제되었습니다.';
+        notify('delete', delMsg);
+        pushToCloud('delete', delMsg);
+      } else {
+        pushToCloud('delete', '[일정 변경] 수업이 삭제되었습니다.');
+      }
+    };
+
+    document.getElementById('studentChips').onclick = function (e) {
+      var ch = e.target.closest('.chip');
+      if (!ch || !form) return;
+      form.n = ch.getAttribute('data-n');
+      form.c = ch.getAttribute('data-c') || '#A97DF5';
+      form.e = form.s + durByColor(form.c);
+      document.getElementById('inpName').value = form.n;
+      syncEdit();
+    };
+
+    document.getElementById('dayPills').onclick = function (e) {
+      var p = e.target.closest('.d-pill');
+      if (!p || !form) return;
+      var d = Number(p.getAttribute('data-d'));
+      if (!form.isNew) form.days = [d];
+      else {
+        var idx = form.days.indexOf(d);
+        if (idx !== -1 && form.days.length > 1) form.days.splice(idx, 1);
+        else if (idx === -1) form.days.push(d);
+      }
+      syncEdit();
+    };
+
+    document.getElementById('btnStart').onclick = function () { openWheel('s'); };
+    document.getElementById('btnEnd').onclick = function () { openWheel('e'); };
+
+    document.getElementById('rowColor').onclick = function () {
+      buildPalette();
+      document.getElementById('viewMain').style.display = 'none';
+      document.getElementById('viewColor').style.display = 'flex';
+    };
+    document.getElementById('btnBackColor').onclick = function () {
+      document.getElementById('viewColor').style.display = 'none';
+      document.getElementById('viewMain').style.display = 'flex';
+    };
+    document.getElementById('palGrid').onclick = function (e) {
+      var sw = e.target.closest('.sw-btn');
+      if (!sw || !form) return;
+      form.c = sw.getAttribute('data-hex');
+      form.e = form.s + durByColor(form.c);
+      syncEdit();
+      document.getElementById('viewColor').style.display = 'none';
+      document.getElementById('viewMain').style.display = 'flex';
+    };
+
+    bindWheel('wPeriod', P_LIST, 'p');
+    bindWheel('wHour', H_LIST, 'h');
+    bindWheel('wMinute', M_LIST, 'm');
+
+    document.querySelectorAll('.w-nav').forEach(function (b) {
+      b.onclick = function () {
+        var c = b.getAttribute('data-c');
+        var s = Number(b.getAttribute('data-s'));
+        var map = { p: { arr: P_LIST, id: 'wPeriod' }, h: { arr: H_LIST, id: 'wHour' }, m: { arr: M_LIST, id: 'wMinute' } }[c];
+        var next = (map.arr.indexOf(wheel[c]) + s + map.arr.length) % map.arr.length;
+        wheel[c] = map.arr[next];
+        var sc = document.getElementById(map.id);
+        sc.scrollTop = next * 40;
+        sc.querySelectorAll('.w-item').forEach(function (n, i) { n.classList.toggle('on', i === next); });
+        updateWheelLive();
+      };
+    });
+
+    document.getElementById('wCancel').onclick = function () { document.getElementById('wheelModal').classList.remove('open'); };
+    function applyW() {
+      var m = wheelMins();
+      if (wheel.mode === 's') {
+        form.s = m;
+        form.e = m + durByColor(form.c);
+      } else {
+        form.e = Math.max(form.s + 10, m);
+      }
+      syncEdit();
+      document.getElementById('wheelModal').classList.remove('open');
+    }
+    document.getElementById('wOk').onclick = applyW;
+    document.getElementById('wApply').onclick = applyW;
+
+    // 투명 위젯 & 설정
+    document.getElementById('btnWidget').onclick = function () { document.getElementById('widgetModal').classList.add('open'); };
+    document.getElementById('btnCloseWidget').onclick = function () { document.getElementById('widgetModal').classList.remove('open'); };
+    document.getElementById('btnForceSync').onclick = function () {
+      pullFromCloud(true);
+      startRealtimeStream();
+    };
+    document.getElementById('foldRow').onclick = function (e) {
+      var b = e.target.closest('.seg-btn');
+      if (!b) return;
+      pref.fold = b.getAttribute('data-f');
+      saveJson(KEY_PREF, pref);
+      applyPref();
+    };
+    document.getElementById('themeRow').onclick = function (e) {
+      var b = e.target.closest('.seg-btn');
+      if (!b) return;
+      pref.theme = b.getAttribute('data-t');
+      saveJson(KEY_PREF, pref);
+      applyPref();
+    };
+    document.getElementById('chkTrans').onchange = function (e) {
+      pref.trans = e.target.checked;
+      if (pref.trans && pref.opac === 100) pref.opac = 15;
+      saveJson(KEY_PREF, pref);
+      applyPref();
+    };
+    document.getElementById('chkNoon').onchange = function (e) {
+      pref.noonAlert = e.target.checked;
+      saveJson(KEY_PREF, pref);
+      if (pref.noonAlert && typeof Notification !== 'undefined' && Notification.permission === 'default') {
+        try { Notification.requestPermission(); } catch (err) {}
+      }
+    };
+    document.getElementById('btnTestNoonSet').onclick = function () {
+      triggerNoonFirstLessonAlert(true);
+    };
+    document.getElementById('rngOpac').oninput = function (e) {
+      pref.opac = Number(e.target.value);
+      pref.trans = pref.opac < 100;
+      saveJson(KEY_PREF, pref);
+      applyPref();
+    };
+    document.getElementById('inpWall').onchange = function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function (ev) {
+        pref.wall = ev.target.result;
+        pref.trans = true;
+        if (pref.opac > 40) pref.opac = 10;
+        saveJson(KEY_PREF, pref);
+        applyPref();
+      };
+      rd.readAsDataURL(f);
+    };
+    document.getElementById('btnClearWall').onclick = function () {
+      pref.wall = '';
+      pref.trans = false;
+      pref.opac = 100;
+      saveJson(KEY_PREF, pref);
+      applyPref();
+    };
+    document.getElementById('btnResetData').onclick = function () {
+      items = JSON.parse(JSON.stringify(INITIAL_48));
+      renderBlocks();
+      document.getElementById('widgetModal').classList.remove('open');
+      var resetMsg = '[일정 변경] 원본 시간표 48개 전체로 복원 및 동기화되었습니다.';
+      notify('update', resetMsg);
+      pushToCloud('update', resetMsg);
+    };
+
+    // 알림함
+    document.getElementById('btnNotif').onclick = function () {
+      unread = 0;
+      updateBadge();
+      renderNotifs();
+      document.getElementById('notifModal').classList.add('open');
+    };
+    document.getElementById('btnCloseNotif').onclick = function () { document.getElementById('notifModal').classList.remove('open'); };
+    document.getElementById('btnTestNoon').onclick = function () {
+      triggerNoonFirstLessonAlert(true);
+      renderNotifs();
+    };
+    document.getElementById('toast').onclick = function () {
+      document.getElementById('toast').classList.remove('show');
+      unread = 0;
+      updateBadge();
+      renderNotifs();
+      document.getElementById('notifModal').classList.add('open');
+    };
+
+    ['editModal', 'wheelModal', 'widgetModal', 'notifModal'].forEach(function (id) {
+      document.getElementById(id).onclick = function (e) {
+        if (e.target.id === id) document.getElementById(id).classList.remove('open');
+      };
+    });
+
+    // 달력 팝업: 버튼 다시 누르기 · 바깥 누르기 · 닫기 버튼 · Esc 로 닫힌다
+    document.getElementById('calBtn').onclick = function (e) {
+      e.stopPropagation();
+      if (document.getElementById('calPop').hidden) openCalendar();
+      else closeCalendar();
+    };
+    document.getElementById('calClose').onclick = function (e) {
+      e.stopPropagation();
+      closeCalendar();
+    };
+    document.getElementById('calPrev').onclick = function (e) {
+      e.stopPropagation();
+      calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() - 1, 1);
+      renderCalendar();
+    };
+    document.getElementById('calNext').onclick = function (e) {
+      e.stopPropagation();
+      calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + 1, 1);
+      renderCalendar();
+    };
+    document.addEventListener('click', function (e) {
+      var pop = document.getElementById('calPop');
+      if (pop.hidden) return;
+      if (pop.contains(e.target) || document.getElementById('calBtn').contains(e.target)) return;
+      closeCalendar();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Esc') closeCalendar();
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) {
+        pullFromCloud(false);
+        checkDailyNoonReminder();
+      }
+    });
+  }
+
+  buildGrid();
+  applyPref();
+  renderBlocks();
+  updateBadge();
+  initEvents();
+
+  // 클라우드 실시간 동기화 시작
+  pullFromCloud(false);
+  startRealtimeStream();
+
+  // 매일 낮 12시 첫 수업 무음 알림 체크
+  checkDailyNoonReminder();
+  setInterval(checkDailyNoonReminder, 30000);
+
+  // PWA: 홈 화면 설치용 서비스 워커
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
 </body>
 </html>
