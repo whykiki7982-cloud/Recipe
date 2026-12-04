@@ -14,7 +14,7 @@
    ============================================================ */
 
 window.SAMGUKJI_CHAR = {
-  updated: "2026-12-03",
+  updated: "2026-12-04",
 
   /* ---------- 나라·세력 ---------- */
   factions: [
@@ -192,7 +192,7 @@ window.SAMGUKJI_CHAR = {
       quote: "나를 알아주는 분은 동공뿐이로구나.",
       desc: "방천화극을 휘두르는 천하무적의 장수. 적토마에 마음이 흔들려 양아버지를 배신했어요.",
       story: "방천화극을 휘두르는 천하무적의 장수예요. 정원의 양아들이었지만, 동탁이 준 적토마와 금은보화에 마음이 흔들려 정원을 배신했어요. '인중여포, 마중적토'라는 말이 있을 만큼 무서운 장수였답니다.",
-      layout: { x: 12, y: 50 }
+      layout: { x: 37, y: 50 }
     },
     {
       id: "wangyun",
@@ -272,7 +272,7 @@ window.SAMGUKJI_CHAR = {
       quote: "연합군은 겁쟁이뿐이냐! 나와 겨룰 자 없나!",
       desc: "사수관을 맡은 크고 힘센 장수. 연합군 장수들을 잇달아 무너뜨렸어요.",
       story: "동탁이 아끼던 선봉장으로, 키가 크고 힘이 장사였어요. 사수관 앞에서 포충·유섭·반봉을 잇달아 무너뜨려 연합군을 두렵게 했지요. 하지만 무명의 궁수였던 관우와 겨루다가, 술이 식기 전에 무너지고 말았답니다.",
-      layout: { x: 67, y: 50 }
+      layout: { x: 87, y: 50 }
     },
     {
       id: "gongsunzan",
@@ -289,6 +289,22 @@ window.SAMGUKJI_CHAR = {
       desc: "흰 말을 타고 달리는 '백마장군'. 유비와 같은 스승 밑에서 배운 동문이에요.",
       story: "흰 옷과 흰 말로 전장을 달려 '백마장군'이라고 불린 제후예요. 유비와 함께 노식에게 배운 동문으로, 낙양에서 유비 삼형제를 데리고 반동탁 연합군에 나섰지요. 그 덕분에 유비와 관우가 처음으로 큰 전장에 설 수 있었답니다.",
       layout: { x: 87, y: 92 }
+    },
+    {
+      id: "liru",
+      name: "이유",
+      courtesyName: "—",
+      faction: "seoryang",
+      role: "동탁의 지혜로운 참모",
+      tag: "참모",
+      appearEp: 6,
+      debut: "제6화 「삼영전 여포」",
+      portrait: "portraits/liru.webp",
+      weapon: "—",
+      quote: "상국, 이제는 수도를 옮기셔야 합니다.",
+      desc: "동탁의 머리 역할을 한 참모. 낙양을 버리고 장안으로 천도하자고 꾀했어요.",
+      story: "동탁 곁에서 꾀를 내는 참모예요. 화웅이 무너지자 여포를 내보내자고 했고, 전세가 불리해지자 낙양을 버리고 장안으로 도읍을 옮기자고 했지요. 동탁이 저지른 일에는 이 참모의 꾀가 늘 함께 있었답니다.",
+      layout: { x: 62, y: 50 }
     }
   ],
 
@@ -297,120 +313,140 @@ window.SAMGUKJI_CHAR = {
     {
       from: "liubei", to: "guanyu",
       label: "의형제", kind: "bond", appearEp: 1,
-      labelAt: { x: 50, y: 84 },
+      labelAt: { x: 37, y: 81.5 },
       say: "복숭아밭에서 형과 아우를 맺었어요. 유비가 형, 관우가 둘째예요."
     },
     {
       from: "liubei", to: "zhangfei",
       label: "의형제", kind: "bond", appearEp: 1,
+      labelAt: { x: 51, y: 82.8 },
       say: "한뜻으로 맹세한 사이예요. 유비가 형, 장비가 막내예요."
     },
     {
       from: "guanyu", to: "zhangfei",
       label: "도원결의", kind: "bond", appearEp: 1,
+      labelAt: { x: 49.5, y: 85.6 },
       say: "성격은 달라도 마음이 통하는 단짝. 늘 나란히 싸워요."
     },
     {
       from: "liubei", to: "zhangjue",
       label: "황건적 토벌", kind: "foe", appearEp: 1,
-      say: "유비 삼형제가 황건적을 물리쳤어요. 세 영웅의 첫 출정 상대예요.",
-      labelAt: { x: 26, y: 84 }
+      labelAt: { x: 18.5, y: 81.8 },
+      say: "유비 삼형제가 황건적을 물리쳤어요. 세 영웅의 첫 출정 상대예요."
     },
     {
       from: "liubei", to: "caocao",
       label: "함께 싸움", kind: "bond", appearEp: 2,
-      say: "같은 때 황건적과 싸운 젊은 영웅이에요. 지금은 한마음으로 나라를 지키지만, 훗날에는 서로를 가장 경계하는 라이벌이 된답니다.",
-      labelAt: { x: 45, y: 50 }
+      labelAt: { x: 46.9, y: 63.1 },
+      say: "같은 때 황건적과 싸운 젊은 영웅이에요. 지금은 한마음으로 나라를 지키지만, 훗날에는 서로를 가장 경계하는 라이벌이 된답니다."
     },
     {
       from: "caocao", to: "yuanshao",
       label: "함께 환관 토벌", kind: "bond", appearEp: 3,
-      say: "하진이 죽자 원소와 조조가 힘을 합쳐 궁으로 쳐들어가 십상시를 토벌했어요.",
-      labelAt: { x: 64, y: 17 }
+      labelAt: { x: 62, y: 18.5 },
+      say: "하진이 죽자 원소와 조조가 힘을 합쳐 궁으로 쳐들어가 십상시를 토벌했어요."
     },
     {
       from: "dongzhuo", to: "dingyuan",
       label: "폐위 대립", kind: "foe", appearEp: 3,
-      say: "동탁이 황제를 바꾸려 하자 정원이 연회 자리에서 맞섰어요. 두 사람은 결국 군사로 부딪쳤답니다.",
-      labelAt: { x: 25, y: 58 }
+      labelAt: { x: 12, y: 50 },
+      say: "동탁이 황제를 바꾸려 하자 정원이 연회 자리에서 맞섰어요. 두 사람은 결국 군사로 부딪쳤답니다."
     },
     {
       from: "dongzhuo", to: "lvbu",
       label: "의부자", kind: "kin", appearEp: 3,
-      say: "동탁이 적토마와 재물로 여포의 마음을 얻어 새 양아들로 삼았어요.",
-      labelAt: { x: 22, y: 40 }
+      labelAt: { x: 24.5, y: 39.5 },
+      say: "동탁이 적토마와 재물로 여포의 마음을 얻어 새 양아들로 삼았어요."
     },
     {
       from: "dingyuan", to: "lvbu",
       label: "양아들", kind: "kin", appearEp: 3,
-      say: "여포는 정원의 양아들이었어요. 정원은 여포를 앞세워 동탁과 싸웠지만, 끝내 배신을 당했답니다.",
-      labelAt: { x: 27, y: 67 }
+      labelAt: { x: 27.5, y: 58 },
+      say: "여포는 정원의 양아들이었어요. 정원은 여포를 앞세워 동탁과 싸웠지만, 끝내 배신을 당했답니다."
     },
     {
       from: "dongzhuo", to: "xiandi",
       label: "옹립한 황제", kind: "kin", appearEp: 4,
-      say: "동탁이 소제를 끌어내리고, 아홉 살 진류왕 유협을 새 황제(헌제)로 세웠어요. 어린 황제는 동탁의 꼭두각시가 되었답니다.",
-      labelAt: { x: 21, y: 16 }
+      labelAt: { x: 12, y: 18.5 },
+      say: "동탁이 소제를 끌어내리고, 아홉 살 진류왕 유협을 새 황제(헌제)로 세웠어요. 어린 황제는 동탁의 꼭두각시가 되었답니다."
     },
     {
       from: "dongzhuo", to: "wangyun",
       label: "겉으론 아부", kind: "foe", appearEp: 4,
-      say: "왕윤은 동탁 앞에서 고개를 숙이며 살았지만, 속으로는 나라를 되살릴 궁리를 하고 있었어요.",
-      labelAt: { x: 36, y: 23 }
+      labelAt: { x: 21.5, y: 21 },
+      say: "왕윤은 동탁 앞에서 고개를 숙이며 살았지만, 속으로는 나라를 되살릴 궁리를 하고 있었어요."
     },
     {
       from: "wangyun", to: "caocao",
       label: "보도 한 자루", kind: "kin", appearEp: 4,
-      say: "왕윤은 조조에게 칠성보도를 맡기며 동탁을 없애 달라고 했어요. 나라를 걱정하는 두 사람의 마음이 통했답니다.",
-      labelAt: { x: 46, y: 18 }
+      labelAt: { x: 52.5, y: 21 },
+      say: "왕윤은 조조에게 칠성보도를 맡기며 동탁을 없애 달라고 했어요. 나라를 걱정하는 두 사람의 마음이 통했답니다."
     },
     {
       from: "caocao", to: "dongzhuo",
       label: "목숨을 노림", kind: "foe", appearEp: 4,
-      say: "조조는 동탁의 신하처럼 굴면서도 칠성보도로 그 목숨을 노렸어요. 거울에 들킨 뒤에는 낙양을 버리고 달아났답니다.",
-      labelAt: { x: 37, y: 33 }
+      labelAt: { x: 37, y: 29 },
+      say: "조조는 동탁의 신하처럼 굴면서도 칠성보도로 그 목숨을 노렸어요. 거울에 들킨 뒤에는 낙양을 버리고 달아났답니다."
     },
     {
       from: "caocao", to: "chengong",
       label: "함께 도망", kind: "bond", appearEp: 4,
-      say: "중모현령 진궁은 조조의 뜻을 높이 사서 벼슬을 버리고 함께 도망쳤어요. 그러나 여백사 집의 일을 보고 곁을 떠났답니다.",
-      labelAt: { x: 76, y: 24 }
+      labelAt: { x: 74.5, y: 29 },
+      say: "중모현령 진궁은 조조의 뜻을 높이 사서 벼슬을 버리고 함께 도망쳤어요. 그러나 여백사 집의 일을 보고 곁을 떠났답니다."
     },
     {
       from: "yuanshao", to: "sunjian",
       label: "맹주와 선봉", kind: "bond", appearEp: 5,
-      say: "원소가 열여덟 제후의 맹주가 되고, 손견이 선봉을 맡았어요. 겉으로는 힘을 합쳤지만 속마음은 달랐답니다.",
-      labelAt: { x: 85, y: 16 }
+      labelAt: { x: 74.5, y: 39.5 },
+      say: "원소가 열여덟 제후의 맹주가 되고, 손견이 선봉을 맡았어요. 겉으로는 힘을 합쳤지만 속마음은 달랐답니다."
     },
     {
       from: "sunjian", to: "huaxiong",
       label: "사수관의 맞수", kind: "foe", appearEp: 5,
-      say: "손견이 사수관으로 달려가 화웅을 이겼고, 화웅은 밤에 손견의 진영을 급습해 앙갚음했어요.",
-      labelAt: { x: 83, y: 58 }
+      labelAt: { x: 83.9, y: 60.5 },
+      say: "손견이 사수관으로 달려가 화웅을 이겼고, 화웅은 밤에 손견의 진영을 급습해 앙갚음했어요."
     },
     {
       from: "guanyu", to: "huaxiong",
       label: "온주참화웅", kind: "foe", appearEp: 5,
-      say: "무명의 궁수 관우가 '술이 식기 전에' 돌아오겠다고 나서서 화웅을 이겼어요. 관우의 이름을 온 세상에 알린 싸움이랍니다.",
-      labelAt: { x: 56, y: 62 }
+      labelAt: { x: 62, y: 71 },
+      say: "무명의 궁수 관우가 '술이 식기 전에' 돌아오겠다고 나서서 화웅을 이겼어요. 관우의 이름을 온 세상에 알린 싸움이랍니다."
     },
     {
       from: "liubei", to: "gongsunzan",
       label: "같은 스승의 동문", kind: "bond", appearEp: 5,
-      say: "유비와 공손찬은 노식에게 함께 배운 동문이에요. 공손찬을 따라 유비 삼형제가 연합군에 나섰답니다.",
-      labelAt: { x: 62, y: 66 }
+      labelAt: { x: 56, y: 79 },
+      say: "유비와 공손찬은 노식에게 함께 배운 동문이에요. 공손찬을 따라 유비 삼형제가 연합군에 나섰답니다."
     },
     {
       from: "dongzhuo", to: "huaxiong",
       label: "동탁의 선봉장", kind: "kin", appearEp: 5,
-      say: "동탁은 여포를 곁에 두고, 화웅에게 군사 오만을 주어 사수관을 지키게 했어요.",
-      labelAt: { x: 36, y: 44 }
+      labelAt: { x: 49.5, y: 39.5 },
+      say: "동탁은 여포를 곁에 두고, 화웅에게 군사 오만을 주어 사수관을 지키게 했어요."
     },
     {
       from: "caocao", to: "guanyu",
       label: "술 한 잔의 안목", kind: "bond", appearEp: 5,
-      say: "제후들이 관우를 비웃을 때, 조조만은 그의 기운을 알아보고 따뜻한 술을 건넸어요.",
-      labelAt: { x: 45, y: 57 }
+      labelAt: { x: 61.9, y: 41.9 },
+      say: "제후들이 관우를 비웃을 때, 조조만은 그의 기운을 알아보고 따뜻한 술을 건넸어요."
+    },
+    {
+      from: "dongzhuo", to: "liru",
+      label: "천도를 권한 참모", kind: "kin", appearEp: 6,
+      labelAt: { x: 31, y: 37 },
+      say: "이유는 동탁의 머리 역할을 한 참모예요. 여포를 내보내자고 했고, 낙양을 버리고 장안으로 옮기자고 꾀했답니다."
+    },
+    {
+      from: "lvbu", to: "zhangfei",
+      label: "삼성가노", kind: "foe", appearEp: 6,
+      labelAt: { x: 57.4, y: 75.5 },
+      say: "장비가 「성을 세 번 바꾼 종!」이라며 여포에게 달려들어 오십여 합을 겨뤘어요."
+    },
+    {
+      from: "lvbu", to: "liubei",
+      label: "삼영전 여포", kind: "foe", appearEp: 6,
+      labelAt: { x: 37, y: 60.5 },
+      say: "유비·관우·장비 세 영웅이 힘을 합쳐 여포 한 사람을 에워쌌어요. 여포는 그 틈을 타 달아났답니다."
     }
   ]
 };
