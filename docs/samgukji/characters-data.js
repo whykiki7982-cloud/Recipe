@@ -14,7 +14,7 @@
    ============================================================ */
 
 window.SAMGUKJI_CHAR = {
-  updated: "2026-12-04",
+  updated: "2026-12-06",
 
   /* ---------- 나라·세력 ---------- */
   factions: [
@@ -49,7 +49,7 @@ window.SAMGUKJI_CHAR = {
       quote: "백성이 편히 사는 세상… 꼭 만들고 말 거야.",
       desc: "짚신과 돗자리를 짜며 어머니를 모시던 착한 청년. 백성을 구하겠다는 꿈을 품었어요.",
       story: "가난하지만 마음이 곱고 효성스러운 청년이에요. 나라가 어지러워지자 “백성이 편히 사는 세상을 만들겠다”며 의병을 일으켰지요. 힘보다 사람의 마음을 먼저 보는, 세 형제의 든든한 맏형이에요.",
-      layout: { x: 37, y: 71 }
+      layout: { x: 37, y: 71.7 }
     },
     {
       id: "guanyu",
@@ -65,7 +65,7 @@ window.SAMGUKJI_CHAR = {
       quote: "의로운 일이라면 이 관우, 목숨을 아끼지 않겠소.",
       desc: "붉은 얼굴에 긴 수염이 멋진 장수. 한번 약속하면 끝까지 지키는 의리파예요.",
       story: "붉은 얼굴과 긴 수염, 초록 두건이 트레이드마크인 장수예요. 말수가 적지만 한번 한 약속은 절대 어기지 않아요. 형 유비를 하늘처럼 따르는 의리의 사나이랍니다.",
-      layout: { x: 37, y: 92 }
+      layout: { x: 37, y: 88 }
     },
     {
       id: "zhangfei",
@@ -81,7 +81,7 @@ window.SAMGUKJI_CHAR = {
       quote: "좋아! 그럼 오늘부터 우리 셋은 한몸이다!",
       desc: "목소리 우렁차고 힘이 센 호탕한 사나이. 화가 빨리 나지만 금방 웃어요.",
       story: "우렁찬 목소리에 힘도 장사예요. 복숭아밭에서 맹세하자고 먼저 나선 것도 장비였어요. 다혈질이라 가끔 앞서가지만, 형들을 위해서라면 물불을 가리지 않는 막내랍니다.",
-      layout: { x: 62, y: 92 }
+      layout: { x: 62, y: 88 }
     },
     {
       id: "zhangjue",
@@ -97,7 +97,7 @@ window.SAMGUKJI_CHAR = {
       quote: "노란 두건을 쓰면 굶지 않는다! 나를 따르라!",
       desc: "굶주린 백성들에게 노란 두건을 나눠 주며 무리를 모은 도술사예요.",
       story: "가뭄과 세금에 지친 백성들에게 “하늘은 죽고 땅은 살아난다”고 외치며 노란 두건을 나눠 주었어요. 처음엔 백성을 돕는 것처럼 보였지만, 점점 나라를 흔드는 큰 난이 되었답니다.",
-      layout: { x: 12, y: 92 }
+      layout: { x: 12, y: 55.4 }
     },
     {
       id: "caocao",
@@ -113,7 +113,7 @@ window.SAMGUKJI_CHAR = {
       quote: "난세에 영웅이 나기 마련이지!",
       desc: "황건적을 무찌르며 이름을 떨친 젊은 장수. 머리가 아주 좋고 야심이 커요.",
       story: "유비와 같은 때에 황건적을 무찌르며 이름을 알린 젊은 장수예요. 파란 옷과 의천검을 좋아하고, 세상을 보는 눈이 남다르지요. “난세에 영웅이 나기 마련이지!”라고 말하던 그는 훗날 위나라의 기초를 세우는 큰 인물이 된답니다.",
-      layout: { x: 62, y: 29 }
+      layout: { x: 62, y: 39.1 }
     },
     {
       id: "hejin",
@@ -144,7 +144,7 @@ window.SAMGUKJI_CHAR = {
       quote: "환관들이 대신을 해쳤다! 의로운 자는 나와 함께하라!",
       desc: "사대 명문가 원씨 집안의 장수. 하진이 죽자 궁으로 쳐들어가 십상시를 토벌했어요.",
       story: "대대로 높은 벼슬을 지낸 원씨 집안의 젊은 장수예요. 하진이 십상시에게 죽자 군사를 이끌고 궁으로 쳐들어가 환관들을 토벌했어요. 훗날에는 동탁에 맞서 군사들을 모으는 지도자가 된답니다.",
-      layout: { x: 62, y: 8 }
+      layout: { x: 87, y: 6.5 }
     },
     {
       id: "dongzhuo",
@@ -160,7 +160,7 @@ window.SAMGUKJI_CHAR = {
       quote: "나를 따르는 자는 살고, 거스르는 자는 죽는다.",
       desc: "서량에서 군사를 키운 거친 장수. 황제를 지키러 왔다가 오히려 황제를 바꾸려 했어요.",
       story: "서량의 거친 장수로, 하진의 부름을 받고 이십만 대군을 이끌고 낙양에 들어왔어요. 황제를 지키는 대신 오히려 황제를 바꾸려 하고, 여포를 양아들로 삼아 권세를 휘둘렀답니다. 백성들은 그를 두려워했어요.",
-      layout: { x: 12, y: 29 }
+      layout: { x: 12, y: 22.8 }
     },
     {
       id: "dingyuan",
@@ -176,7 +176,7 @@ window.SAMGUKJI_CHAR = {
       quote: "천자는 선제의 아들이요, 아무 잘못도 없으시다!",
       desc: "동탁의 폐위에 맞선 장수. 양아들 여포를 앞세워 동탁의 군대를 크게 이겼어요.",
       story: "형주를 다스리던 장수예요. 동탁이 황제를 폐하려 하자 연회 자리에서 “안 된다!” 하고 맞섰고, 양아들 여포를 앞세워 동탁의 군대를 크게 이겼어요. 하지만 양아들 여포의 배신으로 목숨을 잃었답니다.",
-      layout: { x: 12, y: 71 }
+      layout: { x: 12, y: 39.1 }
     },
     {
       id: "lvbu",
@@ -192,7 +192,7 @@ window.SAMGUKJI_CHAR = {
       quote: "나를 알아주는 분은 동공뿐이로구나.",
       desc: "방천화극을 휘두르는 천하무적의 장수. 적토마에 마음이 흔들려 양아버지를 배신했어요.",
       story: "방천화극을 휘두르는 천하무적의 장수예요. 정원의 양아들이었지만, 동탁이 준 적토마와 금은보화에 마음이 흔들려 정원을 배신했어요. '인중여포, 마중적토'라는 말이 있을 만큼 무서운 장수였답니다.",
-      layout: { x: 37, y: 50 }
+      layout: { x: 37, y: 55.4 }
     },
     {
       id: "wangyun",
@@ -208,7 +208,7 @@ window.SAMGUKJI_CHAR = {
       quote: "이 칼은 나라를 지켜 온 보검이오. 부디 바르게 쓰시오.",
       desc: "촛불 아래에서 나라 걱정에 눈물 짓던 늙은 재상. 조조에게 칠성보도를 맡겼어요.",
       story: "한나라의 높은 벼슬 '사도'를 지낸 늙은 신하예요. 동탁 앞에서는 고개를 숙였지만 속으로는 나라를 되살릴 궁리를 했지요. 조조에게 칠성보도를 맡기며 동탁을 없앨 뜻을 함께했고, 훗날에는 여포를 움직여 동탁을 없애는 큰일을 해낸답니다.",
-      layout: { x: 37, y: 8 }
+      layout: { x: 37, y: 6.5 }
     },
     {
       id: "xiandi",
@@ -224,7 +224,7 @@ window.SAMGUKJI_CHAR = {
       quote: "그대는 호가하러 온 자인가, 겁가하러 온 자인가?",
       desc: "3화에서 동탁에게 또박또박 꾸짖은 총명한 진류왕. 동탁의 손에 황제가 되었어요.",
       story: "3화에서 갈대밭을 벗어나 동탁 앞에서도 당당하게 꾸짖었던 총명한 진류왕 유협이에요. 동탁이 소제를 끌어내리고 이 아이를 새 황제로 세웠지요. 그러나 어린 헌제는 동탁의 꼭두각시가 되어 아무 힘도 쓸 수 없었답니다.",
-      layout: { x: 12, y: 8 }
+      layout: { x: 12, y: 6.5 }
     },
     {
       id: "chengong",
@@ -240,7 +240,7 @@ window.SAMGUKJI_CHAR = {
       quote: "그대는… 정말 의리 없는 사람이오.",
       desc: "조조를 잡았다가 그의 뜻을 높이 사 함께 도망친 현령. 하지만 마지막에 곁을 떠났어요.",
       story: "중모현의 젊은 현령이에요. 동탁을 없애려 했다는 조조의 말을 듣고 벼슬을 버려 함께 길을 나섰습니다. 하지만 여백사의 집에서 조조가 보인 냉정함을 보고 마음을 돌렸지요. 훗날에는 여포의 참모가 되어 조조와 맞서게 됩니다.",
-      layout: { x: 87, y: 29 }
+      layout: { x: 62, y: 22.8 }
     },
     {
       id: "sunjian",
@@ -256,7 +256,7 @@ window.SAMGUKJI_CHAR = {
       quote: "강동의 맹호가 왔다! 관문을 열어라!",
       desc: "연합군의 선봉에 선 강동의 장수. 훗날 오나라를 세우는 손권의 아버지예요.",
       story: "강동 땅에서 이름을 떨친 용감한 장수로, '강동의 맹호'라고 불렸어요. 반동탁 연합군에서는 맨 앞에 서서 사수관으로 달려가 화웅을 이겼지요. 하지만 군량을 맡은 원술의 시기를 받아 군량이 끊기는 바람에, 충신 조무를 잃고 물러나야 했답니다. 훗날 오나라를 세우는 손권의 아버지이기도 해요.",
-      layout: { x: 87, y: 71 }
+      layout: { x: 87, y: 39.1 }
     },
     {
       id: "huaxiong",
@@ -272,7 +272,7 @@ window.SAMGUKJI_CHAR = {
       quote: "연합군은 겁쟁이뿐이냐! 나와 겨룰 자 없나!",
       desc: "사수관을 맡은 크고 힘센 장수. 연합군 장수들을 잇달아 무너뜨렸어요.",
       story: "동탁이 아끼던 선봉장으로, 키가 크고 힘이 장사였어요. 사수관 앞에서 포충·유섭·반봉을 잇달아 무너뜨려 연합군을 두렵게 했지요. 하지만 무명의 궁수였던 관우와 겨루다가, 술이 식기 전에 무너지고 말았답니다.",
-      layout: { x: 87, y: 50 }
+      layout: { x: 62, y: 55.4 }
     },
     {
       id: "gongsunzan",
@@ -288,7 +288,7 @@ window.SAMGUKJI_CHAR = {
       quote: "이분은 나와 같은 스승 밑에서 배운 유현덕이오.",
       desc: "흰 말을 타고 달리는 '백마장군'. 유비와 같은 스승 밑에서 배운 동문이에요.",
       story: "흰 옷과 흰 말로 전장을 달려 '백마장군'이라고 불린 제후예요. 유비와 함께 노식에게 배운 동문으로, 낙양에서 유비 삼형제를 데리고 반동탁 연합군에 나섰지요. 그 덕분에 유비와 관우가 처음으로 큰 전장에 설 수 있었답니다.",
-      layout: { x: 87, y: 92 }
+      layout: { x: 12, y: 71.7 }
     },
     {
       id: "liru",
@@ -304,7 +304,55 @@ window.SAMGUKJI_CHAR = {
       quote: "상국, 이제는 수도를 옮기셔야 합니다.",
       desc: "동탁의 머리 역할을 한 참모. 낙양을 버리고 장안으로 천도하자고 꾀했어요.",
       story: "동탁 곁에서 꾀를 내는 참모예요. 화웅이 무너지자 여포를 내보내자고 했고, 전세가 불리해지자 낙양을 버리고 장안으로 도읍을 옮기자고 했지요. 동탁이 저지른 일에는 이 참모의 꾀가 늘 함께 있었답니다.",
-      layout: { x: 62, y: 50 }
+      layout: { x: 37, y: 22.8 }
+    },
+    {
+      id: "caohong",
+      name: "조홍",
+      courtesyName: "자렴",
+      faction: "wi",
+      role: "형을 살린 사촌 동생",
+      tag: "조홍",
+      appearEp: 7,
+      debut: "제7화 「전국옥새와 깨어진 맹세」",
+      portrait: "portraits/caohong.webp",
+      weapon: "긴 칼",
+      quote: "천하에 홍은 없어도 되나, 공은 없어서는 안 됩니다!",
+      desc: "조조의 사촌. 형양에서 패한 조조에게 자기 말을 내주고 걸어서 따라갔어요.",
+      story: "조조의 사촌 동생이에요. 조조가 동탁을 홀로 쫓다가 형양에서 크게 패했을 때, 조홍은 자기 말을 조조에게 내주고 자기는 걸어서 뒤따랐어요. “천하에 나 조홍은 없어도 되지만, 형님은 없어서는 안 된다”는 이 말은 삼국지에서 가장 유명한 의리 이야기로 남았답니다.",
+      layout: { x: 62, y: 71.7 }
+    },
+    {
+      id: "liubiao",
+      name: "유표",
+      courtesyName: "경승",
+      faction: "hwang",
+      role: "형주를 다스린 제후",
+      tag: "유표",
+      appearEp: 7,
+      debut: "제7화 「전국옥새와 깨어진 맹세」",
+      portrait: "portraits/liubiao.webp",
+      weapon: "긴 창과 군사",
+      quote: "옥새를 남기고 가시오. 그렇지 않으면 길을 열지 않겠소.",
+      desc: "형주를 다스린 조용하고 신중한 제후. 원소의 밀서를 받고 손견의 길을 막았어요.",
+      story: "지금의 후베이성 일대인 형주를 다스린 제후예요. 겉으로는 조용하고 신중했지만, 강한 군사를 거느린 인물이었지요. 원소의 밀서를 받고 강동으로 가는 손견을 막아섰다가, 그날로 손견과 원수가 되었답니다. 훗날 손견의 아들 손권과도 오랫동안 형주를 두고 다투게 됩니다.",
+      layout: { x: 62, y: 6.5 }
+    },
+    {
+      id: "xurong",
+      name: "서영",
+      courtesyName: "—",
+      faction: "seoryang",
+      role: "형양의 매복 장수",
+      tag: "서영",
+      appearEp: 7,
+      debut: "제7화 「전국옥새와 깨어진 맹세」",
+      portrait: "portraits/xurong.webp",
+      weapon: "활과 긴 칼",
+      quote: "걸려들었다! 하나도 놓치지 마라!",
+      desc: "동탁이 아끼던 장수. 형양 변수에 숨어 조조의 군사를 크게 무너뜨렸어요.",
+      story: "서량에서 온 동탁의 장수예요. 조조가 홀로 동탁을 쫓아 형양의 변수에 이르자, 강을 등지고 진을 친 뒤 사방에서 활을 쏘아 조조의 군사를 가둬 버렸답니다. 이 싸움에서 조조는 화살을 맞고 겨우 목숨만 건져 달아났어요.",
+      layout: { x: 87, y: 55.4 }
     }
   ],
 
@@ -313,140 +361,164 @@ window.SAMGUKJI_CHAR = {
     {
       from: "liubei", to: "guanyu",
       label: "의형제", kind: "bond", appearEp: 1,
-      labelAt: { x: 37, y: 81.5 },
+      labelAt: { x: 37, y: 79.8 },
       say: "복숭아밭에서 형과 아우를 맺었어요. 유비가 형, 관우가 둘째예요."
     },
     {
       from: "liubei", to: "zhangfei",
       label: "의형제", kind: "bond", appearEp: 1,
-      labelAt: { x: 51, y: 82.8 },
+      labelAt: { x: 53, y: 79.3 },
       say: "한뜻으로 맹세한 사이예요. 유비가 형, 장비가 막내예요."
     },
     {
       from: "guanyu", to: "zhangfei",
       label: "도원결의", kind: "bond", appearEp: 1,
-      labelAt: { x: 49.5, y: 85.6 },
+      labelAt: { x: 49.5, y: 82.8 },
       say: "성격은 달라도 마음이 통하는 단짝. 늘 나란히 싸워요."
     },
     {
       from: "liubei", to: "zhangjue",
       label: "황건적 토벌", kind: "foe", appearEp: 1,
-      labelAt: { x: 18.5, y: 81.8 },
+      labelAt: { x: 13.5, y: 63.3 },
       say: "유비 삼형제가 황건적을 물리쳤어요. 세 영웅의 첫 출정 상대예요."
     },
     {
       from: "liubei", to: "caocao",
       label: "함께 싸움", kind: "bond", appearEp: 2,
-      labelAt: { x: 46.9, y: 63.1 },
+      labelAt: { x: 50.7, y: 48.6 },
       say: "같은 때 황건적과 싸운 젊은 영웅이에요. 지금은 한마음으로 나라를 지키지만, 훗날에는 서로를 가장 경계하는 라이벌이 된답니다."
     },
     {
       from: "caocao", to: "yuanshao",
-      label: "함께 환관 토벌", kind: "bond", appearEp: 3,
-      labelAt: { x: 62, y: 18.5 },
+      label: "환관 토벌", kind: "bond", appearEp: 3,
+      labelAt: { x: 79.5, y: 16.3 },
       say: "하진이 죽자 원소와 조조가 힘을 합쳐 궁으로 쳐들어가 십상시를 토벌했어요."
     },
     {
       from: "dongzhuo", to: "dingyuan",
       label: "폐위 대립", kind: "foe", appearEp: 3,
-      labelAt: { x: 12, y: 50 },
+      labelAt: { x: 12, y: 30.9 },
       say: "동탁이 황제를 바꾸려 하자 정원이 연회 자리에서 맞섰어요. 두 사람은 결국 군사로 부딪쳤답니다."
     },
     {
       from: "dongzhuo", to: "lvbu",
       label: "의부자", kind: "kin", appearEp: 3,
-      labelAt: { x: 24.5, y: 39.5 },
+      labelAt: { x: 30.8, y: 42.1 },
       say: "동탁이 적토마와 재물로 여포의 마음을 얻어 새 양아들로 삼았어요."
     },
     {
       from: "dingyuan", to: "lvbu",
       label: "양아들", kind: "kin", appearEp: 3,
-      labelAt: { x: 27.5, y: 58 },
+      labelAt: { x: 24.5, y: 47.2 },
       say: "여포는 정원의 양아들이었어요. 정원은 여포를 앞세워 동탁과 싸웠지만, 끝내 배신을 당했답니다."
     },
     {
       from: "dongzhuo", to: "xiandi",
       label: "옹립한 황제", kind: "kin", appearEp: 4,
-      labelAt: { x: 12, y: 18.5 },
+      labelAt: { x: 12, y: 14.7 },
       say: "동탁이 소제를 끌어내리고, 아홉 살 진류왕 유협을 새 황제(헌제)로 세웠어요. 어린 황제는 동탁의 꼭두각시가 되었답니다."
     },
     {
       from: "dongzhuo", to: "wangyun",
       label: "겉으론 아부", kind: "foe", appearEp: 4,
-      labelAt: { x: 21.5, y: 21 },
+      labelAt: { x: 35.5, y: 14.4 },
       say: "왕윤은 동탁 앞에서 고개를 숙이며 살았지만, 속으로는 나라를 되살릴 궁리를 하고 있었어요."
     },
     {
       from: "wangyun", to: "caocao",
-      label: "보도 한 자루", kind: "kin", appearEp: 4,
-      labelAt: { x: 52.5, y: 21 },
+      label: "보도", kind: "kin", appearEp: 4,
+      labelAt: { x: 44.5, y: 16.3 },
       say: "왕윤은 조조에게 칠성보도를 맡기며 동탁을 없애 달라고 했어요. 나라를 걱정하는 두 사람의 마음이 통했답니다."
     },
     {
       from: "caocao", to: "dongzhuo",
       label: "목숨을 노림", kind: "foe", appearEp: 4,
-      labelAt: { x: 37, y: 29 },
+      labelAt: { x: 37, y: 30.9 },
       say: "조조는 동탁의 신하처럼 굴면서도 칠성보도로 그 목숨을 노렸어요. 거울에 들킨 뒤에는 낙양을 버리고 달아났답니다."
     },
     {
       from: "caocao", to: "chengong",
       label: "함께 도망", kind: "bond", appearEp: 4,
-      labelAt: { x: 74.5, y: 29 },
+      labelAt: { x: 62, y: 30.9 },
       say: "중모현령 진궁은 조조의 뜻을 높이 사서 벼슬을 버리고 함께 도망쳤어요. 그러나 여백사 집의 일을 보고 곁을 떠났답니다."
     },
     {
       from: "yuanshao", to: "sunjian",
       label: "맹주와 선봉", kind: "bond", appearEp: 5,
-      labelAt: { x: 74.5, y: 39.5 },
+      labelAt: { x: 87, y: 22.8 },
       say: "원소가 열여덟 제후의 맹주가 되고, 손견이 선봉을 맡았어요. 겉으로는 힘을 합쳤지만 속마음은 달랐답니다."
     },
     {
       from: "sunjian", to: "huaxiong",
-      label: "사수관의 맞수", kind: "foe", appearEp: 5,
-      labelAt: { x: 83.9, y: 60.5 },
+      label: "사수관 맞수", kind: "foe", appearEp: 5,
+      labelAt: { x: 74.5, y: 47.2 },
       say: "손견이 사수관으로 달려가 화웅을 이겼고, 화웅은 밤에 손견의 진영을 급습해 앙갚음했어요."
     },
     {
       from: "guanyu", to: "huaxiong",
       label: "온주참화웅", kind: "foe", appearEp: 5,
-      labelAt: { x: 62, y: 71 },
+      labelAt: { x: 54.5, y: 65.2 },
       say: "무명의 궁수 관우가 '술이 식기 전에' 돌아오겠다고 나서서 화웅을 이겼어요. 관우의 이름을 온 세상에 알린 싸움이랍니다."
     },
     {
       from: "liubei", to: "gongsunzan",
-      label: "같은 스승의 동문", kind: "bond", appearEp: 5,
-      labelAt: { x: 56, y: 79 },
+      label: "동문", kind: "bond", appearEp: 5,
+      labelAt: { x: 24.5, y: 76.9 },
       say: "유비와 공손찬은 노식에게 함께 배운 동문이에요. 공손찬을 따라 유비 삼형제가 연합군에 나섰답니다."
     },
     {
       from: "dongzhuo", to: "huaxiong",
-      label: "동탁의 선봉장", kind: "kin", appearEp: 5,
-      labelAt: { x: 49.5, y: 39.5 },
+      label: "동탁의 선봉", kind: "kin", appearEp: 5,
+      labelAt: { x: 37, y: 39.1 },
       say: "동탁은 여포를 곁에 두고, 화웅에게 군사 오만을 주어 사수관을 지키게 했어요."
     },
     {
       from: "caocao", to: "guanyu",
-      label: "술 한 잔의 안목", kind: "bond", appearEp: 5,
-      labelAt: { x: 61.9, y: 41.9 },
+      label: "술 한 잔", kind: "bond", appearEp: 5,
+      labelAt: { x: 59, y: 45.5 },
       say: "제후들이 관우를 비웃을 때, 조조만은 그의 기운을 알아보고 따뜻한 술을 건넸어요."
     },
     {
       from: "dongzhuo", to: "liru",
-      label: "천도를 권한 참모", kind: "kin", appearEp: 6,
-      labelAt: { x: 31, y: 37 },
+      label: "천도의 꾀", kind: "kin", appearEp: 6,
+      labelAt: { x: 24.5, y: 17.6 },
       say: "이유는 동탁의 머리 역할을 한 참모예요. 여포를 내보내자고 했고, 낙양을 버리고 장안으로 옮기자고 꾀했답니다."
     },
     {
       from: "lvbu", to: "zhangfei",
       label: "삼성가노", kind: "foe", appearEp: 6,
-      labelAt: { x: 57.4, y: 75.5 },
+      labelAt: { x: 50.4, y: 77.8 },
       say: "장비가 「성을 세 번 바꾼 종!」이라며 여포에게 달려들어 오십여 합을 겨뤘어요."
     },
     {
       from: "lvbu", to: "liubei",
       label: "삼영전 여포", kind: "foe", appearEp: 6,
-      labelAt: { x: 37, y: 60.5 },
+      labelAt: { x: 37, y: 63.5 },
       say: "유비·관우·장비 세 영웅이 힘을 합쳐 여포 한 사람을 에워쌌어요. 여포는 그 틈을 타 달아났답니다."
+    },
+    {
+      from: "caocao", to: "caohong",
+      label: "말을 내줌", kind: "kin", appearEp: 7,
+      labelAt: { x: 62, y: 61.9 },
+      say: "형양에서 패한 조조에게 조홍이 제 말을 내주고 걸어서 따라갔어요. “천하에 홍은 없어도 되나 공은 없어서는 안 됩니다”라는 말은 지금도 유명하답니다."
+    },
+    {
+      from: "sunjian", to: "liubiao",
+      label: "옥새와 원한", kind: "foe", appearEp: 7,
+      labelAt: { x: 86, y: 28.8 },
+      say: "원소의 밀서를 받은 유표가 강동으로 가는 손견의 길을 막았어요. 두 사람은 이날 원수가 되었답니다."
+    },
+    {
+      from: "xurong", to: "caocao",
+      label: "형양 매복", kind: "foe", appearEp: 7,
+      labelAt: { x: 86, y: 45.4 },
+      say: "동탁의 장수 서영이 형양 변수에 숨어 있다가, 홀로 쫓아온 조조의 군사를 크게 무너뜨렸어요."
+    },
+    {
+      from: "yuanshao", to: "liubiao",
+      label: "밀서", kind: "kin", appearEp: 7,
+      labelAt: { x: 74.5, y: 11.7 },
+      say: "원소는 손견이 옥새를 숨겼다며 유표에게 밀서를 보내 길을 막게 했어요. 맹주의 약속은 이렇게 사사로운 꾀로 바뀌었답니다."
     }
   ]
 };
