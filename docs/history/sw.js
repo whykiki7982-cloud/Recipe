@@ -1,6 +1,6 @@
 /* 한국사 만화 — 오프라인에서도 읽히도록 그림을 미리 담아 둡니다.
    새 회차를 올릴 때는 아래 CACHE 이름의 날짜/번호를 꼭 바꿔 주세요. */
-var CACHE = 'history-2026-12-05-1';
+var CACHE = 'history-2026-12-06-1';
 
 var CORE = [
   './', './index.html',
@@ -12,11 +12,13 @@ var CORE = [
   './portraits/jumong.webp', './portraits/onjo.webp', './portraits/hyeokgeose.webp', './portraits/suro.webp',
   './portraits/geunchogo.webp', './portraits/sosurim.webp', './portraits/gwanggaeto.webp', './portraits/jangsu.webp',
   './portraits/muryeong.webp', './portraits/seong.webp', './portraits/jijeung.webp', './portraits/beopheung.webp', './portraits/jinheung.webp',
+  './portraits/yeongyang.webp', './portraits/eulji.webp', './portraits/suiyangje.webp',
   './artifacts/bipah-donggeom.webp', './artifacts/goindol.webp', './artifacts/misongni-pot.webp',
   './artifacts/sehyung-sword.webp', './artifacts/janmunui-mirror.webp', './artifacts/iron-farmtool.webp',
   './artifacts/howu-bowl.webp', './artifacts/naju-crown.webp', './artifacts/cheonmachong-crown.webp',
   './artifacts/gwanggaeto-stele.webp', './artifacts/chiljido.webp', './artifacts/muyongchong-hunting.webp',
-  './artifacts/muryeong-crown.webp', './artifacts/baekje-incense.webp', './artifacts/jinheung-stele.webp'
+  './artifacts/muryeong-crown.webp', './artifacts/baekje-incense.webp', './artifacts/jinheung-stele.webp',
+  './artifacts/goguryeo-armor.webp', './artifacts/goguryeo-horsegear.webp', './artifacts/samguksagi.webp'
 ];
 
 var EP1 = [];
@@ -41,7 +43,12 @@ for (var i = 1; i <= 14; i++) {
   EP5.push('./ep05/panel' + (i < 10 ? '0' + i : i) + '.webp');
 }
 EP5.push('./ep05/cover.webp');
-var ASSETS = CORE.concat(EP1).concat(EP2).concat(EP3).concat(EP4).concat(EP5);
+var EP6 = [];
+for (var i = 1; i <= 14; i++) {
+  EP6.push('./ep06/panel' + (i < 10 ? '0' + i : i) + '.webp');
+}
+EP6.push('./ep06/cover.webp');
+var ASSETS = CORE.concat(EP1).concat(EP2).concat(EP3).concat(EP4).concat(EP5).concat(EP6);
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
