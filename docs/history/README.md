@@ -16,6 +16,7 @@
 | 4화 | 광개토대왕과 근초고왕, 삼국이 맞붙다 | 12컷 | `ep04/panel01.webp` ~ `panel12.webp` |
 | 5화 | 삼국의 치열한 다툼과 신라의 성장 | 14컷 | `ep05/panel01.webp` ~ `panel14.webp` |
 | 6화 | 을지문덕과 살수대전 | 14컷 | `ep06/panel01.webp` ~ `panel14.webp` |
+| 7화 | 연개소문과 안시성 싸움 | 14컷 | `ep07/panel01.webp` ~ `panel14.webp` |
 
 각 회차 맨 아래에 **🎯 오늘의 한국사 퀴즈**(객관식 2문제)가 들어 있습니다.
 
@@ -207,6 +208,7 @@ docs/history/
 ├── ep04/panel01~12.webp  4화 컷 그림 (1024×1536) · cover.webp 4화 표지
 ├── ep05/panel01~14.webp  5화 컷 그림 (1024×1536) · cover.webp 5화 표지
 ├── ep06/panel01~14.webp  6화 컷 그림 (1024×1536) · cover.webp 6화 표지
+├── ep07/panel01~14.webp  7화 컷 그림 (1024×1536) · cover.webp 7화 표지
 ├── portraits/            인물 초상화 (512×512)
 ├── artifacts/            유물 그림 (720×720)
 ├── manifest.json         PWA 설정
