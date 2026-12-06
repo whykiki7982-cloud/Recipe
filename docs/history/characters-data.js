@@ -722,9 +722,9 @@ window.HISTORY_CHAR = {
     },
     {
       from: "dangtaejong", to: "ansiseongju",
-      label: "안시성 싸움 (645)", kind: "rival", appearEp: 7,
+      label: "안시성 싸움", kind: "rival", appearEp: 7,
       say: "88일 동안 성을 지킨 안시성주 앞에서 당군이 결국 물러갔어요.",
-      labelAt: { x: 79, y: 92 }
+      labelAt: { x: 85.5, y: 92.5 }
     },
     {
       from: "yeongaesomun", to: "ansiseongju",
