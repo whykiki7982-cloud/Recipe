@@ -724,13 +724,13 @@ window.HISTORY_CHAR = {
       from: "dangtaejong", to: "ansiseongju",
       label: "안시성 싸움 (645)", kind: "rival", appearEp: 7,
       say: "88일 동안 성을 지킨 안시성주 앞에서 당군이 결국 물러갔어요.",
-      labelAt: { x: 76, y: 90.5 }
+      labelAt: { x: 79, y: 92 }
     },
     {
       from: "yeongaesomun", to: "ansiseongju",
-      label: "정변에도 지킨 성", kind: "rival", appearEp: 7,
+      label: "성을 지킨 성주", kind: "rival", appearEp: 7,
       say: "『삼국사기』에는 안시성주가 막리지의 난에도 성을 지키고 항복하지 않았다고 적혀 있어요.",
-      labelAt: { x: 46, y: 92.5 }
+      labelAt: { x: 30, y: 92 }
     },
   ]
 };
