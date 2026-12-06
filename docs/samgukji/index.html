@@ -433,7 +433,7 @@ body.big .mcard .mdesc{font-size:15px}
 /* ---------- 관계도 ---------- */
 .gwrap{position:relative; margin:14px auto 0; max-width:440px; padding:10px 4px 4px; border-radius:28px; border:1px solid #EED9B8; background:linear-gradient(170deg,#FFFBF1,#FDF1DC); box-shadow:var(--shadow); overflow:hidden}
 .gwrap:before{content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(196,160,110,.18) 1px, transparent 1.2px); background-size:16px 16px; pointer-events:none}
-.graph{position:relative; width:100%; aspect-ratio:360/1120}
+.graph{position:relative; width:100%; aspect-ratio:360/1400}
 .gl{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
 .gnode{
   position:absolute; transform:translate(-50%,-50%); width:22%; padding:0; border:none; background:none; cursor:pointer;
@@ -1150,7 +1150,7 @@ body.big .bubble{max-width:94%}
   /* ============================================================
      🕸️ 드라마식 인물 관계도
      ============================================================ */
-  var GW = 360, GH = 1120;
+  var GW = 360, GH = 1400;
   function renderGraph(){
     var chars = C.characters.filter(appeared);
     var byId = {};
@@ -1161,11 +1161,22 @@ body.big .bubble{max-width:94%}
     });
 
     var lines = '', labels = '', nodes = '';
+    /* 같은 두 인물 사이에 선이 둘 이상이면(예: 의부자 + 갈등) 선을 조금씩 비껴 긋는다 */
+    var pairCount = {}, pairSeen = {};
+    rels.forEach(function(r){
+      var pk = [r.from, r.to].sort().join('|');
+      pairCount[pk] = (pairCount[pk] || 0) + 1;
+    });
     rels.forEach(function(r){
       var a = byId[r.from].layout, b = byId[r.to].layout;
       var x1 = a.x * GW / 100, y1 = a.y * GH / 100, x2 = b.x * GW / 100, y2 = b.y * GH / 100;
       var k = C.kinds[r.kind] || C.kinds.bond;
-      lines += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"' +
+      var pk = [r.from, r.to].sort().join('|'), pn = pairCount[pk] || 1;
+      var pi = (pairSeen[pk] = (pairSeen[pk] || 0) + 1) - 1;
+      var off = pn > 1 ? (pi - (pn - 1) / 2) * 9 : 0;
+      var len0 = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)) || 1;
+      var ox = -(y2 - y1) / len0 * off, oy = (x2 - x1) / len0 * off;
+      lines += '<line x1="' + (x1 + ox).toFixed(1) + '" y1="' + (y1 + oy).toFixed(1) + '" x2="' + (x2 + ox).toFixed(1) + '" y2="' + (y2 + oy).toFixed(1) + '"' +
                ' stroke="' + k.color + '" stroke-width="2.6" stroke-linecap="round"' +
                (k.dash ? ' stroke-dasharray="' + k.dash + '"' : '') + ' opacity=".62"/>';
 

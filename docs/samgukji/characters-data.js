@@ -14,7 +14,7 @@
    ============================================================ */
 
 window.SAMGUKJI_CHAR = {
-  updated: "2026-12-06",
+  updated: "2026-12-07",
 
   /* ---------- 나라·세력 ---------- */
   factions: [
@@ -353,6 +353,22 @@ window.SAMGUKJI_CHAR = {
       desc: "동탁이 아끼던 장수. 형양 변수에 숨어 조조의 군사를 크게 무너뜨렸어요.",
       story: "서량에서 온 동탁의 장수예요. 조조가 홀로 동탁을 쫓아 형양의 변수에 이르자, 강을 등지고 진을 친 뒤 사방에서 활을 쏘아 조조의 군사를 가둬 버렸답니다. 이 싸움에서 조조는 화살을 맞고 겨우 목숨만 건져 달아났어요.",
       layout: { x: 87, y: 55.4 }
+    },
+    {
+      id: "diaochan",
+      name: "초선",
+      courtesyName: "—",
+      faction: "han",
+      role: "연환계의 주인공",
+      tag: "초선",
+      appearEp: 8,
+      debut: "제8화 「초선과 연환계」",
+      portrait: "portraits/diaochan.webp",
+      weapon: "—",
+      quote: "아버님, 제가 하겠습니다. 나라를 위해 이 목숨을 걸겠어요.",
+      desc: "왕윤이 어릴 때부터 딸처럼 기른 가희. 연환계의 중심에 섰어요.",
+      story: "왕윤의 집에서 노래와 춤을 배우며 자란 가희예요. 원작에서는 열여섯 살이었다고 전해요. 나라 걱정에 잠 못 이루는 왕윤을 보고 먼저 나서서, 여포와 동탁 사이를 갈라놓는 연환계의 중심이 되었답니다. 겉으로는 약한 소녀처럼 보이지만, 마음속에는 나라를 구하겠다는 큰 결심을 품고 있었어요.",
+      layout: { x: 37, y: 39.1 }
     }
   ],
 
@@ -403,7 +419,7 @@ window.SAMGUKJI_CHAR = {
     {
       from: "dongzhuo", to: "lvbu",
       label: "의부자", kind: "kin", appearEp: 3,
-      labelAt: { x: 30.8, y: 42.1 },
+      labelAt: { x: 19.5, y: 32.6 },
       say: "동탁이 적토마와 재물로 여포의 마음을 얻어 새 양아들로 삼았어요."
     },
     {
@@ -433,7 +449,7 @@ window.SAMGUKJI_CHAR = {
     {
       from: "caocao", to: "dongzhuo",
       label: "목숨을 노림", kind: "foe", appearEp: 4,
-      labelAt: { x: 37, y: 30.9 },
+      labelAt: { x: 44.5, y: 33.5 },
       say: "조조는 동탁의 신하처럼 굴면서도 칠성보도로 그 목숨을 노렸어요. 거울에 들킨 뒤에는 낙양을 버리고 달아났답니다."
     },
     {
@@ -468,8 +484,8 @@ window.SAMGUKJI_CHAR = {
     },
     {
       from: "dongzhuo", to: "huaxiong",
-      label: "동탁의 선봉", kind: "kin", appearEp: 5,
-      labelAt: { x: 37, y: 39.1 },
+      label: "선봉장", kind: "kin", appearEp: 5,
+      labelAt: { x: 50, y: 44.5 },
       say: "동탁은 여포를 곁에 두고, 화웅에게 군사 오만을 주어 사수관을 지키게 했어요."
     },
     {
@@ -519,6 +535,36 @@ window.SAMGUKJI_CHAR = {
       label: "밀서", kind: "kin", appearEp: 7,
       labelAt: { x: 74.5, y: 11.7 },
       say: "원소는 손견이 옥새를 숨겼다며 유표에게 밀서를 보내 길을 막게 했어요. 맹주의 약속은 이렇게 사사로운 꾀로 바뀌었답니다."
+    },
+    {
+      from: "wangyun", to: "diaochan",
+      label: "딸처럼 기름", kind: "kin", appearEp: 8,
+      labelAt: { x: 37, y: 31 },
+      say: "왕윤은 어릴 적 거두어 노래와 춤을 가르친 초선을 친딸처럼 아꼈어요. 나라가 위태로워지자, 초선에게 큰일을 부탁했답니다."
+    },
+    {
+      from: "diaochan", to: "lvbu",
+      label: "약조", kind: "bond", appearEp: 8,
+      labelAt: { x: 37, y: 49.7 },
+      say: "왕윤의 집에서 여포와 만나 아내가 되기로 약속했어요. 하지만 동탁이 초선을 데려가면서 그 약속은 깨질 위기에 놓였답니다."
+    },
+    {
+      from: "diaochan", to: "dongzhuo",
+      label: "빼앗긴 사람", kind: "foe", appearEp: 8,
+      labelAt: { x: 22, y: 29.3 },
+      say: "동탁이 초선을 데려가 자기 사람으로 삼았어요. 초선은 겉으로 따르는 척하며, 나라를 구할 때를 기다렸답니다."
+    },
+    {
+      from: "dongzhuo", to: "lvbu",
+      label: "봉의정 갈등", kind: "foe", appearEp: 8,
+      labelAt: { x: 20, y: 50 },
+      say: "여포가 봉의정에서 초선을 만난 것을 보고 동탁이 창을 던졌어요. 의부자였던 두 사람은 이날 완전히 갈라졌답니다."
+    },
+    {
+      from: "wangyun", to: "lvbu",
+      label: "한나라 맹세", kind: "bond", appearEp: 8,
+      labelAt: { x: 45.9, y: 17.5 },
+      say: "“장군은 여씨요, 태사는 동씨입니다.” 왕윤의 이 한마디에 여포가 마음을 굳혔어요. 두 사람은 나라를 위해 손을 맞잡았답니다."
     }
   ]
 };
