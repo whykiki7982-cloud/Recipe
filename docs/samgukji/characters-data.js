@@ -14,7 +14,7 @@
    ============================================================ */
 
 window.SAMGUKJI_CHAR = {
-  updated: "2026-12-07",
+  updated: "2026-12-08",
 
   /* ---------- 나라·세력 ---------- */
   factions: [
@@ -369,6 +369,54 @@ window.SAMGUKJI_CHAR = {
       desc: "왕윤이 어릴 때부터 딸처럼 기른 가희. 연환계의 중심에 섰어요.",
       story: "왕윤의 집에서 노래와 춤을 배우며 자란 가희예요. 원작에서는 열여섯 살이었다고 전해요. 나라 걱정에 잠 못 이루는 왕윤을 보고 먼저 나서서, 여포와 동탁 사이를 갈라놓는 연환계의 중심이 되었답니다. 겉으로는 약한 소녀처럼 보이지만, 마음속에는 나라를 구하겠다는 큰 결심을 품고 있었어요.",
       layout: { x: 37, y: 39.1 }
+    },
+    {
+      id: "shisunrui",
+      name: "사손서",
+      courtesyName: "군영",
+      faction: "han",
+      role: "거짓 조서를 지은 관리",
+      tag: "군영",
+      appearEp: 9,
+      debut: "제9화 「동탁의 최후」",
+      portrait: "portraits/shisunrui.webp",
+      weapon: "—",
+      quote: "거짓 조서는 제가 짓겠습니다. 아무도 눈치채지 못하게요.",
+      desc: "왕윤의 오랜 벗. 헌제의 이름으로 동탁을 부르는 조서를 지었어요.",
+      story: "조정에서 문서와 예법을 맡아 보던 관리예요. 동탁이 나라를 흔들자 왕윤과 손잡고, 헌제의 이름으로 ‘황위를 물려준다’는 가짜 조서를 지었답니다. 이 조서 한 장이 동탁을 미오성 밖으로 불러냈어요.",
+      layout: { x: 87, y: 22.8 }
+    },
+    {
+      id: "lijue",
+      name: "이각",
+      courtesyName: "치연",
+      faction: "seoryang",
+      role: "동탁의 남은 장수",
+      tag: "치연",
+      appearEp: 9,
+      debut: "제9화 「동탁의 최후」",
+      portrait: "portraits/lijue.webp",
+      weapon: "장창",
+      quote: "달아나면 잡힐 것이니, 차라리 장안으로 가자!",
+      desc: "동탁을 따르던 서량의 장수. 동탁이 죽자 가후의 꾀를 따라 반격을 준비해요.",
+      story: "동탁의 부하로 서량에서 함께 싸운 장수예요. 동탁이 죽은 뒤 왕윤에게 사면을 청했지만 거절당하자, 참모 가후의 꾀를 듣고 곽사와 함께 군대를 이끌고 장안으로 향했답니다.",
+      layout: { x: 87, y: 71.7 }
+    },
+    {
+      id: "guosi",
+      name: "곽사",
+      courtesyName: "—",
+      faction: "seoryang",
+      role: "동탁의 남은 장수",
+      tag: "곽사",
+      appearEp: 9,
+      debut: "제9화 「동탁의 최후」",
+      portrait: "portraits/guosi.webp",
+      weapon: "검",
+      quote: "우리에게 사면은 없단 말인가!",
+      desc: "이각과 함께 동탁을 따르던 장수. 장안을 침공하는 큰일을 함께 꾸며요.",
+      story: "이각과 함께 동탁의 휘하에서 싸운 장수예요. 동탁이 죽자 목숨이 위태로워졌다고 여기고, 이각과 힘을 합쳐 장안으로 쳐들어갈 결심을 했답니다. 훗날 이각과는 서로 다투는 사이가 되기도 해요.",
+      layout: { x: 87, y: 88 }
     }
   ],
 
@@ -565,6 +613,24 @@ window.SAMGUKJI_CHAR = {
       label: "한나라 맹세", kind: "bond", appearEp: 8,
       labelAt: { x: 45.9, y: 17.5 },
       say: "“장군은 여씨요, 태사는 동씨입니다.” 왕윤의 이 한마디에 여포가 마음을 굳혔어요. 두 사람은 나라를 위해 손을 맞잡았답니다."
+    },
+    {
+      from: "wangyun", to: "shisunrui",
+      label: "밀의 동지", kind: "kin", appearEp: 9,
+      labelAt: { x: 62, y: 14.6 },
+      say: "왕윤과 사손서는 밤새 머리를 맞대고 헌제의 이름으로 된 가짜 조서를 지었어요. 이 조서 하나가 동탁을 성 밖으로 불러냈답니다."
+    },
+    {
+      from: "dongzhuo", to: "lijue",
+      label: "동탁의 장수", kind: "kin", appearEp: 9,
+      labelAt: { x: 78, y: 65.8 },
+      say: "이각은 동탁을 따르던 서량의 장수예요. 동탁이 죽자 왕윤에게 사면을 청했지만 거절당했답니다."
+    },
+    {
+      from: "lijue", to: "guosi",
+      label: "함께 반격", kind: "bond", appearEp: 9,
+      labelAt: { x: 87, y: 79.9 },
+      say: "이각과 곽사는 동탁의 남은 장수들이에요. 가후의 꾀를 듣고 함께 장안으로 쳐들어갈 마음을 먹었답니다."
     }
   ]
 };
