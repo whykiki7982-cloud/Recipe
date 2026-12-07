@@ -1,6 +1,6 @@
 /* 한국사 만화 — 오프라인에서도 읽히도록 그림을 미리 담아 둡니다.
    새 회차를 올릴 때는 아래 CACHE 이름의 날짜/번호를 꼭 바꿔 주세요. */
-var CACHE = 'history-2026-12-07-3';
+var CACHE = 'history-2026-12-08-1';
 
 var CORE = [
   './', './index.html',
@@ -14,13 +14,15 @@ var CORE = [
   './portraits/muryeong.webp', './portraits/seong.webp', './portraits/jijeung.webp', './portraits/beopheung.webp', './portraits/jinheung.webp',
   './portraits/yeongyang.webp', './portraits/eulji.webp', './portraits/suiyangje.webp',
   './portraits/yeongaesomun.webp', './portraits/dangtaejong.webp', './portraits/ansiseongju.webp',
+  './portraits/chunchu.webp', './portraits/yusin.webp', './portraits/gyebaek.webp', './portraits/uija.webp',
   './artifacts/bipah-donggeom.webp', './artifacts/goindol.webp', './artifacts/misongni-pot.webp',
   './artifacts/sehyung-sword.webp', './artifacts/janmunui-mirror.webp', './artifacts/iron-farmtool.webp',
   './artifacts/howu-bowl.webp', './artifacts/naju-crown.webp', './artifacts/cheonmachong-crown.webp',
   './artifacts/gwanggaeto-stele.webp', './artifacts/chiljido.webp', './artifacts/muyongchong-hunting.webp',
   './artifacts/muryeong-crown.webp', './artifacts/baekje-incense.webp', './artifacts/jinheung-stele.webp',
   './artifacts/goguryeo-armor.webp', './artifacts/goguryeo-horsegear.webp', './artifacts/samguksagi.webp',
-  './artifacts/goguryeo-helmet.webp', './artifacts/goguryeo-arrowheads.webp', './artifacts/ansiseong-fortress.webp'
+  './artifacts/goguryeo-helmet.webp', './artifacts/goguryeo-arrowheads.webp', './artifacts/ansiseong-fortress.webp',
+  './artifacts/jeongnim-pagoda.webp', './artifacts/neungsan-reliquary.webp', './artifacts/sataek-stele.webp'
 ];
 
 var EP1 = [];
@@ -55,7 +57,12 @@ for (var i = 1; i <= 14; i++) {
   EP7.push('./ep07/panel' + (i < 10 ? '0' + i : i) + '.webp');
 }
 EP7.push('./ep07/cover.webp');
-var ASSETS = CORE.concat(EP1).concat(EP2).concat(EP3).concat(EP4).concat(EP5).concat(EP6).concat(EP7);
+var EP8 = [];
+for (var i = 1; i <= 14; i++) {
+  EP8.push('./ep08/panel' + (i < 10 ? '0' + i : i) + '.webp');
+}
+EP8.push('./ep08/cover.webp');
+var ASSETS = CORE.concat(EP1).concat(EP2).concat(EP3).concat(EP4).concat(EP5).concat(EP6).concat(EP7).concat(EP8);
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
