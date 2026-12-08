@@ -14,7 +14,7 @@
    ============================================================ */
 
 window.SAMGUKJI_CHAR = {
-  updated: "2026-12-08",
+  updated: "2026-12-09",
 
   /* ---------- 나라·세력 ---------- */
   factions: [
@@ -417,6 +417,52 @@ window.SAMGUKJI_CHAR = {
       desc: "이각과 함께 동탁을 따르던 장수. 장안을 침공하는 큰일을 함께 꾸며요.",
       story: "이각과 함께 동탁의 휘하에서 싸운 장수예요. 동탁이 죽자 목숨이 위태로워졌다고 여기고, 이각과 힘을 합쳐 장안으로 쳐들어갈 결심을 했답니다. 훗날 이각과는 서로 다투는 사이가 되기도 해요.",
       layout: { x: 87, y: 88 }
+    },
+    {
+      id: "jiaxu",
+      name: "가후",
+      courtesyName: "문화",
+      faction: "seoryang",
+      role: "서량의 지혜로운 참모",
+      tag: "가후",
+      appearEp: 10,
+      debut: "제10화 「이각·곽사의 장안 침공」",
+      portrait: "portraits/jiaxu.webp",
+      weapon: "—",
+      quote: "군사를 버리고 홀로 가면, 정자 하나를 지키는 관리에게도 사로잡히고 맙니다.",
+      desc: "동탁의 참모. 이각과 곽사에게 반격의 꾀를 내 장안을 뒤집었어요.",
+      story: "동탁을 섬기던 지혜로운 참모예요. 동탁이 죽고 네 장수가 도망치려 하자 “군사를 버리면 누구에게나 잡힌다”며 서량군을 모아 장안을 치라고 했답니다. 훗날에는 장수의 참모를 거쳐 조조를 도와 위나라를 세우는 데 힘을 보태요.",
+      layout: { x: 12, y: 88 }
+    },
+    {
+      id: "zhangji",
+      name: "장제",
+      courtesyName: "—",
+      faction: "seoryang",
+      role: "서량의 장수",
+      tag: "장제",
+      appearEp: 10,
+      debut: "제10화 「이각·곽사의 장안 침공」",
+      portrait: "portraits/zhangji.webp",
+      weapon: "긴 창",
+      quote: "그동안 우리 둘은 장안으로 가겠습니다.",
+      desc: "동탁의 장수. 이각의 작전을 따라 장안으로 곧장 쳐들어갔어요.",
+      story: "동탁을 따라온 서량의 장수예요. 동탁이 죽은 뒤 사면을 받지 못하자 이각·곽사와 함께 군사를 모았답니다. 장안 침공에서는 번조와 함께 장안으로 곧장 달려가 성을 위협했어요. 훗날 그의 조카 장수가 서량의 큰 세력이 됩니다.",
+    },
+    {
+      id: "fanchou",
+      name: "번조",
+      courtesyName: "—",
+      faction: "seoryang",
+      role: "서량의 장수",
+      tag: "번조",
+      appearEp: 10,
+      debut: "제10화 「이각·곽사의 장안 침공」",
+      portrait: "portraits/fanchou.webp",
+      weapon: "큰 도끼",
+      quote: "우리에게도 사면이 있어야 할 것 아니오!",
+      desc: "동탁의 장수. 장제와 함께 장안으로 달려가 성을 흔들었어요.",
+      story: "동탁을 따르던 서량의 장수예요. 장안을 차지한 뒤에는 이각·곽사와 함께 조정을 나눠 가졌지만, 권력을 두고 이각과 다투다가 목숨을 잃고 말았답니다.",
     }
   ],
 
@@ -631,6 +677,24 @@ window.SAMGUKJI_CHAR = {
       label: "함께 반격", kind: "bond", appearEp: 9,
       labelAt: { x: 87, y: 79.9 },
       say: "이각과 곽사는 동탁의 남은 장수들이에요. 가후의 꾀를 듣고 함께 장안으로 쳐들어갈 마음을 먹었답니다."
+    },
+    {
+      from: "lijue", to: "jiaxu",
+      label: "반격의 꾀", kind: "bond", appearEp: 10,
+      labelAt: { x: 28.5, y: 82.5 },
+      say: "가후는 “군사를 버리고 도망가면 사로잡힌다”며 이각에게 서량군을 모아 장안을 치라고 했어요. 이 한마디가 장안을 뒤집었답니다."
+    },
+    {
+      from: "lijue", to: "zhangji",
+      label: "함께 일어남", kind: "bond", appearEp: 10,
+      labelAt: { x: 87, y: 79 },
+      say: "장제는 이각·곽사와 함께 사면을 청했다가 거절당하고, 서량군을 모아 장안으로 향했어요."
+    },
+    {
+      from: "lijue", to: "fanchou",
+      label: "함께 일어남", kind: "bond", appearEp: 10,
+      labelAt: { x: 87, y: 79 },
+      say: "번조도 이각과 함께 장안 침공에 나섰어요. 훗날 이각과 권력을 다투다가 이각의 손에 목숨을 잃고 맙니다."
     }
   ]
 };
