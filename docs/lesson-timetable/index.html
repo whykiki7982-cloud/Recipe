@@ -1181,14 +1181,16 @@
     { fam: 'gray', name: '회색', list: ['#4B5563', '#6B7280', '#9CA3AF', '#D1D5DB', '#ECECEC'] }
   ];
 
-  // 진한 보라 · 진한 빨강 · 녹색 일정은 시간표에서 3번 연속 터치하면 삭제된다.
+  // 진한 보라 · 진한 빨강 · 녹색 계열 일정은 시간표에서 3번 연속 터치하면 삭제된다.
   // (여기에 색을 더하거나 빼면 그 색만 3번 터치 삭제 대상이 된다.)
   var TRIPLE_TAP_COLORS = {
     '#5E17EB': '진한 보라',
     '#D81B60': '진한 빨강',
     '#147A63': '녹색',
     '#4CAF50': '녹색',
-    '#66BB6A': '녹색'
+    '#66BB6A': '녹색',
+    '#D5E3C8': '녹색',
+    '#E5F5E8': '녹색'
   };
   var TAP_WINDOW_MS = 1500;    // 첫 터치부터 세 번째 터치까지 허용 시간
   var TAP_GAP_MS = 900;        // 터치 사이가 이보다 벌어지면 처음부터 다시 센다
@@ -2048,7 +2050,7 @@
         var found = items.filter(function (x) { return x.id === id; })[0];
         if (!found) return;
         if (isTripleTapColor(found.c)) {
-          // 진한 보라 · 진한 빨강 · 녹색은 3번 연속 터치로 삭제할 수 있다.
+          // 진한 보라 · 진한 빨강 · 녹색 계열은 3번 연속 터치로 삭제할 수 있다.
           onTripleTapBlock(blk, found);
           return;
         }
