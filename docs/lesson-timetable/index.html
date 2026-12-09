@@ -313,6 +313,16 @@
     z-index: 6;
     display: flex;
     align-items: flex-start;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  /* 꾹 누르는 동안(0.5초) 표시 — 손을 떼지 않으면 가장 연한 보라(휴강)로 바뀐다 */
+  .blk.lp-hold {
+    box-shadow: inset 0 0 0 2px rgba(29, 78, 216, 0.55);
+    filter: brightness(0.97);
   }
   .blk.split {
     padding: 2.5px 2px;
@@ -356,7 +366,7 @@
     pointer-events: none;
   }
 
-  /* ── 메뚜기(유동) 대기함 ── */
+  /* ── 변동 대기함 ── */
   #waitPanel {
     position: fixed;
     left: 50%;
@@ -1080,11 +1090,11 @@
       </div>
     </main>
 
-    <!-- 🦗 메뚜기(유동) 학생 대기함: 시간표 아래에 붙어 있고, 칩을 끌어다 놓으면 파란색 일정으로 배치된다 -->
-    <section id="waitPanel" aria-label="메뚜기 유동 학생 대기함">
+    <!-- 🔄 변동 대기함: 시간표 아래에 붙어 있고, 칩을 끌어다 놓으면 파란색 일정으로 배치된다 -->
+    <section id="waitPanel" aria-label="변동 학생 대기함">
       <div class="wait-head">
         <button type="button" class="wait-tgl" id="waitToggle" aria-expanded="true">
-          <span class="wait-title">🦗 메뚜기 대기함</span>
+          <span class="wait-title">🔄 변동</span>
           <span class="wait-count" id="waitCount">0</span>
           <span class="wait-caret" id="waitCaret">▾</span>
         </button>
@@ -1093,7 +1103,7 @@
       <div class="wait-body" id="waitBody">
         <div class="wait-chips" id="waitChips"></div>
         <div class="wait-input-row" id="waitInputRow" hidden>
-          <input type="text" id="inpWaitName" placeholder="유동 학생 이름" autocomplete="off" />
+          <input type="text" id="inpWaitName" placeholder="변동 학생 이름" autocomplete="off" />
           <button type="button" id="btnWaitSave">추가</button>
           <button type="button" id="btnWaitCancel">취소</button>
         </div>
@@ -1187,6 +1197,11 @@
 
           <div style="padding-top:12px;">
             <textarea id="inpNote" rows="2" placeholder="설명을 입력하세요." style="width:100%;border:1px solid #e2e8f0;background:#f8fafc;border-radius:11px;padding:10px;font-size:13px;resize:none;outline:none;"></textarea>
+          </div>
+
+          <div id="mvWaitWrap" style="display:none;margin-top:12px;">
+            <button type="button" id="btnMoveToWait" style="width:100%;height:40px;border-radius:11px;border:1px solid #BBD7FC;background:#E3EFFD;color:#1D4ED8;font-size:13px;font-weight:700;cursor:pointer;">변동으로 옮기기</button>
+            <div style="font-size:10.5px;color:#64748b;font-weight:600;margin-top:5px;line-height:1.4;text-align:center;">파란색 일정을 시간표에서 빼서 변동 대기함으로 옮깁니다. (8초 되돌리기)</div>
           </div>
 
           <div id="delWrap" style="display:none;margin-top:12px;">
@@ -1364,7 +1379,7 @@
   var KEY_PREF = 'yeonho_studio_cloud_pref_v1';
   var KEY_DEVICE = 'yeonho_studio_device_id_v1';
   var KEY_NOON_DATE = 'yeonho_studio_noon_date_v1';
-  // 메뚜기(유동) 대기함은 수업 데이터(events)와 다른 Firebase 노드에 따로 저장한다.
+  // 변동 대기함은 수업 데이터(events)와 다른 Firebase 노드에 따로 저장한다.
   var WAIT_DB_URL = DB_URL.replace('yeonho_studio_data.json', 'yeonho_studio_waitlist.json');
   var KEY_WAIT = 'yeonho_studio_waitlist_v1';
   var WAIT_COLOR = '#69A1F8';          // 대기함 학생을 배치할 때 쓰는 파란색
@@ -1399,6 +1414,7 @@
   var TAP_WINDOW_MS = 1500;    // 첫 터치부터 세 번째 터치까지 허용 시간
   var TAP_GAP_MS = 900;        // 터치 사이가 이보다 벌어지면 처음부터 다시 센다
   var TAP_EDIT_DELAY_MS = 420; // 한 번만 눌렀을 때 수정 창을 열기까지 기다리는 시간
+  var LONG_PRESS_MS = 500;     // 꾹 누르기(롱프레스) 판정 시간 — 지나면 가장 연한 보라(휴강)로 전환
 
   // 48개 전체 원본 시간표 데이터 (토요일 오후 30분 교정본 포함)
   var INITIAL_48 = [
@@ -1509,10 +1525,11 @@
   var evtSource = null;
 
   var tapState = { id: '', count: 0, first: 0, last: 0, timer: null };
+  var lpState = { id: '', timer: null, x: 0, y: 0 };   // 꾹 누르기(롱프레스) 상태
   var undoAction = null;
   var undoTimer = null;
 
-  // 메뚜기 대기함 상태
+  // 변동 대기함 상태
   var waitStudents = loadJson(KEY_WAIT, []);
   if (!Array.isArray(waitStudents)) waitStudents = [];
   var waitSel = '';            // 터치 배치용으로 선택된 대기 학생 id
@@ -2019,7 +2036,7 @@
 
     var fam = colorFamily(form.c);
     var ruleDur = durByColor(form.c);
-    document.getElementById('ruleTag').textContent = (fam === 'orange' ? '주황 계열' : fam === 'green' ? '녹색 계열' : '보라 계열') + ' · +' + fmtDur(ruleDur);
+    document.getElementById('ruleTag').textContent = (isWaitColor(form.c) ? '파랑 계열' : fam === 'orange' ? '주황 계열' : fam === 'green' ? '녹색 계열' : '보라 계열') + ' · +' + fmtDur(ruleDur);
     document.getElementById('colorDot').style.background = form.c === 'none' ? '#ffffff' : form.c;
     document.getElementById('colorName').textContent = (form.c === 'none' ? '색상 없음' : '선택 색상') + ' (+' + fmtDur(ruleDur) + ')';
 
@@ -2027,6 +2044,10 @@
     if (tapHint) tapHint.style.display = isTripleTapColor(form.c) ? 'block' : 'none';
     var restoreHint = document.getElementById('restoreHint');
     if (restoreHint) restoreHint.style.display = isPalePurple(form.c) ? 'block' : 'none';
+
+    // 파란색(변동 대기함 색) 일정을 고칠 때만「변동으로 옮기기」버튼을 보여 준다.
+    var mvWrap = document.getElementById('mvWaitWrap');
+    if (mvWrap) mvWrap.style.display = (!form.isNew && isWaitColor(form.c)) ? 'block' : 'none';
   }
 
   function buildPalette() {
@@ -2202,8 +2223,64 @@
     return String(hex).toUpperCase() === PALE_PURPLE;
   }
 
+  // 변동 대기함 학생이 배치되는 파란색(#69A1F8). 이 색 일정은 수정 창에서 대기함으로 옮길 수 있다.
+  function isWaitColor(hex) {
+    if (!hex || hex === 'none') return false;
+    return String(hex).toUpperCase() === WAIT_COLOR.toUpperCase();
+  }
+
   function openEditForItem(it) {
     openEdit({ isNew: false, id: it.id, n: it.n, days: [Number(it.d)], s: Number(it.s), e: Number(it.e), c: it.c, h: it.h || null, m: it.m || '' });
+  }
+
+  // ── 꾹 누르기(롱프레스 0.5초) → 휴강색(가장 연한 보라 #F7EEFE) 전환 ──
+  function clearLpHold() {
+    var el = document.querySelector('#colsWrap .blk.lp-hold');
+    if (el) el.classList.remove('lp-hold');
+  }
+
+  function cancelLongPress() {
+    if (lpState.timer) {
+      clearTimeout(lpState.timer);
+      lpState.timer = null;
+    }
+    lpState.id = '';
+    clearLpHold();
+  }
+
+  function startLongPress(e) {
+    if (e.button && e.button !== 0) return;
+    if (waitSel) return;            // 대기 학생을 선택한 상태면 칸 누르기(배치)를 우선한다
+    var blk = e.target && e.target.closest ? e.target.closest('.blk') : null;
+    if (!blk) return;
+    var id = blk.getAttribute('data-id');
+    var it = items.filter(function (x) { return x.id === id; })[0];
+    if (!it || isPalePurple(it.c)) return;   // 이미 휴강색이면 바꿀 것이 없다
+    cancelLongPress();
+    lpState.id = id;
+    lpState.x = e.clientX || 0;
+    lpState.y = e.clientY || 0;
+    blk.classList.add('lp-hold');
+    lpState.timer = setTimeout(function () {
+      lpState.timer = null;
+      var targetId = lpState.id;
+      lpState.id = '';
+      clearLpHold();
+      var found = items.filter(function (x) { return x.id === targetId; })[0];
+      if (!found || isPalePurple(found.c)) return;
+      // 손을 떔 때 뒤따라오는 click(수정 창)과 터치 카운트를 막는다
+      ignoreClickUntil = Date.now() + 900;
+      resetTapCount();
+      clearTapMarks();
+      convertToPale(found);
+    }, LONG_PRESS_MS);
+  }
+
+  function moveLongPress(e) {
+    if (!lpState.id || !lpState.timer) return;
+    var dx = (e.clientX || 0) - lpState.x;
+    var dy = (e.clientY || 0) - lpState.y;
+    if (dx * dx + dy * dy > 144) cancelLongPress();   // 12px 이상 움직이면 스크롤로 본다
   }
 
   function resetTapCount() {
@@ -2326,6 +2403,28 @@
     showUndoBar('<b>' + esc(cur.n) + '</b> 색을 원래 색으로 되돌렸습니다.');
   }
 
+  // 꾹 누르기(롱프레스) → 가장 연한 보라(휴강)로 전환. 바꾸기 전 색은 prevColor 에 저장해
+  // 두 번 터치하면 원래 색으로 돌아올 수 있게 한다.
+  function convertToPale(it) {
+    var cur = items.filter(function (x) { return x.id === it.id; })[0];
+    if (!cur || isPalePurple(cur.c)) return;
+    var from = cur.c || 'none';
+    items = items.map(function (x) {
+      if (x.id !== cur.id) return x;
+      return {
+        id: x.id, n: x.n, d: Number(x.d), s: Number(x.s), e: Number(x.e),
+        c: PALE_PURPLE, h: x.h || null, isMeal: !!x.isMeal, m: x.m || '',
+        prevColor: from === 'none' ? null : from
+      };
+    });
+    renderBlocks();
+    undoAction = { type: 'pale', id: cur.id, from: from };
+    var msg = '[일정 변경] ' + cur.n + ' (' + DAYS[Number(cur.d)] + ' ' + fmtKrCompact(Number(cur.s)) + '~' + fmt24(Number(cur.e)) + ') 색상이 휴강색으로 바뀌었습니다.';
+    notify('update', msg);
+    pushToCloud('update', msg);
+    showUndoBar('<b>' + esc(cur.n) + '</b> 일정을 휴강색(가장 연한 보라)으로 바꿨습니다.');
+  }
+
   function showUndoBar(html) {
     var bar = document.getElementById('undoBar');
     if (!bar) return;
@@ -2389,6 +2488,38 @@
       return;
     }
 
+    if (act.type === 'movewait') {
+      var mv = act.item;
+      var at3 = Math.max(0, Math.min(items.length, act.index));
+      if (!items.some(function (x) { return x.id === mv.id; })) {
+        items = items.slice(0, at3).concat([mv], items.slice(at3));
+        renderBlocks();
+      }
+      if (act.waitId && waitStudents.some(function (s) { return s.id === act.waitId; })) {
+        waitStudents = waitStudents.filter(function (s) { return s.id !== act.waitId; });
+        if (waitSel === act.waitId) waitSel = '';
+        renderWait();
+        pushWaitlist();
+      }
+      var msg4 = '[일정 변경] ' + mv.n + ' (' + DAYS[Number(mv.d)] + ' ' + fmtKrCompact(Number(mv.s)) + '~' + fmt24(Number(mv.e)) + ') 일정을 변동 대기함에서 시간표로 되돌렸습니다.';
+      notify('update', msg4);
+      pushToCloud('update', msg4);
+      return;
+    }
+
+    if (act.type === 'pale') {
+      items = items.map(function (x) {
+        if (x.id !== act.id) return x;
+        return { id: x.id, n: x.n, d: Number(x.d), s: Number(x.s), e: Number(x.e), c: act.from, h: x.h || null, isMeal: !!x.isMeal, m: x.m || '', prevColor: null };
+      });
+      renderBlocks();
+      var paleCur = items.filter(function (x) { return x.id === act.id; })[0];
+      var msg5 = '[일정 변경] ' + (paleCur ? paleCur.n : '') + ' (' + (paleCur ? DAYS[Number(paleCur.d)] + ' ' + fmtKrCompact(Number(paleCur.s)) + '~' + fmt24(Number(paleCur.e)) : '') + ') 휴강 표시가 취소되었습니다.';
+      notify('update', msg5);
+      pushToCloud('update', msg5);
+      return;
+    }
+
     if (act.type === 'waitdel') {
       var stu = act.student;
       var at2 = Math.max(0, Math.min(waitStudents.length, act.index));
@@ -2401,7 +2532,7 @@
     }
   }
 
-  // ── 🦗 메뚜기(유동) 학생 대기함 ───────────────────────────
+  // ── 🔄 변동 대기함 ───────────────────────────
   function findWait(id) {
     return waitStudents.filter(function (s) { return s.id === id; })[0] || null;
   }
@@ -2410,7 +2541,7 @@
     var box = document.getElementById('waitChips');
     if (!box) return;
     if (!waitStudents.length) {
-      box.innerHTML = '<div class="wait-empty">대기 중인 유동 학생이 없습니다. ＋ 학생 추가로 등록하세요.</div>';
+      box.innerHTML = '<div class="wait-empty">변동 대기함에 학생이 없습니다. ＋ 학생 추가로 등록하세요.</div>';
     } else {
       box.innerHTML = waitStudents.map(function (s) {
         return '<div class="wchip' + (waitSel === s.id ? ' sel' : '') + '" data-id="' + esc(s.id) + '">' +
@@ -2509,7 +2640,7 @@
     waitStudents = waitStudents.concat([stu]);
     renderWait();
     pushWaitlist();
-    var msg = '[대기함] ' + n + ' 학생을 메뚜기 대기함에 추가했습니다.';
+    var msg = '[대기함] ' + n + ' 학생을 변동 대기함에 추가했습니다.';
     notify('update', msg);
     return true;
   }
@@ -2574,6 +2705,40 @@
     waitSel = '';
     renderWait();
     return true;
+  }
+
+  // 파란색 일정을 시간표에서 빼서 변동 대기함으로 옮긴다. (8초 동안 되돌리기 가능)
+  // 대기함에 같은 이름이 이미 있으면 중복으로 넣지 않고 시간표에서만 뺀다.
+  function moveEventToWait() {
+    if (!form || form.isNew) return;
+    var it = items.filter(function (x) { return x.id === form.id; })[0];
+    document.getElementById('editModal').classList.remove('open');
+    if (!it || !isWaitColor(it.c)) return;
+
+    var idx = items.indexOf(it);
+    if (idx < 0) for (var i = 0; i < items.length; i++) { if (items[i].id === it.id) { idx = i; break; } }
+    items = items.filter(function (x) { return x.id !== it.id; });
+    renderBlocks();
+
+    var dup = waitStudents.some(function (s) { return s.n === it.n; });
+    var waitId = null;
+    if (!dup) {
+      var stu = { id: 'ws-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), n: it.n };
+      waitStudents = waitStudents.concat([stu]);
+      waitId = stu.id;
+      renderWait();
+      pushWaitlist();
+    }
+
+    undoAction = { type: 'movewait', item: it, index: idx < 0 ? items.length : idx, waitId: waitId };
+
+    var when = '(' + DAYS[Number(it.d)] + ' ' + fmtKrCompact(Number(it.s)) + '~' + fmt24(Number(it.e)) + ')';
+    var msg = dup
+      ? '[일정 변경] ' + it.n + ' ' + when + ' 수업을 시간표에서 뺐습니다. 이미 변동 대기함에 있는 이름이라 따로 추가하지 않았습니다.'
+      : '[일정 변경] ' + it.n + ' ' + when + ' 수업을 변동 대기함으로 옮겼습니다.';
+    notify(dup ? 'update' : 'delete', msg);
+    pushToCloud('delete', msg);
+    showUndoBar('<b>' + esc(it.n) + '</b> 일정을 변동 대기함으로 옮겼습니다.' + (dup ? ' (이미 대기함에 있어 이름은 한 번만 남겼습니다)' : ''));
   }
 
   // 화면 좌표 아래에 있는 시간표 칸(또는 일정 카드)을 찾는다
@@ -2747,6 +2912,17 @@
       }
     };
 
+    // 꾹 누르기(0.5초) → 휴강색 전환. 손을 떔 때 생기는 click(수정 창)은 ignoreClickUntil 로 막는다.
+    var colsEl = document.getElementById('colsWrap');
+    colsEl.addEventListener('pointerdown', startLongPress);
+    colsEl.addEventListener('pointermove', moveLongPress);
+    colsEl.addEventListener('pointerup', cancelLongPress);
+    colsEl.addEventListener('pointercancel', cancelLongPress);
+    colsEl.addEventListener('pointerleave', cancelLongPress);
+    // 모바일에서 꾹 누를 때 뜨는 브라우저 메뉴·텍스트 선택을 막는다
+    colsEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    colsEl.addEventListener('selectstart', function (e) { e.preventDefault(); });
+
     document.getElementById('btnAddFab').onclick = function () {
       openEdit({ isNew: true, n: '', days: [0], s: 960, e: 990, c: '#A97DF5', m: '' });
     };
@@ -2763,6 +2939,8 @@
     document.getElementById('btnCloseEdit').onclick = function () { document.getElementById('editModal').classList.remove('open'); };
     document.getElementById('btnSaveTop').onclick = saveEdit;
     document.getElementById('btnSaveBottom').onclick = saveEdit;
+
+    document.getElementById('btnMoveToWait').onclick = moveEventToWait;
 
     document.getElementById('btnDel').onclick = function () {
       if (!form || form.isNew) return;
