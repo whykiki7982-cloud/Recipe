@@ -331,6 +331,71 @@
     letter-spacing: -0.05em;
   }
 
+  /* 3번 연속 터치 삭제 대상 색상 카드의 터치 피드백 */
+  .blk.tap1 {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 2px rgba(17, 24, 39, 0.3);
+  }
+  .blk.tap2 {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 0 2px #e11d48;
+  }
+  .blk .tap-badge {
+    position: absolute;
+    right: 1px;
+    top: 1px;
+    min-width: 14px;
+    height: 13px;
+    padding: 0 3px;
+    border-radius: 99px;
+    background: rgba(17, 24, 39, 0.82);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 13px;
+    letter-spacing: 0;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  /* 삭제 되돌리기 바 */
+  #undoBar {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%) translateY(18px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    max-width: 92%;
+    padding: 10px 11px 10px 14px;
+    background: rgba(17, 24, 39, 0.96);
+    color: #fff;
+    border-radius: 13px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 130;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  #undoBar.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  #btnUndo {
+    flex: none;
+    padding: 6px 11px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
   /* 우측 하단 + 플로팅 버튼 */
   .fab-add {
     position: fixed;
@@ -854,6 +919,12 @@
     <div id="toastMsg" style="font-size:13px;font-weight:600;margin-top:2px;"></div>
   </div>
 
+  <!-- 3번 터치 삭제 결과 · 되돌리기 -->
+  <div id="undoBar">
+    <span id="undoMsg"></span>
+    <button type="button" id="btnUndo">되돌리기</button>
+  </div>
+
   <!-- 모달 1: 수업 등록 / 수정 -->
   <div class="modal" id="editModal">
     <div class="sheet">
@@ -886,6 +957,7 @@
               <span style="font-size:12px;font-weight:700;color:#475569;">요일 및 수업 시간</span>
               <span id="ruleTag" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f3e8ff;color:#7e22ce;">보라 계열 · +30분</span>
             </div>
+            <div id="tapHint" style="display:none;margin:-2px 0 9px;font-size:11px;font-weight:700;color:#e11d48;">이 색 일정은 시간표에서 3번 연속 터치하면 삭제됩니다.</div>
 
             <div class="days-pills" id="dayPills">
               <button type="button" class="d-pill" data-d="0">월</button>
@@ -1109,6 +1181,19 @@
     { fam: 'gray', name: '회색', list: ['#4B5563', '#6B7280', '#9CA3AF', '#D1D5DB', '#ECECEC'] }
   ];
 
+  // 진한 보라 · 진한 빨강 · 녹색 일정은 시간표에서 3번 연속 터치하면 삭제된다.
+  // (여기에 색을 더하거나 빼면 그 색만 3번 터치 삭제 대상이 된다.)
+  var TRIPLE_TAP_COLORS = {
+    '#5E17EB': '진한 보라',
+    '#D81B60': '진한 빨강',
+    '#147A63': '녹색',
+    '#4CAF50': '녹색',
+    '#66BB6A': '녹색'
+  };
+  var TAP_WINDOW_MS = 1500;    // 첫 터치부터 세 번째 터치까지 허용 시간
+  var TAP_GAP_MS = 900;        // 터치 사이가 이보다 벌어지면 처음부터 다시 센다
+  var TAP_EDIT_DELAY_MS = 420; // 한 번만 눌렀을 때 수정 창을 열기까지 기다리는 시간
+
   // 48개 전체 원본 시간표 데이터 (토요일 오후 30분 교정본 포함)
   var INITIAL_48 = [
     // 월 (0) - 4개
@@ -1215,6 +1300,10 @@
   var toastTimer = null;
   var lastHandledLogId = '';
   var evtSource = null;
+
+  var tapState = { id: '', count: 0, first: 0, last: 0, timer: null };
+  var pendingDelete = null;
+  var undoTimer = null;
 
   function esc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1602,6 +1691,7 @@
 
   // 4. 등록/수정 모달
   function openEdit(cfg) {
+    hideUndoBar();
     form = {
       isNew: cfg.isNew,
       id: cfg.id || null,
@@ -1656,6 +1746,9 @@
     document.getElementById('ruleTag').textContent = (fam === 'orange' ? '주황 계열' : fam === 'green' ? '녹색 계열' : '보라 계열') + ' · +' + fmtDur(ruleDur);
     document.getElementById('colorDot').style.background = form.c === 'none' ? '#ffffff' : form.c;
     document.getElementById('colorName').textContent = (form.c === 'none' ? '색상 없음' : '선택 색상') + ' (+' + fmtDur(ruleDur) + ')';
+
+    var tapHint = document.getElementById('tapHint');
+    if (tapHint) tapHint.style.display = isTripleTapColor(form.c) ? 'block' : 'none';
   }
 
   function buildPalette() {
@@ -1810,16 +1903,160 @@
     });
   }
 
+  // ── 색상별 3번 연속 터치 삭제 ─────────────────────────────
+  function isTripleTapColor(hex) {
+    if (!hex || hex === 'none') return false;
+    return !!TRIPLE_TAP_COLORS[String(hex).toUpperCase()];
+  }
+
+  function openEditForItem(it) {
+    openEdit({ isNew: false, id: it.id, n: it.n, days: [Number(it.d)], s: Number(it.s), e: Number(it.e), c: it.c, h: it.h || null, m: it.m || '' });
+  }
+
+  function resetTapCount() {
+    if (tapState.timer) {
+      clearTimeout(tapState.timer);
+      tapState.timer = null;
+    }
+    tapState.id = '';
+    tapState.count = 0;
+    tapState.first = 0;
+    tapState.last = 0;
+  }
+
+  function clearTapMarks() {
+    document.querySelectorAll('#colsWrap .blk.tap1, #colsWrap .blk.tap2').forEach(function (b) {
+      b.classList.remove('tap1', 'tap2');
+    });
+    document.querySelectorAll('#colsWrap .blk .tap-badge').forEach(function (b) {
+      var p = b.parentNode;
+      if (p) p.removeChild(b);
+    });
+  }
+
+  function markTap(blk, count) {
+    clearTapMarks();
+    blk.classList.add('tap' + count);
+    var b = document.createElement('span');
+    b.className = 'tap-badge';
+    b.textContent = count + '/3';
+    blk.appendChild(b);
+  }
+
+  function onTripleTapBlock(blk, it) {
+    var now = Date.now();
+    if (tapState.id !== it.id || now - tapState.first > TAP_WINDOW_MS || now - tapState.last > TAP_GAP_MS) {
+      resetTapCount();
+      clearTapMarks();
+      tapState.id = it.id;
+      tapState.first = now;
+    }
+    tapState.count += 1;
+    tapState.last = now;
+    if (tapState.timer) {
+      clearTimeout(tapState.timer);
+      tapState.timer = null;
+    }
+
+    if (tapState.count >= 3) {
+      resetTapCount();
+      clearTapMarks();
+      deleteByTripleTap(it);
+      return;
+    }
+
+    markTap(blk, tapState.count);
+
+    if (tapState.count === 1) {
+      // 한 번만 누르면 원래대로 수정 창을 연다 (세 번째 터치가 올 시간을 잠깐 기다린다)
+      tapState.timer = setTimeout(function () {
+        var targetId = tapState.id;
+        resetTapCount();
+        clearTapMarks();
+        var found = items.filter(function (x) { return x.id === targetId; })[0];
+        if (found) openEditForItem(found);
+      }, TAP_EDIT_DELAY_MS);
+    } else {
+      // 두 번 누렀으면 세 번째를 기다린다. 시간이 지나면 아무 일도 하지 않는다.
+      var remain = Math.max(200, TAP_WINDOW_MS - (now - tapState.first) + 50);
+      tapState.timer = setTimeout(function () {
+        resetTapCount();
+        clearTapMarks();
+      }, remain);
+    }
+  }
+
+  function deleteByTripleTap(it) {
+    var idx = items.indexOf(it);
+    if (idx < 0) {
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id === it.id) { idx = i; break; }
+      }
+    }
+    pendingDelete = { item: it, index: idx < 0 ? items.length : idx };
+    items = items.filter(function (x) { return x.id !== it.id; });
+    renderBlocks();
+
+    var delMsg = '[일정 변경] ' + it.n + ' (' + DAYS[Number(it.d)] + ' ' + fmtKrCompact(Number(it.s)) + '~' + fmt24(Number(it.e)) + ') 수업이 삭제되었습니다.';
+    notify('delete', delMsg);
+    pushToCloud('delete', delMsg);
+    showUndoBar(it.n);
+  }
+
+  function showUndoBar(name) {
+    var bar = document.getElementById('undoBar');
+    if (!bar) return;
+    document.getElementById('undoMsg').innerHTML = '<b>' + esc(name) + '</b> 일정을 삭제했습니다.';
+    bar.classList.add('show');
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideUndoBar, 8000);
+  }
+
+  function hideUndoBar() {
+    if (undoTimer) {
+      clearTimeout(undoTimer);
+      undoTimer = null;
+    }
+    var bar = document.getElementById('undoBar');
+    if (bar) bar.classList.remove('show');
+  }
+
+  function undoDelete() {
+    if (!pendingDelete) {
+      hideUndoBar();
+      return;
+    }
+    var it = pendingDelete.item;
+    var at = Math.max(0, Math.min(items.length, pendingDelete.index));
+    var exists = items.filter(function (x) { return x.id === it.id; }).length > 0;
+    if (!exists) items = items.slice(0, at).concat([it], items.slice(at));
+    pendingDelete = null;
+    hideUndoBar();
+    renderBlocks();
+
+    var msg = '[일정 변경] ' + it.n + ' (' + DAYS[Number(it.d)] + ' ' + fmtKrCompact(Number(it.s)) + '~' + fmt24(Number(it.e)) + ') 삭제가 취소되었습니다.';
+    notify('update', msg);
+    pushToCloud('update', msg);
+  }
+
   // 7. 이벤트 연결
   function initEvents() {
     document.getElementById('colsWrap').onclick = function (e) {
       var blk = e.target.closest('.blk');
       if (blk) {
         var id = blk.getAttribute('data-id');
-        var found = items.find(function (x) { return x.id === id; });
-        if (found) openEdit({ isNew: false, id: found.id, n: found.n, days: [Number(found.d)], s: Number(found.s), e: Number(found.e), c: found.c, h: found.h || null, m: found.m || '' });
+        var found = items.filter(function (x) { return x.id === id; })[0];
+        if (!found) return;
+        if (isTripleTapColor(found.c)) {
+          // 진한 보라 · 진한 빨강 · 녹색은 3번 연속 터치로 삭제할 수 있다.
+          onTripleTapBlock(blk, found);
+          return;
+        }
+        openEditForItem(found);
         return;
       }
+      resetTapCount();
+      clearTapMarks();
       var hit = e.target.closest('.half-hit');
       if (hit) {
         var d = Number(hit.getAttribute('data-d'));
@@ -1835,6 +2072,10 @@
     document.getElementById('syncPill').onclick = function () {
       pullFromCloud(true);
       startRealtimeStream();
+    };
+
+    document.getElementById('btnUndo').onclick = function () {
+      undoDelete();
     };
 
     document.getElementById('btnCloseEdit').onclick = function () { document.getElementById('editModal').classList.remove('open'); };
