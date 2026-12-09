@@ -1526,6 +1526,7 @@
 
   var tapState = { id: '', count: 0, first: 0, last: 0, timer: null };
   var lpState = { id: '', timer: null, x: 0, y: 0 };   // 꾹 누르기(롱프레스) 상태
+  var lpSuppressClick = false;                          // 롱프레스 직후 따라오는 click 한 번만 무시
   var undoAction = null;
   var undoTimer = null;
 
@@ -2268,8 +2269,8 @@
       clearLpHold();
       var found = items.filter(function (x) { return x.id === targetId; })[0];
       if (!found || isPalePurple(found.c)) return;
-      // 손을 떔 때 뒤따라오는 click(수정 창)과 터치 카운트를 막는다
-      ignoreClickUntil = Date.now() + 900;
+      // 손을 떔 때 뒤따라오는 click(수정 창)과 터치 카운트를 막는다 — 정확히 한 번만 무시
+      lpSuppressClick = true;
       resetTapCount();
       clearTapMarks();
       convertToPale(found);
@@ -2880,6 +2881,7 @@
   function initEvents() {
     document.getElementById('colsWrap').onclick = function (e) {
       if (Date.now() < ignoreClickUntil) return;
+      if (lpSuppressClick) { lpSuppressClick = false; return; }
       var blk = e.target.closest('.blk');
       if (blk) {
         var id = blk.getAttribute('data-id');
@@ -2914,6 +2916,7 @@
 
     // 꾹 누르기(0.5초) → 휴강색 전환. 손을 떔 때 생기는 click(수정 창)은 ignoreClickUntil 로 막는다.
     var colsEl = document.getElementById('colsWrap');
+    colsEl.addEventListener('pointerdown', function () { lpSuppressClick = false; });
     colsEl.addEventListener('pointerdown', startLongPress);
     colsEl.addEventListener('pointermove', moveLongPress);
     colsEl.addEventListener('pointerup', cancelLongPress);
