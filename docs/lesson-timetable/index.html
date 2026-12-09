@@ -255,7 +255,7 @@
     flex: 1;
     display: flex;
     width: 100%;
-    padding-bottom: 76px;
+    padding-bottom: calc(92px + var(--wait-h, 0px));
   }
   .time-col {
     width: var(--time-w);
@@ -356,11 +356,187 @@
     pointer-events: none;
   }
 
+  /* ── 메뚜기(유동) 대기함 ── */
+  #waitPanel {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    z-index: 36;
+    width: 100%;
+    max-width: 900px;
+    background: var(--card-bg);
+    border-top: 1px solid var(--line-v);
+    box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.09);
+  }
+  body.fold-compact #waitPanel { max-width: 430px; }
+  body.fold-wide #waitPanel { max-width: 940px; }
+  .wait-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 38px;
+    padding: 0 10px 0 12px;
+  }
+  .wait-tgl {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .wait-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--txt-main);
+    white-space: nowrap;
+  }
+  .wait-count {
+    min-width: 18px;
+    height: 16px;
+    padding: 0 5px;
+    border-radius: 99px;
+    background: #69A1F8;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+  }
+  .wait-caret { font-size: 10px; color: #94a3b8; }
+  .wait-add {
+    flex: none;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 8px;
+    border: 1px solid #BBD7FC;
+    background: #E3EFFD;
+    color: #1D4ED8;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .wait-body { padding-bottom: 8px; }
+  #waitPanel.collapsed .wait-body { display: none; }
+  .wait-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 10px 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wait-empty {
+    font-size: 11.5px;
+    color: #94a3b8;
+    font-weight: 600;
+    padding: 5px 2px;
+  }
+  .wchip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 5px 0 10px;
+    border-radius: 9px;
+    background: #69A1F8;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: grab;
+  }
+  .wchip.sel {
+    box-shadow: 0 0 0 2.5px #1D4ED8, 0 0 0 6px rgba(29, 78, 216, 0.18);
+  }
+  .wchip-x {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.28);
+    color: #fff;
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 700;
+    padding: 0;
+    cursor: pointer;
+  }
+  .wait-hint {
+    font-size: 10.5px;
+    color: #94a3b8;
+    font-weight: 600;
+    padding: 0 12px;
+    line-height: 1.35;
+  }
+  .wait-hint.on { color: #1D4ED8; font-weight: 700; }
+  .wait-input-row {
+    display: flex;
+    gap: 6px;
+    padding: 2px 10px 8px;
+  }
+  .wait-input-row[hidden] { display: none; }
+  .wait-input-row input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 0 10px;
+    font-size: 13px;
+    outline: none;
+    background: #f8fafc;
+    color: var(--txt-main);
+  }
+  .wait-input-row button {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #btnWaitSave { background: #1D4ED8; color: #fff; }
+  #btnWaitCancel { background: #f1f5f9; color: #475569; }
+
+  /* 드래그 중 따라오는 고스트 칩 · 드롭 대상 하이라이트 */
+  .wghost {
+    position: fixed;
+    z-index: 200;
+    pointer-events: none;
+    padding: 6px 11px;
+    border-radius: 9px;
+    background: #69A1F8;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.4);
+    transform: translate(-50%, -130%) rotate(-3deg);
+  }
+  body.w-dragging { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+  .half-hit.w-drop {
+    background: rgba(59, 118, 225, 0.26);
+    box-shadow: inset 0 0 0 2px #3B76E1;
+  }
+  .blk.w-drop {
+    box-shadow: inset 0 0 0 2px #fff, 0 0 0 2.5px #3B76E1;
+  }
+
   /* 삭제 되돌리기 바 */
   #undoBar {
     position: fixed;
     left: 50%;
-    bottom: 84px;
+    bottom: calc(84px + var(--wait-h, 0px));
     transform: translateX(-50%) translateY(18px);
     display: flex;
     align-items: center;
@@ -400,7 +576,7 @@
   .fab-add {
     position: fixed;
     right: 18px;
-    bottom: 20px;
+    bottom: calc(20px + var(--wait-h, 0px));
     z-index: 40;
     width: 50px;
     height: 50px;
@@ -903,6 +1079,27 @@
         <div class="day-col" data-d="6"></div>
       </div>
     </main>
+
+    <!-- 🦗 메뚜기(유동) 학생 대기함: 시간표 아래에 붙어 있고, 칩을 끌어다 놓으면 파란색 일정으로 배치된다 -->
+    <section id="waitPanel" aria-label="메뚜기 유동 학생 대기함">
+      <div class="wait-head">
+        <button type="button" class="wait-tgl" id="waitToggle" aria-expanded="true">
+          <span class="wait-title">🦗 메뚜기 대기함</span>
+          <span class="wait-count" id="waitCount">0</span>
+          <span class="wait-caret" id="waitCaret">▾</span>
+        </button>
+        <button type="button" class="wait-add" id="btnWaitAdd">＋ 학생 추가</button>
+      </div>
+      <div class="wait-body" id="waitBody">
+        <div class="wait-chips" id="waitChips"></div>
+        <div class="wait-input-row" id="waitInputRow" hidden>
+          <input type="text" id="inpWaitName" placeholder="유동 학생 이름" autocomplete="off" />
+          <button type="button" id="btnWaitSave">추가</button>
+          <button type="button" id="btnWaitCancel">취소</button>
+        </div>
+        <div class="wait-hint" id="waitHint">학생을 시간표로 끌어다 놓으면 파란색으로 배치됩니다. 한 번 눌러 선택한 뒤 칸을 눌러도 됩니다.</div>
+      </div>
+    </section>
   </div>
 
   <!-- 우측 하단 + 등록 플로팅 버튼 -->
@@ -958,6 +1155,7 @@
               <span id="ruleTag" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f3e8ff;color:#7e22ce;">보라 계열 · +30분</span>
             </div>
             <div id="tapHint" style="display:none;margin:-2px 0 9px;font-size:11px;font-weight:700;color:#e11d48;">이 색 일정은 시간표에서 3번 연속 터치하면 삭제됩니다.</div>
+            <div id="restoreHint" style="display:none;margin:-2px 0 9px;font-size:11px;font-weight:700;color:#1D4ED8;">이 색(가장 연한 보라) 일정은 시간표에서 2번 연속 터치하면 원래 색으로 돌아갑니다.</div>
 
             <div class="days-pills" id="dayPills">
               <button type="button" class="d-pill" data-d="0">월</button>
@@ -1166,6 +1364,12 @@
   var KEY_PREF = 'yeonho_studio_cloud_pref_v1';
   var KEY_DEVICE = 'yeonho_studio_device_id_v1';
   var KEY_NOON_DATE = 'yeonho_studio_noon_date_v1';
+  // 메뚜기(유동) 대기함은 수업 데이터(events)와 다른 Firebase 노드에 따로 저장한다.
+  var WAIT_DB_URL = DB_URL.replace('yeonho_studio_data.json', 'yeonho_studio_waitlist.json');
+  var KEY_WAIT = 'yeonho_studio_waitlist_v1';
+  var WAIT_COLOR = '#69A1F8';          // 대기함 학생을 배치할 때 쓰는 파란색
+  var PALE_PURPLE = '#F7EEFE';         // 가장 연한 보라 = 이번 주 휴강
+  var DEFAULT_RESTORE_COLOR = '#A97DF5'; // prevColor 기록이 없을 때 되돌릴 기본 보통 보라
 
   var DAYS = ['월', '화', '수', '목', '금', '토', '일'];
   var START_MIN = 540; // 09:00 (1교시)
@@ -1293,8 +1497,9 @@
   }
 
   var notifs = loadJson(KEY_NOTIF, [{ type: 'update', text: '[일정 변경] 연호 스튜디오 클라우드 실시간 동기화가 준비되었습니다.' }]);
-  var pref = loadJson(KEY_PREF, { fold: 'auto', trans: false, opac: 100, theme: 'light', wall: '', noonAlert: true });
+  var pref = loadJson(KEY_PREF, { fold: 'auto', trans: false, opac: 100, theme: 'light', wall: '', noonAlert: true, waitOpen: true });
   if (typeof pref.noonAlert === 'undefined') pref.noonAlert = true;
+  if (typeof pref.waitOpen === 'undefined') pref.waitOpen = true;
 
   var unread = 1;
   var form = null;
@@ -1304,8 +1509,17 @@
   var evtSource = null;
 
   var tapState = { id: '', count: 0, first: 0, last: 0, timer: null };
-  var pendingDelete = null;
+  var undoAction = null;
   var undoTimer = null;
+
+  // 메뚜기 대기함 상태
+  var waitStudents = loadJson(KEY_WAIT, []);
+  if (!Array.isArray(waitStudents)) waitStudents = [];
+  var waitSel = '';            // 터치 배치용으로 선택된 대기 학생 id
+  var waitEvtSource = null;
+  var dragCand = null;         // 드래그 중인 칩 상태
+  var dragGhost = null;
+  var ignoreClickUntil = 0;    // 드래그 직후 따라오는 클릭을 무시한다
 
   function esc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1628,6 +1842,78 @@
   }
 
   // 2. 수업 블록 렌더링
+  //    한 칸에 여러 일정이 겹치면 기존처럼 반으로(여러 개면 그 수만큼) 나눠 나란히 보여 준다.
+  //    고정 반쪽(h) 일정과 새로 놓은 일정이 섞인 경우에만 레인 배치로 나란히 만든다.
+  function computeLayout(list) {
+    var map = {};
+    var sorted = list.slice().sort(function (a, b) {
+      return (Number(a.s) - Number(b.s)) || (Number(a.e) - Number(b.e));
+    });
+    var clusters = [];
+    var cur = [];
+    var curEnd = -1;
+    sorted.forEach(function (it) {
+      if (cur.length && Number(it.s) >= curEnd) {
+        clusters.push(cur);
+        cur = [];
+        curEnd = -1;
+      }
+      cur.push(it);
+      curEnd = Math.max(curEnd, Number(it.e));
+    });
+    if (cur.length) clusters.push(cur);
+
+    function isFixed(x) { return x.h === 'left' || x.h === 'right'; }
+
+    clusters.forEach(function (cl) {
+      if (cl.length === 1) {
+        var one = cl[0];
+        if (one.h === 'left') map[one.id] = { l: 0, w: 50, split: true };
+        else if (one.h === 'right') map[one.id] = { l: 50, w: 50, split: true };
+        else map[one.id] = { l: 0, w: 100, split: false };
+        return;
+      }
+      var fixedCount = cl.filter(isFixed).length;
+      if (fixedCount === cl.length) {
+        cl.forEach(function (x) {
+          map[x.id] = x.h === 'right' ? { l: 50, w: 50, split: true } : { l: 0, w: 50, split: true };
+        });
+        return;
+      }
+      if (fixedCount === 0) {
+        // 기존 동작 그대로: 자기와 겹치는 카드 수만큼 나눠 갖는다
+        cl.forEach(function (it) {
+          var ov = cl.filter(function (o) { return Number(it.s) < Number(o.e) && Number(it.e) > Number(o.s); });
+          if (ov.length > 1) {
+            var idx = ov.indexOf(it);
+            var w = 100 / ov.length;
+            map[it.id] = { l: idx * w, w: w, split: true };
+          } else {
+            map[it.id] = { l: 0, w: 100, split: false };
+          }
+        });
+        return;
+      }
+      // 고정 반쪽 + 새 카드가 섞인 칸: 겹치는 카드끼리 자리를 비켜 가며 나란히 놓는다
+      var lanes = [];
+      cl.forEach(function (it) {
+        var lane = -1;
+        for (var i = 0; i < lanes.length; i++) {
+          if (lanes[i] <= Number(it.s)) { lane = i; break; }
+        }
+        if (lane < 0) { lanes.push(Number(it.e)); lane = lanes.length - 1; }
+        else lanes[lane] = Number(it.e);
+        it.__lane = lane;
+      });
+      var n = lanes.length;
+      cl.forEach(function (it) {
+        map[it.id] = { l: it.__lane * (100 / n), w: 100 / n, split: n > 1 };
+        delete it.__lane;
+      });
+    });
+    return map;
+  }
+
   function renderBlocks() {
     var span = END_MIN - START_MIN;
     var cols = document.querySelectorAll('#colsWrap .day-col');
@@ -1636,6 +1922,7 @@
       var box = col.querySelector('.blocks-box');
       var list = items.filter(function (x) { return Number(x.d) === d; }).sort(function (a, b) { return a.s - b.s; });
       var html = '';
+      var lay = computeLayout(list);
 
       list.forEach(function (it) {
         var s = Math.max(START_MIN, Number(it.s));
@@ -1644,23 +1931,10 @@
 
         var topPct = ((s - START_MIN) / span) * 100;
         var hPct = ((e - s) / span) * 100;
-        var lPct = 0;
-        var wPct = 100;
-        var isSplit = false;
-
-        if (it.h === 'left') {
-          lPct = 0; wPct = 50; isSplit = true;
-        } else if (it.h === 'right') {
-          lPct = 50; wPct = 50; isSplit = true;
-        } else {
-          var ov = list.filter(function (o) { return !o.h && it.s < o.e && it.e > o.s; });
-          if (ov.length > 1) {
-            var idx = ov.indexOf(it);
-            wPct = 100 / ov.length;
-            lPct = idx * wPct;
-            isSplit = true;
-          }
-        }
+        var L = lay[it.id] || { l: 0, w: 100, split: false };
+        var lPct = L.l;
+        var wPct = L.w;
+        var isSplit = L.split;
 
         var noCol = !it.c || it.c === 'none';
         var bg = noCol ? '#FFFFFF' : it.c;
@@ -1751,6 +2025,8 @@
 
     var tapHint = document.getElementById('tapHint');
     if (tapHint) tapHint.style.display = isTripleTapColor(form.c) ? 'block' : 'none';
+    var restoreHint = document.getElementById('restoreHint');
+    if (restoreHint) restoreHint.style.display = isPalePurple(form.c) ? 'block' : 'none';
   }
 
   function buildPalette() {
@@ -1778,7 +2054,7 @@
     if (form.isNew) {
       var isMealItem = name === '식사';
       form.days.forEach(function (d, idx) {
-        items.push({ id: 'u-' + Date.now() + '-' + idx, n: name, d: d, s: form.s, e: form.e, c: form.c, isMeal: isMealItem, m: note });
+        items.push({ id: 'u-' + Date.now() + '-' + idx, n: name, d: d, s: form.s, e: form.e, c: form.c, isMeal: isMealItem, m: note, prevColor: null });
       });
       msg = '[일정 변경] ' + name + ' 등록 (' + form.days.map(function (d) { return DAYS[d]; }).join('·') + ' ' + fmtKrCompact(form.s) + '~' + fmt24(form.e) + ')';
       notify('create', msg);
@@ -1787,7 +2063,16 @@
       var d0 = form.days[0];
       var isMealEdit = name === '식사';
       items = items.map(function (x) {
-        return x.id === form.id ? { id: x.id, n: name, d: d0, s: form.s, e: form.e, c: form.c, h: x.h || null, isMeal: isMealEdit, m: note } : x;
+        if (x.id !== form.id) return x;
+        // 가장 연한 보라(휴강)로 바꿀 때 이전 색을 prevColor 에 저장해 둔다.
+        // (이미 연보라였으면 처음 저장한 원래 색을 그대로 둔다)
+        var prev = x.prevColor || null;
+        if (form.c === PALE_PURPLE) {
+          if (x.c && x.c !== PALE_PURPLE && x.c !== 'none') prev = x.c;
+        } else {
+          prev = null;
+        }
+        return { id: x.id, n: name, d: d0, s: form.s, e: form.e, c: form.c, h: x.h || null, isMeal: isMealEdit, m: note, prevColor: prev };
       });
       msg = '[일정 변경] ' + name + ' 수정 (' + DAYS[d0] + ' ' + fmtKrCompact(form.s) + '~' + fmt24(form.e) + ')';
       notify('update', msg);
@@ -1911,6 +2196,12 @@
     return !!TRIPLE_TAP_COLORS[String(hex).toUpperCase()];
   }
 
+  // 가장 연한 보라(#F7EEFE) = 이번 주 휴강. 두 번 터치하면 저장해 둔 원래 색으로 돌아간다.
+  function isPalePurple(hex) {
+    if (!hex || hex === 'none') return false;
+    return String(hex).toUpperCase() === PALE_PURPLE;
+  }
+
   function openEditForItem(it) {
     openEdit({ isNew: false, id: it.id, n: it.n, days: [Number(it.d)], s: Number(it.s), e: Number(it.e), c: it.c, h: it.h || null, m: it.m || '' });
   }
@@ -1945,7 +2236,8 @@
     blk.appendChild(b);
   }
 
-  function onTripleTapBlock(blk, it) {
+  // 1회 = 수정 창 / 2회 = (연한 보라만) 원래 색 복귀 / 3회 = (진한 보라·빨강·녹색) 삭제
+  function onBlockTap(blk, it) {
     var now = Date.now();
     if (tapState.id !== it.id || now - tapState.first > TAP_WINDOW_MS || now - tapState.last > TAP_GAP_MS) {
       resetTapCount();
@@ -1960,17 +2252,25 @@
       tapState.timer = null;
     }
 
+    // 가장 연한 보라(휴강)는 두 번째 터치에서 바로 원래 색으로 돌아간다.
+    if (tapState.count === 2 && isPalePurple(it.c)) {
+      resetTapCount();
+      clearTapMarks();
+      restorePrevColor(it);
+      return;
+    }
+
     if (tapState.count >= 3) {
       resetTapCount();
       clearTapMarks();
-      deleteByTripleTap(it);
+      if (isTripleTapColor(it.c)) deleteByTripleTap(it);
       return;
     }
 
     markTap(blk, tapState.count);
 
     if (tapState.count === 1) {
-      // 한 번만 누르면 원래대로 수정 창을 연다 (세 번째 터치가 올 시간을 잠깐 기다린다)
+      // 한 번만 누르면 원래대로 수정 창을 연다 (두 번째·세 번째 터치가 올 시간을 잠깐 기다린다)
       tapState.timer = setTimeout(function () {
         var targetId = tapState.id;
         resetTapCount();
@@ -1995,20 +2295,41 @@
         if (items[i].id === it.id) { idx = i; break; }
       }
     }
-    pendingDelete = { item: it, index: idx < 0 ? items.length : idx };
+    undoAction = { type: 'delete', item: it, index: idx < 0 ? items.length : idx };
     items = items.filter(function (x) { return x.id !== it.id; });
     renderBlocks();
 
     var delMsg = '[일정 변경] ' + it.n + ' (' + DAYS[Number(it.d)] + ' ' + fmtKrCompact(Number(it.s)) + '~' + fmt24(Number(it.e)) + ') 수업이 삭제되었습니다.';
     notify('delete', delMsg);
     pushToCloud('delete', delMsg);
-    showUndoBar(it.n);
+    showUndoBar('<b>' + esc(it.n) + '</b> 일정을 삭제했습니다.');
   }
 
-  function showUndoBar(name) {
+  // 가장 연한 보라(휴강) 일정을 두 번 터치했을 때 저장해 둔 원래 색으로 되돌린다.
+  function restorePrevColor(it) {
+    var cur = items.filter(function (x) { return x.id === it.id; })[0];
+    if (!cur) return;
+    var target = cur.prevColor || DEFAULT_RESTORE_COLOR;
+    var from = cur.c;
+    items = items.map(function (x) {
+      if (x.id !== cur.id) return x;
+      return {
+        id: x.id, n: x.n, d: Number(x.d), s: Number(x.s), e: Number(x.e),
+        c: target, h: x.h || null, isMeal: !!x.isMeal, m: x.m || '', prevColor: null
+      };
+    });
+    renderBlocks();
+    undoAction = { type: 'color', id: cur.id, from: from };
+    var msg = '[일정 변경] ' + cur.n + ' (' + DAYS[Number(cur.d)] + ' ' + fmtKrCompact(Number(cur.s)) + '~' + fmt24(Number(cur.e)) + ') 색상이 원래 색으로 돌아왔습니다.';
+    notify('update', msg);
+    pushToCloud('update', msg);
+    showUndoBar('<b>' + esc(cur.n) + '</b> 색을 원래 색으로 되돌렸습니다.');
+  }
+
+  function showUndoBar(html) {
     var bar = document.getElementById('undoBar');
     if (!bar) return;
-    document.getElementById('undoMsg').innerHTML = '<b>' + esc(name) + '</b> 일정을 삭제했습니다.';
+    document.getElementById('undoMsg').innerHTML = html;
     bar.classList.add('show');
     if (undoTimer) clearTimeout(undoTimer);
     undoTimer = setTimeout(hideUndoBar, 8000);
@@ -2024,34 +2345,389 @@
   }
 
   function undoDelete() {
-    if (!pendingDelete) {
+    if (!undoAction) {
       hideUndoBar();
       return;
     }
-    var it = pendingDelete.item;
-    var at = Math.max(0, Math.min(items.length, pendingDelete.index));
-    var exists = items.filter(function (x) { return x.id === it.id; }).length > 0;
-    if (!exists) items = items.slice(0, at).concat([it], items.slice(at));
-    pendingDelete = null;
+    var act = undoAction;
+    undoAction = null;
     hideUndoBar();
-    renderBlocks();
 
-    var msg = '[일정 변경] ' + it.n + ' (' + DAYS[Number(it.d)] + ' ' + fmtKrCompact(Number(it.s)) + '~' + fmt24(Number(it.e)) + ') 삭제가 취소되었습니다.';
+    if (act.type === 'delete') {
+      var it = act.item;
+      var at = Math.max(0, Math.min(items.length, act.index));
+      var exists = items.filter(function (x) { return x.id === it.id; }).length > 0;
+      if (!exists) items = items.slice(0, at).concat([it], items.slice(at));
+      renderBlocks();
+      var msg = '[일정 변경] ' + it.n + ' (' + DAYS[Number(it.d)] + ' ' + fmtKrCompact(Number(it.s)) + '~' + fmt24(Number(it.e)) + ') 삭제가 취소되었습니다.';
+      notify('update', msg);
+      pushToCloud('update', msg);
+      return;
+    }
+
+    if (act.type === 'place') {
+      var gone = items.filter(function (x) { return x.id === act.id; })[0];
+      if (!gone) return;
+      items = items.filter(function (x) { return x.id !== act.id; });
+      renderBlocks();
+      var msg2 = '[일정 변경] ' + gone.n + ' (' + DAYS[Number(gone.d)] + ' ' + fmtKrCompact(Number(gone.s)) + '~' + fmt24(Number(gone.e)) + ') 배치가 취소되었습니다.';
+      notify('update', msg2);
+      pushToCloud('update', msg2);
+      return;
+    }
+
+    if (act.type === 'color') {
+      items = items.map(function (x) {
+        if (x.id !== act.id) return x;
+        return { id: x.id, n: x.n, d: Number(x.d), s: Number(x.s), e: Number(x.e), c: act.from, h: x.h || null, isMeal: !!x.isMeal, m: x.m || '', prevColor: null };
+      });
+      renderBlocks();
+      var cur = items.filter(function (x) { return x.id === act.id; })[0];
+      var msg3 = '[일정 변경] ' + (cur ? cur.n : '') + ' 색상이 다시 연보라(휴강)로 바뀌었습니다.';
+      notify('update', msg3);
+      pushToCloud('update', msg3);
+      return;
+    }
+
+    if (act.type === 'waitdel') {
+      var stu = act.student;
+      var at2 = Math.max(0, Math.min(waitStudents.length, act.index));
+      if (!waitStudents.some(function (s) { return s.id === stu.id; })) {
+        waitStudents = waitStudents.slice(0, at2).concat([stu], waitStudents.slice(at2));
+        renderWait();
+        pushWaitlist();
+      }
+      return;
+    }
+  }
+
+  // ── 🦗 메뚜기(유동) 학생 대기함 ───────────────────────────
+  function findWait(id) {
+    return waitStudents.filter(function (s) { return s.id === id; })[0] || null;
+  }
+
+  function renderWait() {
+    var box = document.getElementById('waitChips');
+    if (!box) return;
+    if (!waitStudents.length) {
+      box.innerHTML = '<div class="wait-empty">대기 중인 유동 학생이 없습니다. ＋ 학생 추가로 등록하세요.</div>';
+    } else {
+      box.innerHTML = waitStudents.map(function (s) {
+        return '<div class="wchip' + (waitSel === s.id ? ' sel' : '') + '" data-id="' + esc(s.id) + '">' +
+          '<span>' + esc(s.n) + '</span>' +
+          '<button type="button" class="wchip-x" data-del="' + esc(s.id) + '" aria-label="' + esc(s.n) + ' 삭제">✕</button>' +
+          '</div>';
+      }).join('');
+    }
+    var cnt = document.getElementById('waitCount');
+    if (cnt) cnt.textContent = String(waitStudents.length);
+    var hint = document.getElementById('waitHint');
+    if (hint) {
+      var sel = findWait(waitSel);
+      hint.classList.toggle('on', !!sel);
+      hint.textContent = sel
+        ? ('「' + sel.n + '」 선택됨 · 시간표에서 놓을 칸을 눌러 주세요. (다시 누르면 선택 해제)')
+        : '학생을 시간표로 끌어다 놓으면 파란색으로 배치됩니다. 한 번 눌러 선택한 뒤 칸을 눌러도 됩니다.';
+    }
+    updateWaitVars();
+  }
+
+  function updateWaitVars() {
+    var p = document.getElementById('waitPanel');
+    document.documentElement.style.setProperty('--wait-h', (p ? p.offsetHeight : 0) + 'px');
+  }
+
+  function setWaitOpen(open) {
+    var p = document.getElementById('waitPanel');
+    if (!p) return;
+    p.classList.toggle('collapsed', !open);
+    document.getElementById('waitToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.getElementById('waitCaret').textContent = open ? '▾' : '▴';
+    pref.waitOpen = !!open;
+    saveJson(KEY_PREF, pref);
+    updateWaitVars();
+  }
+
+  function pushWaitlist() {
+    saveJson(KEY_WAIT, waitStudents);
+    var payload = { students: waitStudents, updatedAt: Date.now() };
+    fetch(WAIT_DB_URL, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(function () {});
+  }
+
+  function applyWaitPayload(data) {
+    if (!data || typeof data !== 'object') return;
+    if (Array.isArray(data.students)) {
+      waitStudents = data.students.filter(function (s) { return s && s.id && s.n; });
+      if (waitSel && !findWait(waitSel)) waitSel = '';
+      saveJson(KEY_WAIT, waitStudents);
+      renderWait();
+    }
+  }
+
+  function pullWaitlist() {
+    fetch(WAIT_DB_URL, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && Array.isArray(data.students)) applyWaitPayload(data);
+      })
+      .catch(function () {});
+  }
+
+  function startWaitStream() {
+    if (waitEvtSource) {
+      try { waitEvtSource.close(); } catch (e) {}
+      waitEvtSource = null;
+    }
+    if (typeof EventSource === 'undefined') return;
+    try {
+      waitEvtSource = new EventSource(WAIT_DB_URL);
+      waitEvtSource.addEventListener('put', function (ev) {
+        try {
+          var msg = JSON.parse(ev.data);
+          if (msg.path === '/' && msg.data) applyWaitPayload(msg.data);
+        } catch (err) {}
+      });
+      waitEvtSource.addEventListener('patch', function () { pullWaitlist(); });
+    } catch (e) {}
+  }
+
+  function addWaitStudent(name) {
+    var n = String(name || '').trim();
+    if (!n) return false;
+    if (waitStudents.some(function (s) { return s.n === n; })) {
+      notify('update', '[대기함] ' + n + ' 학생은 이미 대기함에 있습니다.');
+      return false;
+    }
+    var stu = { id: 'ws-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), n: n };
+    waitStudents = waitStudents.concat([stu]);
+    renderWait();
+    pushWaitlist();
+    var msg = '[대기함] ' + n + ' 학생을 메뚜기 대기함에 추가했습니다.';
     notify('update', msg);
-    pushToCloud('update', msg);
+    return true;
+  }
+
+  function removeWaitStudent(id) {
+    var idx = -1;
+    for (var i = 0; i < waitStudents.length; i++) {
+      if (waitStudents[i].id === id) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var stu = waitStudents[idx];
+    waitStudents = waitStudents.filter(function (s) { return s.id !== id; });
+    if (waitSel === id) waitSel = '';
+    renderWait();
+    pushWaitlist();
+    undoAction = { type: 'waitdel', student: stu, index: idx };
+    showUndoBar('<b>' + esc(stu.n) + '</b> 학생을 대기함에서 뺐습니다.');
+  }
+
+  function toggleWaitSel(id) {
+    waitSel = (waitSel === id) ? '' : id;
+    renderWait();
+  }
+
+  // 대기함 학생을 (d, s) 자리에 파란색 일정으로 놓는다.
+  // 이미 일정이 있는 칸이라도 지우거나 덮어쓰지 않고, 반으로 나뉘어 나란히 보이게만 한다.
+  function placementEnd(d, s) {
+    var host = null;
+    items.forEach(function (x) {
+      if (Number(x.d) !== Number(d)) return;
+      if (Number(x.s) <= s && Number(x.e) > s) {
+        if (!host || Number(x.s) > Number(host.s)) host = x;
+      }
+    });
+    var e = Math.min(END_MIN, s + durByColor(WAIT_COLOR));
+    if (host) e = Math.max(e, Math.min(END_MIN, Number(host.e)));
+    if (e <= s) e = Math.min(END_MIN, s + 30);
+    return e;
+  }
+
+  function placeWaitStudent(stu, d, s) {
+    if (!stu) return false;
+    d = Number(d);
+    s = Number(s);
+    if (!(d >= 0 && d <= 6) || !(s >= START_MIN && s < END_MIN)) return false;
+    var e = placementEnd(d, s);
+    var dup = items.some(function (x) {
+      return Number(x.d) === d && x.n === stu.n && Number(x.s) < e && Number(x.e) > s;
+    });
+    if (dup) {
+      notify('update', '[대기함] ' + stu.n + ' 학생은 그 칸에 이미 들어 있습니다.');
+      return false;
+    }
+    var id = 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+    items.push({ id: id, n: stu.n, d: d, s: s, e: e, c: WAIT_COLOR, m: '', prevColor: null });
+    renderBlocks();
+    var msg = '[일정 변경] ' + stu.n + ' 배치 (' + DAYS[d] + ' ' + fmtKrCompact(s) + '~' + fmt24(e) + ')';
+    notify('create', msg);
+    pushToCloud('create', msg);
+    undoAction = { type: 'place', id: id };
+    showUndoBar('<b>' + esc(stu.n) + '</b> 학생을 ' + DAYS[d] + ' ' + fmtKrCompact(s) + '에 배치했습니다.');
+    waitSel = '';
+    renderWait();
+    return true;
+  }
+
+  // 화면 좌표 아래에 있는 시간표 칸(또는 일정 카드)을 찾는다
+  function dropTargetAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    if (!el || !el.closest) return null;
+    var blk = el.closest('.blk');
+    if (blk) {
+      var id = blk.getAttribute('data-id');
+      var it = items.filter(function (x2) { return x2.id === id; })[0];
+      if (it) return { d: Number(it.d), s: Number(it.s), el: blk };
+    }
+    var hit = el.closest('.half-hit');
+    if (hit) return { d: Number(hit.getAttribute('data-d')), s: Number(hit.getAttribute('data-s')), el: hit };
+    return null;
+  }
+
+  function clearDropMarks() {
+    document.querySelectorAll('.half-hit.w-drop, .blk.w-drop').forEach(function (e) {
+      e.classList.remove('w-drop');
+    });
+  }
+
+  function startGhost(stu) {
+    dragGhost = document.createElement('div');
+    dragGhost.className = 'wghost';
+    dragGhost.textContent = stu.n;
+    document.body.appendChild(dragGhost);
+    document.body.classList.add('w-dragging');
+  }
+
+  function moveGhost(x, y) {
+    if (!dragGhost) return;
+    dragGhost.style.left = x + 'px';
+    dragGhost.style.top = y + 'px';
+  }
+
+  function endGhost() {
+    if (dragGhost && dragGhost.parentNode) dragGhost.parentNode.removeChild(dragGhost);
+    dragGhost = null;
+    document.body.classList.remove('w-dragging');
+    clearDropMarks();
+  }
+
+  function finishWaitDrag(e, allowDrop) {
+    var cand = dragCand;
+    dragCand = null;
+    if (!cand) return;
+    try { if (cand.el && cand.el.releasePointerCapture) cand.el.releasePointerCapture(cand.pid); } catch (err) {}
+    if (!cand.moved) {
+      toggleWaitSel(cand.id);
+      return;
+    }
+    ignoreClickUntil = Date.now() + 400;
+    var tgt = allowDrop ? dropTargetAt(e.clientX, e.clientY) : null;
+    endGhost();
+    if (tgt) {
+      var stu = findWait(cand.id);
+      if (stu) placeWaitStudent(stu, tgt.d, tgt.s);
+    }
+  }
+
+  function initWaitEvents() {
+    var chips = document.getElementById('waitChips');
+    if (!chips) return;
+
+    chips.addEventListener('pointerdown', function (e) {
+      var x = e.target.closest('.wchip-x');
+      if (x) { removeWaitStudent(x.getAttribute('data-del')); e.preventDefault(); return; }
+      var chip = e.target.closest('.wchip');
+      if (!chip) return;
+      dragCand = { id: chip.getAttribute('data-id'), sx: e.clientX, sy: e.clientY, pid: e.pointerId, el: chip, moved: false };
+      try { chip.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+
+    chips.addEventListener('pointermove', function (e) {
+      if (!dragCand || e.pointerId !== dragCand.pid) return;
+      var dx = Math.abs(e.clientX - dragCand.sx);
+      var dy = Math.abs(e.clientY - dragCand.sy);
+      if (!dragCand.moved) {
+        if (dx + dy < 10) return;
+        var stu = findWait(dragCand.id);
+        if (!stu) return;
+        dragCand.moved = true;
+        startGhost(stu);
+      }
+      moveGhost(e.clientX, e.clientY);
+      clearDropMarks();
+      var tgt = dropTargetAt(e.clientX, e.clientY);
+      if (tgt && tgt.el) tgt.el.classList.add('w-drop');
+      // 위쪽 가장자리로 끌면 시간표가 따라 내려온다 (대기함 위에서는 동작하지 않음)
+      var under = document.elementFromPoint(e.clientX, e.clientY);
+      var overPanel = under && under.closest && under.closest('#waitPanel');
+      if (!overPanel && e.clientY < 90) window.scrollBy(0, -16);
+    });
+
+    chips.addEventListener('pointerup', function (e) {
+      if (!dragCand || e.pointerId !== dragCand.pid) return;
+      finishWaitDrag(e, true);
+    });
+    chips.addEventListener('pointercancel', function (e) {
+      if (!dragCand || e.pointerId !== dragCand.pid) return;
+      finishWaitDrag(e, false);
+    });
+
+    document.getElementById('waitToggle').onclick = function () {
+      setWaitOpen(document.getElementById('waitPanel').classList.contains('collapsed'));
+    };
+    document.getElementById('btnWaitAdd').onclick = function () {
+      var row = document.getElementById('waitInputRow');
+      row.hidden = false;
+      document.getElementById('inpWaitName').focus();
+    };
+    document.getElementById('btnWaitCancel').onclick = function () {
+      document.getElementById('waitInputRow').hidden = true;
+      document.getElementById('inpWaitName').value = '';
+    };
+    document.getElementById('btnWaitSave').onclick = function () {
+      var inp = document.getElementById('inpWaitName');
+      if (addWaitStudent(inp.value)) {
+        inp.value = '';
+        document.getElementById('waitInputRow').hidden = true;
+      }
+    };
+    document.getElementById('inpWaitName').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('btnWaitSave').click();
+      }
+    });
+
+    renderWait();
+    setWaitOpen(pref.waitOpen !== false);
+    window.addEventListener('resize', updateWaitVars);
   }
 
   // 7. 이벤트 연결
   function initEvents() {
     document.getElementById('colsWrap').onclick = function (e) {
+      if (Date.now() < ignoreClickUntil) return;
       var blk = e.target.closest('.blk');
       if (blk) {
         var id = blk.getAttribute('data-id');
         var found = items.filter(function (x) { return x.id === id; })[0];
         if (!found) return;
-        if (isTripleTapColor(found.c)) {
-          // 진한 보라 · 진한 빨강 · 녹색 계열은 3번 연속 터치로 삭제할 수 있다.
-          onTripleTapBlock(blk, found);
+        // 대기함 학생을 선택해 둔 상태라면 일정 카드를 눌러도 그 자리에 배치한다
+        if (waitSel) {
+          var selStu = findWait(waitSel);
+          if (selStu) { placeWaitStudent(selStu, Number(found.d), Number(found.s)); return; }
+        }
+        if (isTripleTapColor(found.c) || isPalePurple(found.c)) {
+          // 진한 보라·빨강·녹색 계열 = 3번 연속 터치 삭제 / 가장 연한 보라 = 2번 터치 원래 색 복귀
+          onBlockTap(blk, found);
           return;
         }
         openEditForItem(found);
@@ -2063,6 +2739,10 @@
       if (hit) {
         var d = Number(hit.getAttribute('data-d'));
         var s = Number(hit.getAttribute('data-s'));
+        if (waitSel) {
+          var stu = findWait(waitSel);
+          if (stu) { placeWaitStudent(stu, d, s); return; }
+        }
         openEdit({ isNew: true, n: '', days: [d], s: s, e: s + 30, c: '#A97DF5', m: '' });
       }
     };
@@ -2308,6 +2988,7 @@
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) {
         pullFromCloud(false);
+        pullWaitlist();
         checkDailyNoonReminder();
       }
     });
@@ -2318,10 +2999,13 @@
   renderBlocks();
   updateBadge();
   initEvents();
+  initWaitEvents();
 
   // 클라우드 실시간 동기화 시작
   pullFromCloud(false);
   startRealtimeStream();
+  pullWaitlist();
+  startWaitStream();
 
   // 매일 낮 12시 첫 수업 무음 알림 체크
   checkDailyNoonReminder();
