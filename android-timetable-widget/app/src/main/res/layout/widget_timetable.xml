@@ -17,6 +17,14 @@
         android:orientation="horizontal"
         android:paddingBottom="3dp">
 
+        <ImageView
+            android:id="@+id/header_icon"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginEnd="5dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_calendar" />
+
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -69,6 +77,15 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
+        <!-- 주간 격자표 (Canvas 로 그린 Bitmap) -->
+        <ImageView
+            android:id="@+id/grid_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="연호 시간표 열기"
+            android:scaleType="fitXY" />
+
+        <!-- 요일별 목록 / 오늘만 -->
         <ListView
             android:id="@+id/list"
             android:layout_width="match_parent"
@@ -77,7 +94,8 @@
             android:divider="@null"
             android:dividerHeight="0dp"
             android:paddingTop="1dp"
-            android:scrollbars="none" />
+            android:scrollbars="none"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/empty_view"
@@ -88,6 +106,7 @@
             android:paddingEnd="8dp"
             android:text="↻ 를 눌러 시간표를 불러와 주세요"
             android:textColor="#8AF5F2FA"
-            android:textSize="11sp" />
+            android:textSize="11sp"
+            android:visibility="gone" />
     </FrameLayout>
 </LinearLayout>

@@ -155,9 +155,14 @@
             android:orientation="horizontal">
 
             <RadioButton
-                android:id="@+id/rb_mode_week"
+                android:id="@+id/rb_mode_grid"
                 style="@style/RadioItem"
-                android:text="@string/mode_week" />
+                android:text="@string/mode_grid" />
+
+            <RadioButton
+                android:id="@+id/rb_mode_list"
+                style="@style/RadioItem"
+                android:text="@string/mode_list" />
 
             <RadioButton
                 android:id="@+id/rb_mode_today"

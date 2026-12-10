@@ -2,30 +2,31 @@
 <resources>
     <string name="app_name">연호 시간표 위젯</string>
     <string name="widget_label">연호 시간표 (투명 위젯)</string>
-    <string name="widget_desc">홈 화면에서 이번 주 레슨 시간표를 반투명하게 봅니다. 누르면 시간표 웹앱이 열립니다.</string>
+    <string name="widget_desc">홈 화면에 이번 주 레슨 시간표를 주간 격자표로 투명하게 띄웁니다. 누르면 시간표 웹앱이 열립니다.</string>
 
     <string name="intro_title">연호 시간표</string>
     <string name="intro_kicker">홈 화면 투명 위젯</string>
-    <string name="intro_desc">이번 주 레슨 시간표가 홈 화면에 반투명으로 떠 있습니다.\n위젯을 누르면 시간표 웹앱이 열리고, 위젯의 ↻ 를 누르면 바로 새로고침합니다.</string>
+    <string name="intro_desc">월~일 7열 × 오전 9시~오후 11시 주간 격자표가 홈 화면에 투명하게 떠 있습니다.\n격자표를 누르면 시간표 웹앱이 열리고, 위젯의 ↻ 를 누르면 바로 새로고침합니다.</string>
 
     <string name="label_opacity">배경 불투명도</string>
     <string name="label_text">글자 크기</string>
-    <string name="label_theme">유리 색</string>
-    <string name="label_mode">보기</string>
+    <string name="label_theme">배경 위 글씨 / 선</string>
+    <string name="label_mode">보기 방식</string>
 
     <string name="text_small">작게</string>
     <string name="text_normal">보통</string>
     <string name="text_large">크게</string>
 
-    <string name="theme_dark">어두운 유리</string>
-    <string name="theme_light">밝은 유리</string>
+    <string name="theme_dark">어두운 배경용</string>
+    <string name="theme_light">밝은 배경용</string>
 
-    <string name="mode_week">주간 전체</string>
+    <string name="mode_grid">주간 격자표</string>
+    <string name="mode_list">요일별 목록</string>
     <string name="mode_today">오늘만</string>
 
     <string name="btn_refresh">지금 새로고침</string>
     <string name="btn_open">시간표 열기</string>
     <string name="btn_help">위젯 추가하는 방법</string>
 
-    <string name="footer">Firebase 시간표를 읽기만 합니다 · 학생 이름·색·회비일(💰)이 웹 시간표와 똑같이 표시됩니다.</string>
+    <string name="footer">Firebase 시간표를 읽기만 합니다 · 학생 이름·색·회비일(💰)·겹침 분할이 웹 시간표와 똑같이 표시됩니다.\n배경 불투명도 0% 면 배경화면이 그대로 비치고, 글씨·선에는 배경화면 위에서도 읽히도록 살짝 그림자가 들어갑니다.</string>
 </resources>

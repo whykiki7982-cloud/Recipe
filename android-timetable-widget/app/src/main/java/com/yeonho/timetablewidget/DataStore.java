@@ -39,8 +39,10 @@ public final class DataStore {
     // 설정
     public static final String K_OPACITY = "opacity";      // 0~100 (배경 불투명도)
     public static final String K_TEXT = "text_scale";      // 0 작게, 1 보통, 2 크게
-    public static final String K_THEME = "theme";          // 0 어두운 유리, 1 밝은 유리
-    public static final String K_MODE = "mode";            // 0 주간 전체, 1 오늘만
+    public static final String K_THEME = "theme";          // 0 어두운 배경(흰 글씨), 1 밝은 배경(어두운 글씨)
+    public static final String K_VIEW = "view_mode";       // 0 주간 격자표(기본), 1 요일별 목록, 2 오늘만
+    /** v1.0.0 의 보기 설정. 새 키(K_VIEW)로 옮겨 왔고, 예전 값은 읽지 않는다. */
+    public static final String K_MODE_OLD = "mode";
 
     private DataStore() {}
 
@@ -48,8 +50,18 @@ public final class DataStore {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    /** 배경 불투명도 %. 기본 0 = 완전 투명 (배경화면이 그대로 비친다) */
     public static int getOpacity(Context c) {
-        return clamp(prefs(c).getInt(K_OPACITY, 62), 0, 100);
+        return clamp(prefs(c).getInt(K_OPACITY, 0), 0, 100);
+    }
+
+    /** 0 주간 격자표(기본) · 1 요일별 목록 · 2 오늘만 */
+    public static int getView(Context c) {
+        return clamp(prefs(c).getInt(K_VIEW, 0), 0, 2);
+    }
+
+    public static boolean isGrid(Context c) {
+        return getView(c) == 0;
     }
 
     public static int getTextScale(Context c) {
@@ -61,7 +73,7 @@ public final class DataStore {
     }
 
     public static boolean isTodayOnly(Context c) {
-        return prefs(c).getInt(K_MODE, 0) == 1;
+        return getView(c) == 2;
     }
 
     public static long lastOkAt(Context c) {

@@ -3,6 +3,7 @@ package com.yeonho.timetablewidget;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
@@ -23,8 +24,8 @@ import java.util.Locale;
 /**
  * 앱 아이콘을 누르면 열리는 설정 · 미리보기 화면.
  *
- *  · 위젯 모양 미리보기 (지금 표시되는 시간표 그대로)
- *  · 배경 불투명도 · 글자 크기 · 유리 색 · 보기(주간/오늘) 조절 → 바꾸면 위젯이 바로 따라 바뀐다
+ *  · 위젯 모양 미리보기 (주간 격자표는 위젯과 같은 Canvas 코드로 그려서 보여 준다)
+ *  · 배경 불투명도 · 글자 크기 · 배경 위 글씨색 · 보기(격자표/목록/오늘만) → 바꾸면 위젯이 바로 따라 바뀐다
  *  · 지금 새로고침 · 시간표 열기 · 위젯 추가 방법
  */
 public class MainActivity extends Activity {
@@ -90,7 +91,11 @@ public class MainActivity extends Activity {
             default: groupText.check(R.id.rb_text_normal); break;
         }
         groupTheme.check(DataStore.isLight(this) ? R.id.rb_theme_light : R.id.rb_theme_dark);
-        groupMode.check(DataStore.isTodayOnly(this) ? R.id.rb_mode_today : R.id.rb_mode_week);
+        switch (DataStore.getView(this)) {
+            case 1: groupMode.check(R.id.rb_mode_list); break;
+            case 2: groupMode.check(R.id.rb_mode_today); break;
+            default: groupMode.check(R.id.rb_mode_grid); break;
+        }
 
         binding = false;
     }
@@ -107,7 +112,9 @@ public class MainActivity extends Activity {
 
             @Override public void onStartTrackingTouch(SeekBar bar) {}
 
-            @Override public void onStopTrackingTouch(SeekBar bar) {}
+            @Override public void onStopTrackingTouch(SeekBar bar) {
+                renderPreview();
+            }
         });
 
         groupText.setOnCheckedChangeListener((group, id) -> {
@@ -128,8 +135,8 @@ public class MainActivity extends Activity {
 
         groupMode.setOnCheckedChangeListener((group, id) -> {
             if (binding) return;
-            int v = id == R.id.rb_mode_today ? 1 : 0;
-            DataStore.prefs(this).edit().putInt(DataStore.K_MODE, v).apply();
+            int v = id == R.id.rb_mode_list ? 1 : (id == R.id.rb_mode_today ? 2 : 0);
+            DataStore.prefs(this).edit().putInt(DataStore.K_VIEW, v).apply();
             W.updateAll(this);
             renderPreview();
         });
@@ -161,11 +168,11 @@ public class MainActivity extends Activity {
         String msg = "1. 홈 화면 빈 곳을 1초 정도 꾹 누릅니다.\n"
                 + "2. 아래쪽 「위젯」을 누릅니다.\n"
                 + "3. 목록에서 「연호 시간표 (투명 위젯)」을 찾습니다.\n"
-                + "4. 홈 화면으로 끌어다 놓습니다. (4×3 칸 권장)\n\n"
+                + "4. 홈 화면으로 끌어다 놓습니다. (4×3 칸 이상 권장 — 격자표는 세로로 길수록 잘 보입니다)\n\n"
                 + "· 위젯의 ↻ 를 누르면 바로 새로고침합니다. (15분마다 자동으로도 맞춰집니다)\n"
-                + "· 위젯이나 목록의 수업을 누르면 시간표 웹앱이 열립니다.\n"
+                + "· 위젯의 격자표를 누르면 시간표 웹앱이 열립니다.\n"
                 + "· 위젯 가장자리를 끌면 크기를 바꿀 수 있습니다. 이 화면의 설정이 위젯에 바로 적용됩니다.\n"
-                + "· 삼성 휴대폰은 「홈 화면 설정 → 위젯」에서도 찾을 수 있습니다.";
+                + "· 배경 불투명도 0% 면 배경화면 사진이 그대로 비칩니다. 글씨가 안 보이면 「밝은 배경」으로 바꿔 보세요.";
         new AlertDialog.Builder(this)
                 .setTitle("홈 화면에 위젯 추가하기")
                 .setMessage(msg)
@@ -181,7 +188,9 @@ public class MainActivity extends Activity {
         List<Lesson> all = DataStore.cached(this);
         Calendar today = Dues.todayKst();
         int todayIdx = Dues.dayIndex(today);
-        boolean todayOnly = DataStore.isTodayOnly(this);
+        int view = DataStore.getView(this);
+        boolean grid = view == 0;
+        boolean todayOnly = view == 2;
 
         int todayCount = 0;
         for (Lesson l : all) if (l.day == todayIdx) todayCount++;
@@ -189,16 +198,29 @@ public class MainActivity extends Activity {
         Calendar end = (Calendar) today.clone();
         end.add(Calendar.DAY_OF_MONTH, 6);
 
-        String title = todayOnly
-                ? (today.get(Calendar.MONTH) + 1) + "월 " + today.get(Calendar.DAY_OF_MONTH) + "일 ("
-                  + Lesson.DAY_NAMES[todayIdx] + ")"
-                : (today.get(Calendar.MONTH) + 1) + "/" + today.get(Calendar.DAY_OF_MONTH)
-                  + " – " + (end.get(Calendar.MONTH) + 1) + "/" + end.get(Calendar.DAY_OF_MONTH);
+        String title;
+        if (grid) {
+            title = "연호 시간표";
+        } else if (todayOnly) {
+            title = (today.get(Calendar.MONTH) + 1) + "월 " + today.get(Calendar.DAY_OF_MONTH) + "일 ("
+                    + Lesson.DAY_NAMES[todayIdx] + ")";
+        } else {
+            title = (today.get(Calendar.MONTH) + 1) + "/" + today.get(Calendar.DAY_OF_MONTH)
+                    + " – " + (end.get(Calendar.MONTH) + 1) + "/" + end.get(Calendar.DAY_OF_MONTH);
+        }
 
         // 머리글
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
+
+        ImageView icon = new ImageView(this);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(13), dp(13));
+        ilp.setMargins(0, 0, dp(5), 0);
+        icon.setLayoutParams(ilp);
+        icon.setImageResource(R.drawable.ic_calendar);
+        icon.setColorFilter(DataStore.isLight(this) ? 0xFFA9741A : W.GOLD);
+        header.addView(icon);
 
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
@@ -213,7 +235,7 @@ public class MainActivity extends Activity {
         titles.addView(t1);
 
         TextView t2 = new TextView(this);
-        t2.setText(all.isEmpty() ? "시간표를 불러오는 중…" : ("오늘 수업 " + todayCount + "개"));
+        t2.setText(all.isEmpty() ? "시간표를 불러오는 중…" : (grid ? syncText() : ("오늘 수업 " + todayCount + "개")));
         t2.setTextColor(W.textDim(this));
         t2.setTextSize(10f);
         titles.addView(t2);
@@ -223,7 +245,6 @@ public class MainActivity extends Activity {
         header.addView(pillIcon(R.drawable.ic_open, DataStore.isLight(this) ? 0xFFA9791F : W.GOLD));
         previewInner.addView(header);
 
-        // 오늘 요일 머리글
         if (all.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText("새로고침 버튼을 눌러 시간표를 받아 주세요");
@@ -235,6 +256,30 @@ public class MainActivity extends Activity {
             return;
         }
 
+        if (grid) {
+            // 위젯과 똑같은 Canvas 코드(AndroidPen + GridRenderer)로 그린다
+            int w = Math.max(dp(240), getResources().getDisplayMetrics().widthPixels - dp(76));
+            int h = Math.round(w * 0.66f);
+            GridRenderer.Style st = new GridRenderer.Style();
+            st.opacity = 0;   // 투명 배경 그대로 (카드 위에서 배경화면 역할)
+            st.light = DataStore.isLight(this);
+            st.textScale = DataStore.getTextScale(this);
+            st.density = getResources().getDisplayMetrics().density;
+            st.todayIndex = todayIdx;
+            Bitmap bmp = AndroidPen.render(this, w, h, all, st);
+
+            ImageView iv = new ImageView(this);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Math.round(h * 0.92f));
+            lp.setMargins(0, dp(6), 0, 0);
+            iv.setLayoutParams(lp);
+            iv.setScaleType(ImageView.ScaleType.FIT_XY);
+            iv.setImageBitmap(bmp);
+            previewInner.addView(iv);
+            return;
+        }
+
+        // 오늘 요일 머리글 + 수업 줄 (목록 보기)
         previewInner.addView(dayHeader(Lesson.DAY_NAMES[todayIdx],
                 (today.get(Calendar.MONTH) + 1) + "/" + today.get(Calendar.DAY_OF_MONTH),
                 todayCount + "개"));
@@ -254,6 +299,15 @@ public class MainActivity extends Activity {
             none.setPadding(4, 14, 4, 14);
             previewInner.addView(none);
         }
+    }
+
+    private String syncText() {
+        long okAt = DataStore.lastOkAt(this);
+        if (okAt <= 0) return "최근 동기화 —";
+        Calendar f = Calendar.getInstance(Dues.kst(), Locale.KOREA);
+        f.setTimeInMillis(okAt);
+        return String.format(Locale.KOREA, "최근 동기화 %02d:%02d",
+                f.get(Calendar.HOUR_OF_DAY), f.get(Calendar.MINUTE));
     }
 
     private ImageView pillIcon(int res, int tint) {
