@@ -913,16 +913,25 @@
     cursor: pointer;
   }
 
-  /* 색상 팔레트 — 계열마다 진한색·중간색·가장 연한색 3가지만 고른다.
-     예전에 쓰던 2·4번째 색은 데이터·표시·회비일 판정에 그대로 두고, 그 색 카드를 열 때만 함께 보여 준다. */
-  .pal-grid { max-width: 260px; margin: 0 auto; }
-  .pal-row { display: flex; justify-content: center; gap: 14px; margin-bottom: 13px; }
-  .pal-row:last-child { margin-bottom: 0; }
+  /* 색상 팔레트 — 계열(주황·노랑·녹색·파랑·보라)마다 진한색·중간색·가장 연한색 3가지를
+     세로 한 줄로 두고, 다섯 계열을 가로로 나란히 놓는다. (가로 5열 × 세로 3행)
+     예전에 쓰던 핑크·회색 계열과 2·4번째 색은 데이터·표시·회비일 판정에 그대로 두고,
+     그 색 카드를 열 때만 「지금 색」으로 함께 보여 준다. */
+  .pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    gap: 9px 6px;
+    margin-top: 9px;
+  }
   .sw-btn {
-    width: 42px;
+    width: 100%;
+    max-width: 52px;
     height: 42px;
-    border-radius: 14px;
+    border-radius: 13px;
     border: none;
+    padding: 0;
     margin: 0 auto;
     cursor: pointer;
     display: flex;
@@ -930,6 +939,18 @@
     justify-content: center;
   }
   .sw-btn.on { outline: 2.5px solid #111827; outline-offset: 2px; }
+  .sw-none {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 99px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sw-none.on { border-color: #111827; color: #111827; box-shadow: 0 0 0 2px rgba(17,24,39,0.12); }
 
   /* 3열 터치 휠 피커 */
   #wheelModal { z-index: 95; }
@@ -1331,24 +1352,13 @@
         </div>
 
         <div class="s-body">
-          <div style="font-size:13.5px;font-weight:700;">연호 스튜디오</div>
-          <div id="editSub" style="font-size:12px;color:#64748b;margin-top:2px;">매주 월요일 · 30분 수업</div>
-
-          <div style="margin-top:14px;">
-            <div style="display:flex;align-items:flex-end;gap:8px;">
-              <input type="text" id="inpName" class="inp-name" placeholder="학생 이름을 입력하세요." style="flex:1;min-width:0;" />
-              <button type="button" id="btnCarTag" class="car-btn" aria-label="자동차 아이콘 붙이기/빼기" title="이름 앞에 자동차 표시를 붙이거나 뺍니다">🚗</button>
-            </div>
-            <div style="font-size:10.5px;font-weight:600;color:#94a3b8;margin-top:5px;">🚗 버튼을 누르면 이름 앞에 자동차 표시가 붙거나 빠집니다.</div>
-            <div class="chips" id="studentChips"></div>
+          <div style="display:flex;align-items:flex-end;gap:8px;">
+            <input type="text" id="inpName" class="inp-name" placeholder="학생 이름을 입력하세요." style="flex:1;min-width:0;" />
+            <button type="button" id="btnCarTag" class="car-btn" aria-label="자동차 아이콘 붙이기/빼기" title="이름 앞에 자동차 표시를 붙이거나 뺍니다">🚗</button>
           </div>
+          <div style="font-size:10.5px;font-weight:600;color:#94a3b8;margin-top:5px;">🚗 버튼을 누르면 이름 앞에 자동차 표시가 붙거나 빠집니다.</div>
 
           <div class="box">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;">
-              <span style="font-size:12px;font-weight:700;color:#475569;">요일 및 수업 시간</span>
-              <span id="ruleTag" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f3e8ff;color:#7e22ce;">보라 계열 · +30분</span>
-            </div>
-            <div id="tapHint" style="display:none;margin:-2px 0 9px;font-size:11px;font-weight:700;color:#e11d48;">시간표에서 3번 연속 터치하면 삭제됩니다.</div>
             <div id="restoreHint" style="display:none;margin:-2px 0 9px;font-size:11px;font-weight:700;color:#1D4ED8;">이 색(가장 연한 보라) 일정은 시간표에서 2번 연속 터치하면 원래 색으로 돌아갑니다.</div>
 
             <div class="days-pills" id="dayPills">
@@ -1370,12 +1380,18 @@
             </div>
           </div>
 
-          <div id="rowColor" style="display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid #f1f5f9;cursor:pointer;">
-            <span style="font-size:14.5px;font-weight:600;color:#334155;">색상</span>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span id="colorDot" style="width:22px;height:22px;border-radius:7px;border:1px solid rgba(0,0,0,0.15);background:#A97DF5;"></span>
-              <span id="colorName" style="font-size:12.5px;font-weight:600;color:#475569;">연보라 (+30분)</span>
-              <span style="color:#94a3b8;">›</span>
+          <!-- 색상 — 별도 화면으로 넘어가지 않고 이 등록 창 안에서 바로 고른다. (가로 5열 × 세로 3행) -->
+          <div style="margin-top:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:12px;font-weight:700;color:#475569;">색상</span>
+              <span id="ruleTag" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f3e8ff;color:#7e22ce;">보라 계열 · +30분</span>
+            </div>
+            <div class="pal-grid" id="palGrid"></div>
+            <div id="palLegacy" style="display:none;align-items:center;gap:7px;margin-top:9px;font-size:10.5px;font-weight:700;color:#94a3b8;">
+              <span>지금 색</span><span id="palLegacyDot" style="width:20px;height:20px;border-radius:7px;border:1px solid rgba(0,0,0,0.15);"></span>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+              <button type="button" id="btnNoColor" class="sw-none">색상 없음</button>
             </div>
           </div>
 
@@ -1386,10 +1402,6 @@
               <button type="button" id="btnDuesPlus7" style="margin-top:8px;height:30px;padding:0 12px;border-radius:99px;border:1px solid #E7C46A;background:#FFF7E3;color:#8a5a00;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">+1주 (+7일)</button>
             </div>
             <input type="checkbox" id="chkDuesPaid" style="width:18px;height:18px;accent-color:#F0B429;flex:none;" />
-          </div>
-
-          <div style="padding-top:12px;">
-            <textarea id="inpNote" rows="2" placeholder="설명을 입력하세요." style="width:100%;border:1px solid #e2e8f0;background:#f8fafc;border-radius:11px;padding:10px;font-size:13px;resize:none;outline:none;"></textarea>
           </div>
 
           <div id="mvWaitWrap" style="display:none;margin-top:12px;">
@@ -1404,28 +1416,6 @@
 
         <div class="s-ftr">
           <button type="button" class="main-btn" id="btnSaveBottom">저장하기</button>
-        </div>
-      </div>
-
-      <!-- 색상 팔레트 서브 뷰 (계열마다 3색) -->
-      <div id="viewColor" style="display:none;flex-direction:column;height:100%;">
-        <div class="s-hdr">
-          <button type="button" class="t-btn" id="btnBackColor" aria-label="뒤로">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="15 18 9 12 15 6"/>
-            </svg>
-          </button>
-          <span class="s-title">색상</span>
-          <div style="width:36px;"></div>
-        </div>
-        <div class="s-body" style="display:flex;flex-direction:column;justify-content:center;">
-          <div style="max-width:310px;width:100%;margin:0 auto 14px;padding:9px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#475569;">
-            <span>보라 = +30분</span>
-            <span>주황 = +40분</span>
-            <span>녹색 = +40분</span>
-          </div>
-          <div style="max-width:310px;width:100%;margin:-6px auto 12px;text-align:center;font-size:10.5px;font-weight:700;color:#94a3b8;">계열마다 진한색 · 중간색 · 연한색 3가지</div>
-          <div class="pal-grid" id="palGrid"></div>
         </div>
       </div>
     </div>
@@ -1584,14 +1574,16 @@
   var START_MIN = 540; // 09:00 (1교시)
   var END_MIN = 1440;  // 24:00 (15교시)
 
+  // 색상 고르기에는 주황·노랑·녹색·파랑·보라 5계열을 보여 준다. (계열마다 진한색·중간색·연한색 3가지)
+  // 핑크·회색 계열은 새로 고를 수는 없지만, 예전에 저장된 카드의 색을 알아보고 글자색을 정하도록 목록에는 남겨 둔다.
   var PALETTE = [
-    { fam: 'pink', name: '핑크', list: ['#D81B60', '#EC407A', '#FF6E91', '#FFC1D3', '#FFE4EC'] },
     { fam: 'orange', name: '주황', list: ['#C6480C', '#E86A33', '#F6835F', '#FDE8D7', '#FFF3E6'] },
     { fam: 'yellow', name: '노랑', list: ['#C58B00', '#E59F00', '#F2B71D', '#FFF59D', '#FFFDE7'] },
     { fam: 'green', name: '녹색', list: ['#147A63', '#4CAF50', '#66BB6A', '#D5E3C8', '#E5F5E8'] },
     { fam: 'blue', name: '파랑', list: ['#1D4ED8', '#3B76E1', '#69A1F8', '#BBD7FC', '#E3EFFD'] },
     { fam: 'purple', name: '보라', list: ['#5E17EB', '#8A56E8', '#A97DF5', '#E5C2FA', '#F7EEFE'] },
-    { fam: 'gray', name: '회색', list: ['#4B5563', '#6B7280', '#9CA3AF', '#D1D5DB', '#ECECEC'] }
+    { fam: 'pink', name: '핑크', hide: true, list: ['#D81B60', '#EC407A', '#FF6E91', '#FFC1D3', '#FFE4EC'] },
+    { fam: 'gray', name: '회색', hide: true, list: ['#4B5563', '#6B7280', '#9CA3AF', '#D1D5DB', '#ECECEC'] }
   ];
 
   // 시간표 일정 카드는 색상과 상관없이 3번 연속 터치하면 삭제된다.
@@ -2224,25 +2216,9 @@
       duesYm: '',
       duesYmSeen: ''           // 회비 안내가 가리키던 달 (달이 바뀌면 완료 여부를 다시 본다)
     };
-    document.getElementById('viewMain').style.display = 'flex';
-    document.getElementById('viewColor').style.display = 'none';
     document.getElementById('editTitle').textContent = form.isNew ? '수업 등록' : '수업 수정';
     document.getElementById('delWrap').style.display = form.isNew ? 'none' : 'block';
     document.getElementById('inpName').value = carName(form.n);
-    document.getElementById('inpNote').value = form.m;
-
-    var seen = {};
-    var chips = [];
-    items.forEach(function (x) {
-      var key = carName(x.n);
-      if (x.n && x.n !== '식사' && x.n !== '.' && !seen[key]) {
-        seen[key] = x.c;
-        chips.push({ n: key, c: x.c });
-      }
-    });
-    document.getElementById('studentChips').innerHTML = chips.slice(0, 12).map(function (ch) {
-      return '<button type="button" class="chip" data-n="' + esc(ch.n) + '" data-c="' + esc(ch.c) + '"><span style="width:8px;height:8px;border-radius:2px;background:' + (ch.c === 'none' ? '#fff' : ch.c) + ';border:1px solid rgba(0,0,0,0.15);"></span>' + esc(ch.n) + '</button>';
-    }).join('');
 
     syncEdit();
     document.getElementById('editModal').classList.add('open');
@@ -2251,7 +2227,8 @@
   function syncEdit() {
     var dur = Math.max(10, form.e - form.s);
     var dStr = form.days.map(function (d) { return DAYS[d]; }).join('·');
-    document.getElementById('editSub').textContent = '매주 ' + dStr + '요일 · ' + fmtDur(dur) + ' 수업';
+    var sub = document.getElementById('editSub');
+    if (sub) sub.textContent = '매주 ' + dStr + '요일 · ' + fmtDur(dur) + ' 수업';
 
     document.querySelectorAll('#dayPills .d-pill').forEach(function (p) {
       var d = Number(p.getAttribute('data-d'));
@@ -2263,14 +2240,14 @@
     document.getElementById('btnEnd').textContent = fmtKr(form.e);
     document.getElementById('durText').textContent = '(' + fmtDur(dur) + ')';
 
-    var fam = colorFamily(form.c);
     var ruleDur = durByColor(form.c);
-    document.getElementById('ruleTag').textContent = (isWaitColor(form.c) ? '파랑 계열' : fam === 'orange' ? '주황 계열' : fam === 'green' ? '녹색 계열' : '보라 계열') + ' · +' + fmtDur(ruleDur);
-    document.getElementById('colorDot').style.background = form.c === 'none' ? '#ffffff' : form.c;
-    document.getElementById('colorName').textContent = (form.c === 'none' ? '색상 없음' : '선택 색상') + ' (+' + fmtDur(ruleDur) + ')';
+    var ruleEl = document.getElementById('ruleTag');
+    if (ruleEl) {
+      ruleEl.textContent = form.c === 'none'
+        ? '색상 없음 · +' + fmtDur(ruleDur)
+        : famName(form.c) + ' 계열 · +' + fmtDur(ruleDur);
+    }
 
-    var tapHint = document.getElementById('tapHint');
-    if (tapHint) tapHint.style.display = 'block';   // 모든 색을 3번 터치하면 삭제된다
     var restoreHint = document.getElementById('restoreHint');
     if (restoreHint) restoreHint.style.display = isPalePurple(form.c) ? 'block' : 'none';
 
@@ -2280,6 +2257,7 @@
 
     syncDuesRow();
     syncCarBtn();
+    buildPalette();   // 지금 고른 색에 테두리가 가도록 팔레트를 다시 그린다
   }
 
   // 이름 끝에 회비일 숫자가 있으면 수정 창에「💰 이번 달 회비 완료」토글을 보여 준다.
@@ -2357,27 +2335,65 @@
     b.classList.toggle('on', /[*🚗]/.test(el.value));
   }
 
-  // 팔레트에는 계열마다 진한색(1번째)·중간색(3번째)·가장 연한색(5번째) 3가지만 보여 준다.
-  // 예전에 고른 2·4번째 색 카드를 열면 그 색도 같은 줄에 함께 보여 주어 원래 색이 유지된다.
+  // 팔레트에는 계열마다 진한색(1번째)·중간색(3번째)·가장 연한색(5번째) 3가지, 다섯 계열만 보여 준다.
+  // 예전에 고른 핑크·회색 계열이나 2·4번째 색 카드를 열면 「지금 색」으로 따로 보여 주어 그대로 유지된다.
   var PAL_SHOW = [0, 2, 4];
+
+  // 색 하나가 어느 계열의 몇 번째 칸인지 찾는다. (팔레트에 없는 색이면 null)
+  function paletteEntry(hex) {
+    var u = String(hex == null ? '' : hex).toUpperCase();
+    if (!u || u === 'NONE') return null;
+    for (var i = 0; i < PALETTE.length; i++) {
+      var idx = PALETTE[i].list.indexOf(u);
+      if (idx !== -1) return { row: PALETTE[i], idx: idx };
+    }
+    return null;
+  }
+
+  // 화면에 보여 줄 계열 이름 (팔레트 밖에서 넣은 녹색 계열도 녹색으로 본다)
+  function famName(hex) {
+    var e = paletteEntry(hex);
+    if (e) return e.row.name;
+    if (isGreenHue(hex)) return '녹색';
+    return '보라';
+  }
+
+  var TONE_NAME = ['진한색', '중간색', '가장 연한색'];
+
   function buildPalette() {
     var cur = (form && form.c) ? String(form.c).toUpperCase() : '';
     var h = '';
     PALETTE.forEach(function (row) {
-      var idxs = PAL_SHOW.slice();
-      var ci = cur ? row.list.indexOf(cur) : -1;
-      if (ci !== -1 && idxs.indexOf(ci) === -1) idxs.push(ci);
-      idxs.sort(function (a, b) { return a - b; });
-      h += '<div class="pal-row">' + idxs.map(function (i) {
+      if (row.hide) return;
+      h += PAL_SHOW.map(function (i) {
         var hex = row.list[i];
         var on = cur === hex ? ' on' : '';
-        var tone = i === 0 ? '진한색' : i === 2 ? '중간색' : i === 4 ? '연한색' : '지금 색';
-        return '<button type="button" class="sw-btn' + on + '" data-hex="' + hex + '" title="' + row.name + ' ' + tone + '" style="background:' + hex + ';"></button>';
-      }).join('') + '</div>';
+        var tone = TONE_NAME[i / 2] || '색';
+        return '<button type="button" class="sw-btn' + on + '" data-hex="' + hex + '" title="' + row.name + ' ' + tone + '" aria-label="' + row.name + ' ' + tone + '" style="background:' + hex + ';"></button>';
+      }).join('');
     });
-    var noOn = (form && form.c === 'none') ? ' on' : '';
-    h += '<div class="pal-row"><button type="button" class="sw-btn' + noOn + '" data-hex="none" title="색상 없음" style="background:#fff;border:1.5px solid #94a3b8;overflow:hidden;"><svg viewBox="0 0 42 42" style="width:100%;height:100%;stroke:#64748b;stroke-width:1.5;"><line x1="36" y1="6" x2="6" y2="36"/></svg></button></div>';
     document.getElementById('palGrid').innerHTML = h;
+    syncColorSect();
+  }
+
+  // 지금 색이 팔레트에 없으면(예전 핑크·회색 계열, 예전 2·4번째 색) 「지금 색」으로 보여 준다.
+  function syncColorSect() {
+    if (!form) return;
+    var cur = form.c ? String(form.c).toUpperCase() : '';
+    var e = paletteEntry(cur);
+    var shown = e && !e.row.hide && PAL_SHOW.indexOf(e.idx) !== -1;
+    var box = document.getElementById('palLegacy');
+    var dot = document.getElementById('palLegacyDot');
+    if (box && dot) {
+      if (e && !shown) {
+        dot.style.background = cur;
+        box.style.display = 'flex';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+    var none = document.getElementById('btnNoColor');
+    if (none) none.classList.toggle('on', cur === 'none');
   }
 
   function saveEdit() {
@@ -2386,7 +2402,9 @@
       notify('update', '[일정 변경] 학생 이름을 입력해 주세요.');
       return;
     }
-    var note = document.getElementById('inpNote').value.trim();
+    var noteEl = document.getElementById('inpNote');
+    // 설명 칸은 등록 창에서 뺐다. 수정할 때는 저장돼 있던 설명을 그대로 둔다.
+    var note = noteEl ? noteEl.value.trim() : (form.m || '');
     var msg = '';
 
     if (form.isNew) {
@@ -3642,16 +3660,6 @@
       syncDuesRow();
     };
 
-    document.getElementById('studentChips').onclick = function (e) {
-      var ch = e.target.closest('.chip');
-      if (!ch || !form) return;
-      form.n = ch.getAttribute('data-n');
-      form.c = ch.getAttribute('data-c') || '#A97DF5';
-      form.e = form.s + durByColor(form.c);
-      document.getElementById('inpName').value = carName(form.n);
-      syncEdit();
-    };
-
     document.getElementById('dayPills').onclick = function (e) {
       var p = e.target.closest('.d-pill');
       if (!p || !form) return;
@@ -3668,23 +3676,19 @@
     document.getElementById('btnStart').onclick = function () { openWheel('s'); };
     document.getElementById('btnEnd').onclick = function () { openWheel('e'); };
 
-    document.getElementById('rowColor').onclick = function () {
-      buildPalette();
-      document.getElementById('viewMain').style.display = 'none';
-      document.getElementById('viewColor').style.display = 'flex';
-    };
-    document.getElementById('btnBackColor').onclick = function () {
-      document.getElementById('viewColor').style.display = 'none';
-      document.getElementById('viewMain').style.display = 'flex';
-    };
+    // 색은 이 창 안의 팔레트에서 바로 고른다. (별도 화면으로 넘어가지 않는다)
     document.getElementById('palGrid').onclick = function (e) {
       var sw = e.target.closest('.sw-btn');
       if (!sw || !form) return;
       form.c = sw.getAttribute('data-hex');
       form.e = form.s + durByColor(form.c);
       syncEdit();
-      document.getElementById('viewColor').style.display = 'none';
-      document.getElementById('viewMain').style.display = 'flex';
+    };
+    document.getElementById('btnNoColor').onclick = function () {
+      if (!form) return;
+      form.c = 'none';
+      form.e = form.s + durByColor(form.c);
+      syncEdit();
     };
 
     bindWheel('wPeriod', P_LIST, 'p');

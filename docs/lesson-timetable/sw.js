@@ -1,6 +1,6 @@
 /* 연호 스튜디오 레슨 시간표 — 화면은 항상 새로 받고, 끊기면 저장해 둔 사본으로 연다.
    캐시 버전을 올리면 예전 화면이 남아 있지 않고 새 화면으로 바뀐다. */
-var CACHE = 'yh-timetable-v13';
+var CACHE = 'yh-timetable-v14';
 var ASSETS = [
   './',
   './index.html',
