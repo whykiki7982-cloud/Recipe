@@ -145,7 +145,7 @@ public final class W {
                         f.get(Calendar.HOUR_OF_DAY), f.get(Calendar.MINUTE));
             }
             String err = DataStore.lastError(c);
-            sub = "오늘 " + todayCount + "수업" + clock + (err.isEmpty() ? "" : " · " + err);
+            sub = "오늘 " + todayCount + "개" + clock + (err.isEmpty() ? "" : " · " + err);
         }
         rv.setTextViewText(R.id.header_sub, sub);
         rv.setTextViewTextSize(R.id.header_sub, TypedValue.COMPLEX_UNIT_SP, 9.5f * scale(c));
@@ -170,7 +170,7 @@ public final class W {
         rv.setEmptyView(R.id.list, R.id.empty_view);
 
         rv.setTextViewText(R.id.empty_view,
-                all.isEmpty() ? "↻ 를 눌러 시간표를 불러와 주세요" : "표시할 수업이 없습니다");
+                all.isEmpty() ? "새로고침 버튼을 눌러 시간표를 받아 주세요" : "표시할 수업이 없습니다");
         rv.setTextViewTextSize(R.id.empty_view, TypedValue.COMPLEX_UNIT_SP, 11f * scale(c));
         rv.setTextColor(R.id.empty_view, textDim(c));
 

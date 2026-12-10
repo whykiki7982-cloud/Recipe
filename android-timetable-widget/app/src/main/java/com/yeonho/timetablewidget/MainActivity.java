@@ -213,7 +213,7 @@ public class MainActivity extends Activity {
         titles.addView(t1);
 
         TextView t2 = new TextView(this);
-        t2.setText(all.isEmpty() ? "시간표를 불러오는 중…" : ("오늘 " + todayCount + "수업"));
+        t2.setText(all.isEmpty() ? "시간표를 불러오는 중…" : ("오늘 수업 " + todayCount + "개"));
         t2.setTextColor(W.textDim(this));
         t2.setTextSize(10f);
         titles.addView(t2);
@@ -226,7 +226,7 @@ public class MainActivity extends Activity {
         // 오늘 요일 머리글
         if (all.isEmpty()) {
             TextView empty = new TextView(this);
-            empty.setText("↻ 를 눌러 시간표를 불러와 주세요");
+            empty.setText("새로고침 버튼을 눌러 시간표를 받아 주세요");
             empty.setTextColor(W.textDim(this));
             empty.setTextSize(12f);
             empty.setGravity(Gravity.CENTER);
