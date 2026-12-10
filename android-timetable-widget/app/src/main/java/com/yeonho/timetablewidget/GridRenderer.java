@@ -404,6 +404,11 @@ public final class GridRenderer {
         float nameDp = Math.max(5.4f, Math.min(11.6f, (bw / d) * 0.32f));
         float size = Math.min(nameDp * sc * d, bh * 0.74f);
         if (size >= 4.2f * d && availW > 2f) {
+            // 이름이 칸보다 길면 먼저 글씨를 조금 줄이고, 그래도 넘치면 … 로 자른다 (좁은 위젯에서 이름이 더 보이게)
+            float w0 = p.textWidth(name, size, false);
+            if (w0 > availW) {
+                size = Math.max(5.2f * d, Math.min(size, size * (availW / w0) * 0.97f));
+            }
             float asc = p.ascent(size, false);
             float desc = p.descent(size, false);
             float baseY = top + (bh - (asc + desc)) / 2f + asc;
