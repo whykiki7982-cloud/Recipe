@@ -252,7 +252,6 @@ public final class GridRenderer {
 
         final int base = st.light ? 0xFF17131F : 0xFFF7F4FB;
         final int dim = withAlpha(base, 0.66f);
-        final int faint = withAlpha(base, 0.44f);
         final int hourLine = st.light ? 0x24000000 : 0x24FFFFFF;
         final int headLine = st.light ? 0x3D000000 : 0x3AFFFFFF;
         final int gold = st.light ? 0xFFA9741A : 0xFFE7BE6C;
@@ -417,17 +416,20 @@ public final class GridRenderer {
         }
     }
 
-    /** 폭에 안 들어가면 끝을 … 로 줄인다. */
+    /** 폭에 안 들어가면 끝을 … 로 줄인다. (🚗 같은 서로게이트 문자를 반으로 자르지 않는다) */
     private static String fit(Pen p, String s, float size, float maxW) {
         if (s == null || s.isEmpty()) return "";
         if (p.textWidth(s, size, false) <= maxW) return s;
         String ell = "…";
         float ellW = p.textWidth(ell, size, false);
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < s.length(); i++) {
-            String next = sb.toString() + s.charAt(i);
-            if (p.textWidth(next, size, false) + ellW > maxW) return next + ell;
-            sb.append(s.charAt(i));
+        int i = 0;
+        while (i < s.length()) {
+            int next = s.offsetByCodePoints(i, 1);
+            String candidate = sb.toString() + s.substring(i, next);
+            if (p.textWidth(candidate, size, false) + ellW > maxW) return candidate + ell;
+            sb.append(s, i, next);
+            i = next;
         }
         return sb.toString();
     }
