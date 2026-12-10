@@ -65,8 +65,10 @@ public class TimetableWidgetFactory implements RemoteViewsService.RemoteViewsFac
         Calendar monday = (Calendar) today.clone();
         monday.add(Calendar.DAY_OF_MONTH, -todayIdx);
 
-        for (int d = 0; d < 7; d++) {
-            if (todayOnly && d != todayIdx) continue;
+        for (int i = 0; i < 7; i++) {
+            // 오늘부터 시계 방향으로 월~일을 돌려 읽는다. (오늘 수업이 맨 위에 오도록)
+            int d = (todayIdx + i) % 7;
+            if (todayOnly && i > 0) break;
             List<Lesson> dayLessons = new ArrayList<>();
             for (Lesson l : all) if (l.day == d) dayLessons.add(l);
             if (dayLessons.isEmpty() && d != todayIdx) continue;
@@ -78,6 +80,12 @@ public class TimetableWidgetFactory implements RemoteViewsService.RemoteViewsFac
             dc.add(Calendar.DAY_OF_MONTH, d);
             head.date = String.format(Locale.KOREA, "%d/%d",
                     dc.get(Calendar.MONTH) + 1, dc.get(Calendar.DAY_OF_MONTH));
+            if (d < todayIdx) {
+                // 다음 주로 넘어간 요일은 날짜도 다음 주로 맞춘다
+                dc.add(Calendar.DAY_OF_MONTH, 7);
+                head.date = String.format(Locale.KOREA, "%d/%d",
+                        dc.get(Calendar.MONTH) + 1, dc.get(Calendar.DAY_OF_MONTH));
+            }
             head.count = dayLessons.size() + "개";
             head.today = (d == todayIdx);
             rows.add(head);

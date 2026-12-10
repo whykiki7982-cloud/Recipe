@@ -186,16 +186,14 @@ public class MainActivity extends Activity {
         int todayCount = 0;
         for (Lesson l : all) if (l.day == todayIdx) todayCount++;
 
-        Calendar monday = (Calendar) today.clone();
-        monday.add(Calendar.DAY_OF_MONTH, -todayIdx);
-        Calendar sunday = (Calendar) monday.clone();
-        sunday.add(Calendar.DAY_OF_MONTH, 6);
+        Calendar end = (Calendar) today.clone();
+        end.add(Calendar.DAY_OF_MONTH, 6);
 
         String title = todayOnly
                 ? (today.get(Calendar.MONTH) + 1) + "월 " + today.get(Calendar.DAY_OF_MONTH) + "일 ("
                   + Lesson.DAY_NAMES[todayIdx] + ")"
-                : (monday.get(Calendar.MONTH) + 1) + "/" + monday.get(Calendar.DAY_OF_MONTH)
-                  + " – " + (sunday.get(Calendar.MONTH) + 1) + "/" + sunday.get(Calendar.DAY_OF_MONTH);
+                : (today.get(Calendar.MONTH) + 1) + "/" + today.get(Calendar.DAY_OF_MONTH)
+                  + " – " + (end.get(Calendar.MONTH) + 1) + "/" + end.get(Calendar.DAY_OF_MONTH);
 
         // 머리글
         LinearLayout header = new LinearLayout(this);

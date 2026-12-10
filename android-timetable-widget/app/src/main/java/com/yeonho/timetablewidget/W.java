@@ -116,19 +116,16 @@ public final class W {
         rv.setInt(R.id.widget_root, "setBackgroundColor", bgColor(c));
         rv.setInt(R.id.header_day, "setBackgroundColor", Color.TRANSPARENT);
 
-        // 제목 — 이번 주 날짜(또는 오늘 날짜)
-        Calendar monday = (Calendar) today.clone();
-        monday.add(Calendar.DAY_OF_MONTH, -todayIdx);
-        Calendar sunday = (Calendar) monday.clone();
-        sunday.add(Calendar.DAY_OF_MONTH, 6);
-
+        // 제목 — 오늘부터 7일(또는 오늘 날짜)
         String title;
         if (todayOnly) {
             title = (today.get(Calendar.MONTH) + 1) + "월 " + today.get(Calendar.DAY_OF_MONTH) + "일 ("
                     + Lesson.DAY_NAMES[todayIdx] + ")";
         } else {
-            title = (monday.get(Calendar.MONTH) + 1) + "/" + monday.get(Calendar.DAY_OF_MONTH)
-                    + " – " + (sunday.get(Calendar.MONTH) + 1) + "/" + sunday.get(Calendar.DAY_OF_MONTH);
+            Calendar end = (Calendar) today.clone();
+            end.add(Calendar.DAY_OF_MONTH, 6);
+            title = (today.get(Calendar.MONTH) + 1) + "/" + today.get(Calendar.DAY_OF_MONTH)
+                    + " – " + (end.get(Calendar.MONTH) + 1) + "/" + end.get(Calendar.DAY_OF_MONTH);
         }
         rv.setTextViewText(R.id.header_title, title);
         rv.setTextViewTextSize(R.id.header_title, TypedValue.COMPLEX_UNIT_SP, 14.5f * scale(c));
