@@ -55,6 +55,11 @@ public final class DataStore {
         return clamp(prefs(c).getInt(K_OPACITY, 0), 0, 100);
     }
 
+    /** 불투명도를 한 번이라도 직접 정했는지 (기본값과 구분) */
+    public static boolean hasOpacity(Context c) {
+        return prefs(c).contains(K_OPACITY);
+    }
+
     /** 0 주간 격자표(기본) · 1 요일별 목록 · 2 오늘만 */
     public static int getView(Context c) {
         return clamp(prefs(c).getInt(K_VIEW, 0), 0, 2);

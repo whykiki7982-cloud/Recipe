@@ -44,7 +44,11 @@ public final class W {
 
     /** 위젯 바탕: 불투명도(0~100%)를 알파로 바꾼 유리 느낌. 0% 면 완전 투명. */
     public static int bgColor(Context c) {
-        int alpha = Math.round(255f * DataStore.getOpacity(c) / 100f);
+        return bgColor(c, DataStore.getOpacity(c));
+    }
+
+    public static int bgColor(Context c, int opacity) {
+        int alpha = Math.round(255f * Math.max(0, Math.min(100, opacity)) / 100f);
         if (alpha <= 0) return Color.TRANSPARENT;
         return DataStore.isLight(c)
                 ? Color.argb(alpha, 250, 247, 242)
@@ -175,8 +179,13 @@ public final class W {
         int todayCount = 0;
         for (Lesson l : all) if (l.day == todayIdx) todayCount++;
 
+        // 배경 불투명도 — 격자표는 기본 완전 투명(0%).
+        // 목록·오늘 보기는 불투명도를 한 번도 안 정했으면 예전처럼 유리 판(55%)을 깔아 글씨가 배경에 묻히지 않게 한다.
+        int opacity = DataStore.getOpacity(c);
+        if (!grid && !DataStore.hasOpacity(c) && opacity < 20) opacity = 55;
+
         // 바탕 · 글자색
-        rv.setInt(R.id.widget_root, "setBackgroundColor", bgColor(c));
+        rv.setInt(R.id.widget_root, "setBackgroundColor", bgColor(c, opacity));
         rv.setInt(R.id.header_day, "setBackgroundColor", Color.TRANSPARENT);
 
         // 제목
@@ -238,7 +247,7 @@ public final class W {
 
             int[] wh = widgetSizePx(c, appWidgetId);
             GridRenderer.Style st = new GridRenderer.Style();
-            st.opacity = DataStore.getOpacity(c);
+            st.opacity = opacity;
             st.light = DataStore.isLight(c);
             st.textScale = DataStore.getTextScale(c);
             st.density = c.getResources().getDisplayMetrics().density;
