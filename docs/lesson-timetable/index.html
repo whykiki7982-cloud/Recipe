@@ -2130,7 +2130,7 @@
         var bd = noCol ? 'border:1px solid #cbd5e1;' : '';
         // 파란색(변동 대기함 색) 일정만 왼쪽 스와이프로 대기함에 보낼 수 있다
         var swipeCls = isWaitColor(it.c) ? ' blk-swipe' : '';
-        // 회비일이 가까웠거나 이번 달 회비일이 지난 미납 일정은 황금 테두리 + 💰 로 알린다 (배경색은 그대로)
+        // 오늘부터 7일 안에 회비일이 도래하는 일정만 황금 테두리 + 💰 로 알린다 (배경색은 그대로)
         var ds = duesState(it, todayNum);
         var dueCls = (ds && ds.due) ? ' blk-due' : '';
         var dueBadge = (ds && ds.due) ? '<span class="dues-badge" aria-hidden="true">💰</span>' : '';
@@ -2245,14 +2245,17 @@
       return;
     }
     var t = kstToday();
-    var ym = ymKey(t.y, t.m);
+    // 0~+7일 안에 도래하는 회비일이 있으면 그 달을, 없으면 이번 달을 대상으로 한다.
+    var win = duesWindowDate(dues, dayNumOf(t));
+    var ym = win ? win.ym : ymKey(t.y, t.m);
+    var mm = win ? win.m : t.m;
     form.duesYm = ym;
     if (form.duesPaid === null || typeof form.duesPaid === 'undefined') {
       form.duesPaid = isDuesPaid(cur, ym);
     }
     row.style.display = 'flex';
     chk.checked = !!form.duesPaid;
-    sub.textContent = '매월 ' + dues + '일 · ' + t.m + '월 ' + (form.duesPaid ? '완료' : '미납');
+    sub.textContent = '매월 ' + dues + '일 · ' + mm + '월 ' + (form.duesPaid ? '완료' : '미납');
   }
 
   function buildPalette() {
@@ -2516,30 +2519,33 @@
     return paidMonths(it).indexOf(ym) !== -1;
   }
 
-  // 오늘(Asia/Seoul)부터 7일 안에 이 수업 요일의 수업 날짜가 회비일과 겹치거나,
-  // 이번 달 회비일이 지났는데 아직 완료 표시가 없으면 강조 대상으로 본다.
+  // 오늘(Asia/Seoul)부터 7일 뒤까지(0일~+7일) 안에 회비일이 도래하는 경우에만 강조한다.
+  // 회비일이 지났는데 아직 완료 표시가 없는 경우(미납 추정분)는 강조하지 않는다.
+  // 회비일은 그 학생의 카드 모두에 표시하므로 수업 요일과는 상관없이 계산한다.
   function duesState(it, todayNum) {
     // 파란색 일정은 이름 뒤 숫자가 있어도 회비일 강조를 하지 않는다.
     if (isBlueSchedule(it && it.c)) return null;
     var dues = parseDuesDay(it && it.n);
     if (!dues) return null;
-    var dow = Number(it.d);
-    var paid = paidMonths(it);
-    for (var k = 0; k < 7; k++) {
-      var dt = dateFromDayNum(todayNum + k);
-      var mi = dt.dow === 0 ? 6 : dt.dow - 1;
-      if (mi !== dow) continue;
-      if (dt.d !== duesDayOfMonth(dt.y, dt.m, dues)) continue;
-      var ym = ymKey(dt.y, dt.m);
-      if (paid.indexOf(ym) !== -1) continue;
-      return { due: true, kind: k === 0 ? 'today' : 'soon', ym: ym, dues: dues };
-    }
+    var win = duesWindowDate(dues, todayNum);
     var t = dateFromDayNum(todayNum);
     var thisYm = ymKey(t.y, t.m);
-    if (t.d >= duesDayOfMonth(t.y, t.m, dues) && paid.indexOf(thisYm) === -1) {
-      return { due: true, kind: 'overdue', ym: thisYm, dues: dues };
+    if (win) {
+      if (isDuesPaid(it, win.ym)) return { due: false, dues: dues, ym: win.ym, inDays: win.k };
+      return { due: true, kind: win.k === 0 ? 'today' : 'soon', ym: win.ym, dues: dues, inDays: win.k };
     }
     return { due: false, dues: dues, ym: thisYm };
+  }
+
+  // 오늘부터 7일 뒤까지 중 이 회비일(그 달 말일 보정)이 오는 날을 찾는다. 없으면 null.
+  // 예) 오늘 12/28 → 12/28~1/4 안의 31일(12월)·1~4일(1월)이 대상.
+  function duesWindowDate(dues, todayNum) {
+    for (var k = 0; k <= 7; k++) {
+      var dt = dateFromDayNum(todayNum + k);
+      if (dt.d !== duesDayOfMonth(dt.y, dt.m, dues)) continue;
+      return { k: k, ym: ymKey(dt.y, dt.m), y: dt.y, m: dt.m, d: dt.d };
+    }
+    return null;
   }
 
   function openEditForItem(it) {
