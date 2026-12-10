@@ -2238,7 +2238,7 @@
     var chk = document.getElementById('chkDuesPaid');
     var sub = document.getElementById('duesSub');
     if (!row || !chk || !sub || !form) return;
-    var dues = parseDuesDay(document.getElementById('inpName').value);
+    var dues = isBlueSchedule(form.c) ? 0 : parseDuesDay(document.getElementById('inpName').value);
     var cur = (!form.isNew && form.id) ? items.filter(function (x) { return x.id === form.id; })[0] : null;
     if (!dues || !cur) {
       row.style.display = 'none';
@@ -2437,14 +2437,39 @@
     return String(hex).toUpperCase() === WAIT_COLOR.toUpperCase();
   }
 
+  // 파란색(변동 대기함 색) 계열은 회비일 강조 대상에서 뺀다. (예: '재호12')
+  var BLUE_FAMILY = ['#1D4ED8', '#3B76E1', '#69A1F8', '#BBD7FC', '#E3EFFD'];
+  function isBlueSchedule(hex) {
+    if (!hex || hex === 'none') return false;
+    var u = String(hex).toUpperCase();
+    if (BLUE_FAMILY.indexOf(u) !== -1) return true;
+    // 팔레트 밖에서 직접 넣은 파랑 계열도 잡는다. (색상환 195~240°)
+    var m = /^#([0-9A-F]{6})$/.exec(u);
+    if (!m) return false;
+    var r = parseInt(m[1].slice(0, 2), 16) / 255;
+    var g = parseInt(m[1].slice(2, 4), 16) / 255;
+    var b = parseInt(m[1].slice(4, 6), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (d === 0) return false;
+    var h = mx === b ? 60 * (4 + (r - g) / d)
+      : mx === g ? 60 * (2 + (b - r) / d)
+      : 60 * ((g - b) / d);
+    if (h < 0) h += 360;
+    var l = (mx + mn) / 2;
+    var s = d / (1 - Math.abs(2 * l - 1));
+    return h >= 195 && h <= 240 && s >= 0.2;
+  }
+
   // ── 회비일 (매월 회비 요청일) ─────────────────────────────
-  // 이름 오른쪽 끝에 공백을 두고 적은 1~31 숫자를 그 학생의 매월 회비일로 본다. (예: '홍길동 15')
-  // '한서주2' 처럼 이름에 바로 붙은 숫자는 학생 번호로 보고 회비일로 쓰지 않는다.
+  // 이름 뒤(끝)에 적은 1~31 숫자를 그 학생의 매월 회비일로 본다. 공백 유무와 상관없다.
+  // (예: '홍길동 15' → 15일, '*박예술25' → 25일, '지호30' → 30일, '1최인순8' → 뒤의 8일)
+  // 이름 앞에 적은 숫자('10*고병우', '8남궁현', '17석민')는 학생 번호로 보고 무시한다.
+  // 1~31 밖의 숫자('32', '100')는 끝자리만 잘려 인식되는 일이 없도록 경계를 정확히 본다.
   function parseDuesDay(name) {
-    var m = String(name == null ? '' : name).match(/(?:^|\s)(\d{1,2})\s*$/);
+    var s = String(name == null ? '' : name).replace(/\s+$/, '');
+    var m = s.match(/(?:^|\D)([1-9]|[12]\d|3[01])$/);
     if (!m) return 0;
-    var n = Number(m[1]);
-    return (n >= 1 && n <= 31) ? n : 0;
+    return Number(m[1]);
   }
 
   // 오늘 날짜는 기기 시간대와 상관없이 Asia/Seoul 기준으로 센다.
@@ -2494,6 +2519,8 @@
   // 오늘(Asia/Seoul)부터 7일 안에 이 수업 요일의 수업 날짜가 회비일과 겹치거나,
   // 이번 달 회비일이 지났는데 아직 완료 표시가 없으면 강조 대상으로 본다.
   function duesState(it, todayNum) {
+    // 파란색 일정은 이름 뒤 숫자가 있어도 회비일 강조를 하지 않는다.
+    if (isBlueSchedule(it && it.c)) return null;
     var dues = parseDuesDay(it && it.n);
     if (!dues) return null;
     var dow = Number(it.d);
