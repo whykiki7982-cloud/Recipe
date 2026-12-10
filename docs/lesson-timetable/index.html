@@ -841,6 +841,19 @@
     outline: none;
   }
   .inp-name:focus { border-bottom-color: #9D26FF; }
+  /* 이름 옆 🚗 버튼 — 누르면 이름 앞에 자동차 표시를 붙이거나 뺀다 */
+  .car-btn {
+    flex: none;
+    width: 44px;
+    height: 40px;
+    border-radius: 11px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .car-btn.on { border-color: #E7B33A; background: #FFF7E3; box-shadow: 0 0 0 2px rgba(240,180,41,0.28); }
   .chips {
     display: flex;
     gap: 6px;
@@ -900,14 +913,11 @@
     cursor: pointer;
   }
 
-  /* 35색 팔레트 */
-  .pal-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
-    max-width: 310px;
-    margin: 0 auto;
-  }
+  /* 색상 팔레트 — 계열마다 진한색·중간색·가장 연한색 3가지만 고른다.
+     예전에 쓰던 2·4번째 색은 데이터·표시·회비일 판정에 그대로 두고, 그 색 카드를 열 때만 함께 보여 준다. */
+  .pal-grid { max-width: 260px; margin: 0 auto; }
+  .pal-row { display: flex; justify-content: center; gap: 14px; margin-bottom: 13px; }
+  .pal-row:last-child { margin-bottom: 0; }
   .sw-btn {
     width: 42px;
     height: 42px;
@@ -1325,7 +1335,11 @@
           <div id="editSub" style="font-size:12px;color:#64748b;margin-top:2px;">매주 월요일 · 30분 수업</div>
 
           <div style="margin-top:14px;">
-            <input type="text" id="inpName" class="inp-name" placeholder="학생 이름을 입력하세요." />
+            <div style="display:flex;align-items:flex-end;gap:8px;">
+              <input type="text" id="inpName" class="inp-name" placeholder="학생 이름을 입력하세요." style="flex:1;min-width:0;" />
+              <button type="button" id="btnCarTag" class="car-btn" aria-label="자동차 아이콘 붙이기/빼기" title="이름 앞에 자동차 표시를 붙이거나 뺍니다">🚗</button>
+            </div>
+            <div style="font-size:10.5px;font-weight:600;color:#94a3b8;margin-top:5px;">🚗 버튼을 누르면 이름 앞에 자동차 표시가 붙거나 빠집니다.</div>
             <div class="chips" id="studentChips"></div>
           </div>
 
@@ -1366,9 +1380,10 @@
           </div>
 
           <div id="duesRow" style="display:none;align-items:center;justify-content:space-between;gap:10px;padding:13px 2px;border-bottom:1px solid #f1f5f9;">
-            <div style="min-width:0;">
+            <div style="min-width:0;flex:1;">
               <div style="font-size:14px;font-weight:600;color:#334155;">💰 이번 달 회비 완료</div>
               <div id="duesSub" style="font-size:11px;color:#94a3b8;font-weight:600;margin-top:2px;">매월 15일 · 미납</div>
+              <button type="button" id="btnDuesPlus7" style="margin-top:8px;height:30px;padding:0 12px;border-radius:99px;border:1px solid #E7C46A;background:#FFF7E3;color:#8a5a00;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">+1주 (+7일)</button>
             </div>
             <input type="checkbox" id="chkDuesPaid" style="width:18px;height:18px;accent-color:#F0B429;flex:none;" />
           </div>
@@ -1409,6 +1424,7 @@
             <span>주황 = +40분</span>
             <span>녹색 = +1시간</span>
           </div>
+          <div style="max-width:310px;width:100%;margin:-6px auto 12px;text-align:center;font-size:10.5px;font-weight:700;color:#94a3b8;">계열마다 진한색 · 중간색 · 연한색 3가지</div>
           <div class="pal-grid" id="palGrid"></div>
         </div>
       </div>
@@ -1710,6 +1726,17 @@
 
   function esc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // 이름에 들어 있는 '*'는 화면에서 자동차 아이콘 🚗 로 보여 준다. (저장된 데이터를 통째로 바꾸지는 않는다)
+  // '10*고병우' → '10🚗고병우', '!*남해석10' → '!🚗남해석10'
+  function carName(n) {
+    return String(n == null ? '' : n).replace(/\*/g, '🚗');
+  }
+
+  // 카드·칩·알림처럼 이름을 그대로 보여 주는 자리에 쓰는 표시용 이스케이프
+  function escName(n) {
+    return esc(carName(n));
   }
 
   function colorFamily(hex) {
@@ -2135,7 +2162,7 @@
         var dueCls = (ds && ds.due) ? ' blk-due' : '';
         var dueBadge = (ds && ds.due) ? '<span class="dues-badge" aria-hidden="true">💰</span>' : '';
 
-        html += '<div class="blk' + (isSplit ? ' split' : '') + swipeCls + dueCls + '" data-id="' + esc(it.id) + '" style="top:calc(' + topPct + '% + 0.5px);height:calc(' + hPct + '% - 1px);left:calc(' + lPct + '% + 0.5px);width:calc(' + wPct + '% - 1px);background:' + bg + ';color:' + fg + ';' + bd + '">' + dueBadge + '<span class="blk-txt">' + esc(it.n) + '</span></div>';
+        html += '<div class="blk' + (isSplit ? ' split' : '') + swipeCls + dueCls + '" data-id="' + esc(it.id) + '" style="top:calc(' + topPct + '% + 0.5px);height:calc(' + hPct + '% - 1px);left:calc(' + lPct + '% + 0.5px);width:calc(' + wPct + '% - 1px);background:' + bg + ';color:' + fg + ';' + bd + '">' + dueBadge + '<span class="blk-txt">' + escName(it.n) + '</span></div>';
       });
       box.innerHTML = html;
     });
@@ -2156,7 +2183,7 @@
         : n.type === 'delete'
         ? 'background:#fff1f2;color:#e11d48;'
         : 'background:#fffbeb;color:#d97706;';
-      return '<div style="padding:13px 18px;border-bottom:1px solid #f1f5f9;"><span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;' + st + '">' + tag + '</span><div style="font-size:13px;font-weight:600;margin-top:4px;">' + esc(n.text) + '</div></div>';
+      return '<div style="padding:13px 18px;border-bottom:1px solid #f1f5f9;"><span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;' + st + '">' + tag + '</span><div style="font-size:13px;font-weight:600;margin-top:4px;">' + esc(carName(n.text)) + '</div></div>';
     }).join('');
   }
 
@@ -2174,21 +2201,23 @@
       h: cfg.h || null,
       m: cfg.m || '',
       duesPaid: null,          // 이번 달 회비 완료 여부 (수정 창에서 토글)
-      duesYm: ''
+      duesYm: '',
+      duesYmSeen: ''           // 회비 안내가 가리키던 달 (달이 바뀌면 완료 여부를 다시 본다)
     };
     document.getElementById('viewMain').style.display = 'flex';
     document.getElementById('viewColor').style.display = 'none';
     document.getElementById('editTitle').textContent = form.isNew ? '수업 등록' : '수업 수정';
     document.getElementById('delWrap').style.display = form.isNew ? 'none' : 'block';
-    document.getElementById('inpName').value = form.n;
+    document.getElementById('inpName').value = carName(form.n);
     document.getElementById('inpNote').value = form.m;
 
     var seen = {};
     var chips = [];
     items.forEach(function (x) {
-      if (x.n && x.n !== '식사' && x.n !== '.' && !seen[x.n]) {
-        seen[x.n] = x.c;
-        chips.push({ n: x.n, c: x.c });
+      var key = carName(x.n);
+      if (x.n && x.n !== '식사' && x.n !== '.' && !seen[key]) {
+        seen[key] = x.c;
+        chips.push({ n: key, c: x.c });
       }
     });
     document.getElementById('studentChips').innerHTML = chips.slice(0, 12).map(function (ch) {
@@ -2230,6 +2259,7 @@
     if (mvWrap) mvWrap.style.display = (!form.isNew && isWaitColor(form.c)) ? 'block' : 'none';
 
     syncDuesRow();
+    syncCarBtn();
   }
 
   // 이름 끝에 회비일 숫자가 있으면 수정 창에「💰 이번 달 회비 완료」토글을 보여 준다.
@@ -2250,7 +2280,11 @@
     var ym = win ? win.ym : ymKey(t.y, t.m);
     var mm = win ? win.m : t.m;
     form.duesYm = ym;
-    if (form.duesPaid === null || typeof form.duesPaid === 'undefined') {
+    // 회비일을 +1주 옮겨 대상 달이 바뀌면, 그 달 기준으로 완료 여부를 다시 본다.
+    if (form.duesYmSeen !== ym) {
+      form.duesYmSeen = ym;
+      form.duesPaid = isDuesPaid(cur, ym);
+    } else if (form.duesPaid === null || typeof form.duesPaid === 'undefined') {
       form.duesPaid = isDuesPaid(cur, ym);
     }
     row.style.display = 'flex';
@@ -2258,21 +2292,76 @@
     sub.textContent = '매월 ' + dues + '일 · ' + mm + '월 ' + (form.duesPaid ? '완료' : '미납');
   }
 
+  // 이름 뒤(끝) 회비일 숫자만 달력 기준 정확히 7일 뒤 날짜로 옮긴다.
+  // 예) '*민준1' → '*민준8', 12월 25일 → 1월 1일(1), 12월 30일 → 6
+  // 이름 앞 숫자('10*고병우')와 '*'(=🚗)는 건드리지 않고, 뒤 공백 표기('*민준 1')도 그대로 살린다.
+  function duesPlus7Name(name) {
+    var raw = String(name == null ? '' : name);
+    var m = raw.match(/(?:^|\D)([1-9]|[12]\d|3[01])(\s*)$/);
+    if (!m) return null;
+    var tail = m[2] || '';
+    var head = raw.slice(0, raw.length - (m[1].length + tail.length));
+    var base = Number(m[1]);
+    var t = kstToday();
+    var ym = (form && form.duesYm) ? form.duesYm : ymKey(t.y, t.m);
+    var y = Number(ym.slice(0, 4)), mo = Number(ym.slice(5, 7));
+    if (!y || !mo) { y = t.y; mo = t.m; }
+    // 그 달에 없는 날(31일 → 30일 달)은 말일로 맞춘 뒤 7일을 더한다.
+    var from = { y: y, m: mo, d: duesDayOfMonth(y, mo, base) };
+    var dt = dateFromDayNum(dayNumOf(from) + 7);
+    return head + dt.d + tail;
+  }
+
+  // 이름 앞에 자동차 표시 🚗 를 붙이거나 뺀다. ('!' 가 맨 앞에 있으면 그 바로 뒤에 붙인다)
+  function toggleCarTag() {
+    var el = document.getElementById('inpName');
+    if (!el || !form) return;
+    var raw = el.value;
+    var next;
+    if (/[*🚗]/.test(raw)) {
+      next = raw.replace(/\s*[*🚗]\s*/g, '');
+    } else {
+      var lead = /^\s*!/.exec(raw);
+      var cut = lead ? lead[0].length : 0;
+      next = raw.slice(0, cut) + '🚗' + raw.slice(cut);
+    }
+    el.value = next;
+    form.n = next;
+    syncEdit();
+  }
+
+  function syncCarBtn() {
+    var b = document.getElementById('btnCarTag');
+    var el = document.getElementById('inpName');
+    if (!b || !el) return;
+    b.classList.toggle('on', /[*🚗]/.test(el.value));
+  }
+
+  // 팔레트에는 계열마다 진한색(1번째)·중간색(3번째)·가장 연한색(5번째) 3가지만 보여 준다.
+  // 예전에 고른 2·4번째 색 카드를 열면 그 색도 같은 줄에 함께 보여 주어 원래 색이 유지된다.
+  var PAL_SHOW = [0, 2, 4];
   function buildPalette() {
+    var cur = (form && form.c) ? String(form.c).toUpperCase() : '';
     var h = '';
     PALETTE.forEach(function (row) {
-      row.list.forEach(function (hex) {
-        var on = form && form.c.toUpperCase() === hex ? ' on' : '';
-        h += '<button type="button" class="sw-btn' + on + '" data-hex="' + hex + '" style="background:' + hex + ';"></button>';
-      });
+      var idxs = PAL_SHOW.slice();
+      var ci = cur ? row.list.indexOf(cur) : -1;
+      if (ci !== -1 && idxs.indexOf(ci) === -1) idxs.push(ci);
+      idxs.sort(function (a, b) { return a - b; });
+      h += '<div class="pal-row">' + idxs.map(function (i) {
+        var hex = row.list[i];
+        var on = cur === hex ? ' on' : '';
+        var tone = i === 0 ? '진한색' : i === 2 ? '중간색' : i === 4 ? '연한색' : '지금 색';
+        return '<button type="button" class="sw-btn' + on + '" data-hex="' + hex + '" title="' + row.name + ' ' + tone + '" style="background:' + hex + ';"></button>';
+      }).join('') + '</div>';
     });
-    var noOn = form && form.c === 'none' ? ' on' : '';
-    h += '<button type="button" class="sw-btn' + noOn + '" data-hex="none" style="background:#fff;border:1.5px solid #94a3b8;overflow:hidden;"><svg viewBox="0 0 42 42" style="width:100%;height:100%;stroke:#64748b;stroke-width:1.5;"><line x1="36" y1="6" x2="6" y2="36"/></svg></button>';
+    var noOn = (form && form.c === 'none') ? ' on' : '';
+    h += '<div class="pal-row"><button type="button" class="sw-btn' + noOn + '" data-hex="none" title="색상 없음" style="background:#fff;border:1.5px solid #94a3b8;overflow:hidden;"><svg viewBox="0 0 42 42" style="width:100%;height:100%;stroke:#64748b;stroke-width:1.5;"><line x1="36" y1="6" x2="6" y2="36"/></svg></button></div>';
     document.getElementById('palGrid').innerHTML = h;
   }
 
   function saveEdit() {
-    var name = document.getElementById('inpName').value.trim();
+    var name = carName(document.getElementById('inpName').value.trim());
     if (!name) {
       notify('update', '[일정 변경] 학생 이름을 입력해 주세요.');
       return;
@@ -2698,7 +2787,7 @@
     var delMsg = '[일정 변경] ' + it.n + ' (' + DAYS[Number(it.d)] + ' ' + fmtKrCompact(Number(it.s)) + '~' + fmt24(Number(it.e)) + ') 수업이 삭제되었습니다.';
     notify('delete', delMsg);
     pushToCloud('delete', delMsg);
-    showUndoBar('<b>' + esc(it.n) + '</b> 일정을 삭제했습니다.');
+    showUndoBar('<b>' + escName(it.n) + '</b> 일정을 삭제했습니다.');
   }
 
   // 가장 연한 보라(휴강) 일정을 두 번 터치했을 때 저장해 둔 원래 색으로 되돌린다.
@@ -2719,7 +2808,7 @@
     var msg = '[일정 변경] ' + cur.n + ' (' + DAYS[Number(cur.d)] + ' ' + fmtKrCompact(Number(cur.s)) + '~' + fmt24(Number(cur.e)) + ') 색상이 원래 색으로 돌아왔습니다.';
     notify('update', msg);
     pushToCloud('update', msg);
-    showUndoBar('<b>' + esc(cur.n) + '</b> 색을 원래 색으로 되돌렸습니다.');
+    showUndoBar('<b>' + escName(cur.n) + '</b> 색을 원래 색으로 되돌렸습니다.');
   }
 
   // 꾹 누르기(롱프레스) → 가장 연한 보라(휴강)로 전환. 바꾸기 전 색은 prevColor 에 저장해
@@ -2741,7 +2830,7 @@
     var msg = '[일정 변경] ' + cur.n + ' (' + DAYS[Number(cur.d)] + ' ' + fmtKrCompact(Number(cur.s)) + '~' + fmt24(Number(cur.e)) + ') 색상이 휴강색으로 바뀌었습니다.';
     notify('update', msg);
     pushToCloud('update', msg);
-    showUndoBar('<b>' + esc(cur.n) + '</b> 일정을 휴강색(가장 연한 보라)으로 바꿨습니다.');
+    showUndoBar('<b>' + escName(cur.n) + '</b> 일정을 휴강색(가장 연한 보라)으로 바꿨습니다.');
   }
 
   function showUndoBar(html) {
@@ -2864,8 +2953,8 @@
     } else {
       box.innerHTML = waitStudents.map(function (s) {
         return '<div class="wchip' + (waitSel === s.id ? ' sel' : '') + '" data-id="' + esc(s.id) + '">' +
-          '<span>' + esc(s.n) + '</span>' +
-          '<button type="button" class="wchip-x" data-del="' + esc(s.id) + '" aria-label="' + esc(s.n) + ' 삭제">✕</button>' +
+          '<span>' + escName(s.n) + '</span>' +
+          '<button type="button" class="wchip-x" data-del="' + esc(s.id) + '" aria-label="' + escName(s.n) + ' 삭제">✕</button>' +
           '</div>';
       }).join('');
     }
@@ -2876,7 +2965,7 @@
       var sel = findWait(waitSel);
       hint.classList.toggle('on', !!sel);
       hint.textContent = sel
-        ? ('「' + sel.n + '」 선택됨 · 시간표에서 놓을 칸을 눌러 주세요. (다시 누르면 선택 해제)')
+        ? ('「' + carName(sel.n) + '」 선택됨 · 시간표에서 놓을 칸을 눌러 주세요. (다시 누르면 선택 해제)')
         : '학생을 시간표로 끌어다 놓으면 파란색으로 배치됩니다. 한 번 눌러 선택한 뒤 칸을 눌러도 됩니다. 파란 일정을 왼쪽으로 밀면 여기로 옮겨집니다.';
     }
     updateWaitVars();
@@ -3010,7 +3099,7 @@
     renderWait();
     pushWaitlist();
     undoAction = { type: 'waitdel', student: stu, index: idx };
-    showUndoBar('<b>' + esc(stu.n) + '</b> 학생을 대기함에서 뺐습니다.');
+    showUndoBar('<b>' + escName(stu.n) + '</b> 학생을 대기함에서 뺐습니다.');
   }
 
   function toggleWaitSel(id) {
@@ -3054,7 +3143,7 @@
     notify('create', msg);
     pushToCloud('create', msg);
     undoAction = { type: 'place', id: id };
-    showUndoBar('<b>' + esc(stu.n) + '</b> 학생을 ' + DAYS[d] + ' ' + fmtKrCompact(s) + '에 배치했습니다.');
+    showUndoBar('<b>' + escName(stu.n) + '</b> 학생을 ' + DAYS[d] + ' ' + fmtKrCompact(s) + '에 배치했습니다.');
     waitSel = '';
     renderWait();
     return true;
@@ -3088,7 +3177,7 @@
       : '[일정 변경] ' + it.n + ' ' + when + ' 수업을 변동 대기함으로 옮겼습니다.';
     notify(dup ? 'update' : 'delete', msg);
     pushToCloud('delete', msg);
-    showUndoBar('<b>' + esc(it.n) + '</b> 일정을 변동 대기함으로 옮겼습니다.' + (dup ? ' (이미 대기함에 있어 이름은 한 번만 남겼습니다)' : ''));
+    showUndoBar('<b>' + escName(it.n) + '</b> 일정을 변동 대기함으로 옮겼습니다.' + (dup ? ' (이미 대기함에 있어 이름은 한 번만 남겼습니다)' : ''));
 
     playFlyChip(it, fromRect, waitId);
     return true;
@@ -3514,7 +3603,18 @@
 
     // 이름을 고치면(회비일 숫자 추가/삭제) 수정 창의 회비 토글도 따라 바뀐다
     document.getElementById('inpName').oninput = function () {
-      if (form) syncDuesRow();
+      if (form) { syncDuesRow(); syncCarBtn(); }
+    };
+    document.getElementById('btnCarTag').onclick = toggleCarTag;
+    // 이름 뒤 회비일 숫자를 정확히 7일 뒤로 (누를 때마다 +7일)
+    document.getElementById('btnDuesPlus7').onclick = function () {
+      if (!form) return;
+      var el = document.getElementById('inpName');
+      var next = duesPlus7Name(el.value);
+      if (next === null || next === el.value) return;
+      el.value = next;
+      form.n = next;
+      syncEdit();
     };
     document.getElementById('chkDuesPaid').onchange = function (e) {
       if (!form) return;
@@ -3528,7 +3628,7 @@
       form.n = ch.getAttribute('data-n');
       form.c = ch.getAttribute('data-c') || '#A97DF5';
       form.e = form.s + durByColor(form.c);
-      document.getElementById('inpName').value = form.n;
+      document.getElementById('inpName').value = carName(form.n);
       syncEdit();
     };
 
