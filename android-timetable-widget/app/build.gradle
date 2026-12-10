@@ -1,0 +1,75 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 서명 키스토어
+//  - CI(GitHub Actions) 에서는 secret 을 base64 로 풀어 KEYSTORE_PATH 로 넘겨준다.
+//  - 로컬에서는 android-timetable-widget/keystore/yeonho-timetable-widget.p12 를 쓴다. (저장소에는 올리지 않는다)
+//  - 키스토어가 없으면 서명 없이 빌드한다. 다만 나중에 서명이 바뀌면 지우고 다시 설치해야 한다.
+def keystoreFile = file(System.getenv("KEYSTORE_PATH") ?: "${rootDir}/keystore/yeonho-timetable-widget.p12")
+def hasKeystore = keystoreFile.exists()
+def storePass = System.getenv("KEYSTORE_PASSWORD") ?: ""
+def keyPass = (System.getenv("KEY_PASSWORD") ?: "").trim() ? System.getenv("KEY_PASSWORD") : storePass
+def keyAliasName = (System.getenv("KEY_ALIAS") ?: "").trim() ? System.getenv("KEY_ALIAS").trim() : "yeonho-timetable-widget"
+
+android {
+    namespace 'com.yeonho.timetablewidget'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.yeonho.timetablewidget"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+        resourceConfigurations += ["ko", "en"]
+    }
+
+    signingConfigs {
+        if (hasKeystore) {
+            release {
+                storeFile keystoreFile
+                storePassword storePass
+                keyAlias keyAliasName
+                keyPassword keyPass
+                storeType "PKCS12"
+                v1SigningEnabled true
+                v2SigningEnabled true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (hasKeystore) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            // 서명이 다르면 release 앱과 따로 설치되므로 기본값 그대로 둔다.
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = "yeonho-timetable-widget-${variant.name}.apk"
+        }
+    }
+}
+
+dependencies {
+    // 안드로이드 기본 API 만 씁니다(앱 위젯 · RemoteViews · HttpURLConnection · org.json).
+    // 외부 라이브러리가 없어서 빌드가 가볍고, 오프라인 빌드도 됩니다.
+}

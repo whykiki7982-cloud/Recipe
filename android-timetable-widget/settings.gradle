@@ -1,0 +1,20 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// 이 폴더만 따로 빌드하는 독립 안드로이드 프로젝트입니다.
+// (Recipe 저장소 루트의 build.gradle 은 「민정이의 하루」 앱용이라 서로 섞이지 않게 따로 둡니다.)
+rootProject.name = "yeonho-timetable-widget"
+include ':app'

@@ -1,0 +1,192 @@
+package com.yeonho.timetablewidget;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * Firebase 실시간 DB(연호 시간표) 읽기 전용 접근 + 위젯 설정값 보관.
+ *
+ * ★ 이 앱은 DB 에 절대 쓰지 않는다. GET 만 한다.
+ * ★ 받은 시간표는 SharedPreferences 에 마지막 사본으로 남겨, 인터넷이 끊겨도 위젯이 마지막 시간표를 보여 준다.
+ */
+public final class DataStore {
+
+    /** 웹 시간표 v14 와 같은 노드. (REST GET) */
+    public static final String DB_URL =
+            "https://ynstudio-44906-default-rtdb.asia-southeast1.firebasedatabase.app/yeonho_studio_data.json";
+    public static final String WEB_URL =
+            "https://whykiki7982-cloud.github.io/Recipe/lesson-timetable/";
+
+    private static final String PREFS = "yeonho_widget_prefs";
+    private static final String K_JSON = "cache_json";
+    private static final String K_CACHE_AT = "cache_at";
+    private static final String K_OK_AT = "last_ok_at";
+    private static final String K_ERROR = "last_error";
+
+    // 설정
+    public static final String K_OPACITY = "opacity";      // 0~100 (배경 불투명도)
+    public static final String K_TEXT = "text_scale";      // 0 작게, 1 보통, 2 크게
+    public static final String K_THEME = "theme";          // 0 어두운 유리, 1 밝은 유리
+    public static final String K_MODE = "mode";            // 0 주간 전체, 1 오늘만
+
+    private DataStore() {}
+
+    public static SharedPreferences prefs(Context c) {
+        return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    }
+
+    public static int getOpacity(Context c) {
+        return clamp(prefs(c).getInt(K_OPACITY, 62), 0, 100);
+    }
+
+    public static int getTextScale(Context c) {
+        return clamp(prefs(c).getInt(K_TEXT, 1), 0, 2);
+    }
+
+    public static boolean isLight(Context c) {
+        return prefs(c).getInt(K_THEME, 0) == 1;
+    }
+
+    public static boolean isTodayOnly(Context c) {
+        return prefs(c).getInt(K_MODE, 0) == 1;
+    }
+
+    public static long lastOkAt(Context c) {
+        return prefs(c).getLong(K_OK_AT, 0L);
+    }
+
+    public static long cacheAt(Context c) {
+        return prefs(c).getLong(K_CACHE_AT, 0L);
+    }
+
+    public static String lastError(Context c) {
+        return prefs(c).getString(K_ERROR, "");
+    }
+
+    private static int clamp(int v, int lo, int hi) {
+        return v < lo ? lo : (v > hi ? hi : v);
+    }
+
+    // ── 읽기 ──────────────────────────────────────────────
+
+    /** 저장된 마지막 시간표. 없으면 빈 목록. (네트워크 없이 즉시) */
+    public static List<Lesson> cached(Context c) {
+        return parse(prefs(c).getString(K_JSON, null));
+    }
+
+    /**
+     * Firebase 에서 최신 시간표를 받아 온다. 반드시 백그라운드 스레드에서 부른다.
+     * 성공하면 true. 실패해도 저장된 사본은 그대로 남는다.
+     */
+    public static boolean refresh(Context c) {
+        HttpURLConnection conn = null;
+        try {
+            URL url = new URL(DB_URL);
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("GET");
+            conn.setConnectTimeout(10000);
+            conn.setReadTimeout(12000);
+            conn.setRequestProperty("Accept", "application/json");
+            conn.setRequestProperty("Cache-Control", "no-cache");
+            int code = conn.getResponseCode();
+            if (code != 200) {
+                fail(c, "HTTP " + code);
+                return false;
+            }
+            String body;
+            try (InputStream in = conn.getInputStream()) {
+                body = readAll(in);
+            }
+            List<Lesson> list = parse(body);
+            if (list.isEmpty()) {
+                fail(c, "시간표가 비어 있음");
+                return false;
+            }
+            long now = System.currentTimeMillis();
+            prefs(c).edit()
+                    .putString(K_JSON, body)
+                    .putLong(K_CACHE_AT, now)
+                    .putLong(K_OK_AT, now)
+                    .remove(K_ERROR)
+                    .apply();
+            return true;
+        } catch (Exception e) {
+            fail(c, e.getClass().getSimpleName());
+            return false;
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    private static void fail(Context c, String why) {
+        prefs(c).edit().putString(K_ERROR, why == null ? "" : why).apply();
+    }
+
+    private static String readAll(InputStream in) throws Exception {
+        ByteArrayOutputStream buf = new ByteArrayOutputStream();
+        byte[] b = new byte[8192];
+        int n;
+        while ((n = in.read(b)) > 0) buf.write(b, 0, n);
+        return buf.toString(StandardCharsets.UTF_8.name());
+    }
+
+    /** Firebase 응답(JSON) → 일정 목록. 형식이 어긋난 항목은 조용히 건너뛴다. */
+    public static List<Lesson> parse(String json) {
+        List<Lesson> out = new ArrayList<>();
+        if (json == null || json.trim().isEmpty()) return out;
+        try {
+            JSONObject root = new JSONObject(json);
+            JSONArray arr = root.optJSONArray("events");
+            if (arr == null) return out;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.optJSONObject(i);
+                if (o == null) continue;
+                String name = o.optString("n", "");
+                String color = o.optString("c", "#A97DF5");
+                int d = o.optInt("d", 0);
+                int s = o.optInt("s", 0);
+                int e = o.optInt("e", 0);
+                if (d < 0 || d > 6 || e <= s) continue;
+                List<String> paid = new ArrayList<>();
+                JSONArray p = o.optJSONArray("paid");
+                if (p != null) {
+                    for (int j = 0; j < p.length(); j++) paid.add(p.optString(j, ""));
+                }
+                String half = o.optString("h", "");
+                out.add(new Lesson(
+                        o.optString("id", "row" + i),
+                        name,
+                        color,
+                        d,
+                        s,
+                        e,
+                        o.optBoolean("isMeal", false),
+                        half.isEmpty() ? null : half,
+                        paid));
+            }
+        } catch (Exception ignored) {
+        }
+        Collections.sort(out, new Comparator<Lesson>() {
+            @Override
+            public int compare(Lesson a, Lesson b) {
+                if (a.day != b.day) return a.day - b.day;
+                if (a.start != b.start) return a.start - b.start;
+                return a.displayName().compareTo(b.displayName());
+            }
+        });
+        return out;
+    }
+}

@@ -1,0 +1,83 @@
+# 연호 시간표 · 안드로이드 투명 위젯 (APK)
+
+홈 화면에 **반투명 시간표 위젯**을 놓고 쓰는 앱입니다.
+「연호 시간표」 웹앱(`docs/lesson-timetable/`)과 **같은 Firebase 실시간 DB**를 읽어서, 웹에서 시간표를 고치면 위젯에도 그대로 나타납니다.
+
+- 웹 시간표: <https://whykiki7982-cloud.github.io/Recipe/lesson-timetable/>
+- 앱 이름: **연호 시간표 위젯** · 패키지 `com.yeonho.timetablewidget` · v1.0.0
+
+## 위젯이 하는 일
+
+| | |
+| --- | --- |
+| 모양 | 어두운 유리(또는 밝은 유리) 반투명 판 + 흰 글씨. 불투명도 0~100% 조절 |
+| 내용 | 이번 주(월~일) 시간표를 요일별 목록으로 — 학생 색 띠 + 시작·끝 시각 + 이름 |
+| 오늘 | 오늘 요일 머리글에 금색 점, 오늘 수업 줄은 보라색으로 살짝 강조 |
+| 회비일 | 이름 뒤 숫자로 매월 회비일을 계산해 오늘부터 7일 안이면 **💰**(웹 v14와 같은 규칙, 파란 일정·이미 납부한 달은 제외) |
+| 이름 | `*` 는 **🚗** 로 표시 (저장된 데이터는 건드리지 않음) |
+| 새로고침 | 위젯의 **↻** 버튼 = 즉시, 그 외 15분마다 자동(배터리 절약형 알람) |
+| 열기 | 위젯의 **↗** 또는 수업 줄을 누르면 시간표 웹앱이 열림 |
+| 크기 | 4×3 칸 권장, 가로·세로로 늘리고 줄일 수 있음 |
+
+앱 아이콘을 누르면 **설정 화면**이 열립니다 — 위젯 미리보기, 배경 불투명도, 글자 크기(작게·보통·크게), 유리 색(어두운/밝은), 보기(주간 전체/오늘만), 지금 새로고침, 시간표 열기, 위젯 추가 안내.
+
+## 안전 규칙
+
+- **DB 는 읽기만 합니다.** 앱 코드에서 Firebase 로 보내는 요청은 `GET` 하나뿐입니다(`DataStore.java`). 테스트 데이터를 쓰거나 지우지 않습니다.
+- 받은 시간표는 기기에 마지막 사본으로 저장해, 인터넷이 끊겨도 마지막 시간표를 보여 줍니다.
+- 서명 키(`keystore/`)는 이 저장소에 올리지 않습니다(`.gitignore`).
+
+## 구조
+
+```
+android-timetable-widget/
+  app/src/main/java/com/yeonho/timetablewidget/
+    MainActivity.java              설정 · 미리보기 화면
+    TimetableWidgetProvider.java   위젯 (AppWidgetProvider) · 새로고침
+    TimetableWidgetService.java    위젯 목록 서비스 (RemoteViewsService)
+    TimetableWidgetFactory.java    목록 한 줄씩 그리기 (요일 머리글 / 수업 줄)
+    W.java                         위젯 화면(RemoteViews) · 색 · 크기 · 인텐트
+    DataStore.java                 Firebase GET · 파싱 · 캐시 · 설정값
+    Dues.java                      회비일(💰) 판정 (웹 v14 규칙 이식)
+    Lesson.java                    일정 한 건
+    Alarms.java                    15분 자동 동기화 알람
+    BootReceiver.java              재부팅 후 알람 재등록
+  app/src/main/res/layout/widget_timetable.xml   위젯 틀 (머리글 + 목록)
+  app/src/main/res/xml/timetable_widget_info.xml 위젯 정보 (4×3, 30분 갱신)
+```
+
+## 빌드
+
+### 1) GitHub Actions (권장)
+
+`.github/workflows/build-timetable-widget-apk.yml` — `main` 에 push 하거나 Actions 탭에서 직접 실행하면
+`assembleRelease` 로 APK 를 만들어 **Artifacts**(`yeonho-timetable-widget-apk`)에 올립니다.
+
+서명 키를 쓰려면 저장소 Settings → Secrets and variables → Actions 에 아래를 넣어 주세요.
+없으면 서명 없이 빌드됩니다(설치는 되지만, 나중에 서명이 바뀌면 지우고 다시 설치해야 합니다).
+
+| secret | 값 |
+| --- | --- |
+| `KEYSTORE_BASE64` | `base64 -w0 keystore/yeonho-timetable-widget.p12` 결과 |
+| `KEYSTORE_PASSWORD` | 키스토어 비밀번호 |
+| `KEY_PASSWORD` | 키 비밀번호 (보통 같음) |
+| `KEY_ALIAS` | `yeonho-timetable-widget` |
+
+### 2) 로컬
+
+```sh
+cd android-timetable-widget
+JAVA_HOME=<jdk17> ANDROID_HOME=<android-sdk> \
+KEYSTORE_PASSWORD=... KEY_PASSWORD=... \
+gradle assembleRelease        # 결과: app/build/outputs/apk/release/yeonho-timetable-widget-release.apk
+```
+
+## 휴대폰에 설치
+
+1. 받은 `yeonho-timetable-widget.apk` 를 휴대폰으로 옮깁니다(카톡 ‘나에게 보내기’·USB·구글 드라이브 등).
+2. 파일을 눌러 설치합니다. “출처를 알 수 없는 앱 설치 허용”을 한 번 켜야 합니다.
+3. 홈 화면 빈 곳을 길게 눌러 **위젯** → **연호 시간표 (투명 위젯)** → 홈 화면으로 끌어다 놓습니다.
+4. 위젯의 **↻** 를 한 번 눌러 최신 시간표를 받습니다.
+
+> 처음 설치할 때 Play 프로텍트가 “알 수 없는 앱”이라고 물으면 **무시하고 설치**를 누르면 됩니다.
+> 나중에 업데이트할 때는 같은 서명 키로 만든 APK 를 덮어 설치해야 기록·설정이 그대로 유지됩니다.

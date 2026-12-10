@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_bg"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="26dp"
+        android:paddingBottom="30dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.18"
+            android:text="@string/intro_kicker"
+            android:textColor="@color/gold"
+            android:textSize="10.5sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="@string/intro_title"
+            android:textColor="@color/text_main"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:lineSpacingExtra="3dp"
+            android:text="@string/intro_desc"
+            android:textColor="@color/text_dim"
+            android:textSize="12sp" />
+
+        <!-- 위젯 모양 미리보기 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card"
+            android:minHeight="176dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:id="@+id/preview_inner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/text_dim"
+            android:textSize="11sp" />
+
+        <TextView
+            style="@style/SectionLabel"
+            android:text="@string/label_opacity" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <SeekBar
+                android:id="@+id/seek_opacity"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:max="100"
+                android:progressBackgroundTint="@color/purple"
+                android:progressTint="@color/gold"
+                android:thumbTint="@color/gold" />
+
+            <TextView
+                android:id="@+id/opacity_value"
+                android:layout_width="46dp"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:textColor="@color/text_main"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/SectionLabel"
+            android:text="@string/label_text" />
+
+        <RadioGroup
+            android:id="@+id/group_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rb_text_small"
+                style="@style/RadioItem"
+                android:text="@string/text_small" />
+
+            <RadioButton
+                android:id="@+id/rb_text_normal"
+                style="@style/RadioItem"
+                android:text="@string/text_normal" />
+
+            <RadioButton
+                android:id="@+id/rb_text_large"
+                style="@style/RadioItem"
+                android:text="@string/text_large" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/SectionLabel"
+            android:text="@string/label_theme" />
+
+        <RadioGroup
+            android:id="@+id/group_theme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rb_theme_dark"
+                style="@style/RadioItem"
+                android:text="@string/theme_dark" />
+
+            <RadioButton
+                android:id="@+id/rb_theme_light"
+                style="@style/RadioItem"
+                android:text="@string/theme_light" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/SectionLabel"
+            android:text="@string/label_mode" />
+
+        <RadioGroup
+            android:id="@+id/group_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rb_mode_week"
+                style="@style/RadioItem"
+                android:text="@string/mode_week" />
+
+            <RadioButton
+                android:id="@+id/rb_mode_today"
+                style="@style/RadioItem"
+                android:text="@string/mode_today" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btn_refresh"
+            style="@style/MainButton"
+            android:text="@string/btn_refresh" />
+
+        <Button
+            android:id="@+id/btn_open"
+            style="@style/MainButton"
+            android:text="@string/btn_open" />
+
+        <Button
+            android:id="@+id/btn_help"
+            style="@style/MainButton"
+            android:text="@string/btn_help" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:lineSpacingExtra="2dp"
+            android:text="@string/footer"
+            android:textColor="@color/text_dim"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+</ScrollView>

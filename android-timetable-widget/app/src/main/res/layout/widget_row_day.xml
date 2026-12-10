@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/day_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="2dp"
+    android:paddingEnd="3dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="2dp">
+
+    <View
+        android:id="@+id/day_dot"
+        android:layout_width="4dp"
+        android:layout_height="4dp"
+        android:layout_marginEnd="5dp" />
+
+    <TextView
+        android:id="@+id/day_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:textColor="#F5F2FA"
+        android:textSize="12.5sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/day_date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:includeFontPadding="false"
+        android:textColor="#5AF5F2FA"
+        android:textSize="9.5sp" />
+
+    <TextView
+        android:id="@+id/day_count"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="end"
+        android:includeFontPadding="false"
+        android:textColor="#5AF5F2FA"
+        android:textSize="9sp" />
+</LinearLayout>
