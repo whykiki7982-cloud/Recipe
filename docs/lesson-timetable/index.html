@@ -682,13 +682,14 @@
   }
 
   /* ── 조작법 범례 ──
-     시간표 아래 빈 여백(우측 하단)에 작게 붙는다. ＋ 등록 버튼 왼쪽에 두어
-     시간표 칸·변동 대기함과 겹치지 않고, pointer-events:none 이라 칸 누르기를 가로채지 않는다. */
+     시간표 아래 빈 여백(우측 하단)에 작게 붙는다. ＋ 등록 버튼 왼쪽에 두고,
+     수업 카드가 뒤에 걸리면 잠시 흐려져 시간표를 가리지 않는다. (pointer-events:none 이라 누르기도 통과) */
   #opLegend {
     position: fixed;
-    right: calc(max(0px, (100vw - 900px) / 2) + 76px);
+    right: 76px;
     bottom: calc(18px + var(--wait-h, 0px));
     z-index: 35;
+    transition: opacity 0.18s ease;
     display: grid;
     grid-template-columns: auto auto;
     gap: 1px 10px;
@@ -700,8 +701,6 @@
     pointer-events: none;
     white-space: nowrap;
   }
-  body.fold-wide #opLegend { right: calc(max(0px, (100vw - 940px) / 2) + 76px); }
-  body.fold-compact #opLegend { right: 76px; }
   #opLegend .lg-title {
     grid-column: 1 / -1;
     font-size: 8.5px;
@@ -739,6 +738,7 @@
   body.dark-mode #opLegend .lg-title { color: rgba(255, 255, 255, 0.55); }
   body.dark-mode #opLegend .lg-k { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
   body.dark-mode #opLegend .lg-v { color: rgba(255, 255, 255, 0.9); }
+  #opLegend.lg-hidden { opacity: 0; }
 
   /* 우측 하단 + 플로팅 버튼 */
   .fab-add {
@@ -1268,6 +1268,15 @@
         <div class="wait-hint" id="waitHint">학생을 시간표로 끌어다 놓으면 파란색으로 배치됩니다. 한 번 눌러 선택한 뒤 칸을 눌러도 됩니다.</div>
       </div>
     </section>
+
+    <!-- 조작법 범례: 시간표 마지막 교시 아래 여백(우측 하단)에 붙는다 -->
+    <div id="opLegend" role="note" aria-label="시간표 조작법">
+      <div class="lg-title">조작법</div>
+      <div class="lg-row"><span class="lg-k">2번 탭</span><span class="lg-v">휴강 → 원래 색</span></div>
+      <div class="lg-row"><span class="lg-k">3번 탭</span><span class="lg-v">일정 삭제</span></div>
+      <div class="lg-row"><span class="lg-k">꾹 누르기</span><span class="lg-v">휴강 전환</span></div>
+      <div class="lg-row"><span class="lg-k">왼쪽 밀기</span><span class="lg-v">파랑 → 변동</span></div>
+    </div>
   </div>
 
   <!-- 우측 하단 + 등록 플로팅 버튼 -->
@@ -1277,15 +1286,6 @@
       <line x1="5" y1="12" x2="19" y2="12"/>
     </svg>
   </button>
-
-  <!-- 조작법 범례 (우측 하단 여백) -->
-  <div id="opLegend" role="note" aria-label="시간표 조작법">
-    <div class="lg-title">조작법</div>
-    <div class="lg-row"><span class="lg-k">2번 탭</span><span class="lg-v">휴강 → 원래 색</span></div>
-    <div class="lg-row"><span class="lg-k">3번 탭</span><span class="lg-v">일정 삭제</span></div>
-    <div class="lg-row"><span class="lg-k">꾹 누르기</span><span class="lg-v">휴강 전환</span></div>
-    <div class="lg-row"><span class="lg-k">왼쪽 밀기</span><span class="lg-v">파랑 → 변동</span></div>
-  </div>
 
   <!-- 상단 무음 알림 배너 -->
   <div id="toast">
@@ -2139,6 +2139,7 @@
       });
       box.innerHTML = html;
     });
+    scheduleLegendPos();
   }
 
   function updateBadge() {
@@ -2854,17 +2855,37 @@
     updateLegendPos();
   }
 
-  // 조작법 범례는 앱 오른쪽 아래 여백에 붙는다. ＋ 버튼이 앱 안쪽에 걸치면 그 왼쪽으로 비켜 준다.
+  // 조작법 범례는 앱 오른쪽 아래 여백에 붙는다. ＋ 버튼이 앱 안쪽에 걸치면 그 왼쪽으로 비켜 주고,
+  // 뒤에 수업 카드가 걸리면 흐려져 시간표를 가리지 않는다.
+  var legendRaf = 0;
   function updateLegendPos() {
-    var app = document.getElementById('app');
     var el = document.getElementById('opLegend');
-    if (!app || !el) return;
-    var appRight = app.getBoundingClientRect().right;
+    var app = document.getElementById('app');
+    if (!el || !app) return;
     var vw = window.innerWidth;
-    var inset = Math.max(0, Math.round(vw - appRight));     // 앱 오른쪽 여백(넓은 화면)
-    var fabLeft = vw - 68;                                  // ＋ 버튼(50px) + 오른쪽 18px
-    var right = (fabLeft <= appRight) ? 76 : 16;            // ＋ 와 겹치면 왼쪽으로 비켜 준다
-    el.style.right = (inset + right) + 'px';
+    var appRight = app.getBoundingClientRect().right;
+    var inset = Math.max(0, Math.round(vw - appRight));      // 넓은 화면에서 앱 바깥 여백
+    var fabLeft = vw - 68;                                   // ＋ 버튼(50px) + 오른쪽 18px
+    el.style.right = (inset + (fabLeft <= appRight ? 76 : 18)) + 'px';
+
+    var r = el.getBoundingClientRect();
+    var blocks = document.querySelectorAll('#colsWrap .blk');
+    var covered = false;
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i].getBoundingClientRect();
+      if (b.right <= r.left + 2 || b.left >= r.right - 2 || b.bottom <= r.top + 2 || b.top >= r.bottom - 2) continue;
+      covered = true;
+      break;
+    }
+    el.classList.toggle('lg-hidden', covered);
+  }
+
+  function scheduleLegendPos() {
+    if (legendRaf) return;
+    legendRaf = requestAnimationFrame(function () {
+      legendRaf = 0;
+      updateLegendPos();
+    });
   }
 
   function setWaitOpen(open) {
@@ -3371,6 +3392,7 @@
     renderWait();
     setWaitOpen(pref.waitOpen !== false);
     window.addEventListener('resize', updateWaitVars);
+    window.addEventListener('scroll', scheduleLegendPos, { passive: true });
   }
 
   // 7. 이벤트 연결
