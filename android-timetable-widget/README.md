@@ -48,9 +48,19 @@ android-timetable-widget/
 
 ## 빌드
 
-### 1) GitHub Actions (권장)
+### 1) GitHub Actions
 
-`.github/workflows/build-timetable-widget-apk.yml` — `main` 에 push 하거나 Actions 탭에서 직접 실행하면
+워크플로 파일은 **`android-timetable-widget/build-apk.workflow.yml`** 에 있습니다.
+(저장소에 연결된 GitHub App 에 `workflows` 권한이 없어 `.github/workflows/` 로 바로 올릴 수 없습니다.
+`docs/…` 를 만들 때와 같은 이유입니다.)
+
+켜는 방법 — 저장소 화면에서 한 번만 하면 됩니다.
+
+1. <https://github.com/whykiki7982-cloud/Recipe> → **Add file** → **Create new file**
+2. 이름: `.github/workflows/build-timetable-widget-apk.yml`
+3. 아래 칸에 `android-timetable-widget/build-apk.workflow.yml` 내용을 그대로 붙여넣고 **Commit**
+
+그 뒤로는 `android-timetable-widget/` 을 고쳐서 push 할 때마다, 또는 Actions 탭에서 직접 실행할 때마다
 `assembleRelease` 로 APK 를 만들어 **Artifacts**(`yeonho-timetable-widget-apk`)에 올립니다.
 
 서명 키를 쓰려면 저장소 Settings → Secrets and variables → Actions 에 아래를 넣어 주세요.
