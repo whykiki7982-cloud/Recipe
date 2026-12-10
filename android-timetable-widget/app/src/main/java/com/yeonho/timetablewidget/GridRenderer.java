@@ -343,6 +343,12 @@ public final class GridRenderer {
 
         // ── 수업 블록 ──
         float span = END_MIN - START_MIN;
+        if (lessons == null || lessons.isEmpty()) {
+            float es = clamp(colW * 0.34f, 7f * d, 10.5f * d) * sc;
+            p.text("↻ 를 눌러 시간표를 불러와 주세요", (gridL + gridR) / 2f, gridT + gridH * 0.46f,
+                    es, false, dim, ALIGN_CENTER, true);
+            return;
+        }
         List<Lesson> dayList = new ArrayList<>();
         for (int day = 0; day < 7; day++) {
             dayList.clear();
