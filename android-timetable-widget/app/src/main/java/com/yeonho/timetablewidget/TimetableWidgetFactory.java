@@ -1,7 +1,6 @@
 package com.yeonho.timetablewidget;
 
 import android.content.Context;
-import android.content.Intent;
 import android.graphics.Color;
 import android.util.TypedValue;
 import android.view.View;
@@ -143,8 +142,11 @@ public class TimetableWidgetFactory implements RemoteViewsService.RemoteViewsFac
             rv.setViewVisibility(R.id.ev_dues, due ? View.VISIBLE : View.GONE);
             rv.setTextViewTextSize(R.id.ev_dues, TypedValue.COMPLEX_UNIT_SP, 11f * sc);
         }
-        // 줄을 누르면 웹 시간표가 열린다 (W.build 의 pendingIntentTemplate 과 짝)
-        rv.setOnClickFillInIntent(r.type == TYPE_DAY ? R.id.day_root : R.id.row_root, new Intent());
+        // 줄을 누르면 웹 시간표가 열린다.
+        // (목록 안에서는 pendingIntentTemplate 대신 줄마다 직접 PendingIntent 를 붙인다 —
+        //  Android 12+ 의 PendingIntent 변조 제한과 무관하게 동작한다)
+        rv.setOnClickPendingIntent(r.type == TYPE_DAY ? R.id.day_root : R.id.row_root,
+                W.openIntent(ctx));
         return rv;
     }
 

@@ -174,9 +174,6 @@ public final class W {
         rv.setTextViewTextSize(R.id.empty_view, TypedValue.COMPLEX_UNIT_SP, 11f * scale(c));
         rv.setTextColor(R.id.empty_view, textDim(c));
 
-        // 목록 항목을 누르면 웹 시간표가 열린다.
-        rv.setPendingIntentTemplate(R.id.list, openIntent(c));
-
         return rv;
     }
 
