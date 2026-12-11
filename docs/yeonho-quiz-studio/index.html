@@ -552,8 +552,8 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
 .bh-pic.no-video .still{animation:buddyBob 2.1s ease-in-out infinite; transform-origin:50% 100%}
 
 /* ── 악기 사진 ──────────────────────────────────── */
-.inst-art{width:100%; max-width:272px; height:150px; padding:6px 8px}
-.inst-art img{width:100%; height:100%; object-fit:contain; display:block}
+.inst-art{position:relative; width:100%; max-width:272px; height:150px; padding:6px 8px}
+.inst-art img{position:absolute; inset:6px 8px; width:calc(100% - 16px); height:calc(100% - 12px); object-fit:contain; display:block}
 .inst-art.zoom{animation:instIn .32s cubic-bezier(.2,.9,.3,1.05)}
 @keyframes instIn{from{opacity:0; transform:scale(.92)}to{opacity:1; transform:none}}
 
@@ -1410,9 +1410,11 @@ function playAudioSpec(spec, silent){
 }
 
 /* ---------- 친구 목소리 ---------- */
+/* 녹음된 목소리가 있는 친구 (레서판다는 아직 목소리가 없어요) */
+const HAS_VOICE = { quokka:1, mask:1, nagi:1, snowquokka:1, miko:1, eden:1, sera:1, dokkaebi:1, ebi:1 };
 let voiceEl = null;
 function playVoice(id, force){
-  if(!state.sound) return;
+  if(!state.sound || !HAS_VOICE[id]) return;
   const now = Date.now();
   if(force){ if(clipEl && !clipEl.paused) stopClip(); }
   else if(now < clipBusyUntil) return;              // 레츠꼬·굿자브·오늘도 끝과 겹치지 않게
@@ -2641,6 +2643,7 @@ function openPop(id){
   $('#popTag').textContent = b.tag;
   $('#popLine').textContent = b.line || '';
   $('#popImg').src = 'assets/buddies/' + b.id + '.webp';
+  $('#popVoice').hidden = !HAS_VOICE[b.id];
   const stage = $('#popStage'), vid = $('#popVid');
   if(hasMotion(b.id)){
     stage.classList.add('dancing');
@@ -2697,12 +2700,13 @@ function fireworks(){
   const COLORS = ['#F2C14E','#E0578A','#8A5AE6','#0FA96B','#3E86D8','#FF8A3D','#FFFFFF'];
   const shots = [
     [  0, W*0.28, H*0.30, 44, 4.4],
-    [110, W*0.72, H*0.24, 44, 4.4],
-    [280, W*0.50, H*0.42, 58, 5.0],
-    [560, W*0.20, H*0.50, 32, 3.8],
-    [720, W*0.80, H*0.48, 32, 3.8],
-    [980, W*0.36, H*0.20, 26, 3.6],
-    [1120,W*0.64, H*0.34, 26, 3.6]
+    [160, W*0.72, H*0.24, 44, 4.4],
+    [380, W*0.50, H*0.42, 58, 5.0],
+    [760, W*0.20, H*0.50, 32, 3.8],
+    [980, W*0.80, H*0.48, 32, 3.8],
+    [1320,W*0.36, H*0.20, 26, 3.6],
+    [1560,W*0.64, H*0.34, 26, 3.6],
+    [1900,W*0.50, H*0.26, 40, 4.2]
   ];
   let si = 0, last = performance.now();
   function burst(x, y, n, pow){
@@ -2718,7 +2722,7 @@ function fireworks(){
     ctx.clearRect(0,0,W,H);
     for(const p of fwParts){
       p.vy += 0.085; p.vx *= 0.988; p.vy *= 0.988;
-      p.x += p.vx; p.y += p.vy; p.life -= 0.0115;
+      p.x += p.vx; p.y += p.vy; p.life -= 0.0085;
     }
     fwParts = fwParts.filter(p => p.life > 0 && p.y < H + 60 && p.x > -60 && p.x < W + 60);
     for(const p of fwParts){
@@ -2727,13 +2731,25 @@ function fireworks(){
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.55 + p.life*0.65), 0, 6.2832); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    if(t < 2800 || fwParts.length) fwRaf = requestAnimationFrame(tick);
+    if(t < 4200 || fwParts.length) fwRaf = requestAnimationFrame(tick);
     else { ctx.clearRect(0,0,W,H); cv.hidden = true; fwRaf = null; }
   }
   fwRaf = requestAnimationFrame(tick);
 }
 
 /* ---------- 시작 ---------- */
+function warmInstruments(){
+  if(typeof Image === 'undefined') return;
+  const ids = INSTRUMENTS.map(i => i.id);
+  let i = 0;
+  const next = () => {
+    if(i >= ids.length) return;
+    const im = new Image();
+    im.onload = im.onerror = () => setTimeout(next, 120);
+    im.src = 'assets/instruments/' + ids[i++] + '.webp';
+  };
+  for(let k=0;k<3;k++) next();
+}
 function boot(){
   // 예전에 고른 친구가 목록에서 빠졌으면(아리) 첫 친구로
   if(!BUDDIES.some(b => b.id === state.buddy)){ state.buddy = BUDDIES[0].id; save(); }
@@ -2742,6 +2758,8 @@ function boot(){
   paintSound();
   paintStars();
   bind();
+  // 악기 사진 25장을 미리 받아 두어 문제가 뜰 때 바로 보이게
+  setTimeout(warmInstruments, 1600);
   // PWA
   if('serviceWorker' in navigator){
     window.addEventListener('load', ()=> navigator.serviceWorker.register('sw.js').catch(()=>{}));
