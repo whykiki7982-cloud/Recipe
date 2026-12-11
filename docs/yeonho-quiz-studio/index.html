@@ -517,6 +517,227 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
   .listen{min-height:120px}
   .scr{padding-top:22px}
 }
+
+/* ============================================================
+   v6 · 캐릭터 춤 영상 · 악기 사진 · 캐릭터 카드 · 컬러/가죽 모드 · 폭죽
+   ============================================================ */
+:root{
+  --surface:#FFFDF9; --surface2:#F8F3E7; --dim:#B9AE9A;
+  --card-trans:rgba(255,253,247,.94);
+}
+
+/* ── 홈 무대: 캐릭터가 실제로 춤을 춰요 ─────────────── */
+.bh-pic{position:relative}
+.bh-pic .still,.bh-pic video{
+  position:absolute; inset:0 0 4px; width:100%; height:calc(100% - 4px);
+  object-fit:contain; object-position:50% 100%;
+}
+.bh-pic video{display:none}
+.bh-pic.dancing .still{display:none}
+.bh-pic.dancing video{display:block}
+.bh-pic.dancing .still.no-vid{display:block}
+.res-buddy video{
+  position:absolute; inset:0 0 2px; width:100%; height:calc(100% - 2px);
+  object-fit:contain; object-position:50% 100%; display:none;
+  filter:drop-shadow(0 8px 10px rgba(24,10,0,.42));
+}
+.res-buddy.dancing video{display:block}
+.res-buddy.dancing img{display:none}
+
+/* 영상이 없는 친구는 살랑살랑 흔들기 */
+@keyframes buddyBob{
+  0%,100%{transform:translateY(0) rotate(-1.2deg)}
+  50%{transform:translateY(-5px) rotate(1.2deg)}
+}
+.bh-pic.no-video .still{animation:buddyBob 2.1s ease-in-out infinite; transform-origin:50% 100%}
+
+/* ── 악기 사진 ──────────────────────────────────── */
+.inst-art{width:100%; max-width:272px; height:150px; padding:6px 8px}
+.inst-art img{width:100%; height:100%; object-fit:contain; display:block}
+.inst-art.zoom{animation:instIn .32s cubic-bezier(.2,.9,.3,1.05)}
+@keyframes instIn{from{opacity:0; transform:scale(.92)}to{opacity:1; transform:none}}
+
+/* ── 친구 소개 카드 (연호 스튜디오 캐릭터 카드) ───────── */
+.pop{position:fixed; inset:0; z-index:80; display:grid; place-items:center; padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.pop .pop-dim{position:absolute; inset:0; background:rgba(28,18,40,.5); backdrop-filter:blur(3px)}
+.buddy-card{
+  position:relative; z-index:1; width:100%; max-width:340px; border-radius:28px; overflow:hidden;
+  background:linear-gradient(168deg,var(--bc1,#F6C77A),var(--bc2,#B9762E));
+  box-shadow:0 28px 60px -18px rgba(30,12,0,.62), inset 0 0 0 1px rgba(255,255,255,.22);
+  animation:popIn .34s cubic-bezier(.18,.95,.3,1.08);
+  isolation:isolate;
+}
+.buddy-card::before{
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
+    radial-gradient(90% 60% at 50% 112%, rgba(40,14,0,.36), rgba(40,14,0,0) 62%);
+}
+@keyframes popIn{from{opacity:0; transform:translateY(16px) scale(.92)}to{opacity:1; transform:none}}
+.buddy-card .bc-stage{
+  position:relative; height:250px; display:grid; place-items:end center; overflow:hidden;
+  border-radius:28px 28px 0 0;
+}
+.buddy-card .bc-stage img,.buddy-card .bc-stage video{
+  position:absolute; inset:8px 8px 0; width:calc(100% - 16px); height:calc(100% - 8px);
+  object-fit:contain; object-position:50% 100%; filter:drop-shadow(0 12px 16px rgba(40,16,0,.4));
+}
+.buddy-card .bc-stage video{display:none}
+.buddy-card .bc-stage.dancing img{display:none}
+.buddy-card .bc-stage.dancing video{display:block}
+.buddy-card .bc-ring{
+  position:absolute; left:50%; bottom:6px; width:190px; height:34px; transform:translateX(-50%);
+  border-radius:50%; background:radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.52), rgba(255,255,255,0) 70%);
+}
+.buddy-card .bc-body{padding:14px 18px 16px; text-align:center; color:#fff; text-shadow:0 2px 6px rgba(50,20,0,.35)}
+.buddy-card .bc-tag{display:inline-flex; align-items:center; gap:5px; height:23px; padding:0 10px; border-radius:999px; background:rgba(255,255,255,.26); border:1px solid rgba(255,255,255,.42); font-size:10.5px; font-weight:900; letter-spacing:.02em}
+.buddy-card h3{margin:8px 0 0; font-size:26px; font-weight:900; letter-spacing:-.045em}
+.buddy-card p{margin:6px 0 0; font-size:12.5px; font-weight:750; line-height:1.45; opacity:.96; word-break:keep-all}
+.buddy-card .bc-btns{display:flex; gap:8px; margin-top:14px}
+.buddy-card .bc-btns button{flex:1; height:48px; border-radius:15px; font-size:14.5px; font-weight:900}
+.buddy-card .bc-close{background:rgba(255,255,255,.24); color:#fff; border:1.5px solid rgba(255,255,255,.5)}
+.buddy-card .bc-pick{background:#FFFDF7; color:#3A2412; box-shadow:0 10px 20px rgba(40,16,0,.28)}
+.buddy-card .bc-pick:active,.buddy-card .bc-close:active{transform:scale(.97)}
+.buddy-card .bc-voice{position:absolute; right:12px; top:12px; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.3); border:1px solid rgba(255,255,255,.55); color:#fff; font-size:16px; display:grid; place-items:center}
+
+/* ── 컬러 모드 ──────────────────────────────────── */
+html[data-cm="cognac"]{
+  --cream:#2a1a10; --paper:#3d2819; --ink:#fbefdc; --ink2:#ecd9bd; --mut:#c6ab8b; --line:#5b3f2b; --line2:#6a4a33;
+  --surface:#46301f; --surface2:#38251a; --dim:#a98c6c; --purple:#dcb9ff; --purple-soft:#4a3020;
+  --gold:#E8C98A; --gold-soft:#4a3418; --mint:#8FE0B4; --mint-soft:#1f3a2a; --ok:#8FE0B4; --ok-soft:#1e3a2c; --bad:#F2A6B4; --bad-soft:#3f2028;
+  --card-trans:rgba(61,40,25,.94);
+  --sh:0 10px 26px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.28);
+}
+html[data-cm="emerald"]{
+  --cream:#0f3524; --paper:#17482e; --ink:#f6f2e2; --ink2:#dbe6cb; --mut:#a9bb9a; --line:#2b6742; --line2:#35744c;
+  --surface:#1d5335; --surface2:#143f29; --dim:#8faa84; --purple:#c9b6ff; --purple-soft:#1d4a34;
+  --gold:#ECD9A2; --gold-soft:#234a30; --mint:#9FEBC0; --mint-soft:#1a4530; --ok:#9FEBC0; --ok-soft:#1a4530; --bad:#F1AFBA; --bad-soft:#3a1f26;
+  --card-trans:rgba(23,72,46,.94);
+  --sh:0 10px 26px rgba(0,0,0,.32), 0 2px 6px rgba(0,0,0,.26);
+}
+html[data-cm="burgundy"]{
+  --cream:#36121a; --paper:#4c1822; --ink:#fdeef0; --ink2:#eccfd6; --mut:#c9a5ad; --line:#6b2a37; --line2:#7a3543;
+  --surface:#57202b; --surface2:#42141e; --dim:#b08a92; --purple:#e2b9ff; --purple-soft:#52202c;
+  --gold:#F0CFA0; --gold-soft:#4f2320; --mint:#9FE3C4; --mint-soft:#2a3a2e; --ok:#9FE3C4; --ok-soft:#23362c; --bad:#F3B0B8; --bad-soft:#4a1c25;
+  --card-trans:rgba(76,24,34,.94);
+  --sh:0 10px 26px rgba(0,0,0,.34), 0 2px 6px rgba(0,0,0,.26);
+}
+html[data-cm="terracotta"]{
+  --cream:#fdf1df; --paper:#fffaf3; --ink:#341e10; --ink2:#6b4126; --mut:#96603c; --line:#ecd6bc; --line2:#f0dcc4;
+  --surface:#fff6ea; --surface2:#f7e9d5; --dim:#b08a63; --purple:#A24A12; --purple-soft:#fde8d6;
+  --gold:#B4470F; --gold-soft:#fde3cf; --mint:#2e8f5b; --mint-soft:#eefaf2;
+  --card-trans:rgba(255,250,243,.94);
+}
+@supports (color:color-mix(in srgb, red, blue)){
+  html[data-cm="cognac"] .top,html[data-cm="emerald"] .top,html[data-cm="burgundy"] .top{background:color-mix(in srgb, var(--paper) 88%, transparent); border-bottom-color:var(--line)}
+  html[data-cm="terracotta"] .top{background:color-mix(in srgb, var(--cream) 88%, transparent); border-bottom-color:var(--line)}
+}
+html[data-cm="cognac"] body::before,html[data-cm="emerald"] body::before,html[data-cm="burgundy"] body::before{
+  background:
+    radial-gradient(520px 320px at 8% -6%, rgba(232,201,138,.14), rgba(232,201,138,0) 70%),
+    radial-gradient(560px 380px at 104% 4%, rgba(255,255,255,.05), rgba(255,255,255,0) 72%),
+    radial-gradient(600px 420px at 50% 108%, rgba(0,0,0,.22), rgba(0,0,0,0) 72%);
+}
+/* 밝은 바탕에 흰 카드가 박혀 있던 곳 — 테마 색으로 */
+html[data-cm]:not([data-cm="ivory"]) .ch,html[data-cm]:not([data-cm="ivory"]) .bcard{background:var(--surface); border-color:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .ch .em{background:var(--surface2)}
+html[data-cm]:not([data-cm="ivory"]) .qbar .back,html[data-cm]:not([data-cm="ivory"]) .icon-btn{background:var(--surface2); border-color:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .bh-main{background:var(--card-trans); border-color:var(--line2)}
+html[data-cm]:not([data-cm="ivory"]) .bubble{color:var(--ink2)}
+html[data-cm]:not([data-cm="ivory"]) .chip-btn{background:var(--gold-soft); border-color:var(--line); color:var(--ink2)}
+html[data-cm]:not([data-cm="ivory"]) .bar{background:var(--surface2)}
+html[data-cm]:not([data-cm="ivory"]) .inst-art{background:radial-gradient(circle at 50% 18%,var(--surface),var(--surface2) 65%,var(--surface2)); border-color:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .orb{background:radial-gradient(circle at 40% 30%,var(--surface),var(--surface2) 62%,var(--surface2)); border-color:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .dot{background:var(--surface2); border-color:var(--line); color:var(--dim)}
+html[data-cm]:not([data-cm="ivory"]) .play-ghost,html[data-cm]:not([data-cm="ivory"]) .strip .go{background:var(--surface2); border-color:var(--line); color:var(--ink2)}
+html[data-cm]:not([data-cm="ivory"]) .inst-fam,html[data-cm]:not([data-cm="ivory"]) .qbuddy .av{background:var(--surface2); border-color:var(--line); color:var(--ink2)}
+html[data-cm]:not([data-cm="ivory"]) .sheet .panel,html[data-cm]:not([data-cm="ivory"]) .bg-card{background:var(--surface)}
+html[data-cm]:not([data-cm="ivory"]) .sheet-foot .ghost{background:var(--surface2); border-color:var(--line); color:var(--ink2)}
+html[data-cm]:not([data-cm="ivory"]) .tip,html[data-cm]:not([data-cm="ivory"]) .review{background:var(--surface); border-color:var(--line); color:var(--ink2)}
+html[data-cm]:not([data-cm="ivory"]) .mode .mi{background:var(--surface2); border-color:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .qkicker,html[data-cm]:not([data-cm="ivory"]) .qkicker.gold,html[data-cm]:not([data-cm="ivory"]) .qkicker.mint{background:var(--surface2); border-color:var(--line); color:var(--ink2)}
+html[data-cm]:not([data-cm="ivory"]) .ch.right{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+html[data-cm]:not([data-cm="ivory"]) .ch.right .em{background:rgba(255,255,255,.14)}
+html[data-cm]:not([data-cm="ivory"]) .ch.wrong{background:var(--bad-soft); border-color:var(--bad); color:var(--bad)}
+html[data-cm]:not([data-cm="ivory"]) .ch.wrong .em{background:rgba(255,255,255,.12)}
+html[data-cm]:not([data-cm="ivory"]) .fb.ok{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+html[data-cm]:not([data-cm="ivory"]) .fb.no{background:var(--bad-soft); border-color:var(--bad); color:var(--bad)}
+html[data-cm]:not([data-cm="ivory"]) .toast{background:var(--ink); color:var(--cream)}
+html[data-cm]:not([data-cm="ivory"]) .rh-card{background:var(--paper); border-color:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .res-hero{background:linear-gradient(155deg,var(--surface),var(--surface2) 58%,var(--surface2)); border-color:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .stat{background:var(--surface2); border-color:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .btn-soft{background:var(--surface2); border-color:var(--line); color:var(--ink2)}
+html[data-cm]:not([data-cm="ivory"]) .streak{background:var(--gold-soft); border-color:var(--line); color:var(--ink2)}
+html[data-cm]:not([data-cm="ivory"]) .rh-buddy .av{background:var(--surface2); border-color:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .grab{background:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .res-buddy{border-color:var(--line2)}
+html[data-cm]:not([data-cm="ivory"]) .rv{border-top-color:var(--line)}
+html[data-cm]:not([data-cm="ivory"]) .pat{background:var(--surface2); border-color:var(--line); color:var(--ink2)}
+
+/* ── 가죽 모드 (연호 스튜디오와 같은 결) ─────────────── */
+html[data-tex="leather"] body::after{
+  content:''; position:fixed; inset:0; z-index:2147483000; pointer-events:none; opacity:.9;
+  mix-blend-mode:soft-light;
+  background-image:
+    repeating-linear-gradient(112deg, rgba(255,226,180,.16) 0 1px, rgba(0,0,0,.10) 1px 2px, transparent 2px 5px),
+    repeating-linear-gradient(64deg, rgba(255,220,170,.10) 0 1px, rgba(0,0,0,.12) 1px 4px),
+    radial-gradient(rgba(255,236,200,.14) 1.1px, rgba(0,0,0,.16) 1.8px, transparent 2.4px),
+    radial-gradient(120% 90% at 50% 0%, rgba(255,214,150,.10), transparent 62%);
+  background-size:auto, auto, 6px 6px, auto;
+}
+html[data-tex="leather"] body{
+  background-image:
+    repeating-linear-gradient(118deg, rgba(255,255,255,.02) 0 2px, transparent 2px 6px),
+    radial-gradient(120% 80% at 20% 0%, rgba(255,220,170,.06), transparent 60%);
+}
+html[data-tex="leather"] .qcard,
+html[data-tex="leather"] .mode,
+html[data-tex="leather"] .strip,
+html[data-tex="leather"] .tip,
+html[data-tex="leather"] .sheet .panel,
+html[data-tex="leather"] .bg-card,
+html[data-tex="leather"] .rh-card,
+html[data-tex="leather"] .ch{
+  background-image:
+    repeating-linear-gradient(114deg, rgba(255,236,200,.07) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 6px),
+    repeating-linear-gradient(26deg, rgba(0,0,0,.07) 0 1px, transparent 1px 7px),
+    radial-gradient(140% 120% at 18% 0%, rgba(255,225,180,.10), transparent 72%);
+}
+html[data-tex="leather"] .qcard,
+html[data-tex="leather"] .sheet .panel,
+html[data-tex="leather"] .bg-card{
+  border-color:rgba(214,178,116,.45);
+  box-shadow:0 26px 60px -30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,236,200,.10);
+  position:relative;
+}
+html[data-tex="leather"] .qcard::after,
+html[data-tex="leather"] .sheet .panel::after{
+  content:''; position:absolute; inset:5px; border-radius:inherit; pointer-events:none;
+  border:1px dashed rgba(228,196,140,.28);
+}
+html[data-tex="leather"][data-cm="ivory"] .qcard::after,
+html[data-tex="leather"][data-cm="terracotta"] .qcard::after,
+html[data-tex="leather"][data-cm="ivory"] .sheet .panel::after,
+html[data-tex="leather"][data-cm="terracotta"] .sheet .panel::after{border-color:rgba(150,110,60,.22)}
+
+/* ── 테마 고르기 시트 ────────────────────────────── */
+.themes{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:12px}
+.th{position:relative; height:74px; border-radius:16px; border:2px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:7px; font-size:9.5px; font-weight:850; color:var(--ink); overflow:hidden}
+.th i{position:absolute; inset:0 0 22px; background:var(--sw)}
+.th.on{border-color:var(--purple); box-shadow:0 0 0 3px rgba(124,77,218,.18)}
+.th.on::after{content:"✓"; position:absolute; top:5px; right:5px; width:17px; height:17px; border-radius:50%; background:var(--purple); color:#fff; font-size:10px; font-weight:900; display:grid; place-items:center}
+.tex-row{display:flex; align-items:center; gap:10px; margin-top:12px; padding:11px 13px; border-radius:16px; background:var(--surface2); border:1px solid var(--line)}
+.tex-row .tx-ico{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:19px; background:linear-gradient(150deg,#8A5A2E,#4B2E16); color:#F5E3C4; box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.tex-row .tx-txt{flex:1; min-width:0}
+.tex-row b{display:block; font-size:13px; font-weight:900}
+.tex-row small{display:block; font-size:10.5px; color:var(--mut); font-weight:700; margin-top:2px}
+.switch{width:52px; height:30px; border-radius:999px; background:var(--line); position:relative; flex:0 0 auto; transition:background .18s ease}
+.switch::after{content:''; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,.22); transition:transform .18s cubic-bezier(.3,.9,.3,1.2)}
+.switch.on{background:linear-gradient(150deg,#C08A4E,#8A5A2E)}
+.switch.on::after{transform:translateX(22px)}
+
+/* ── 결과 화면 폭죽 ──────────────────────────────── */
+#fw{position:fixed; inset:0; z-index:50; pointer-events:none}
 </style>
 </head>
 <body>
@@ -530,6 +751,7 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
         <span>KIDS · 귀로 듣는 음악 놀이</span>
       </div>
     </div>
+    <button class="icon-btn" id="themeBtn" aria-label="색과 가죽 테마" title="테마">🎨</button>
     <button class="icon-btn" id="soundBtn" aria-label="소리 켜기/끄기" title="소리">🔊</button>
     <div class="star-chip" aria-label="모은 별"><span class="st" aria-hidden="true">★</span><span id="starTot">0</span></div>
   </header>
@@ -540,7 +762,7 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
       <div class="buddy-hero">
         <img class="bh-stage" src="assets/stage/yeonnam.webp" alt="" aria-hidden="true">
         <span class="bh-veil" aria-hidden="true"></span>
-        <div class="bh-pic"><img id="heroImg" alt="" src="assets/buddies/quokka.webp"></div>
+        <div class="bh-pic" id="heroPic"><img class="still" id="heroImg" alt="" src="assets/buddies/quokka.webp"><video id="heroVid" autoplay loop muted playsinline preload="auto"></video></div>
         <div class="bh-main">
           <div class="who">나의 음악 친구 <b id="heroName">쿼카</b></div>
           <div class="bubble" id="heroSay">안녕! 나는 쿼카야. 오늘도 같이 귀를 쫑긋 세워 볼까?</div>
@@ -687,7 +909,7 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
         <span class="spark" style="right:12%; top:22%; font-size:14px">⭐</span>
         <span class="spark" style="left:22%; bottom:26%; font-size:13px">💛</span>
         <span class="spark" style="right:19%; bottom:20%">🌟</span>
-        <div class="res-buddy"><img id="resImg" alt="" src="assets/buddies/quokka.webp"></div>
+        <div class="res-buddy" id="resBuddy"><img id="resImg" alt="" src="assets/buddies/quokka.webp"><video id="resVid" autoplay loop muted playsinline preload="auto"></video></div>
         <h2 id="resTitle">정말 잘했어!</h2>
         <p id="resLine">귀가 점점 쫑긋해지고 있어요.</p>
         <div class="res-stats">
@@ -704,6 +926,7 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
       <div class="tip"><b>💡 오늘의 귀 팁</b><span id="tipTxt">소리를 들을 때 눈을 감으면 더 잘 들려요.</span></div>
 
       <div class="review" id="reviewBox" hidden>
+
         <h3>🔎 다시 들어 볼 문제 <small id="reviewCount"></small></h3>
         <div id="reviewList"></div>
       </div>
@@ -744,6 +967,48 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
   </div>
 </div>
 
+<!-- 친구 소개 카드 (캐릭터 카드) -->
+<div class="pop" id="popCard" hidden>
+  <div class="pop-dim" id="popDim"></div>
+  <div class="buddy-card" id="popInner">
+    <button class="bc-voice" id="popVoice" aria-label="목소리 다시 듣기">🔊</button>
+    <div class="bc-stage" id="popStage">
+      <span class="bc-ring" aria-hidden="true"></span>
+      <img id="popImg" alt="">
+      <video id="popVid" autoplay loop muted playsinline preload="auto"></video>
+    </div>
+    <div class="bc-body">
+      <span class="bc-tag" id="popTag">행복 전도사</span>
+      <h3 id="popName">쿼카</h3>
+      <p id="popLine">같이 놀면 기분이 좋아지는 친구예요.</p>
+      <div class="bc-btns">
+        <button class="bc-close" id="popClose">닫기</button>
+        <button class="bc-pick" id="popPick">이 친구로 정하기!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 테마 고르기 -->
+<div class="sheet" id="sheetTheme" hidden>
+  <div class="dim" id="themeDim"></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="sheet-h">
+      <div><h3>🎨 색과 가죽</h3><p>연호 스튜디오의 색으로 바꿔 볼 수 있어요.</p></div>
+      <button class="icon-btn" id="themeClose" aria-label="닫기" style="width:34px;height:34px;border-radius:11px">✕</button>
+    </div>
+    <div class="themes" id="themeGrid"></div>
+    <div class="tex-row" id="texRow">
+      <span class="tx-ico" aria-hidden="true">🧥</span>
+      <span class="tx-txt"><b>가죽 모드</b><small>고급 가죽 결을 입혀요</small></span>
+      <span class="switch" id="texSwitch" role="switch" aria-checked="false" tabindex="0"></span>
+    </div>
+  </div>
+</div>
+
+<canvas id="fw" aria-hidden="true" hidden></canvas>
+
 <div id="toast" role="status"></div>
 
 <script>
@@ -765,17 +1030,34 @@ const todayStr = () => { const d=new Date(); return d.getFullYear()+'-'+String(d
 
 /* ---------- 음악 친구 ---------- */
 const BUDDIES = [
-  { id:'quokka',      name:'쿼카',        tag:'행복 전도사',  face:'#F6C77A' },
-  { id:'mask',        name:'연남동 호랭이', tag:'호랑이 마스크', face:'#E9A24A' },
-  { id:'nagi',        name:'나나세',      tag:'프릴 아이돌',  face:'#CDBBFB' },
-  { id:'snowquokka',  name:'눈쿼카',      tag:'겨울 친구',    face:'#A9CEF8' },
-  { id:'miko',        name:'미코',        tag:'2D 아이돌',    face:'#8FE3C2' },
-  { id:'eden',        name:'이든',        tag:'리듬 보컬',    face:'#F3A9A9' },
-  { id:'sera',        name:'세라',        tag:'파워 디바',    face:'#EDB0EE' },
-  { id:'roa2',        name:'아리',        tag:'댄스 보컬',    face:'#AEBDF7' },
-  { id:'dokkaebi',    name:'홍총망총',    tag:'까불기 콤비',  face:'#F5CE72' }
+  { id:'quokka',      name:'쿼카',        tag:'행복 전도사',  face:'#F6C77A', c2:'#BF7F27',
+    line:'같이 놀면 기분이 좋아지는 행복 전도사예요.' },
+  { id:'mask',        name:'연남동 호랭이', tag:'호랑이 마스크', face:'#E9A24A', c2:'#8E5512',
+    line:'으르렁! 무대를 씩씩하게 채우는 호랑이 친구예요.' },
+  { id:'nagi',        name:'나나세',      tag:'프릴 아이돌',  face:'#E3D3FF', c2:'#8B6BD6',
+    line:'하늘하늘 프릴을 입고 노래하는 아이돌이에요.' },
+  { id:'snowquokka',  name:'눈쿼카',      tag:'겨울 친구',    face:'#A9CEF8', c2:'#4373B8',
+    line:'눈사람 모자 속에서 겨울 노래가 나와요.' },
+  { id:'miko',        name:'미코',        tag:'2D 아이돌',    face:'#8FE3C2', c2:'#269A73',
+    line:'반짝반짝 2D 무대에서 춤추는 아이돌이에요.' },
+  { id:'eden',        name:'이든',        tag:'리듬 보컬',    face:'#F3A9A9', c2:'#BE5566',
+    line:'두근두근 리듬을 좋아하는 노래 친구예요.' },
+  { id:'sera',        name:'세라',        tag:'파워 디바',    face:'#EDB0EE', c2:'#9E45A4',
+    line:'우와~ 높은 소리를 시원하게 지르는 디바예요.' },
+  { id:'dokkaebi',    name:'홍총망총',    tag:'까불기 콤비',  face:'#F5CE72', c2:'#BE521F',
+    line:'둘이서 콩콩! 장난꾸러기 콤비예요.' },
+  { id:'ebi',         name:'이비',        tag:'보랏빛 아이돌', face:'#C7C0FF', c2:'#5A50C8',
+    line:'보랏빛으로 반짝반짝, 손을 흔들어 인사해요.' },
+  { id:'redpanda',    name:'레서판다',    tag:'복슬복슬 친구', face:'#F0994E', c2:'#B5451E',
+    line:'복슬복슬 꼬리로 박자를 살랑살랑 흔들어요.' }
 ];
 const buddyById = id => BUDDIES.find(b => b.id===id) || BUDDIES[0];
+/* 춤추는 루프 영상 (없는 친구는 정지 그림 + 살랑살랑) */
+const MOTION = {
+  quokka:'quokka', mask:'mask', nagi:'nagi', snowquokka:'snowquokka', miko:'miko',
+  eden:'eden', sera:'sera', dokkaebi:'dokkaebi', ebi:'ebi'
+};
+const hasMotion = id => !!MOTION[id];
 
 const SAY = {
   hi: [
@@ -809,7 +1091,7 @@ const SAY = {
 /* ---------- 저장 ---------- */
 const KEY='yhq_kids_v1';
 const DEFAULT={
-  stars:0, buddy:'quokka', sound:true,
+  stars:0, buddy:'quokka', sound:true, cm:'ivory', tex:false,
   best:{ melody:0, chord:0, daily:0, inst:0 },
   rhythmBest:{},           // patternId -> stars 1..3
   badges:[],               // unlocked badge ids
@@ -1095,6 +1377,7 @@ function playNotes(notes, opt){
 }
 function playAudioSpec(spec, silent){
   stopMelody();
+  if(clipBusyUntil) stopClip();      // 문제 소리가 우선 — 응원 목소리는 잠깐 멈춰요
   Sound.init();
   if(!Sound.on){ if(!silent) toast('먼저 오른쪽 위 🔊 소리를 켜 주세요'); return; }
   const wave = $('#wave'), btn = $('#playBtn');
@@ -1131,6 +1414,8 @@ let voiceEl = null;
 function playVoice(id, force){
   if(!state.sound) return;
   const now = Date.now();
+  if(force){ if(clipEl && !clipEl.paused) stopClip(); }
+  else if(now < clipBusyUntil) return;              // 레츠꼬·굿자브·오늘도 끝과 겹치지 않게
   if(!force && now - Sound.lastVoiceAt < 3200) return;
   Sound.lastVoiceAt = now;
   try{
@@ -1143,6 +1428,40 @@ function playVoice(id, force){
     if(p && p.catch) p.catch(()=>{});
   }catch(e){}
 }
+
+/* ---------- 내가 보낸 목소리 3종 (레츠꼬 · 굿자브 · 오늘도 끝) ---------- */
+const CLIPS = {
+  letsgo:  { src:'assets/voice/letsgo.mp3',  dur:1.33 },
+  goodjob: { src:'assets/voice/goodjob.mp3', dur:1.13 },
+  alldone: { src:'assets/voice/alldone.mp3', dur:1.56 }
+};
+let clipEl = null, clipBusyUntil = 0, clipName = '';
+function stopClip(){
+  clipBusyUntil = 0; clipName = '';
+  if(clipEl){ try{ clipEl.pause(); clipEl.currentTime = 0; }catch(e){} }
+}
+function playClip(name, opt){
+  const c = CLIPS[name];
+  if(!c || !state.sound) return false;
+  Sound.init();
+  try{
+    if(!clipEl) clipEl = new Audio();
+    // 친구 목소리가 나오고 있으면 잠깐 멈춰요 (두 목소리가 겹치지 않게)
+    if(voiceEl && !voiceEl.paused){ try{ voiceEl.pause(); }catch(e){} }
+    if(clipEl.src.indexOf(c.src) < 0) clipEl.src = c.src;
+    clipEl.pause();
+    clipEl.currentTime = 0;
+    clipEl.volume = (opt && opt.volume != null) ? opt.volume : 0.95;
+    clipName = name;
+    const d = (clipEl.duration && isFinite(clipEl.duration) && clipEl.duration > 0.2) ? clipEl.duration : c.dur;
+    clipBusyUntil = Date.now() + d * 1000;
+    Sound.lastVoiceAt = Date.now();
+    const p = clipEl.play();
+    if(p && p.catch) p.catch(()=>{});
+    return true;
+  }catch(e){ return false; }
+}
+const clipLeft = () => Math.max(0, clipBusyUntil - Date.now());
 
 /* ---------- 별 · 스탬프 ---------- */
 const BADGES = [
@@ -1193,6 +1512,31 @@ const SCREENS=['scrHome','scrQuiz','scrRhythm','scrResult','scrBadges'];
 function show(id){
   SCREENS.forEach(s=> $('#'+s).hidden = (s!==id));
   window.scrollTo(0,0);
+  if(id!=='scrResult') stopFireworks();
+  playStageVideo('heroPic','heroVid', id==='scrHome');
+  playStageVideo('resBuddy','resVid', id==='scrResult');
+}
+/* 무대 영상: 그 화면에 있을 때만 재생해서 발열·메모리를 아껴요 */
+function playStageVideo(wrapId, vidId, on){
+  const wrap = $('#'+wrapId), vid = $('#'+vidId);
+  if(!wrap || !vid) return;
+  if(!on){ try{ vid.pause(); }catch(e){} return; }
+  if(vid.getAttribute('data-b') && vid.play){ const p = vid.play(); if(p && p.catch) p.catch(()=>{}); }
+}
+function setStageVideo(wrapId, vidId, id){
+  const wrap = $('#'+wrapId), vid = $('#'+vidId);
+  if(!wrap || !vid) return;
+  if(hasMotion(id)){
+    wrap.classList.add('dancing'); wrap.classList.remove('no-video');
+    if(vid.getAttribute('data-b') !== id){
+      vid.setAttribute('data-b', id);
+      vid.src = 'assets/buddies/' + MOTION[id] + '-loop.webm';
+    }
+  }else{
+    wrap.classList.remove('dancing'); wrap.classList.add('no-video');
+    try{ vid.pause(); }catch(e){}
+    vid.removeAttribute('data-b');
+  }
 }
 function paintBuddy(){
   const b = buddyById(state.buddy);
@@ -1201,6 +1545,8 @@ function paintBuddy(){
   $('#qAv').src = 'assets/buddies/' + b.id + '-face.webp';
   $('#rhAv').src = 'assets/buddies/' + b.id + '-face.webp';
   $('#resImg').src = 'assets/buddies/' + b.id + '.webp';
+  setStageVideo('heroPic','heroVid', b.id);
+  setStageVideo('resBuddy','resVid', b.id);
   $('#heroSay').textContent = pick(SAY.hi);
 }
 let toastT=null;
@@ -1215,6 +1561,7 @@ function paintSound(){
   b.textContent = state.sound ? '🔊' : '🔇';
   b.classList.toggle('off', !state.sound);
   b.setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
+  Sound.on = !!state.sound;      // 헤더 토글이 모든 소리를 끄도록
 }
 
 /* ============================================================
@@ -1553,6 +1900,7 @@ function startQuiz(mode){
   show('scrQuiz');
   paintBuddy();
   $('#qSay').textContent = pick(SAY.listen);
+  playClip('letsgo');            // ▶ 시작! 「레츠꼬」
   renderQ();
 }
 
@@ -1585,7 +1933,9 @@ function renderQ(){
   if(q.inst){
     $('#instStage').hidden = false;
     $('#listenStage').hidden = true;
-    $('#instArt').innerHTML = q.inst.svg;
+    const art = $('#instArt');
+    art.innerHTML = '<img src="assets/instruments/' + q.inst.id + '.webp" alt="" decoding="async">';
+    art.classList.remove('zoom'); void art.offsetWidth; art.classList.add('zoom');
     $('#instFam').textContent = q.inst.fam;
     $('#instStage').classList.add('hide-fam');
     $('#instName').hidden = true;
@@ -1606,7 +1956,8 @@ function renderQ(){
   });
   // 자동 재생 (첫 제스처 이후)
   clearTimeout(renderQ._t);
-  renderQ._t = setTimeout(()=>{ if(S && S.items[S.idx]===q && !S.answered) playAudioSpec(q.audio, true); }, 420);
+  const wait = clipLeft();
+  renderQ._t = setTimeout(()=>{ if(S && S.items[S.idx]===q && !S.answered) playAudioSpec(q.audio, true); }, 420 + wait);
 }
 
 function answer(i){
@@ -1628,8 +1979,9 @@ function answer(i){
   }
   if(ok){
     S.correct++; S.stars++; S.streak = (S.streak||0) + 1;
-    Sound.init(); Sound.chime(0.02);
-    if(Date.now()-Sound.lastVoiceAt>3400) setTimeout(()=>playVoice(state.buddy), 240);
+    Sound.init();
+    // 정답마다 내 목소리 「굿자브!」 (친구 목소리는 겹치지 않게 쉬어요)
+    if(!playClip('goodjob')) Sound.chime(0.02);
     $('#fbWrap').innerHTML = '<div class="fb ok"><span class="fi">🎉</span><span><b>정답!</b> '+q.why+'</span></div>';
     $('#qSay').textContent = pick(SAY.right);
   }else{
@@ -1661,6 +2013,7 @@ function answer(i){
 function nextQ(){
   $('#nextBtn').classList.remove('gold');
   stopMelody();
+  stopClip();
   if(S.idx < S.items.length-1){ S.idx++; renderQ(); }
   else finish();
 }
@@ -1671,8 +2024,8 @@ const RH = {
   LABELS:['셋!','둘!','하나!','시작!'],
   START:16, END:24
 };
-function rhSchedule(bpm, beats, low){
-  const spb = 60/bpm, lead = 0.5;
+function rhSchedule(bpm, beats, low, delay){
+  const spb = 60/bpm, lead = 0.5 + (delay||0);
   const at = b => lead + b*spb;
   // 시범 앞 4박 — 박자 감각을 잡아 줘요
   for(let i=0;i<RH.LEAD;i++) Sound.tick(at(i), i===0);
@@ -1854,9 +2207,11 @@ function renderDailyRhythm(){
   function begin(){
     Sound.init();
     if(!Sound.on){ toast('먼저 오른쪽 위 🔊 소리를 켜 주세요'); return; }
-    stopMelody(); reset();
+    stopMelody(); stopClip(); reset();
     ui._started = false; ui.active = true;
-    const sched = rhSchedule(bpm, plan, [0,2,4,6]);
+    const sang = playClip('letsgo');
+    const wait = sang ? Math.min(1.7, clipLeft()/1000) : 0;
+    const sched = rhSchedule(bpm, plan, [0,2,4,6], wait);
     spb = sched.spb; t0 = sched.t0;
     startBtn.hidden = false; startBtn.disabled = true; startBtn.textContent = '👂 시범 듣는 중…';
     note.textContent='👀 먼저 들어봐! 그다음 셋·둘·하나·시작! 하고 같이 쳐요.';
@@ -1951,9 +2306,13 @@ function finish(){
     '틀린 문제는 다시 들으면 귀가 한 뼘 자라요.'
   ];
   $('#tipTxt').textContent = TIPS[Math.floor(Math.random()*TIPS.length)];
-  // 친구 목소리로 축하
-  setTimeout(()=> playVoice(state.buddy, true), 500);
-  Sound.init(); Sound.chime(0.2);
+  // 친구 목소리로 축하 → 「오늘도 끝!」 + 폭죽
+  stopClip();
+  setTimeout(()=>{
+    const played = playClip('alldone');
+    if(!played){ Sound.init(); Sound.chime(0.2); }
+  }, 240);
+  setTimeout(fireworks, 320);
 }
 
 /* ============================================================
@@ -2004,7 +2363,11 @@ function rhythmStart(){
   Sound.init();
   if(!Sound.on){ toast('먼저 오른쪽 위 🔊 소리를 켜 주세요'); return; }
   stopMelody();
-  const sched = rhSchedule(p.bpm, p.beats, p.low);
+  stopClip();
+  // ▶ 시작! 「레츠꼬」를 먼저 들려주고, 끝나면 시범이 시작돼요
+  const sang = playClip('letsgo');
+  const wait = sang ? Math.min(1.7, clipLeft()/1000) : 0;
+  const sched = rhSchedule(p.bpm, p.beats, p.low, wait);
   R = Object.assign(R, { running:true, spb:sched.spb, p:p, t0:sched.t0, started:false,
         hit:new Array(p.beats.length).fill(false), acc:{perfect:0,good:0,miss:0}, phase:'demo' });
   const ui = R.ui || rhythmUI();
@@ -2127,7 +2490,7 @@ function openBuddySheet(){
   $$('.bcard', g).forEach(el=> el.addEventListener('click', ()=>{
     pendingBuddy = el.getAttribute('data-b');
     $$('.bcard', g).forEach(x=> x.classList.toggle('sel', x===el));
-    playVoice(pendingBuddy, true);
+    openPop(pendingBuddy);        // 누르면 캐릭터 카드가 튀어나와요
   }));
   $('#sheetBuddy').hidden = false;
   document.body.style.overflow='hidden';
@@ -2150,8 +2513,19 @@ function bind(){
   $('#soundBtn').addEventListener('click', ()=>{
     state.sound = !state.sound; save(); paintSound();
     if(state.sound){ Sound.init(); Sound.chime(0.02); toast('소리를 켰어요 🔊'); }
-    else { toast('소리를 껐어요 🔇'); stopMelody(); }
+    else { toast('소리를 껐어요 🔇'); stopMelody(); stopClip(); if(voiceEl) try{ voiceEl.pause(); }catch(e){} }
   });
+  // 테마
+  $('#themeBtn').addEventListener('click', openTheme);
+  $('#themeDim').addEventListener('click', closeTheme);
+  $('#themeClose').addEventListener('click', closeTheme);
+  $('#texRow').addEventListener('click', toggleTex);
+  $('#texSwitch').addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleTex(); } });
+  // 친구 카드
+  $('#popDim').addEventListener('click', closePop);
+  $('#popClose').addEventListener('click', closePop);
+  $('#popPick').addEventListener('click', choosePop);
+  $('#popVoice').addEventListener('click', ()=>{ if(popId) playVoice(popId, true); });
   // 친구
   $('#pickBuddyBtn').addEventListener('click', openBuddySheet);
   $('#sheetDim').addEventListener('click', ()=> closeBuddySheet(false));
@@ -2215,8 +2589,155 @@ function bind(){
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) Sound.init(); });
 }
 
+/* ============================================================
+   🎨 컬러 · 가죽 모드
+   ============================================================ */
+const THEMES = [
+  { id:'ivory',      name:'아이보리',  sw:'linear-gradient(150deg,#FFFDF7,#EFE3CE)' },
+  { id:'cognac',     name:'코냑',      sw:'linear-gradient(150deg,#6A4528,#2E1C10)' },
+  { id:'emerald',    name:'에메랄드',  sw:'linear-gradient(150deg,#1E5C3C,#0B2A1B)' },
+  { id:'burgundy',   name:'버건디',    sw:'linear-gradient(150deg,#6B2430,#34101A)' },
+  { id:'terracotta', name:'테라코타',  sw:'linear-gradient(150deg,#F7E4D0,#E0A473)' }
+];
+function paintTheme(){
+  const cm = THEMES.some(t => t.id === state.cm) ? state.cm : 'ivory';
+  document.documentElement.setAttribute('data-cm', cm);
+  if(state.tex) document.documentElement.setAttribute('data-tex', 'leather');
+  else document.documentElement.removeAttribute('data-tex');
+  const m = document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content', cm === 'ivory' ? '#FFFDF7' : cm === 'terracotta' ? '#FDF1DF' : cm === 'cognac' ? '#2A1A10' : cm === 'emerald' ? '#0F3524' : '#36121A');
+  const grid = $('#themeGrid');
+  if(grid){
+    grid.innerHTML = THEMES.map(t =>
+      '<button class="th' + (t.id === cm ? ' on' : '') + '" data-t="' + t.id + '" style="--sw:' + t.sw + '"><i></i>' + t.name + '</button>'
+    ).join('');
+    $$('.th', grid).forEach(el => el.addEventListener('click', () => {
+      state.cm = el.getAttribute('data-t'); save(); paintTheme();
+      Sound.init(); Sound.chime(0.02);
+    }));
+  }
+  const sw = $('#texSwitch');
+  if(sw){ sw.classList.toggle('on', !!state.tex); sw.setAttribute('aria-checked', state.tex ? 'true' : 'false'); }
+}
+function toggleTex(){
+  state.tex = !state.tex; save(); paintTheme();
+  Sound.init(); Sound.chime(0.02);
+  toast(state.tex ? '가죽 모드를 켰어요 🧥' : '가죽 모드를 껐어요');
+}
+function openTheme(){ paintTheme(); $('#sheetTheme').hidden = false; document.body.style.overflow = 'hidden'; }
+function closeTheme(){ $('#sheetTheme').hidden = true; document.body.style.overflow = ''; }
+
+/* ============================================================
+   🐾 친구 소개 카드 (캐릭터 카드)
+   ============================================================ */
+let popId = null;
+function openPop(id){
+  const b = buddyById(id);
+  popId = b.id;
+  const card = $('#popInner');
+  card.style.setProperty('--bc1', b.face);
+  card.style.setProperty('--bc2', b.c2 || b.face);
+  $('#popName').textContent = b.name;
+  $('#popTag').textContent = b.tag;
+  $('#popLine').textContent = b.line || '';
+  $('#popImg').src = 'assets/buddies/' + b.id + '.webp';
+  const stage = $('#popStage'), vid = $('#popVid');
+  if(hasMotion(b.id)){
+    stage.classList.add('dancing');
+    vid.src = 'assets/buddies/' + MOTION[b.id] + '-loop.webm';
+    const p = vid.play(); if(p && p.catch) p.catch(()=>{});
+  }else{
+    stage.classList.remove('dancing');
+    try{ vid.pause(); }catch(e){}
+    vid.removeAttribute('src');
+  }
+  $('#popCard').hidden = false;
+  document.body.style.overflow = 'hidden';
+  stopClip();
+  setTimeout(()=> playVoice(b.id, true), 150);       // 카드가 뜨면 그 친구 목소리
+}
+function closePop(){
+  $('#popCard').hidden = true;
+  document.body.style.overflow = $('#sheetBuddy').hidden ? '' : 'hidden';
+  const vid = $('#popVid'); try{ vid.pause(); }catch(e){}
+}
+function choosePop(){
+  if(!popId) return closePop();
+  state.buddy = popId; save();
+  closePop();
+  $('#sheetBuddy').hidden = true;
+  document.body.style.overflow = '';
+  paintBuddy(); paintStars();
+  show('scrHome');
+  toast(buddyById(state.buddy).name + '와 함께 놀아요!');
+  setTimeout(()=> playVoice(state.buddy, true), 240);
+}
+
+/* ============================================================
+   🎆 결과 화면 폭죽
+   ============================================================ */
+let fwRaf = null, fwParts = [];
+function stopFireworks(){
+  if(fwRaf){ cancelAnimationFrame(fwRaf); fwRaf = null; }
+  fwParts = [];
+  const cv = $('#fw');
+  if(cv){ cv.hidden = true; const c = cv.getContext('2d'); if(c) c.clearRect(0,0,cv.width,cv.height); }
+}
+function fireworks(){
+  const cv = $('#fw');
+  if(!cv) return;
+  stopFireworks();
+  cv.hidden = false;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = window.innerWidth, H = window.innerHeight;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const COLORS = ['#F2C14E','#E0578A','#8A5AE6','#0FA96B','#3E86D8','#FF8A3D','#FFFFFF'];
+  const shots = [
+    [  0, W*0.28, H*0.30, 44, 4.4],
+    [110, W*0.72, H*0.24, 44, 4.4],
+    [280, W*0.50, H*0.42, 58, 5.0],
+    [560, W*0.20, H*0.50, 32, 3.8],
+    [720, W*0.80, H*0.48, 32, 3.8],
+    [980, W*0.36, H*0.20, 26, 3.6],
+    [1120,W*0.64, H*0.34, 26, 3.6]
+  ];
+  let si = 0, last = performance.now();
+  function burst(x, y, n, pow){
+    for(let i=0;i<n;i++){
+      const a = Math.random()*Math.PI*2, sp = (0.3 + Math.random()) * pow;
+      fwParts.push({ x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:1,
+        r:1.5 + Math.random()*2.5, c:COLORS[(Math.random()*COLORS.length)|0] });
+    }
+  }
+  function tick(now){
+    const t = now - last;
+    while(si < shots.length && t >= shots[si][0]){ const s = shots[si++]; burst(s[1], s[2], s[3], s[4]); }
+    ctx.clearRect(0,0,W,H);
+    for(const p of fwParts){
+      p.vy += 0.085; p.vx *= 0.988; p.vy *= 0.988;
+      p.x += p.vx; p.y += p.vy; p.life -= 0.0115;
+    }
+    fwParts = fwParts.filter(p => p.life > 0 && p.y < H + 60 && p.x > -60 && p.x < W + 60);
+    for(const p of fwParts){
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life)) * 0.95;
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.55 + p.life*0.65), 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if(t < 2800 || fwParts.length) fwRaf = requestAnimationFrame(tick);
+    else { ctx.clearRect(0,0,W,H); cv.hidden = true; fwRaf = null; }
+  }
+  fwRaf = requestAnimationFrame(tick);
+}
+
 /* ---------- 시작 ---------- */
 function boot(){
+  // 예전에 고른 친구가 목록에서 빠졌으면(아리) 첫 친구로
+  if(!BUDDIES.some(b => b.id === state.buddy)){ state.buddy = BUDDIES[0].id; save(); }
+  paintTheme();
   paintBuddy();
   paintSound();
   paintStars();
