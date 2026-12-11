@@ -1,6 +1,6 @@
 /* 한국사 만화 — 오프라인에서도 읽히도록 그림을 미리 담아 둡니다.
    새 회차를 올릴 때는 아래 CACHE 이름의 날짜/번호를 꼭 바꿔 주세요. */
-var CACHE = 'history-2026-12-11-1';
+var CACHE = 'history-2026-12-12-1';
 
 var CORE = [
   './', './index.html',
@@ -18,6 +18,7 @@ var CORE = [
   './portraits/munmu.webp', './portraits/danggojong.webp', './portraits/anseung.webp', './portraits/geommojam.webp',
   './portraits/sinmun.webp', './portraits/daejoyeong.webp', './portraits/wonhyo.webp', './portraits/uisang.webp',
   './portraits/jangbogo.webp', './portraits/choechiwon.webp', './portraits/heonchang.webp',
+  './portraits/wanggeon.webp', './portraits/gyeonhwon.webp', './portraits/gungye.webp', './portraits/gyeongsun.webp',
   './artifacts/bipah-donggeom.webp', './artifacts/goindol.webp', './artifacts/misongni-pot.webp',
   './artifacts/sehyung-sword.webp', './artifacts/janmunui-mirror.webp', './artifacts/iron-farmtool.webp',
   './artifacts/howu-bowl.webp', './artifacts/naju-crown.webp', './artifacts/cheonmachong-crown.webp',
@@ -28,7 +29,8 @@ var CORE = [
   './artifacts/jeongnim-pagoda.webp', './artifacts/neungsan-reliquary.webp', './artifacts/sataek-stele.webp',
   './artifacts/gamunsa-pagoda.webp', './artifacts/munmu-tomb.webp', './artifacts/munmu-stele.webp',
   './artifacts/seongdeok-bell.webp', './artifacts/seokgatap.webp', './artifacts/balhae-lantern.webp',
-  './artifacts/cheonghae-palisade.webp', './artifacts/seongjusa-stele.webp', './artifacts/borimsa-ironbuddha.webp'
+  './artifacts/cheonghae-palisade.webp', './artifacts/seongjusa-stele.webp', './artifacts/borimsa-ironbuddha.webp',
+  './artifacts/gaetae-triad.webp', './artifacts/gwanchoksa-mireuk.webp', './artifacts/hasa-ironbuddha.webp'
 ];
 
 var EP1 = [];
@@ -83,7 +85,12 @@ for (var i = 1; i <= 14; i++) {
   EP11.push('./ep11/panel' + (i < 10 ? '0' + i : i) + '.webp');
 }
 EP11.push('./ep11/cover.webp');
-var ASSETS = CORE.concat(EP1).concat(EP2).concat(EP3).concat(EP4).concat(EP5).concat(EP6).concat(EP7).concat(EP8).concat(EP9).concat(EP10).concat(EP11);
+var EP12 = [];
+for (var i = 1; i <= 14; i++) {
+  EP12.push('./ep12/panel' + (i < 10 ? '0' + i : i) + '.webp');
+}
+EP12.push('./ep12/cover.webp');
+var ASSETS = CORE.concat(EP1).concat(EP2).concat(EP3).concat(EP4).concat(EP5).concat(EP6).concat(EP7).concat(EP8).concat(EP9).concat(EP10).concat(EP11).concat(EP12);
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

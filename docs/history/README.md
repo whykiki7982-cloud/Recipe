@@ -21,6 +21,7 @@
 | 9화 | 나당전쟁과 삼국 통일 | 14컷 | `ep09/panel01.webp` ~ `panel14.webp` |
 | 10화 | 발해와 통일 신라의 새 살림 | 14컷 | `ep10/panel01.webp` ~ `panel14.webp` |
 | 11화 | 바다를 연 장보고와 흔들리는 신라 | 14컷 | `ep11/panel01.webp` ~ `panel14.webp` |
+| 12화 | 후삼국과 고려의 탄생 | 14컷 | `ep12/panel01.webp` ~ `panel14.webp` |
 
 각 회차 맨 아래에 **🎯 오늘의 한국사 퀴즈**(객관식 2문제)가 들어 있습니다.
 
@@ -217,6 +218,7 @@ docs/history/
 ├── ep09/panel01~14.webp  9화 컷 그림 (1024×1536) · cover.webp 9화 표지
 ├── ep10/panel01~14.webp  10화 컷 그림 (1024×1536) · cover.webp 10화 표지
 ├── ep11/panel01~14.webp  11화 컷 그림 (1024×1536) · cover.webp 11화 표지
+├── ep12/panel01~14.webp  12화 컷 그림 (1024×1536) · cover.webp 12화 표지
 ├── portraits/            인물 초상화 (512×512)
 ├── artifacts/            유물 그림 (720×720)
 ├── manifest.json         PWA 설정

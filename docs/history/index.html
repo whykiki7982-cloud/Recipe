@@ -347,7 +347,7 @@ body.big .qfeed{font-size:14px}
 /* ---------- 관계도 ---------- */
 .gwrap{position:relative; margin:14px auto 0; max-width:440px; padding:10px 4px 4px; border-radius:28px; border:1px solid #EED9B8; background:linear-gradient(170deg,#FFFBF1,#FDF1DC); box-shadow:var(--shadow); overflow:hidden}
 .gwrap:before{content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(196,160,110,.18) 1px, transparent 1.2px); background-size:16px 16px; pointer-events:none}
-.graph{position:relative; width:100%; aspect-ratio:360/3900}
+.graph{position:relative; width:100%; aspect-ratio:360/4300}
 .gl{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
 .gnode{
   position:absolute; transform:translate(-50%,-50%); width:25%; padding:0; border:none; background:none; cursor:pointer;
@@ -1252,7 +1252,7 @@ body.big .bubble{max-width:94%}
   /* ============================================================
      🕸️ 드라마식 인물 관계도
      ============================================================ */
-  var GW = 360, GH = 3900;
+  var GW = 360, GH = 4300;
   function renderGraph(){
     var chars = C.characters.filter(appeared);
     var byId = {};
