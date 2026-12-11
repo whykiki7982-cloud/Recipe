@@ -211,6 +211,8 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
 .qkicker{display:inline-flex; align-items:center; gap:6px; align-self:flex-start; height:26px; padding:0 10px; border-radius:999px; background:var(--purple-soft); color:var(--purple); font-size:11px; font-weight:850; border:1px solid #E7DAFF}
 .qkicker.gold{background:var(--gold-soft); color:#8A6414; border-color:#F5E3B4}
 .qkicker.mint{background:var(--mint-soft); color:var(--mint); border-color:#CBF3E1}
+.qtop{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.streak{font-size:11px; font-weight:850; color:#C2571A; background:#FFF0E2; border:1px solid #F7D3AE; padding:4px 9px; border-radius:999px; white-space:nowrap; animation:fade .2s ease}
 .qtext{margin:0; font-size:21px; line-height:1.35; font-weight:900; letter-spacing:-.045em; word-break:keep-all}
 .qsub{margin:-4px 0 0; font-size:12.5px; color:var(--mut); font-weight:650; line-height:1.45}
 
@@ -526,7 +528,10 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
       </div>
 
       <div class="qcard">
-        <div class="qkicker" id="qKicker">🎵 한 음</div>
+        <div class="qtop">
+          <div class="qkicker" id="qKicker">🎵 한 음</div>
+          <span class="streak" id="streakChip" hidden>🔥 2연속</span>
+        </div>
         <h2 class="qtext" id="qText">두 번째 소리가 더 높았나요, 낮았나요?</h2>
         <p class="qsub" id="qSub">아래 버튼을 눌러 소리를 들어 보세요.</p>
 
@@ -812,10 +817,10 @@ function playNotes(notes, opt){
   });
   return t;
 }
-function playAudioSpec(spec, done){
+function playAudioSpec(spec, silent){
   stopMelody();
   Sound.init();
-  if(!Sound.on){ toast('먼저 오른쪽 위 🔊 소리를 켜 주세요'); return; }
+  if(!Sound.on){ if(!silent) toast('먼저 오른쪽 위 🔊 소리를 켜 주세요'); return; }
   const wave = $('#wave'), btn = $('#playBtn');
   wave.classList.add('on'); btn.classList.add('playing');
   $('#orb').classList.add('on');
@@ -983,7 +988,8 @@ function qDirection(){
 function qSame(){
   const same = Math.random()<0.5;
   const base = Math.floor(Math.random()*4);
-  const a = SCALE[base], b = same ? SCALE[base] : SCALE[clamp(base + (Math.random()<0.5?2:-2),0,6)];
+  const a = SCALE[base];
+  const b = same ? SCALE[base] : SCALE[base + 2 <= 5 ? base + 2 : base - 2];
   return {
     kicker:'🎵 같은 음 · 다른 음', kickerCls:'',
     text:'두 소리는 같았나요, 달랐나요?',
@@ -1139,7 +1145,7 @@ function startQuiz(mode){
     chord:  { title:'화음 듣기', kinds:CHORD_KINDS, n:8, kind:'chord' }
   }[mode];
   const items = makeRound(conf.kinds, conf.n);
-  S = { mode, conf, items, idx:0, correct:0, stars:0, wrong:[], answered:false, dailyStage:0 };
+  S = { mode, conf, items, idx:0, correct:0, stars:0, wrong:[], answered:false, streak:0 };
   if(mode==='daily'){
     // 한 음 → 멜로디 → 동요 → 화음 → 쉬운 박자 (5단계)
     S.items = [
@@ -1173,6 +1179,8 @@ function renderQ(){
 
   $('#qKicker').textContent = q.kicker;
   $('#qKicker').className = 'qkicker ' + (q.kickerCls||'');
+  const sc = $('#streakChip');
+  if(sc){ sc.hidden = (S.streak||0) < 2; sc.textContent = '🔥 ' + (S.streak||0) + '연속!'; }
   $('#qText').textContent = q.text;
   $('#qSub').textContent = q.sub;
   $('#qSay').textContent = q.say;
@@ -1190,7 +1198,7 @@ function renderQ(){
   });
   // 자동 재생 (첫 제스처 이후)
   clearTimeout(renderQ._t);
-  renderQ._t = setTimeout(()=>{ if(S && S.items[S.idx]===q && !S.answered) playAudioSpec(q.audio); }, 420);
+  renderQ._t = setTimeout(()=>{ if(S && S.items[S.idx]===q && !S.answered) playAudioSpec(q.audio, true); }, 420);
 }
 
 function answer(i){
@@ -1207,12 +1215,13 @@ function answer(i){
   });
   stopMelody();
   if(ok){
-    S.correct++; S.stars++;
+    S.correct++; S.stars++; S.streak = (S.streak||0) + 1;
     Sound.init(); Sound.chime(0.02);
     if(Date.now()-Sound.lastVoiceAt>3400) setTimeout(()=>playVoice(state.buddy), 240);
     $('#fbWrap').innerHTML = '<div class="fb ok"><span class="fi">🎉</span><span><b>정답!</b> '+q.why+'</span></div>';
     $('#qSay').textContent = pick(SAY.right);
   }else{
+    S.streak = 0;
     Sound.init(); Sound.softNo(0.05);
     S.wrong.push({ text:q.text, right:q.choices[q.answer].lb, mine:q.choices[i].lb, why:q.why });
     $('#fbWrap').innerHTML = '<div class="fb no"><span class="fi">💛</span><span><b>괜찮아!</b> 정답은 「'+q.choices[q.answer].lb+'」예요.<br>'+q.why+'</span></div>';
@@ -1220,6 +1229,11 @@ function answer(i){
     setTimeout(()=>{ if(!S || S.items[S.idx]!==q) return; }, 0);
   }
   addStars(ok?1:0);
+  const sc = $('#streakChip');
+  if(sc){
+    sc.hidden = (S.streak||0) < 2;
+    sc.textContent = '🔥 ' + S.streak + '연속!';
+  }
   $('#nextBtn').hidden = false;
   $('#qbar').style.width = ((S.idx+1)/S.items.length*100) + '%';
   if(ok) { const b=$('#nextBtn'); b.classList.add('gold'); }
