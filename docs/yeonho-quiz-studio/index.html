@@ -6,7 +6,7 @@
 <title>연호 키즈 스튜디오</title>
 <meta name="description" content="연호 스튜디오의 패밀리 룩 그대로 — 귀로 듣고 맞히는 키즈 음악 놀이, 데일리 레슨과 아주 쉬운 박자 연주">
 <meta name="theme-color" content="#FFFDF7">
-<meta name="app-build" content="yhq-kids-v14">
+<meta name="app-build" content="yhq-kids-v15">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
@@ -972,16 +972,16 @@ html[data-cm="dark"] .hm-head h1 em,html[data-cm="cognac"] .hm-head h1 em,html[d
   filter:drop-shadow(0 10px 14px rgba(20,8,0,.45));
   transform:scale(var(--fs,1)); transform-origin:50% 100%;
 }
-.sh-figs .fig[data-ch="quokka"]{--fs:.9}
+.sh-figs .fig[data-ch="quokka"]{--fs:1.04}
 .sh-figs .fig[data-ch="mask"]{--fs:.93}
-.sh-figs .fig[data-ch="snowquokka"]{--fs:.93}
+.sh-figs .fig[data-ch="snowquokka"]{--fs:1.07}
 .sh-figs .fig[data-ch="nagi"]{--fs:1.01}
 .sh-figs .fig[data-ch="miko"]{--fs:.97}
 .sh-figs .fig[data-ch="eden"]{--fs:.96}
 .sh-figs .fig[data-ch="dokkaebi"]{--fs:1.02}
-.sh-figs .fig[data-ch="ebi"]{--fs:.96}
+.sh-figs .fig[data-ch="ebi"]{--fs:1.08}
 .sh-figs .fig[data-ch="redpanda"]{--fs:.95}
-.sh-figs .fig[data-ch="seal"]{--fs:.95}
+.sh-figs .fig[data-ch="seal"]{--fs:1.14}
 .sh-figs .fig video{display:none}
 .sh-figs .fig.dancing .still{display:none}
 .sh-figs .fig.dancing video{display:block}
@@ -1396,6 +1396,30 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
 .sheet-foot .ghost{background:var(--surface2); border:1px solid var(--line); color:var(--ink2)}
 .sheet-foot .prim{background:linear-gradient(150deg,var(--accent),color-mix(in srgb,var(--accent) 74%,#000 26%)); color:#fff; border:0}
 .buddy-card .bc-stage{background:linear-gradient(170deg, color-mix(in srgb, var(--accent) 60%, #000 20%), color-mix(in srgb, var(--accent) 24%, #000 50%))}
+
+/* ============================================================
+   v15 · 연호 스튜디오 v8.84 친구 그림 동기화
+         · 루미(구 이비) C안 전신·표정·루프
+         · 미코 쌍둥이 머리 흰 구멍 정리
+         · 쿼카 · 눈쿼카 · 하프물범 그림 안 여백(잘림 방지) + 화면 배율 보정
+   ============================================================ */
+.v15-note{display:none}
+
+/* 무대 밖 카드·결과 화면에서도 여백만큼 작아 보이지 않게 (머리끝 잘림 없음) */
+.bh-pic img[src$="/ebi.webp"], .bh-pic img[src$="/quokka.webp"], .bh-pic img[src$="/snowquokka.webp"], .bh-pic img[src$="/seal.webp"]{
+  scale:1.15; transform-origin:50% 100%;
+}
+.res-buddy img[src$="/ebi.webp"], .res-buddy img[src$="/quokka.webp"], .res-buddy img[src$="/snowquokka.webp"], .res-buddy img[src$="/seal.webp"],
+.res-buddy video[src$="/ebi-loop.webm"], .res-buddy video[src$="/quokka-loop.webm"], .res-buddy video[src$="/snowquokka-loop.webm"], .res-buddy video[src$="/seal-loop.webm"]{
+  scale:1.12; transform-origin:50% 100%;
+}
+.duo-card img[src$="/ebi.webp"], .duo-card img[src$="/quokka.webp"], .duo-card img[src$="/snowquokka.webp"], .duo-card img[src$="/seal.webp"]{
+  scale:1.12; transform-origin:50% 100%;
+}
+
+/* 친구 고르기 카드: 그림 안 여백만큼 작아 보이지 않게 배율만 보정 (머리끝은 그림 안 여백에서 잘림) */
+.bcard .p img[src$="/ebi.webp"]{scale:1.12; transform-origin:50% 100%}
+.bcard .p img[src$="/quokka.webp"], .bcard .p img[src$="/snowquokka.webp"], .bcard .p img[src$="/seal.webp"]{scale:1.10; transform-origin:50% 100%}
 
 /* ============================================================
    v14 · 홈 두 카드(데일리 레슨·자유 놀이터) 높낮이·여백 정확히 맞춤 ·
