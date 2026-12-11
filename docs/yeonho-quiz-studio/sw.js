@@ -1,5 +1,5 @@
-/* 연호 퀴즈 스튜디오 (키즈) — 캐시 v2 */
-const CACHE = 'yhq-kids-v4';
+/* 연호 퀴즈 스튜디오 (키즈) — 캐시 v5 */
+const CACHE = 'yhq-kids-v5';
 const CORE = [
   './',
   'index.html',
@@ -8,6 +8,7 @@ const CORE = [
   'icon-512.png',
   'icon-maskable-512.png',
   'apple-touch-icon.png',
+  'assets/stage/yeonnam.webp',
   'assets/buddies/quokka.webp', 'assets/buddies/quokka-face.webp',
   'assets/buddies/mask.webp', 'assets/buddies/mask-face.webp',
   'assets/buddies/nagi.webp', 'assets/buddies/nagi-face.webp',
