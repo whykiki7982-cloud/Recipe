@@ -23,7 +23,7 @@
 - 친구 10명: 쿼카, 연남동 호랭이, 나나세, 눈쿼카, 미코, 이든, 세라, 홍총망총, 이비, 레서판다. 전신 `assets/buddies/*.webp`(480×600)와 얼굴 `*-face.webp`(220²).
 - **춤추는 영상**: 연호 스튜디오의 루프 영상(`img/motion/*-loop.webm`)을 **알파(투명 배경) WebM**으로 다시 만들어 `assets/buddies/*-loop.webm`에 넣었습니다. 홈 무대·결과 화면·친구 카드에서 `<video autoplay loop muted playsinline>`로 재생하고, 영상이 없으면 `.webp` 정지 그림이 살랑살랑 흔들립니다.
 - **친구 소개 카드**: 「친구 바꾸기」에서 친구를 누르면 그 친구의 색 그라데이션 카드가 튀어나오고(전신/춤 영상 + 한 줄 소개 + 목소리 자동 재생), `[닫기]`·`[이 친구로 정하기!]`로 바로 정할 수 있습니다.
-- 레서판다는 2026-12-11에 새로 만든 친구입니다(3D 렌더 → 누끼 → 480×600). 아직 녹음된 목소리는 없어 카드의 🔊 버튼이 숨겨집니다.
+- 레서판다는 2026-12-11에 새로 만든 친구입니다. 사용자가 보내 준 레퍼런스 그대로 「앙!」 포즈(대표)와 눈웃음 점프 포즈 두 장을 그려, 2초짜리 루프 영상(`redpanda-loop.webm`)으로 왔다 갔다 움직입니다. 아직 녹음된 목소리는 없어 카드의 🔊 버튼이 숨겨집니다.
 
 ## 소리
 
@@ -70,7 +70,7 @@ manifest.webmanifest    PWA 설정
 sw.js                   오프라인 캐시(yhq-kids-v6)
 icon-192/512, icon-maskable-512, apple-touch-icon.png
 assets/stage/           연호 스튜디오 무대 사진(yeonnam.webp)
-assets/buddies/         친구 10명 전신(480×600)·얼굴(220²) webp + 춤 영상 webm 9개
+assets/buddies/         친구 10명 전신(480×600)·얼굴(220²) webp + 춤 영상 webm 10개
 assets/voice/           친구 목소리 mp3 9개 + 내 목소리 3종(letsgo·goodjob·alldone)
 assets/instruments/     악기 실사 사진 webp 25장 (600×450, 투명 배경)
 ```
@@ -82,7 +82,7 @@ assets/instruments/     악기 실사 사진 webp 25장 (600×450, 투명 배경
 - 앱을 고친 뒤에는 `sw.js`의 `CACHE` 이름을 `yhq-kids-v7`처럼 올려야 폰에 옛 화면이 남지 않습니다.
 - 친구를 바꾸려면 `BUDDIES` 배열과 `assets/buddies`·`assets/voice` 파일 이름을 맞추면 됩니다.
 - 캐릭터는 절대 `transform:scale()`로 키우지 않습니다 — 머리·발이 잘립니다.
-- 춤 영상을 새로 넣을 때는 배경(검정)을 알파로 바꿔 `assets/buddies/{id}-loop.webm`으로 저장하고 `MOTION`에 id를 추가합니다.
+- 춤 영상을 새로 넣을 때는 배경(검정/흰색)을 알파로 바꿔 `assets/buddies/{id}-loop.webm`으로 저장하고 `MOTION`에 id를 추가합니다. (레서판다처럼 그림 두 장이면 `work-voice/make-redpanda.py`처럼 프레임을 만들어 인코딩하면 됩니다.)
 
 ## 색 · 가죽 모드
 
