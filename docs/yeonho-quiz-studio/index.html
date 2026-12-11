@@ -6,6 +6,7 @@
 <title>연호 키즈 스튜디오</title>
 <meta name="description" content="연호 스튜디오의 패밀리 룩 그대로 — 귀로 듣고 맞히는 키즈 음악 놀이, 데일리 레슨과 아주 쉬운 박자 연주">
 <meta name="theme-color" content="#FFFDF7">
+<meta name="app-build" content="yhq-kids-v13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
@@ -1381,6 +1382,186 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
 .sheet-foot .prim{background:linear-gradient(150deg,var(--accent),color-mix(in srgb,var(--accent) 74%,#000 26%)); color:#fff; border:0}
 .buddy-card .bc-stage{background:linear-gradient(170deg, color-mix(in srgb, var(--accent) 60%, #000 20%), color-mix(in srgb, var(--accent) 24%, #000 50%))}
 
+/* ============================================================
+   v13 · 키즈 타이틀 · 북 모양 패드 · 황금 100% · 전체 완료 축하 ·
+         능력치 상세 모달 · 듀엣 정중앙 팝업
+   ============================================================ */
+
+/* ── 06 · 「키즈」 스티커 글씨 ───────────────────────────── */
+.hm-head h1 em.kz{
+  position:relative; display:inline-block; margin:0 6px; padding:0;
+  font-family:"Jua","Gaegu","BMJUA","Apple SD Gothic Neo",-apple-system,sans-serif;
+  font-weight:400; font-size:1.36em; letter-spacing:0; line-height:1.26;
+  padding:.18em .1em .14em; margin:-.18em 4px -.16em;
+  background-image:linear-gradient(96deg,#FF3F86 0%,#FF7A2F 34%,#FFC22E 64%,#8B5CF6 100%);
+  -webkit-background-clip:text; background-clip:text;
+  color:#FF6A00; -webkit-text-fill-color:transparent;
+  filter:
+    drop-shadow(1.3px 0 0 #FFFCF2) drop-shadow(-1.3px 0 0 #FFFCF2)
+    drop-shadow(0 1.3px 0 #FFFCF2) drop-shadow(0 -1.3px 0 #FFFCF2)
+    drop-shadow(0 4px 0 rgba(255,196,60,.9))
+    drop-shadow(0 8px 8px rgba(255,110,30,.3));
+  transform:rotate(-2.4deg); transform-origin:50% 72%;
+  animation:kzBob 3.6s ease-in-out infinite;
+}
+.hm-head h1 em.kz i{
+  position:absolute; z-index:2; font-style:normal; font-size:.4em; line-height:1;
+  color:#FFC93C; -webkit-text-fill-color:#FFC93C;
+  animation:twinkle 2.2s ease-in-out infinite;
+}
+.hm-head h1 em.kz i:nth-of-type(1){left:-10px; top:-5px}
+.hm-head h1 em.kz i:nth-of-type(2){right:-9px; bottom:-2px; font-size:.3em; color:#8B5CF6; -webkit-text-fill-color:#8B5CF6; animation-delay:.9s}
+@keyframes kzBob{0%,100%{transform:rotate(-2.4deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-2px)}}
+@keyframes twinkle{0%,100%{opacity:.15; transform:scale(.7) rotate(0)}45%{opacity:1; transform:scale(1.15) rotate(60deg)}70%{opacity:.5; transform:scale(.9) rotate(100deg)}}
+
+/* ── 05 · 오각형(능력치) 버튼 ──────────────────────────── */
+.dl-mini{display:flex; flex-direction:column; align-items:center; gap:1px; padding:2px 0; border-radius:14px}
+.dl-mini svg{width:54px; height:54px; display:block; margin:0 auto; transition:transform .18s ease}
+.dl-mini:active svg{transform:scale(.93)}
+.dl-mini .cap{font-size:7.5px; font-weight:850; color:var(--mut); letter-spacing:-.01em; line-height:1}
+
+/* ── 05 · 능력치 상세 모달 ─────────────────────────────── */
+.st-tabs{display:flex; gap:4px; margin:12px 0 12px; padding:4px; border-radius:14px; background:var(--surface2); border:1px solid var(--line)}
+.st-tabs button{flex:1; height:35px; border-radius:10px; font-size:12.5px; font-weight:900; color:var(--mut); letter-spacing:-.02em}
+.st-tabs button.on{background:var(--paper); color:var(--ink); box-shadow:0 3px 8px rgba(0,0,0,.09)}
+.st-panel[hidden]{display:none !important}
+.st-radar{max-width:300px; margin:0 auto}
+.st-radar svg{width:100%; height:auto; display:block; overflow:visible}
+.st-axes{display:flex; flex-direction:column; gap:8px; margin-top:6px}
+.st-axis{display:grid; grid-template-columns:46px 1fr 44px; gap:8px; align-items:center; font-size:11px; font-weight:850; color:var(--ink2)}
+.st-axis em{font-style:normal; color:var(--ink2)}
+.st-axis .bar{height:9px; border-radius:99px; background:var(--surface2); border:1px solid var(--line); overflow:hidden}
+.st-axis .bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--gold),var(--accent))}
+.st-axis b{text-align:right; color:var(--gold); font-variant-numeric:tabular-nums; font-size:11.5px}
+.st-card{padding:11px 13px; border-radius:15px; background:var(--surface2); border:1px solid var(--line); margin-top:9px}
+.st-card .hd{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:900; color:var(--ink)}
+.st-card .hd span{font-size:9.5px; font-weight:800; color:var(--mut)}
+.st-card .big{font-size:23px; font-weight:900; color:var(--gold); letter-spacing:-.04em; margin-top:2px}
+.st-card .big small{font-size:10px; color:var(--mut); font-weight:800; margin-left:3px}
+.st-chart{margin-top:4px}
+.st-chart svg{width:100%; height:auto; display:block}
+.st-table{width:100%; border-collapse:collapse; margin-top:6px; font-size:10.5px}
+.st-table th{font-size:9px; color:var(--mut); font-weight:900; text-align:right; padding:5px 2px; border-bottom:1px solid var(--line)}
+.st-table th:first-child,.st-table td:first-child{text-align:left}
+.st-table td{padding:6px 2px; text-align:right; font-weight:850; color:var(--ink2); border-bottom:1px dashed var(--line); font-variant-numeric:tabular-nums}
+.st-table td:nth-child(2){color:var(--gold); font-weight:900}
+.st-note{font-size:9px; color:var(--mut); font-weight:750; text-align:center; margin-top:9px; line-height:1.5}
+
+/* ── 04 · 100% 황금 로고 + 캐릭터 뒤 반짝이 ─────────────── */
+.dl-card .dl-spark{position:absolute; inset:0; pointer-events:none; display:none; z-index:0}
+.dl-card.full .dl-spark{display:block}
+.dl-spark i{position:absolute; font-style:normal; font-size:15px; line-height:1; color:#FFC93C; opacity:0;
+  text-shadow:0 0 10px rgba(255,196,60,.95), 0 0 18px rgba(255,170,20,.6); animation:sparkle 2.4s ease-in-out infinite}
+.dl-spark i:nth-child(1){left:8%; top:22%; animation-delay:0s}
+.dl-spark i:nth-child(2){right:9%; top:32%; animation-delay:.5s; font-size:19px}
+.dl-spark i:nth-child(3){left:14%; bottom:26%; animation-delay:1s; font-size:13px}
+.dl-spark i:nth-child(4){right:14%; bottom:20%; animation-delay:1.5s; font-size:17px}
+.dl-spark i:nth-child(5){left:48%; top:12%; animation-delay:.8s; font-size:12px}
+@keyframes sparkle{0%,100%{opacity:0; transform:scale(.4) rotate(0)}38%{opacity:1; transform:scale(1.18) rotate(70deg)}68%{opacity:.35; transform:scale(.85) rotate(130deg)}}
+.dl-ring.full{
+  width:76px; height:76px;
+  background:conic-gradient(from 200deg,#FFF3C4 0%,#FFD75E 26%,#D9A521 52%,#FFF3C4 74%,#C4921A 100%);
+  box-shadow:0 0 0 3px rgba(255,226,138,.55), 0 8px 20px -6px rgba(190,130,10,.9);
+  animation:goldPulse 2.2s ease-in-out infinite;
+}
+.dl-ring.full::after{inset:6px; background:radial-gradient(circle at 50% 32%, #FFFBEA, #FFE9A8 62%, #F3C64B 100%)}
+.dl-ring.full span{font-size:17.5px; font-weight:900; color:#7A4A00; letter-spacing:-.04em; text-shadow:0 1px 0 #FFF6CE}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,226,138,.5), 0 8px 20px -6px rgba(190,130,10,.8)}50%{box-shadow:0 0 0 8px rgba(255,226,138,.26), 0 12px 28px -6px rgba(214,152,20,1)}}
+.res-perfect{position:relative; display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:88px; height:46px; margin:0 auto 2px; padding:2px 14px; border-radius:999px;
+  background:linear-gradient(160deg,#FFF6D2,#FFD75E 52%,#D9A521); border:1.5px solid #FFF0BE;
+  box-shadow:0 0 0 3px rgba(255,226,138,.35), 0 10px 22px -8px rgba(190,130,10,.9);
+  animation:goldPulse 2.2s ease-in-out infinite}
+.res-perfect b{font-size:21px; font-weight:900; color:#6B3F00; letter-spacing:-.05em; line-height:1}
+.res-perfect span{font-size:8.5px; font-weight:900; color:#8A5A00; letter-spacing:.06em; margin-top:1px}
+
+/* ── 03 · 북(드럼) 모양 패드 ───────────────────────────── */
+.rh-pad.drum{
+  --pad:clamp(188px, 60vw, 246px);
+  width:var(--pad); height:var(--pad); min-height:0; max-height:none; flex:0 0 auto;
+  margin:2px auto 0; border-radius:50%; border:0;
+  background:
+    radial-gradient(circle at 50% 36%, #FFFEF8 0 32%, #FFF8E4 46%, #FBEBC2 60%, #EFD79A 70%, #DDB86E 78%, #B9813C 88%, #8E5822 100%);
+  box-shadow:
+    inset 0 14px 26px rgba(255,255,255,.62), inset 0 -18px 32px rgba(120,68,16,.42),
+    0 0 0 7px #C08A45, 0 0 0 10px #875225, 0 24px 36px -20px rgba(90,50,10,.9);
+  display:grid; place-items:center;
+}
+.rh-pad.drum::before,.rh-pad.drum::after{
+  content:""; position:absolute; width:36%; height:8px; border-radius:8px; z-index:2;
+  background:linear-gradient(180deg,#EBC08A,#9A6526); box-shadow:0 2px 0 rgba(80,45,10,.35), inset 0 -2px 0 rgba(255,255,255,.25);
+}
+.rh-pad.drum::before{left:9%; top:15%; transform:rotate(-30deg)}
+.rh-pad.drum::after{right:9%; top:15%; transform:rotate(30deg)}
+.rh-pad.drum.listening{background:radial-gradient(circle at 50% 36%, #FFFDF4 0 32%, #FFF6DE 46%, #F8E7BD 60%, #EAD39A 70%, #D4AF68 78%, #AC7736 88%, #7F4C1B 100%); box-shadow:inset 0 14px 26px rgba(255,255,255,.5), inset 0 -18px 32px rgba(120,68,16,.4), 0 0 0 7px #B9843F, 0 0 0 10px #7B4A1F, 0 20px 32px -20px rgba(90,50,10,.85)}
+.rh-pad.drum.hit{transform:scale(.968); background:radial-gradient(circle at 50% 36%, #FFFFFF 0 34%, #FFFBEC 46%, #FDF1CD 60%, #F6E0A6 70%, #E5C278 78%, #C08A45 88%, #945C22 100%)}
+.rh-pad.drum .ph{font-size:36px}
+.rh-pad.drum .pt{font-size:11.5px; margin-top:4px}
+.rh-pad.drum .rh-phase{border-radius:50%; overflow:hidden; inset:13%}
+.rh-pad.drum.listening::before,.rh-pad.drum.listening::after{z-index:4; opacity:.9}
+.rh-pad.drum .judge{top:16%; font-size:17px}
+.rh-pad.drum .rh-tap .inner{padding-top:2px}
+.dq-stage .rh-pad.drum{width:168px; height:168px; max-height:168px; margin:0 auto}
+.pad-rip{position:absolute; left:50%; top:50%; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; z-index:6;
+  background:radial-gradient(circle, #FFFFFF 0%, rgba(255,242,200,.72) 45%, rgba(255,236,170,0) 72%);
+  pointer-events:none; animation:rip .62s ease-out forwards}
+@keyframes rip{0%{transform:scale(.4); opacity:.95}60%{opacity:.55}100%{transform:scale(9); opacity:0}}
+
+/* ── 06 · 듀엣 두 친구 정중앙 팝업 ─────────────────────── */
+.duo-mask{align-items:center; justify-content:center; padding:16px; z-index:1500}
+.duo-pop{position:relative; width:100%; max-width:372px; border-radius:26px; padding:18px 16px 16px; text-align:center;
+  background:var(--paper); border:1px solid var(--line);
+  box-shadow:0 26px 64px -20px rgba(36,18,0,.7); animation:popIn .3s cubic-bezier(.18,.95,.3,1.08)}
+.duo-pop .duo-x{position:absolute; right:10px; top:10px}
+.duo-pop h3{margin:2px 0 0; font-size:17px; font-weight:900; letter-spacing:-.04em; color:var(--ink)}
+.duo-pop .duo-sub{display:block; margin-top:3px; font-size:10.5px; font-weight:800; color:var(--mut)}
+.duo-pop .duo-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+.duo-pop .duo-card{border-radius:18px; padding-bottom:9px; transition:transform .3s ease, box-shadow .3s ease}
+.duo-pop .duo-card img{height:132px}
+.duo-pop .duo-card b{font-size:12.5px; margin-top:4px}
+.duo-pop .duo-card small{font-size:9px; color:var(--mut); font-weight:800; margin-top:3px; min-height:22px; line-height:1.3; opacity:0; transform:translateY(3px); transition:opacity .26s ease, transform .26s ease}
+.duo-pop .duo-card.talk small{opacity:1; transform:none}
+.duo-pop .duo-card.talk{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 46%, transparent), 0 14px 26px -18px rgba(0,0,0,.7)}
+.duo-pop .duo-ok{width:100%; margin-top:14px; height:48px; border-radius:16px; font-size:14.5px}
+.duo-pop .duo-cancel{width:100%; margin-top:7px; height:42px; border-radius:14px; font-size:12.5px; font-weight:850}
+
+/* ── 04 · 오늘도 끝! 전체 완료 축하 ───────────────────── */
+#celebrate{position:fixed; inset:0; z-index:45; display:flex; align-items:center; justify-content:center; padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+#celebrate[hidden]{display:none !important}
+.cele-dim{position:absolute; inset:0; background:radial-gradient(circle at 50% 40%, rgba(58,30,88,.93), rgba(12,7,24,.975) 78%); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px)}
+.cele-inner{position:relative; width:100%; max-width:392px; text-align:center; color:#fff; animation:celeIn .44s cubic-bezier(.2,.9,.3,1.05)}
+@keyframes celeIn{from{opacity:0; transform:scale(.9) translateY(14px)}to{opacity:1; transform:none}}
+.cele-char{position:relative; width:196px; height:224px; margin:0 auto}
+.cele-char .halo{position:absolute; left:50%; top:48%; width:268px; height:268px; transform:translate(-50%,-50%); border-radius:50%;
+  background:radial-gradient(circle, rgba(255,214,120,.44), rgba(255,214,120,0) 68%); animation:halo 2.8s ease-in-out infinite}
+.cele-char img,.cele-char video{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:50% 100%; filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
+.cele-char video{display:none}
+.cele-char.dancing img{display:none}
+.cele-char.dancing video{display:block}
+@keyframes halo{0%,100%{transform:translate(-50%,-50%) scale(.94); opacity:.7}50%{transform:translate(-50%,-50%) scale(1.08); opacity:1}}
+.cele-spark i{position:absolute; font-style:normal; color:#FFE9A8; opacity:0; text-shadow:0 0 12px rgba(255,200,70,.9); animation:sparkle 2s ease-in-out infinite}
+.cele-spark i:nth-child(1){left:-4%; top:6%; font-size:21px}
+.cele-spark i:nth-child(2){right:0%; top:14%; font-size:15px; animation-delay:.45s}
+.cele-spark i:nth-child(3){left:6%; top:44%; font-size:13px; animation-delay:.9s}
+.cele-spark i:nth-child(4){right:7%; top:40%; font-size:19px; animation-delay:1.3s}
+.cele-spark i:nth-child(5){left:16%; top:18%; font-size:11px; animation-delay:1.6s}
+.cele-spark i:nth-child(6){right:18%; top:60%; font-size:12px; animation-delay:.7s}
+#celebrate h2{margin:8px 0 0; font-size:36px; font-weight:900; letter-spacing:-.06em; color:#FFE9A8;
+  text-shadow:0 3px 0 rgba(120,70,0,.4), 0 0 30px rgba(255,200,90,.65)}
+#celebrate .cele-line{margin:8px 0 0; font-size:13px; font-weight:800; line-height:1.5; color:rgba(255,255,255,.94); word-break:keep-all}
+#celebrate .cele-chips{display:flex; justify-content:center; gap:6px; margin-top:12px; flex-wrap:wrap}
+#celebrate .cele-chips span{height:24px; padding:0 10px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;
+  font-size:10px; font-weight:900; color:#FFE9A8; background:rgba(255,233,168,.14); border:1px solid rgba(255,233,168,.34)}
+.cele-btns{display:flex; gap:9px; margin-top:18px}
+.cele-btns button{flex:1; height:50px; border-radius:16px; font-size:14px; font-weight:900}
+#celeHome{background:linear-gradient(150deg,#FFD96B,#E4A11D); color:#4A2A00; box-shadow:0 12px 26px -12px rgba(255,190,60,.85)}
+#celeDaily{background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.42)}
+
+/* ── 작은 보조들 ─────────────────────────────── */
+.play.tap{animation:playTap .32s ease}
+@keyframes playTap{0%{transform:scale(1)}38%{transform:scale(.945)}100%{transform:scale(1)}}
+.duet-hint{margin-top:10px; font-size:10.5px; font-weight:850; color:var(--mut); text-align:center; line-height:1.45}
+
 </style>
 </head>
 <body>
@@ -1454,7 +1635,7 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
     <!-- 홈 -->
     <section class="scr" id="scrHome">
       <div class="hm-head">
-        <h1>연호 <em>키즈</em> 스튜디오</h1>
+        <h1>연호 <em class="kz">키즈<i aria-hidden="true">✦</i><i aria-hidden="true">✦</i></em> 스튜디오</h1>
         <p>KIDS · 귀로 듣는 음악 놀이</p>
       </div>
 
@@ -1500,7 +1681,7 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
           <small id="dailyTag">5단계 · 3분</small>
           <span class="done" id="dailyDone" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
         </button>
-        <button class="hm-card" id="playBtn">
+        <button class="hm-card" id="freePlayBtn">
           <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg></span>
           <b>자유 놀이터</b>
           <small>4가지 놀이</small>
@@ -1581,19 +1762,18 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
         <button class="dl-pill" id="dlHome"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><b>홈</b></button>
         <div class="dl-ttl"><b>데일리 레슨</b><span>오늘의 5단계 · 바로 퀴즈</span></div>
       </div>
-      <div class="dl-row">
-        <span class="dl-today"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>오늘</span>
-        <span class="dl-banner"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>오늘의 데일리</span>
-      </div>
       <div class="dl-stats">
         <div class="dl-stat"><b id="dlStreak">0일</b><span>연속 학습</span></div>
-        <div class="dl-mini"><svg id="dlMiniRadar" viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+        <button class="dl-mini" id="dlStatsBtn" type="button" aria-label="내 능력치 오각형 자세히 보기">
+          <svg id="dlMiniRadar" viewBox="0 0 100 100" aria-hidden="true"></svg>
+          <span class="cap">능력치</span>
+        </button>
         <div class="dl-stat"><b id="dlScore">0점</b><span>오늘 점수</span></div>
         <div class="dl-stat"><b id="dlLv">L1</b><span>난이도</span></div>
       </div>
       <div class="dl-week" id="dlWeek"></div>
       <div class="dl-main">
-        <div class="dl-card">
+        <div class="dl-card" id="dlCard">
           <div class="dl-hd">
             <div class="dl-part" id="dlPart">멜로디</div>
             <div class="dl-ring" id="dlRing"><span id="dlPct">0%</span></div>
@@ -1601,6 +1781,7 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
           <div class="dl-sub" id="dlSub">Lv.1 · 오늘의 멜로디</div>
           <div class="dl-goal" id="dlGoal">오늘의 목표 5문제</div>
           <div class="dl-stage" id="dlStage">
+            <div class="dl-spark" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
             <img id="dlChar" alt="" src="assets/buddies/quokka.webp">
             <div class="dl-zoom">
               <button type="button" id="dlZoomOut" aria-label="캐릭터 작게"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
@@ -1612,8 +1793,8 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
         <div class="dl-tabs" id="dlTabs" role="tablist" aria-label="데일리 단계">
           <button type="button" class="on" data-p="melody" role="tab">멜로디</button>
           <button type="button" data-p="chord" role="tab">화음</button>
-          <button type="button" data-p="inst" role="tab">악기</button>
           <button type="button" data-p="rhythm" role="tab">박자</button>
+          <button type="button" data-p="inst" role="tab">악기</button>
         </div>
       </div>
     </section>
@@ -1640,7 +1821,7 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
         <p class="qsub" id="qSub">아래 버튼을 눌러 소리를 들어 보세요.</p>
 
         <div class="play-row" id="playRow">
-          <button class="play" id="playBtn"><span id="playIco"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></span> <span id="playTxt">들어 보기</span></button>
+          <button class="play" id="quizPlay" aria-label="문제 소리 들어 보기"><span id="playIco"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></span> <span id="playTxt">들어 보기</span></button>
           <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
 
@@ -1677,7 +1858,7 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
 
         <div class="beats" id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-        <button class="rh-pad" id="rhPad" aria-label="박자 치기">
+        <button class="rh-pad drum" id="rhPad" aria-label="북을 박자에 맞춰 치기">
           <div class="judge" id="judge"></div>
           <div class="rh-tap"><div class="inner">
             <div class="ph" id="rhPh"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg></div>
@@ -1710,6 +1891,7 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
         <span class="spark" style="left:22%; bottom:26%"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
         <span class="spark" style="right:19%; bottom:20%"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span>
         <div class="res-buddy" id="resBuddy"><img id="resImg" alt="" src="assets/buddies/quokka.webp"><video id="resVid" autoplay loop muted playsinline preload="auto"></video></div>
+        <div class="res-perfect" id="resPerfect" hidden><b>100%</b><span>만점!</span></div>
         <h2 id="resTitle">정말 잘했어!</h2>
         <p id="resLine">귀가 점점 쫑긋해지고 있어요.</p>
         <div class="res-stats">
@@ -1720,8 +1902,8 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
       </div>
 
       <div class="res-actions">
-        <button class="btn-soft" id="resHome"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> 홈으로</button>
-        <button class="next gold" id="resAgain">한 번 더!</button>
+        <button class="btn-soft" id="resHome"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> 앞으로</button>
+        <button class="next gold" id="resAgain">계속하기</button>
       </div>
       <div class="tip"><b><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg> 오늘의 귀 팁</b><span id="tipTxt">소리를 들을 때 눈을 감으면 더 잘 들려요.</span></div>
 
@@ -1785,14 +1967,60 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
         <button class="icon-btn" id="sheetClose" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="bgrid" id="bgrid"></div>
-      <div class="duo-pre" id="duoPre" hidden>
-        <div class="duo-card"><img id="duoImg1" alt=""><b id="duoName1">쿼카</b><small>첫 번째 친구</small></div>
-        <div class="duo-card"><img id="duoImg2" alt=""><b id="duoName2">미코</b><small>두 번째 친구</small></div>
-        <button class="btn-prim duo-ok" id="duoOk">이 듀엣으로 정하기!</button>
-      </div>
+      <div class="duet-hint" id="duetHint" hidden>두 친구를 고르면 가운데에 카드가 튀어나와요.</div>
       <div class="sheet-foot">
         <button class="ghost" id="sheetCancel">그냥 둘게요</button>
         <button class="prim" id="sheetOk">이 친구로 할래!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 듀엣 두 친구 — 정중앙 팝업 (연호 스튜디오와 같게) -->
+  <div class="md-mask duo-mask" id="duoModal" hidden>
+    <div class="duo-pop" role="dialog" aria-modal="true" aria-label="듀엣 두 친구">
+      <button class="md-x duo-x" id="duoClose" type="button" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <h3>두 친구 듀엣</h3>
+      <span class="duo-sub">고른 두 친구가 무대에 나란히 서요</span>
+      <div class="duo-cards">
+        <div class="duo-card" id="duoCard1"><img id="duoImg1" alt=""><b id="duoName1">쿼카</b><small id="duoLine1">첫 번째 친구</small></div>
+        <div class="duo-card" id="duoCard2"><img id="duoImg2" alt=""><b id="duoName2">미코</b><small id="duoLine2">두 번째 친구</small></div>
+      </div>
+      <button class="btn-prim duo-ok" id="duoOk">이 듀엣으로 정하기!</button>
+      <button class="btn-ghost duo-cancel" id="duoCancel">다시 고르기</button>
+    </div>
+  </div>
+
+  <!-- 능력치 상세 (연호 스튜디오식) -->
+  <div class="md-mask" id="sheetStats" hidden>
+    <div class="md-card" role="dialog" aria-modal="true" aria-label="내 능력치">
+      <div class="md-grab"></div>
+      <div class="md-hd">
+        <div><h3><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>내 능력치</h3><p>맞힌 기록으로 그리는 5축 오각형</p></div>
+        <button class="md-x" id="stClose" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="st-tabs" id="stTabs" role="tablist" aria-label="능력치 보기">
+        <button type="button" data-st="radar" class="on" role="tab">오각형</button>
+        <button type="button" data-st="rec" role="tab">기록</button>
+      </div>
+      <div class="st-panel" id="stRadarPanel">
+        <div class="st-radar"><svg id="stRadar" viewBox="0 0 220 210" role="img" aria-label="5축 능력 오각형"></svg></div>
+        <div class="st-axes" id="stAxes"></div>
+      </div>
+      <div class="st-panel" id="stRecPanel" hidden>
+        <div class="st-card">
+          <div class="hd">14일 평군<span>하루 점수 평균</span></div>
+          <div class="big" id="stAvg">—</div>
+          <div class="hd"><span id="stAvgSub">오늘의 레슨을 하면 채워져요</span></div>
+        </div>
+        <div class="st-card">
+          <div class="hd">최근 14일 총점<span>100점 만점</span></div>
+          <div class="st-chart" id="stChart"></div>
+        </div>
+        <div class="st-card">
+          <div class="hd">최근 기록<span>날짜 · 총점 · 맞힌 문제</span></div>
+          <table class="st-table" id="stTable"></table>
+        </div>
+        <p class="st-note">점수는 그날 푼 문제 중 맞힌 비율이에요. 박자 연습 별도 기록에 담겨요.</p>
       </div>
     </div>
   </div>
@@ -1887,6 +2115,26 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
   </div>
 
 <canvas id="fw" aria-hidden="true" hidden></canvas>
+
+<!-- 오늘도 끝! 전체 완료 축하 -->
+<div id="celebrate" hidden>
+  <div class="cele-dim"></div>
+  <div class="cele-inner">
+    <div class="cele-char" id="celeChar">
+      <span class="halo" aria-hidden="true"></span>
+      <span class="cele-spark" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span>
+      <img id="celeImg" alt="">
+      <video id="celeVid" autoplay loop muted playsinline preload="auto"></video>
+    </div>
+    <h2>오늘도 끝!</h2>
+    <p class="cele-line" id="celeLine">다섯 단계를 모두 해냈어! 정말 대단해.</p>
+    <div class="cele-chips" id="celeChips"></div>
+    <div class="cele-btns">
+      <button id="celeDaily">데일리 레슨</button>
+      <button id="celeHome">홈으로</button>
+    </div>
+  </div>
+</div>
 
 <div id="toast" role="status"></div>
 
@@ -2050,6 +2298,24 @@ const Sound = {
     this.master.connect(this.ctx.destination);
   },
   now(){ return this.ctx ? this.ctx.currentTime : 0; },
+  /* 지금 울리고 있는 소리들을 모아 두었다가 한 번에 멈춰요 */
+  live: new Set(),
+  track(n){
+    if(!n) return;
+    this.live.add(n);
+    try{ n.onended = () => this.live.delete(n); }catch(e){}
+  },
+  halt(){
+    this.live.forEach(n => { try{ n.stop(0); }catch(e){} });
+    this.live.clear();
+  },
+  boom(at){
+    if(!this.ctx || !this.on) return;
+    const a = at == null ? 0.02 : at;
+    this.noise(a, 0.62, { type:'lowpass', freq:820, gain:0.20, attack:0.004 });
+    this.tone(72, a, 0.55, { type:'sine', gain:0.22, attack:0.004, slideTo:36 });
+    this.noise(a + 0.06, 0.34, { type:'highpass', freq:2600, gain:0.075 });
+  },
   tone(freq, at, dur, o){
     if(!this.ctx || !this.on || !freq) return;
     o = o||{};
@@ -2066,6 +2332,7 @@ const Sound = {
     g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
     osc.connect(g); g.connect(this.master);
     osc.start(t); osc.stop(t+dur+0.03);
+    this.track(osc);
   },
   chord(freqs, at, dur, o){
     o = o||{};
@@ -2103,6 +2370,7 @@ const Sound = {
     g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
     src.connect(f); f.connect(g); g.connect(this.master);
     src.start(t); src.stop(t+dur+0.02);
+    this.track(src);
   },
   vox(freq, at, dur, o){
     // 활로 긋거나 불어서 내는 길게 이어지는 소리 (비브라토·톤 필터)
@@ -2132,6 +2400,7 @@ const Sound = {
     if(lfo) lfo.start(t);
     osc.stop(t+dur+0.03);
     if(lfo) lfo.stop(t+dur+0.03);
+    this.track(osc); if(lfo) this.track(lfo);
   },
   pluck(freq, at, dur, o){
     // 줄을 튕기는 소리
@@ -2279,8 +2548,8 @@ const NOTE = { C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00,
 let melodyTimer = null, melodyStopAt = 0;
 function stopMelody(){
   if(melodyTimer){ clearTimeout(melodyTimer); melodyTimer=null; }
-  $('#wave').classList.remove('on');
-  $('#playBtn').classList.remove('playing');
+  const wave = $('#wave'); if(wave) wave.classList.remove('on');
+  const pb = $('#quizPlay'); if(pb) pb.classList.remove('playing');
   const orb = $('#orb');
   if(orb){ orb.classList.remove('on'); const t=$('#orbTxt'); if(t) t.textContent='다시 듣고 싶으면 버튼을 눌러요'; }
 }
@@ -2303,10 +2572,12 @@ function playAudioSpec(spec, silent){
   if(clipBusyUntil) stopClip();      // 문제 소리가 우선 — 응원 목소리는 잠깐 멈춰요
   Sound.init();
   if(!Sound.on){ if(!silent) toast('오른쪽 위 소리를 켜 주세요'); return; }
-  const wave = $('#wave'), btn = $('#playBtn');
-  wave.classList.add('on'); btn.classList.add('playing');
-  $('#orb').classList.add('on');
-  $('#orbTxt').textContent = '듣는 중… 귀를 쫑긋!';
+  if(!spec) return;
+  const wave = $('#wave'), btn = $('#quizPlay');
+  if(wave) wave.classList.add('on');
+  if(btn) btn.classList.add('playing');
+  const orb = $('#orb'); if(orb) orb.classList.add('on');
+  const ot = $('#orbTxt'); if(ot) ot.textContent = '듣는 중… 귀를 쫑긋!';
   let total = 0;
   if(spec.kind==='seq'){
     total = playNotes(spec.notes, { bpm: spec.bpm||108, gain: spec.gain });
@@ -2325,10 +2596,10 @@ function playAudioSpec(spec, silent){
     total = 1.55;
   }
   melodyStopAt = Date.now() + total*1000;
-  melodyTimer = setTimeout(()=>{ wave.classList.remove('on'); btn.classList.remove('playing');
-    $('#orb').classList.remove('on');
-    if($('#orbTxt')) $('#orbTxt').textContent = '다시 듣고 싶으면 버튼을 눌러요';
-    btn.querySelector('#playTxt').textContent = '다시 듣기';
+  melodyTimer = setTimeout(()=>{ if(wave) wave.classList.remove('on'); if(btn) btn.classList.remove('playing');
+    const ob = $('#orb'); if(ob) ob.classList.remove('on');
+    const ot2 = $('#orbTxt'); if(ot2) ot2.textContent = '다시 듣고 싶으면 버튼을 눌러요';
+    const pt = $('#playTxt'); if(pt) pt.textContent = '다시 듣기';
   }, total*1000);
 }
 
@@ -2387,6 +2658,23 @@ function playClip(name, opt){
   }catch(e){ return false; }
 }
 const clipLeft = () => Math.max(0, clipBusyUntil - Date.now());
+
+/* ---------- 소리 전부 멈추기 (페이지·문제를 옮길 때) ---------- */
+function stopVoice(){ if(voiceEl){ try{ voiceEl.pause(); voiceEl.currentTime = 0; }catch(e){} } }
+function stopAllAudio(){
+  stopMelody();
+  stopClip();
+  stopVoice();
+  try{ Sound.halt(); }catch(e){}
+}
+/* 두드리는 판 — 손끝에서 반짝 퍼지는 물결 */
+function padRipple(pad){
+  if(!pad) return;
+  const s = document.createElement('span');
+  s.className = 'pad-rip';
+  pad.appendChild(s);
+  setTimeout(()=>{ try{ s.remove(); }catch(e){} }, 640);
+}
 
 /* ---------- 별 · 스탬프 ---------- */
 const BADGES = [
@@ -2824,10 +3112,13 @@ function startQuiz(mode){
   paintBuddy();
   $('#qSay').textContent = pick(SAY.listen);
   playClip('letsgo');            // ▶ 시작! 「레츠꼬」
-  renderQ();
+  renderQ(true);
 }
 
-function renderQ(){
+function renderQ(keepClip){
+  /* 문제를 바꿀 때마다 앞 문제의 소리를 바로 끊어요 (레츠꼬는 새 시작이라 살려 둠) */
+  if(keepClip){ stopMelody(); try{ Sound.halt(); }catch(e){} }
+  else { stopAllAudio(); }
   const q = S.items[S.idx];
   S.answered = false;
   $('#fbWrap').innerHTML='';
@@ -2896,6 +3187,7 @@ function answer(i){
     else b.classList.add('dim');
   });
   stopMelody();
+  try{ Sound.halt(); }catch(e){}
   if(q.inst && $('#instName')){
     $('#instName').hidden = false;
     const st = $('#instStage'); if(st) st.classList.remove('hide-fam');
@@ -2936,8 +3228,7 @@ function answer(i){
 
 function nextQ(){
   $('#nextBtn').classList.remove('gold');
-  stopMelody();
-  stopClip();
+  stopAllAudio();
   if(S.idx < S.items.length-1){ S.idx++; renderQ(); }
   else finish();
 }
@@ -3058,7 +3349,7 @@ function renderDailyRhythm(){
   stage.className = 'dq-stage';
   stage.innerHTML =
     '<div class="beats" id="dqBeats"><i></i><i></i><i></i><i></i></div>'+
-    '<button class="rh-pad" id="dqPad"><div class="judge" id="dqJudge"></div>'+
+    '<button class="rh-pad drum" id="dqPad"><div class="judge" id="dqJudge"></div>'+
       '<div class="rh-tap"><div class="inner"><div class="ph" id="dqPh">'+VI('hand')+'</div><div class="pt" id="dqPt">여기를 톡톡!</div></div></div>'+
       '<div class="rh-phase" id="dqPhase" hidden><div class="big" id="dqPhaseBig">먼저 들어봐!</div><div class="small" id="dqPhaseSub">(시범) 이렇게 치는 거야</div><div class="listenchip" id="dqChip">지금은 듣는 중!</div></div>'+
     '</button>'+
@@ -3093,6 +3384,7 @@ function renderDailyRhythm(){
     startBtn.textContent='▶ 다시 하기'; startBtn.hidden=false;
     $('#dqNote').textContent = '한 번 더 하려면 ▶ 다시 하기를 눌러요.';
   }
+  QRH.stop = stop;
   function finishStage(){
     ui.active = false; rhResetUI(ui);
     stop();
@@ -3148,6 +3440,7 @@ function renderDailyRhythm(){
     if(e && e.preventDefault) e.preventDefault();
     const bp=(performance.now()-t0)/1000/spb;
     pad.classList.add('hit'); setTimeout(()=>pad.classList.remove('hit'), 90);
+    padRipple(pad);
     if(bp < RH.START){
       if(!ui._lockAt || performance.now()-ui._lockAt > 1600){
         ui._lockAt = performance.now();
@@ -3180,15 +3473,42 @@ function renderDailyRhythm(){
 }
 
 /* ---------- 결과 ---------- */
+const PART_SEQ = ['melody', 'chord', 'rhythm', 'inst'];   // 음정·멜로디 → 화음 → 리듬·박자 → 악기
+function currentPartKey(){
+  const m = (S && S.mode) || '';
+  if(m === 'daily_melody' || m === 'melody') return 'melody';
+  if(m === 'daily_chord'  || m === 'chord')  return 'chord';
+  if(m === 'daily_inst'   || m === 'inst')   return 'inst';
+  if(m === 'rhythm_only'  || m === 'rhythm') return 'rhythm';
+  if(m === 'daily') return 'melody';
+  return dailyPart || 'melody';
+}
+function partsDone(){ const t = today(); return ['melody', 'chord', 'inst', 'rhythm'].filter(k => t[k]); }
+function allDailyDone(){ return partsDone().length >= 4; }
+function partName(k){ const p = DAILY_PARTS.find(x => x.k === k); return p ? p.nm : k; }
+function startPart(k){
+  dailyPart = k;
+  if(k === 'rhythm'){ R.daily = true; R.chain = true; renderRhythm(); return; }
+  startQuiz('daily_' + k);
+}
+/* 「계속하기」 — 다음 단계로 이어서, 마지막이면 전체 완료 축하 */
+function continueNext(){
+  stopAllAudio();
+  const k = currentPartKey();
+  const i = PART_SEQ.indexOf(k);
+  const nxt = i >= 0 ? PART_SEQ[i + 1] : null;
+  if(!nxt){ celebrateAll(); return; }
+  toast(partName(nxt) + ' 단계로 이어서!');
+  startPart(nxt);
+}
+
 function finish(){
-  stopMelody();
+  stopAllAudio();
   const mode = S.mode;
-  const total = S.items.length;
-  const quizTotal = S.items.filter(i=> i.kind!=='rhythm').length;
+  const quizTotal = S.items.filter(i => i.k !== 'rhythm').length;
   const correct = S.correct;
   const gained = S.stars;
-  const stars = {};
-  if(mode==='daily'){
+  if(mode === 'daily'){
     today().daily = true; today().melody = true; today().chord = true; today().inst = true;
     save();
   }
@@ -3196,35 +3516,38 @@ function finish(){
     const PART = DAILY_PARTS.find(p => p.mode === mode);
     if(PART){ today()[PART.k] = true; save(); }
   }
-  if(mode==='melody'){ state.best.melody = Math.max(state.best.melody, correct); save(); }
-  if(mode==='chord'){ state.best.chord = Math.max(state.best.chord, correct); save(); }
-  if(mode==='inst'){ state.best.inst = Math.max(state.best.inst, correct); save(); }
-  if(mode==='daily'){ state.best.daily = Math.max(state.best.daily, correct); save(); }
+  if(mode === 'melody'){ state.best.melody = Math.max(state.best.melody, correct); save(); }
+  if(mode === 'chord'){ state.best.chord = Math.max(state.best.chord, correct); save(); }
+  if(mode === 'inst'){ state.best.inst = Math.max(state.best.inst, correct); save(); }
+  if(mode === 'daily'){ state.best.daily = Math.max(state.best.daily, correct); save(); }
+  dailyPart = currentPartKey();
   paintStars();
 
   show('scrResult');
-  const rate = quizTotal? correct/quizTotal : 0;
+  const rate = quizTotal ? correct / quizTotal : 0;
   const b = buddyById(state.buddy);
   $('#resImg').src = 'assets/buddies/' + b.id + '.webp';
-  const ttl = rate>=0.9 ? '정말 잘했어!' : rate>=0.6 ? '잘하고 있어!' : '끝까지 해냈어!';
+  const ttl = rate >= 0.9 ? '정말 잘했어!' : rate >= 0.6 ? '잘하고 있어!' : '끝까지 해냈어!';
   $('#resTitle').textContent = ttl;
-  $('#resLine').textContent = rate>=0.9 ? pick(SAY.endGood) : rate>=0.6 ? pick(SAY.endMid) : pick(SAY.endLow);
+  $('#resLine').textContent = rate >= 0.9 ? pick(SAY.endGood) : rate >= 0.6 ? pick(SAY.endMid) : pick(SAY.endLow);
   $('#resCorrect').textContent = correct + '/' + quizTotal;
   $('#resStars').textContent = '+' + gained;
-  const bestNow = mode==='melody'?state.best.melody : mode==='chord'?state.best.chord : mode==='inst'?state.best.inst : null;
-  $('#resBest').textContent = bestNow==null ? ((state.rhythmBest.p1||0)?('★'+state.rhythmBest.p1):'—') : (bestNow + '/' + quizTotal);
+  const bestNow = mode === 'melody' ? state.best.melody : mode === 'chord' ? state.best.chord : mode === 'inst' ? state.best.inst : null;
+  $('#resBest').textContent = bestNow == null ? ((state.rhythmBest.p1 || 0) ? ('★' + state.rhythmBest.p1) : '—') : (bestNow + '/' + quizTotal);
+  const perf = $('#resPerfect');
+  if(perf) perf.hidden = !(quizTotal > 0 && correct >= quizTotal);
 
   const rb = $('#reviewBox'), rl = $('#reviewList');
   if(S.wrong.length){
     rb.hidden = false;
     $('#reviewCount').textContent = '(' + S.wrong.length + '문제)';
     rl.innerHTML = S.wrong.map(w =>
-      '<div class="rv"><div class="q">'+w.text+'</div><div class="a">정답: '+w.right+'</div><div class="w">'+w.why+'</div></div>'
+      '<div class="rv"><div class="q">' + w.text + '</div><div class="a">정답: ' + w.right + '</div><div class="w">' + w.why + '</div></div>'
     ).join('');
-  }else{
-    rb.hidden = true; rl.innerHTML='';
+  } else {
+    rb.hidden = true; rl.innerHTML = '';
   }
-  $('#resAgain').textContent = mode==='daily' ? '한 번 더!' : '한 번 더!';
+  $('#resAgain').textContent = '계속하기';
   const TIPS = [
     '소리를 들을 때 눈을 감으면 더 잘 들려요.',
     '높은 소리는 머리 위에서, 낮은 소리는 발밑에서 울리는 느낌이에요.',
@@ -3233,14 +3556,63 @@ function finish(){
     '악기는 소리를 내는 방법으로 가족을 나눠요 — 치기·뜯기·불기!',
     '틀린 문제는 다시 들으면 귀가 한 뼘 자라요.'
   ];
-  $('#tipTxt').textContent = TIPS[Math.floor(Math.random()*TIPS.length)];
-  // 친구 목소리로 축하 → 「오늘도 끝!」 + 폭죽
+  $('#tipTxt').textContent = TIPS[Math.floor(Math.random() * TIPS.length)];
+  // 전체 완료면 결과 화면 위로 큰 축하가 올라와요
+  const doneAll = allDailyDone();
   stopClip();
-  setTimeout(()=>{
-    const played = playClip('alldone');
-    if(!played){ Sound.init(); Sound.chime(0.2); }
-  }, 240);
+  if(!doneAll){
+    setTimeout(()=>{
+      const played = playClip('alldone');
+      if(!played){ Sound.init(); Sound.chime(0.2); }
+    }, 240);
+  }
   setTimeout(fireworks, 320);
+  if(doneAll) setTimeout(celebrateAll, 1250);
+  save();
+}
+
+/* ---------- 🎉 오늘도 끝! 전체 완료 축하 ---------- */
+function paintCeleChar(){
+  const b = buddyById(state.buddy);
+  const img = $('#celeImg'); if(img) img.src = 'assets/buddies/' + b.id + '.webp';
+  const wrap = $('#celeChar'), vid = $('#celeVid');
+  if(!wrap || !vid) return;
+  if(hasMotion(b.id)){
+    wrap.classList.add('dancing');
+    vid.src = 'assets/buddies/' + MOTION[b.id] + '-loop.webm';
+    const p = vid.play(); if(p && p.catch) p.catch(()=>{});
+  } else {
+    wrap.classList.remove('dancing');
+    try{ vid.pause(); }catch(e){}
+    vid.removeAttribute('src');
+  }
+}
+function fwSound(){
+  Sound.init();
+  if(!Sound.on) return;
+  [0, 160, 380, 760, 980, 1320, 1560, 1900].forEach(ms => Sound.boom(0.22 + ms / 1000));
+}
+function celebrateAll(){
+  if(!$('#celebrate').hidden) return;
+  stopAllAudio();
+  paintCeleChar();
+  paintStars();
+  const parts = partsDone();
+  const chips = $('#celeChips');
+  if(chips) chips.innerHTML = PART_SEQ.map(k => '<span>' + (parts.indexOf(k) >= 0 ? '✓ ' : '') + partName(k) + '</span>').join('');
+  $('#celebrate').hidden = false;
+  document.body.style.overflow = 'hidden';
+  setTimeout(()=>{ if(!playClip('alldone')) Sound.chime(0.1); }, 140);
+  fwSound();
+  fireworks();
+}
+function closeCelebrate(){
+  const el = $('#celebrate');
+  if(el) el.hidden = true;
+  document.body.style.overflow = '';
+  const v = $('#celeVid'); if(v){ try{ v.pause(); }catch(e){} }
+  stopAllAudio();
+  stopFireworks();
 }
 
 /* ============================================================
@@ -3251,9 +3623,11 @@ const PATTERNS = [
   { id:'p2', name:'쿵-짝-쿵-짝', sub:'조금 다르게', bpm:76, beats:[0,1,2,3,4,5,6,7], low:[0,2,4,6], tip:'첫 박은 낮게 쿵, 다음 박은 높게 짝!' },
   { id:'p3', name:'쿵-짝짝-쿵-짝', sub:'도전!', bpm:80, beats:[0,0.5,1.5,2,3,4,4.5,5.5,6,7], low:[0,2,3,4,6,7], tip:'한 박에 두 번 치는 곳이 있어요. 서두르지 마요.' }
 ];
-let R = { pat:'p1', running:false, raf:null };
+let R = { pat:'p1', running:false, raf:null, autoAdvance:null, daily:false, chain:false };
+const QRH = { stop:null };
 
-function renderRhythm(){
+function renderRhythm(opts){
+  clearTimeout(R.autoAdvance); R.autoAdvance = null;
   show('scrRhythm');
   paintBuddy();
   const pats = $('#pats');
@@ -3267,7 +3641,7 @@ function renderRhythm(){
     R.pat = b.getAttribute('data-p'); renderRhythm();
   }));
   const p = PATTERNS.find(x=>x.id===R.pat);
-  $('#rhNote').textContent = p.tip + ' (1분에 ' + p.bpm + '번)';
+  $('#rhNote').textContent = p.tip + ' (1분에 ' + p.bpm + '번) · 한 판 끝나면 다음 패턴으로 이어져요';
   $('#stBest').textContent = (state.rhythmBest[p.id]||0) ? ('★' + (state.rhythmBest[p.id])) : '—';
   $('#rhStart').textContent = '▶ 시작!';
   $('#rhStart').hidden = false;
@@ -3325,6 +3699,7 @@ function rhythmTap(e){
   const bp = (performance.now()-R.t0)/1000/spb;
   const pad = $('#rhPad');
   pad.classList.add('hit');
+  padRipple(pad);
   setTimeout(()=>pad.classList.remove('hit'), 90);
   // 시범·카운트다운 중에는 판이 잠겨 있어요 (듣기만)
   if(bp < RH.START){
@@ -3387,6 +3762,49 @@ function rhythmFinish(){
   if(st>0){ today().rhythm = true; save(); }
   if(st>0){ Sound.init(); Sound.chime(0.05); if(Date.now()-Sound.lastVoiceAt>3400) setTimeout(()=>playVoice(state.buddy), 300); }
   else Sound.softNo(0.05);
+
+  /* ─ 03 · 멈춰 있지 않고 굿잡! → 다음으로 알아서 이어져요 ─ */
+  clearTimeout(R.autoAdvance); R.autoAdvance = null;
+  if(R.daily && st > 0){
+    if(allDailyDone()){
+      R.daily = false; R.chain = false;
+      $('#rhSay').textContent = '와! 오늘 다섯 단계를 모두 해냈어!';
+      R.autoAdvance = setTimeout(() => { celebrateAll(); }, 1000);
+      return;
+    }
+    if(R.chain){
+      R.daily = false; R.chain = false;
+      const ni = PART_SEQ.indexOf('rhythm');
+      const np = ni >= 0 ? PART_SEQ[ni + 1] : null;
+      if(np){
+        playClip('goodjob');
+        $('#rhSay').textContent = '굿잡! 이제 「' + partName(np) + '」로 이어서 가 볼까?';
+        R.autoAdvance = setTimeout(() => {
+          if($('#scrRhythm').hidden) return;
+          startPart(np);
+        }, 2000);
+        return;
+      }
+    }
+  }
+  if(st > 0){
+    const idx = PATTERNS.findIndex(x => x.id === p.id);
+    const nxt = PATTERNS[(idx + 1) % PATTERNS.length];
+    playClip('goodjob');
+    setTimeout(() => {
+      if($('#scrRhythm').hidden || R.running || R.pat !== p.id) return;
+      $('#rhSay').textContent = '굿잡! 다음은 「' + nxt.name + '」야. 이어서 해 볼까?';
+    }, 1000);
+    R.autoAdvance = setTimeout(() => {
+      if($('#scrRhythm').hidden || R.running || R.pat !== p.id) return;
+      R.pat = nxt.id;
+      renderRhythm();
+      R.autoAdvance = setTimeout(() => {
+        if($('#scrRhythm').hidden || R.running || R.pat !== nxt.id) return;
+        rhythmStart();
+      }, 700);
+    }, 2100);
+  }
 }
 
 /* ============================================================
@@ -3469,7 +3887,8 @@ function bind(){
   $('#modeRhythm').addEventListener('click', ()=> renderRhythm());
 
   // 퀴즈
-  $('#playBtn').addEventListener('click', ()=>{
+  const qp0 = $('#quizPlay');
+  if(qp0) qp0.addEventListener('click', ()=>{
     if(!S) return;
     const q = S.items[S.idx];
     if(q && q.audio) playAudioSpec(q.audio);
@@ -3898,6 +4317,84 @@ function openProfile() {
 }
 function closeProfile() { $('#sheetProfile').hidden = true; document.body.style.overflow = ''; }
 
+/* ============================================================
+   📊 능력치 상세 — 오각형 · 기록(14일 평균 · 14일 그래프 · 최근 기록)
+   ============================================================ */
+let statTab = 'radar';
+const DAY_NM = ['일', '월', '화', '수', '목', '금', '토'];
+function statDayKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function statDayRec(key){
+  const s = state.score[key];
+  if (!s || !s[1]) return null;
+  return { ok: s[0], n: s[1], pct: Math.round(s[0] / s[1] * 100) };
+}
+function statDays(n){
+  const out = [];
+  for (let i = n - 1; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); out.push(statDayKey(d)); }
+  return out;
+}
+function openStats(tab){
+  if (tab) statTab = tab;
+  paintStats();
+  $('#sheetStats').hidden = false;
+  document.body.style.overflow = 'hidden';
+  Sound.init(); Sound.chime(0.02);
+}
+function closeStats(){ $('#sheetStats').hidden = true; document.body.style.overflow = ''; }
+function statChart(keys){
+  const W = 312, H = 132, L = 30, R = 8, T = 10, B = 26;
+  const vals = keys.map(k => { const r = statDayRec(k); return r ? r.pct : 0; });
+  const X = i => L + (W - L - R) * (keys.length <= 1 ? 0.5 : i / (keys.length - 1));
+  const Y = v => T + (H - T - B) * (1 - Math.min(100, v) / 100);
+  let g = '';
+  [0, 50, 100].forEach(v => {
+    g += '<line x1="' + L + '" y1="' + Y(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + Y(v).toFixed(1) + '" stroke="currentColor" stroke-opacity="' + (v === 0 ? '.32' : '.13') + '" stroke-width="1"/>';
+    g += '<text x="' + (L - 5) + '" y="' + (Y(v) + 3).toFixed(1) + '" text-anchor="end" font-size="8" font-weight="800" fill="currentColor" fill-opacity=".55">' + v + '</text>';
+  });
+  const pts = vals.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1));
+  g += '<path d="M ' + X(0).toFixed(1) + ',' + Y(0).toFixed(1) + ' L ' + pts.join(' L ') + ' L ' + X(keys.length - 1).toFixed(1) + ',' + Y(0).toFixed(1) + ' Z" fill="var(--gold)" fill-opacity=".13"/>';
+  g += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+  vals.forEach((v, i) => { if (statDayRec(keys[i])) g += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="2.7" fill="var(--gold)" stroke="var(--paper)" stroke-width="1.4"/>'; });
+  [0, Math.floor(keys.length / 2), keys.length - 1].forEach(i => {
+    const anc = i === 0 ? 'start' : (i === keys.length - 1 ? 'end' : 'middle');
+    const x = i === 0 ? L : (i === keys.length - 1 ? W - R : X(i));
+    g += '<text x="' + x.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="' + anc + '" font-size="8" font-weight="800" fill="currentColor" fill-opacity=".55">' + keys[i].slice(5).replace('-', '/') + '</text>';
+  });
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 14일 총점 그래프" style="color:var(--mut)">' + g + '</svg>';
+}
+function paintStats(){
+  $$('#stTabs button').forEach(b => {
+    const on = b.getAttribute('data-st') === statTab;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const rp = $('#stRadarPanel'), cp = $('#stRecPanel');
+  if (rp) rp.hidden = statTab !== 'radar';
+  if (cp) cp.hidden = statTab !== 'rec';
+  const vals = AXES.map(a => axisPct(a.k));
+  drawRadar($('#stRadar'), vals, { cx: 110, cy: 104, r: 68 });
+  const ax = $('#stAxes');
+  if (ax) ax.innerHTML = AXES.map((a, i) =>
+    '<div class="st-axis"><em>' + a.nm + '</em><span class="bar"><i style="width:' + vals[i] + '%"></i></span><b>' + vals[i] + '%</b></div>'
+  ).join('');
+  const keys = statDays(14);
+  const recs = keys.map(k => statDayRec(k)).filter(Boolean);
+  const avg = recs.length ? Math.round(recs.reduce((s, r) => s + r.pct, 0) / recs.length) : null;
+  const avgEl = $('#stAvg'), subEl = $('#stAvgSub');
+  if (avgEl) avgEl.innerHTML = avg == null ? '—' : (avg + '<small>점</small>');
+  if (subEl) subEl.textContent = recs.length ? ('기록한 날 ' + recs.length + '일 · 100점 만점') : '오늘의 레슨을 하면 채워져요';
+  const ch = $('#stChart'); if (ch) ch.innerHTML = statChart(keys);
+  const rows = statDays(30).map(k => ({ k: k, r: statDayRec(k) })).filter(x => x.r).reverse().slice(0, 7);
+  const tb = $('#stTable');
+  if (tb) {
+    tb.innerHTML = '<tr><th>날짜</th><th>총점</th><th>맞힌 문제</th><th>시도</th></tr>' +
+      (rows.length ? rows.map(x => {
+        const d = new Date(x.k + 'T12:00:00');
+        return '<tr><td>' + x.k.slice(5).replace('-', '/') + ' (' + DAY_NM[d.getDay()] + ')</td><td>' + x.r.pct + '</td><td>' + x.r.ok + '</td><td>' + x.r.n + '</td></tr>';
+      }).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--mut);font-weight:800;padding:14px 2px">아직 기록이 없어요</td></tr>');
+  }
+}
+
 /* ---------- 무대 상점 ---------- */
 let shopTab = 'stage';
 const availStars = () => Math.max(0, state.stars - (state.spent || 0));
@@ -3985,21 +4482,42 @@ function paintBuddySheet() {
     $$('.bcard', g).forEach(x => x.classList.toggle('sel', x === el));
     openPop(pendingBuddy);
   }));
-  const pre = $('#duoPre');
-  if (pendingDuo && duetPick.length === 2) pre.hidden = false; else pre.hidden = true;
+  const pre = $('#duoModal');
+  if (pre && !(pendingDuo && duetPick.length === 2)) pre.hidden = true;
+  const hint = $('#duetHint');
+  if (hint) hint.hidden = !pendingDuo;
 }
 function showDuo() {
   const a = buddyById(duetPick[0]), b = buddyById(duetPick[1]);
-  $('#duoImg1').src = 'assets/buddies/' + a.id + '.webp';
-  $('#duoImg2').src = 'assets/buddies/' + b.id + '.webp';
+  const im1 = $('#duoImg1'), im2 = $('#duoImg2');
+  if (im1) im1.src = 'assets/buddies/' + a.id + '.webp';
+  if (im2) im2.src = 'assets/buddies/' + b.id + '.webp';
   $('#duoName1').textContent = a.name;
   $('#duoName2').textContent = b.name;
-  const pre = $('#duoPre');
-  pre.hidden = false;
-  pre.style.animation = 'none'; void pre.offsetWidth; pre.style.animation = '';
+  const line1 = $('#duoLine1'), line2 = $('#duoLine2');
+  if (line1) line1.textContent = pick(SHORT_SAY);
+  if (line2) line2.textContent = '';
+  const c1 = $('#duoCard1'), c2 = $('#duoCard2');
+  if (c1) c1.classList.remove('talk');
+  if (c2) c2.classList.remove('talk');
+  const modal = $('#duoModal');
+  if (modal) { modal.hidden = false; }
+  document.body.style.overflow = 'hidden';
   Sound.init();
-  playVoice(a.id, true);
-  setTimeout(() => playVoice(b.id, true), 1000);
+  setTimeout(()=>{ if (c1) c1.classList.add('talk'); playVoice(a.id, true); }, 120);
+  setTimeout(()=>{
+    if (line2) line2.textContent = (a.id === b.id) ? '둘 다 고르면 안 돼!' : pick(SHORT_SAY);
+    if (c2) c2.classList.add('talk');
+    playVoice(b.id, true);
+  }, 1150);
+}
+function closeDuoPopup(){
+  const modal = $('#duoModal');
+  if (modal) modal.hidden = true;
+  duetPick = [];
+  stopAllAudio();
+  paintBuddySheet();
+  document.body.style.overflow = $('#sheetBuddy') && !$('#sheetBuddy').hidden ? 'hidden' : '';
 }
 function applyDuo() {
   if (duetPick.length < 2) { toast('두 친구를 골라 주세요'); return; }
@@ -4007,14 +4525,17 @@ function applyDuo() {
   state.buddy = duetPick[0];
   state.buddy2 = duetPick[1];
   save(); paintBuddy();
+  const modal = $('#duoModal'); if (modal) modal.hidden = true;
   $('#sheetBuddy').hidden = true;
   document.body.style.overflow = '';
   toast(buddyById(state.buddy).name + ' · ' + buddyById(state.buddy2).name + ' 듀엣 무대!');
+  setTimeout(()=> playVoice(state.buddy, true), 260);
 }
 function closeBuddySheet(apply) {
   if (apply && !pendingDuo) {
     if (pendingBuddy) { state.buddy = pendingBuddy; state.duet = false; save(); paintBuddy(); playVoice(state.buddy, true); }
   }
+  const modal = $('#duoModal'); if (modal) modal.hidden = true;
   $('#sheetBuddy').hidden = true;
   document.body.style.overflow = '';
 }
@@ -4049,6 +4570,16 @@ function paintStars() {
 /* ---------- 화면 전환 ---------- */
 const SCREENS = ['scrHome', 'scrPlay', 'scrDaily', 'scrQuiz', 'scrRhythm', 'scrResult', 'scrBadges'];
 function show(id) {
+  /* 04 · 페이지를 옮기면 지금 울리던 소리를 바로 끊어요 */
+  stopAllAudio();
+  if (id !== 'scrRhythm') {
+    R.running = false;
+    if (R.raf) { cancelAnimationFrame(R.raf); R.raf = null; }
+    clearTimeout(R.autoAdvance); R.autoAdvance = null;
+  }
+  if (id !== 'scrQuiz' && QRH.stop) QRH.stop();
+  const cel = $('#celebrate');
+  if (cel && !cel.hidden) closeCelebrate();
   SCREENS.forEach(s => { const el = $('#' + s); if (el) el.hidden = (s !== id); });
   window.scrollTo(0, 0);
   if (id !== 'scrResult') stopFireworks();
@@ -4084,8 +4615,12 @@ function renderDaily() {
   $('#dlSub').textContent = 'Lv.' + levelNow() + ' · ' + part.sub;
   $('#dlGoal').textContent = part.goal;
   const pct = dailyProgress(part.k);
-  const ring = $('#dlRing'); if (ring) ring.style.setProperty('--p', pct);
+  const ring = $('#dlRing');
+  if (ring) { ring.style.setProperty('--p', pct); ring.classList.toggle('full', pct >= 100); }
+  const cardEl = $('#dlCard'); if (cardEl) cardEl.classList.toggle('full', pct >= 100);
   $('#dlPct').textContent = pct + '%';
+  const goalEl = $('#dlGoal');
+  if (goalEl) goalEl.textContent = pct >= 100 ? (part.goal + ' · 100% 완료!') : part.goal;
   const cta = $('#dlStart');
   cta.textContent = (pct ? '오늘의 ' + part.nm + ' 한 번 더' : '오늘의 ' + part.nm + ' 시작');
   cta.classList.toggle('done', !!pct);
@@ -4128,7 +4663,7 @@ function renderDaily() {
 }
 function startDailyPart() {
   const part = DAILY_PARTS.find(p => p.k === dailyPart) || DAILY_PARTS[0];
-  if (part.mode === 'rhythm_only') { renderRhythm(); return; }
+  if (part.mode === 'rhythm_only') { R.daily = true; R.chain = false; renderRhythm(); return; }
   startQuiz(part.mode);
 }
 
@@ -4195,7 +4730,7 @@ function bind() {
   $$('#camTog button').forEach(b => b.addEventListener('click', () => setCam(b.getAttribute('data-cam'))));
   // 홈 카드
   $('#dailyBtn').addEventListener('click', () => openDaily('melody'));
-  $('#playBtn').addEventListener('click', () => show('scrPlay'));
+  $('#freePlayBtn').addEventListener('click', () => show('scrPlay'));
   $('#playBack').addEventListener('click', () => show('scrHome'));
   $('#linksT').addEventListener('click', () => {
     const open = $('#linksT').getAttribute('aria-expanded') !== 'true';
@@ -4208,6 +4743,7 @@ function bind() {
   $('#bdWrite').addEventListener('click', writeBoard);
   // 데일리
   $('#dlHome').addEventListener('click', () => show('scrHome'));
+  $('#dlStatsBtn').addEventListener('click', () => openStats('radar'));
   $$('#dlTabs button').forEach(b => b.addEventListener('click', () => { dailyPart = b.getAttribute('data-p'); renderDaily(); }));
   $('#dlStart').addEventListener('click', startDailyPart);
   let dz = 1;
@@ -4217,7 +4753,7 @@ function bind() {
   $('#modeMelody').addEventListener('click', () => startQuiz('melody'));
   $('#modeChord').addEventListener('click', () => startQuiz('chord'));
   $('#modeInst').addEventListener('click', () => startQuiz('inst'));
-  $('#modeRhythm').addEventListener('click', () => renderRhythm());
+  $('#modeRhythm').addEventListener('click', () => { R.daily = false; R.chain = false; renderRhythm(); });
   // 프로필 · 상점
   $('#profClose').addEventListener('click', closeProfile);
   $('#shopClose').addEventListener('click', closeShop);
@@ -4242,26 +4778,44 @@ function bind() {
   $('#popPick').addEventListener('click', choosePop);
   $('#popVoice').addEventListener('click', () => { if (popId) playVoice(popId, true); });
   // 퀴즈
-  $('#playBtn2') && $('#playBtn2').addEventListener('click', () => {});
-  $('#playBtn0');
-  $('#btn');
+  const qplay = $('#quizPlay');
+  if (qplay) qplay.addEventListener('click', () => {
+    if (!S) return;
+    const q = S.items[S.idx];
+    if (!q || q.kind === 'rhythm' || !q.audio) return;
+    Sound.init();
+    playAudioSpec(q.audio);
+    qplay.classList.remove('tap'); void qplay.offsetWidth; qplay.classList.add('tap');
+  });
   $('#nextBtn').addEventListener('click', nextQ);
   $('#quizBack').addEventListener('click', () => {
+    stopAllAudio();
     if (S && (S.correct > 0 || S.wrong.length > 0)) {
-      if (confirm('그만할까요? 지금까지 모은 별은 그대로 남아요.')) { stopMelody(); S = null; show('scrHome'); paintStars(); }
-    } else { stopMelody(); S = null; show('scrHome'); }
+      if (confirm('그만할까요? 지금까지 모은 별은 그대로 남아요.')) { S = null; show('scrHome'); paintStars(); }
+    } else { S = null; show('scrHome'); }
   });
-  $('#rhBack').addEventListener('click', () => { R.running = false; if (R.raf) cancelAnimationFrame(R.raf); stopMelody(); show('scrHome'); });
+  $('#rhBack').addEventListener('click', () => { R.running = false; if (R.raf) cancelAnimationFrame(R.raf); clearTimeout(R.autoAdvance); R.autoAdvance = null; stopAllAudio(); show('scrHome'); });
   $('#rhStart').addEventListener('click', rhythmStart);
   $('#rhPad').addEventListener('pointerdown', rhythmTap);
-  $('#resHome').addEventListener('click', () => { stopMelody(); show('scrHome'); paintStars(); });
-  $('#resAgain').addEventListener('click', () => {
-    const m = S ? S.mode : 'daily';
-    stopMelody();
-    startQuiz(m);
-  });
+  $('#resHome').addEventListener('click', () => { stopAllAudio(); openDaily(dailyPart); });
+  $('#resAgain').addEventListener('click', continueNext);
   $('#badgeBtn').addEventListener('click', renderBadges);
   $('#bgBack').addEventListener('click', () => { show('scrHome'); paintStars(); });
+  // 듀엣 정중앙 팝업
+  const dclose = $('#duoClose'), dcancel = $('#duoCancel'), dmodal = $('#duoModal');
+  if (dclose) dclose.addEventListener('click', closeDuoPopup);
+  if (dcancel) dcancel.addEventListener('click', closeDuoPopup);
+  if (dmodal) dmodal.addEventListener('click', e => { if (e.target.id === 'duoModal') closeDuoPopup(); });
+  const dok = $('#duoOk'); if (dok) dok.addEventListener('click', applyDuo);
+  // 능력치 모달
+  const stc = $('#stClose'); if (stc) stc.addEventListener('click', closeStats);
+  const stm = $('#sheetStats');
+  if (stm) stm.addEventListener('click', e => { if (e.target.id === 'sheetStats') closeStats(); });
+  $$('#stTabs button').forEach(b => b.addEventListener('click', () => { statTab = b.getAttribute('data-st'); paintStats(); }));
+  // 전체 완료 축하
+  const ch = $('#celeHome'), cd = $('#celeDaily');
+  if (ch) ch.addEventListener('click', () => { closeCelebrate(); show('scrHome'); paintStars(); });
+  if (cd) cd.addEventListener('click', () => { closeCelebrate(); openDaily(dailyPart); });
   document.addEventListener('keydown', e => {
     if ($('#scrQuiz').hidden) return;
     const n = parseInt(e.key, 10);
