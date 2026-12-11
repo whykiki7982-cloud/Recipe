@@ -6,7 +6,7 @@
 <title>연호 키즈 스튜디오</title>
 <meta name="description" content="연호 스튜디오의 패밀리 룩 그대로 — 귀로 듣고 맞히는 키즈 음악 놀이, 데일리 레슨과 아주 쉬운 박자 연주">
 <meta name="theme-color" content="#FFFDF7">
-<meta name="app-build" content="yhq-kids-v13">
+<meta name="app-build" content="yhq-kids-v14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
@@ -135,24 +135,24 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
 .chip-btn:active{transform:scale(.96)}
 
 /* ── 데일리 카드 ───────────────────────── */
-.daily{
+.daily-hero{
   margin-top:14px; width:100%; text-align:left; position:relative; overflow:hidden;
   padding:18px 18px 16px; border-radius:26px;
   background:linear-gradient(140deg,#5B34B8 0%,#7C4DDA 46%,#A46BE8 100%);
   color:#fff; box-shadow:0 16px 34px rgba(103,60,190,.28);
   display:block;
 }
-.daily::before{
+.daily-hero::before{
   content:""; position:absolute; right:-30px; bottom:-60px; width:190px; height:190px; border-radius:50%;
   background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), rgba(255,255,255,0) 68%);
 }
-.daily::after{
+.daily-hero::after{
   content:""; position:absolute; left:-40px; top:-70px; width:160px; height:160px; border-radius:50%;
   background:radial-gradient(circle at 60% 40%, rgba(255,224,140,.28), rgba(255,224,140,0) 70%);
 }
 .daily-top{display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:850; letter-spacing:.02em; color:#FFE9AE}
-.daily h2{margin:8px 0 6px; font-size:22px; font-weight:900; letter-spacing:-.04em; position:relative; z-index:1}
-.daily p{margin:0; font-size:13px; font-weight:650; color:#EADFFF; line-height:1.5; position:relative; z-index:1}
+.daily-hero h2{margin:8px 0 6px; font-size:22px; font-weight:900; letter-spacing:-.04em; position:relative; z-index:1}
+.daily-hero p{margin:0; font-size:13px; font-weight:650; color:#EADFFF; line-height:1.5; position:relative; z-index:1}
 .daily-foot{display:flex; align-items:center; gap:8px; margin-top:14px; position:relative; z-index:1; flex-wrap:wrap}
 .daily-go{
   display:inline-flex; align-items:center; gap:7px; height:46px; padding:0 18px; border-radius:14px;
@@ -505,7 +505,7 @@ main{flex:1; min-height:0; display:flex; flex-direction:column}
 /* ── 작은 화면 ─────────────────────── */
 @media (max-width:374px){
   .qtext{font-size:19px}
-  .daily h2{font-size:20px}
+  .daily-hero h2{font-size:20px}
   .mode{min-height:126px}
   .buddy-hero{min-height:204px}
   .bh-pic{height:204px; flex-basis:45%}
@@ -986,7 +986,8 @@ html[data-cm="dark"] .hm-head h1 em,html[data-cm="cognac"] .hm-head h1 em,html[d
 .sh-figs .fig.dancing .still{display:none}
 .sh-figs .fig.dancing video{display:block}
 .sh-figs .fig.no-video .still{animation:buddyBob 2.2s ease-in-out infinite; transform-origin:50% 100%}
-.sh-figs .fig.duo{max-width:50%}
+.sh-figs .fig.duo{max-width:50%; height:92%}
+.sh-figs .fig.duo img.still,.sh-figs .fig.duo video{transform:scale(calc(var(--fs,1) * .98))}
 .sh-band{position:absolute; left:0; right:0; bottom:10%; height:44%; pointer-events:none; z-index:0;
   display:flex; align-items:flex-end; justify-content:space-between; gap:0; padding:0 10px}
 .sh-band img{height:70%; width:auto; object-fit:contain; opacity:.95; filter:drop-shadow(0 8px 12px rgba(0,0,0,.45)); animation:bandSway 3.4s ease-in-out infinite; transform-origin:50% 100%}
@@ -1000,6 +1001,19 @@ html[data-cm="dark"] .hm-head h1 em,html[data-cm="cognac"] .hm-head h1 em,html[d
 /* 머리가 큰 친구(하프물범)는 아주 가까이에서도 정수리가 잘리지 않게 */
 .stage-hero:has(.fig[data-ch="seal"])[data-cam="close2"] .sh-cam{transform-origin:50% 22%; --cam-s:2.05; --cam-y:0}
 .stage-hero[data-cam="full"] .sh-cam{transform-origin:50% 78%; --cam-s:1; --cam-y:0}
+/* 듀엣 — 두 친구가 나란히 서므로 가까이 볼 때도 좌우로 잘리지 않게 가운데로 모아요 */
+.stage-hero[data-duo="1"][data-cam="close"] .sh-cam{transform-origin:50% 0%; --cam-s:1.08; --cam-y:0}
+.stage-hero[data-duo="1"][data-cam="close2"] .sh-cam{transform-origin:50% 0%; --cam-s:1.18; --cam-y:0}
+.stage-hero[data-duo="1"]:has(.fig[data-ch="seal"])[data-cam="close"] .sh-cam{transform-origin:50% 0%; --cam-s:1.05; --cam-y:0}
+.stage-hero[data-duo="1"]:has(.fig[data-ch="seal"])[data-cam="close2"] .sh-cam{transform-origin:50% 0%; --cam-s:1.12; --cam-y:0}
+.stage-hero[data-duo="1"][data-cam="close"] .fig.duo:first-of-type{transform:translateX(10%)}
+.stage-hero[data-duo="1"][data-cam="close"] .fig.duo:last-of-type{transform:translateX(-10%)}
+.stage-hero[data-duo="1"][data-cam="close2"] .fig.duo:first-of-type{transform:translateX(13%)}
+.stage-hero[data-duo="1"][data-cam="close2"] .fig.duo:last-of-type{transform:translateX(-13%)}
+.stage-hero[data-duo="1"]:has(.fig[data-ch="seal"])[data-cam="close"] .fig.duo:first-of-type{transform:translateX(7%)}
+.stage-hero[data-duo="1"]:has(.fig[data-ch="seal"])[data-cam="close"] .fig.duo:last-of-type{transform:translateX(-7%)}
+.stage-hero[data-duo="1"]:has(.fig[data-ch="seal"])[data-cam="close2"] .fig.duo:first-of-type{transform:translateX(9%)}
+.stage-hero[data-duo="1"]:has(.fig[data-ch="seal"])[data-cam="close2"] .fig.duo:last-of-type{transform:translateX(-9%)}
 /* 무대 위 컨트롤 바 (무대는 아무것도 가리지 않아요) */
 .stage-bar{display:flex; align-items:center; gap:6px; margin:0 0 9px; min-width:0}
 .cam-seg{display:flex; gap:2px; padding:3px; border-radius:999px; background:var(--surface2);
@@ -1051,6 +1065,7 @@ html[data-cm="dark"] .hm-head h1 em,html[data-cm="cognac"] .hm-head h1 em,html[d
 .hm-2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; align-items:stretch}
 .hm-card{
   position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  margin:0; align-self:stretch;
   height:100%; min-height:152px;
   gap:0; padding:14px 10px 12px; border-radius:20px; text-align:center;
   background:var(--paper); border:1px solid var(--line); box-shadow:var(--sh);
@@ -1381,6 +1396,13 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
 .sheet-foot .ghost{background:var(--surface2); border:1px solid var(--line); color:var(--ink2)}
 .sheet-foot .prim{background:linear-gradient(150deg,var(--accent),color-mix(in srgb,var(--accent) 74%,#000 26%)); color:#fff; border:0}
 .buddy-card .bc-stage{background:linear-gradient(170deg, color-mix(in srgb, var(--accent) 60%, #000 20%), color-mix(in srgb, var(--accent) 24%, #000 50%))}
+
+/* ============================================================
+   v14 · 홈 두 카드(데일리 레슨·자유 놀이터) 높낮이·여백 정확히 맞춤 ·
+         듀엣 무대 머리끝 위 여유 · 가까이/아주 가까이에서 좌우로 잘리지
+         않게 두 친구를 가운데로 모음
+   ============================================================ */
+.v14-note{display:none}
 
 /* ============================================================
    v13 · 키즈 타이틀 · 북 모양 패드 · 황금 100% · 전체 완료 축하 ·
@@ -4211,6 +4233,8 @@ function paintBuddy() {
   $('#heroPic2').setAttribute('data-ch', b2.id);
   $('#heroPic').classList.toggle('duo', duo);
   $('#heroPic2').classList.toggle('duo', duo);
+  const heroEl = $('#stageHero');
+  if (heroEl) heroEl.setAttribute('data-duo', duo ? '1' : '0');
   $('#heroName').textContent = duo ? (b.name + ' · ' + b2.name) : b.name;
   const names = duo ? '두 친구와 함께 놀아요!' : (b.name + '와 함께 놀아요!');
   $('#duetLb').textContent = duo ? '듀엣 중' : '듀엣';
