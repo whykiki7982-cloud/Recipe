@@ -1,5 +1,5 @@
-/* 연호 퀴즈 스튜디오 (키즈) — 캐시 v6 */
-const CACHE = 'yhq-kids-v6';
+/* 연호 퀴즈 스튜디오 (키즈) — 캐시 v7 */
+const CACHE = 'yhq-kids-v7';
 const CORE = [
   './',
   'index.html',
