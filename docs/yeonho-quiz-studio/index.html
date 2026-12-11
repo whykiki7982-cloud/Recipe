@@ -1597,8 +1597,8 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
 
       <div class="qcard">
         <div class="qtop">
-          <div class="qkicker" id="qKicker">🎵 한 음</div>
-          <span class="streak" id="streakChip" hidden>🔥 2연속</span>
+          <div class="qkicker" id="qKicker">한 음</div>
+          <span class="streak" id="streakChip" hidden>2연속</span>
         </div>
         <h2 class="qtext" id="qText">두 번째 소리가 더 높았나요, 낮았나요?</h2>
         <p class="qsub" id="qSub">아래 버튼을 눌러 소리를 들어 보세요.</p>
@@ -2265,7 +2265,7 @@ function playAudioSpec(spec, silent){
   stopMelody();
   if(clipBusyUntil) stopClip();      // 문제 소리가 우선 — 응원 목소리는 잠깐 멈춰요
   Sound.init();
-  if(!Sound.on){ if(!silent) toast('먼저 오른쪽 위 🔊 소리를 켜 주세요'); return; }
+  if(!Sound.on){ if(!silent) toast('오른쪽 위 소리를 켜 주세요'); return; }
   const wave = $('#wave'), btn = $('#playBtn');
   wave.classList.add('on'); btn.classList.add('playing');
   $('#orb').classList.add('on');
@@ -2369,7 +2369,7 @@ function addStars(n){
     if(state.stars >= b.at && state.badges.indexOf(b.id)<0){
       state.badges.push(b.id);
       const bd = buddyById(b.who);
-      toast('🎁 새 스티커! ' + bd.name + ' 「' + b.name + '」');
+      toast('새 스티커! ' + bd.name + ' 「' + b.name + '」');
       Sound.init(); Sound.chime(0.15);
     }
   });
@@ -2379,7 +2379,7 @@ function paintStars(){
   $('#starTot').textContent = state.stars;
   $('#bgStar').textContent = state.stars + '개 모았어요';
   const next = BADGES.find(b=> state.stars < b.at);
-  $('#bgNext').textContent = next ? ('다음 스티커까지 ' + (next.at-state.stars) + '개!') : '모든 스티커를 모았어요! 🎉';
+  $('#bgNext').textContent = next ? ('다음 스티커까지 ' + (next.at-state.stars) + '개!') : '모든 스티커를 모았어요!';
   $('#dailyDone').hidden = !today().daily;
   const t = today();
   $$('#stampDots .dot').forEach(d=>{
@@ -2388,7 +2388,7 @@ function paintStars(){
     d.classList.toggle('on', !!on);
   });
   const got = ['melody','chord','inst','rhythm','daily'].filter(k=>t[k]).length;
-  $('#stampTxt').textContent = got===0 ? '아직 비어 있어요. 데일리 레슨으로 채워 봐요!' : (got===5 ? '오늘 도장 5개를 모두 모았어요! 🎉' : ('오늘 ' + got + '개를 채웠어요. 조금만 더!'));
+  $('#stampTxt').textContent = got===0 ? '아직 비어 있어요. 데일리 레슨으로 채워 봐요!' : (got===5 ? '오늘 도장 5개를 모두 모았어요!' : ('오늘 ' + got + '개를 채웠어요. 조금만 더!'));
   const bm = state.best.melody, bc = state.best.chord, bi = state.best.inst;
   $('#bestMelody').hidden = !bm; $('#bestMelody').textContent = '최고 ' + bm + '/10';
   $('#bestChord').hidden = !bc;  $('#bestChord').textContent  = '최고 ' + bc + '/8';
@@ -2808,7 +2808,7 @@ function renderQ(){
   $('#qKicker').textContent = stripEmoji(q.kicker);
   $('#qKicker').className = 'qkicker ' + (q.kickerCls||'');
   const sc = $('#streakChip');
-  if(sc){ sc.hidden = (S.streak||0) < 2; sc.textContent = '🔥 ' + (S.streak||0) + '연속!'; }
+  if(sc){ sc.hidden = (S.streak||0) < 2; sc.textContent = (S.streak||0) + '연속!'; }
   $('#qText').textContent = q.text;
   $('#qSub').textContent = q.sub;
   $('#qSay').textContent = q.say;
@@ -2948,23 +2948,23 @@ function rhPaint(ui, bp){
     ui.ico.classList.toggle('bob', listening);
     if(ph==='lead' || ph==='demo'){
       ui.big.className = 'big';
-      ui.big.textContent = '👀 먼저 들어봐!';
+      ui.big.textContent = '먼저 들어봐!';
       ui.sub.textContent = '(시범) 이렇게 치는 거야';
-      ui.ico.textContent = '👂';
+      ui.ico.innerHTML = VI('ear');
       ui.padTxt.textContent = '지금은 듣는 중!';
     }else if(ph==='count'){
-      ui.ico.textContent = '🎧';
+      ui.ico.innerHTML = VI('ear');
       ui.padTxt.textContent = '곧 시작!';
     }else{
       ui.ico.innerHTML = VI('hand');
       ui.padTxt.textContent = '여기를 톡톡!';
     }
-    if(ui.chip) ui.chip.textContent = (ph==='count') ? '🎧 곧 시작!' : '👂 지금은 듣는 중!';
+    if(ui.chip) ui.chip.textContent = (ph==='count') ? '곧 시작!' : '지금은 듣는 중!';
     if(ui.active && ui.startBtn){
       if(ph==='play'){ ui.startBtn.hidden = true; }
       else {
         ui.startBtn.hidden = false; ui.startBtn.disabled = true;
-        ui.startBtn.textContent = (ph==='count') ? '🎧 셋·둘·하나…' : '👂 시범 듣는 중…';
+        ui.startBtn.textContent = (ph==='count') ? '셋·둘·하나…' : '시범 듣는 중…';
       }
     }
   }
@@ -2992,12 +2992,12 @@ function rhPaint(ui, bp){
 function rhResetUI(ui){
   ui._ph=''; ui._idx=-1; ui._prev=null; ui.active=false;
   if(ui.startBtn){ ui.startBtn.disabled=false; }
-  if(ui.chip) ui.chip.textContent='👂 지금은 듣는 중!';
+  if(ui.chip) ui.chip.textContent='지금은 듣는 중!';
   ui.phase.hidden = true;
   ui.phase.classList.remove('pop');
   ui.pad.classList.remove('listening','demo-hit');
   ui.big.className = 'big';
-  ui.big.textContent = '👀 먼저 들어봐!';
+  ui.big.textContent = '먼저 들어봐!';
   ui.sub.textContent = '(시범) 이렇게 치는 거야';
   ui.ico.innerHTML = VI('hand');
   ui.ico.classList.remove('bob');
@@ -3007,7 +3007,7 @@ function rhResetUI(ui){
 
 /* ---------- 데일리 안의 박자 단계 ---------- */
 function renderDailyRhythm(){
-  $('#qKicker').textContent = '🥁 쉬운 박자';
+  $('#qKicker').textContent = '쉬운 박자';
   $('#qKicker').className = 'qkicker mint';
   $('#qText').textContent = '박자에 맞춰 톡톡! 네 번씩 두 번!';
   $('#qSub').textContent = '먼저 시범을 한 번 듣고, 셋·둘·하나·시작! 하고 같이 해요.';
@@ -3023,7 +3023,7 @@ function renderDailyRhythm(){
     '<div class="beats" id="dqBeats"><i></i><i></i><i></i><i></i></div>'+
     '<button class="rh-pad" id="dqPad"><div class="judge" id="dqJudge"></div>'+
       '<div class="rh-tap"><div class="inner"><div class="ph" id="dqPh">'+VI('hand')+'</div><div class="pt" id="dqPt">여기를 톡톡!</div></div></div>'+
-      '<div class="rh-phase" id="dqPhase" hidden><div class="big" id="dqPhaseBig">👀 먼저 들어봐!</div><div class="small" id="dqPhaseSub">(시범) 이렇게 치는 거야</div><div class="listenchip" id="dqChip">👂 지금은 듣는 중!</div></div>'+
+      '<div class="rh-phase" id="dqPhase" hidden><div class="big" id="dqPhaseBig">먼저 들어봐!</div><div class="small" id="dqPhaseSub">(시범) 이렇게 치는 거야</div><div class="listenchip" id="dqChip">지금은 듣는 중!</div></div>'+
     '</button>'+
     '<div class="rh-stat">'+
       '<div class="s"><b id="dqAcc">—</b><span>정확도</span></div>'+
@@ -3071,7 +3071,7 @@ function renderDailyRhythm(){
       S.stars += gain;
       if(gain) addStars(gain);
     }
-    judge.textContent = st>0 ? ('⭐'.repeat(st)+' 짝짝!') : '끝까지 해 봤어!';
+    judge.textContent = st>0 ? ('★'.repeat(st)+' 짝짝!') : '끝까지 해 봤어!';
     judge.className = 'judge show ' + (st>0?'perfect':'good');
     startBtn.hidden = true;
     S.answered = true; S._rhythmStars = st;
@@ -3093,15 +3093,15 @@ function renderDailyRhythm(){
   }
   function begin(){
     Sound.init();
-    if(!Sound.on){ toast('먼저 오른쪽 위 🔊 소리를 켜 주세요'); return; }
+    if(!Sound.on){ toast('오른쪽 위 소리를 켜 주세요'); return; }
     stopMelody(); stopClip(); reset();
     ui._started = false; ui.active = true;
     const sang = playClip('letsgo');
     const wait = sang ? Math.min(1.7, clipLeft()/1000) : 0;
     const sched = rhSchedule(bpm, plan, [0,2,4,6], wait);
     spb = sched.spb; t0 = sched.t0;
-    startBtn.hidden = false; startBtn.disabled = true; startBtn.textContent = '👂 시범 듣는 중…';
-    note.textContent='👀 먼저 들어봐! 그다음 셋·둘·하나·시작! 하고 같이 쳐요.';
+    startBtn.hidden = false; startBtn.disabled = true; startBtn.textContent = '시범 듣는 중…';
+    note.textContent='먼저 들어봐! 그다음 셋·둘·하나·시작! 하고 같이 쳐요.';
     $('#qSay').textContent='먼저 내가 한 번 쳐 볼게. 잘 들어 봐!';
     running=true;
     raf=requestAnimationFrame(loop);
@@ -3114,7 +3114,7 @@ function renderDailyRhythm(){
     if(bp < RH.START){
       if(!ui._lockAt || performance.now()-ui._lockAt > 1600){
         ui._lockAt = performance.now();
-        toast(ui._ph==='count' ? '곧 시작! 조금만 기다려 👂' : '지금은 듣는 중! 이제 곧 네 차례야 👀');
+        toast(ui._ph==='count' ? '곧 시작! 조금만 기다려' : '지금은 듣는 중! 이제 곧 네 차례야');
       }
       return;
     }
@@ -3175,7 +3175,7 @@ function finish(){
   $('#resCorrect').textContent = correct + '/' + quizTotal;
   $('#resStars').textContent = '+' + gained;
   const bestNow = mode==='melody'?state.best.melody : mode==='chord'?state.best.chord : mode==='inst'?state.best.inst : null;
-  $('#resBest').textContent = bestNow==null ? ((state.rhythmBest.p1||0)?('⭐'+state.rhythmBest.p1):'—') : (bestNow + '/' + quizTotal);
+  $('#resBest').textContent = bestNow==null ? ((state.rhythmBest.p1||0)?('★'+state.rhythmBest.p1):'—') : (bestNow + '/' + quizTotal);
 
   const rb = $('#reviewBox'), rl = $('#reviewList');
   if(S.wrong.length){
@@ -3222,7 +3222,7 @@ function renderRhythm(){
   const pats = $('#pats');
   pats.innerHTML = PATTERNS.map(p=>{
     const best = state.rhythmBest[p.id]||0;
-    const stars = best? ('⭐'+best) : '';
+    const stars = best? ('★'+best) : '';
     return '<button class="pat'+(p.id===R.pat?' on':'')+'" data-p="'+p.id+'"><span>'+p.name+'</span><small>'+p.sub+(stars?' · '+stars:'')+'</small></button>';
   }).join('');
   $$('.pat', pats).forEach(b=> b.addEventListener('click', ()=>{
@@ -3231,7 +3231,7 @@ function renderRhythm(){
   }));
   const p = PATTERNS.find(x=>x.id===R.pat);
   $('#rhNote').textContent = p.tip + ' (1분에 ' + p.bpm + '번)';
-  $('#stBest').textContent = (state.rhythmBest[p.id]||0) ? ('⭐' + (state.rhythmBest[p.id])) : '—';
+  $('#stBest').textContent = (state.rhythmBest[p.id]||0) ? ('★' + (state.rhythmBest[p.id])) : '—';
   $('#rhStart').textContent = '▶ 시작!';
   $('#rhStart').hidden = false;
   $('#judge').className='judge'; $('#judge').textContent='';
@@ -3252,7 +3252,7 @@ function rhythmUI(){
 function rhythmStart(){
   const p = PATTERNS.find(x=>x.id===R.pat);
   Sound.init();
-  if(!Sound.on){ toast('먼저 오른쪽 위 🔊 소리를 켜 주세요'); return; }
+  if(!Sound.on){ toast('오른쪽 위 소리를 켜 주세요'); return; }
   stopMelody();
   stopClip();
   // ▶ 시작! 「레츠꼬」를 먼저 들려주고, 끝나면 시범이 시작돼요
@@ -3263,7 +3263,7 @@ function rhythmStart(){
         hit:new Array(p.beats.length).fill(false), acc:{perfect:0,good:0,miss:0}, phase:'demo' });
   const ui = R.ui || rhythmUI();
   ui.plan = p.beats; ui.startBtn = $('#rhStart'); ui.active = true; rhResetUI(ui); ui.active = true; R.ui = ui;
-  $('#rhStart').hidden = false; $('#rhStart').disabled = true; $('#rhStart').textContent = '👂 시범 듣는 중…';
+  $('#rhStart').hidden = false; $('#rhStart').disabled = true; $('#rhStart').textContent = '시범 듣는 중…';
   $('#rhDots').innerHTML='';
   $('#stAcc').textContent='—'; $('#stHit').textContent='0';
   $('#rhSay').textContent = '먼저 내가 한 번 쳐 볼게. 잘 듣고, 그다음에 같이 해 보자!';
@@ -3293,7 +3293,7 @@ function rhythmTap(e){
   if(bp < RH.START){
     if(!R._lockAt || performance.now()-R._lockAt > 1600){
       R._lockAt = performance.now();
-      toast(R.ui && R.ui._ph==='count' ? '곧 시작! 조금만 기다려 👂' : '지금은 듣는 중! 이제 곧 네 차례야 👀');
+      toast(R.ui && R.ui._ph==='count' ? '곧 시작! 조금만 기다려' : '지금은 듣는 중! 이제 곧 네 차례야');
     }
     return;
   }
@@ -3344,7 +3344,7 @@ function rhythmFinish(){
   $('#rhStart').textContent = '▶ 다시 하기';
   $('#rhStart').hidden = false;
   const jd = $('#judge');
-  if(st>0){ jd.textContent = '⭐'.repeat(st) + ' 짝짝!'; jd.className = 'judge show perfect'; }
+  if(st>0){ jd.textContent = '★'.repeat(st) + ' 짝짝!'; jd.className = 'judge show perfect'; }
   else { jd.textContent = '다시 해 봐요!'; jd.className = 'judge show good'; }
   setTimeout(()=>{ if(!R.running) jd.className='judge'; }, 2600);
   if(st>0){ today().rhythm = true; save(); }
@@ -3403,8 +3403,8 @@ function bind(){
   // 소리
   $('#soundBtn').addEventListener('click', ()=>{
     state.sound = !state.sound; save(); paintSound();
-    if(state.sound){ Sound.init(); Sound.chime(0.02); toast('소리를 켰어요 🔊'); }
-    else { toast('소리를 껐어요 🔇'); stopMelody(); stopClip(); if(voiceEl) try{ voiceEl.pause(); }catch(e){} }
+    if(state.sound){ Sound.init(); Sound.chime(0.02); toast('소리를 켰어요'); }
+    else { toast('소리를 껐어요'); stopMelody(); stopClip(); if(voiceEl) try{ voiceEl.pause(); }catch(e){} }
   });
   // 테마
   $('#themeBtn').addEventListener('click', openTheme);
@@ -3513,7 +3513,7 @@ function paintTheme(){
 function toggleTex(){
   state.tex = !state.tex; save(); paintTheme();
   Sound.init(); Sound.chime(0.02);
-  toast(state.tex ? '가죽 모드를 켰어요 🧥' : '가죽 모드를 껐어요');
+  toast(state.tex === 'leather' ? '가죽 모드를 켰어요' : (state.tex === 'paper' ? '신문지 종이 모드를 켰어요' : '질감을 껐어요'));
 }
 function openTheme(){ paintTheme(); $('#sheetTheme').hidden = false; document.body.style.overflow = 'hidden'; }
 function closeTheme(){ $('#sheetTheme').hidden = true; document.body.style.overflow = ''; }
@@ -4121,7 +4121,7 @@ function paintBoard() {
   const el = $('#bdList');
   if (!rows.length) { el.innerHTML = '<div class="bd-empty">아직 글이 없어요. 첫 글을 남겨 보세요!</div>'; return; }
   el.innerHTML = rows.map(p =>
-    '<button class="bd-item" data-id="' + p.id + '"><b>' + (p.secret ? '🔒 ' : '') + p.t + '</b><p>' + (p.secret ? '비밀글 · 선생님만 볼 수 있어요' : p.s) + '</p>' +
+    '<button class="bd-item" data-id="' + p.id + '"><b>' + (p.secret ? '비밀 · ' : '') + p.t + '</b><p>' + (p.secret ? '비밀글 · 선생님만 볼 수 있어요' : p.s) + '</p>' +
     '<span class="meta"><span class="tag">' + p.who + '</span>' + p.ts + '</span></button>'
   ).join('');
   $$('#bdList .bd-item').forEach(b => b.addEventListener('click', () => {
