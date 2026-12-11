@@ -1,5 +1,5 @@
 /* 연호 퀴즈 스튜디오 (키즈) — 캐시 v8 */
-const CACHE = 'yhq-kids-v8';
+const CACHE = 'yhq-kids-v9';
 const BUD = ['quokka','mask','nagi','snowquokka','miko','eden','dokkaebi','ebi','redpanda'];
 const CORE = [
   './',
@@ -14,8 +14,7 @@ const CORE = [
   'assets/stages/gocheok.webp',
   'assets/stages/haeundae.webp',
   'assets/stages/mars.webp',
-  'assets/band/guitarist.webp', 'assets/band/bassist.webp',
-  'assets/band/drummer.webp', 'assets/band/keyboardist.webp',
+  'assets/stages/underwater.webp',
   'assets/voice/letsgo.mp3', 'assets/voice/goodjob.mp3', 'assets/voice/alldone.mp3'
 ];
 BUD.forEach(b => {

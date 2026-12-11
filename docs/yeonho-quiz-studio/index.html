@@ -6,6 +6,9 @@
 <title>연호 키즈 스튜디오</title>
 <meta name="description" content="연호 스튜디오의 패밀리 룩 그대로 — 귀로 듣고 맞히는 키즈 음악 놀이, 데일리 레슨과 아주 쉬운 박자 연주">
 <meta name="theme-color" content="#FFFDF7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -923,18 +926,24 @@ html[data-tex="leather"] .hlt{border-color:color-mix(in srgb, var(--gold) 42%, t
 .star-chip .ic{width:14px; height:14px; fill:currentColor; stroke:none}
 
 /* ── 홈 머리 ──────────────────────────────────────────────── */
-.hm-head{text-align:center; padding:2px 8px 10px}
+.hm-head{text-align:center; padding:0 8px 8px}
 .hm-head h1{
-  margin:0; font-size:27px; font-weight:900; letter-spacing:-.055em; line-height:1.06;
+  margin:0; font-size:26px; font-weight:900; letter-spacing:-.055em; line-height:1.1; white-space:nowrap;
   color:var(--accent); text-shadow:0 1px 0 color-mix(in srgb,#fff 40%,transparent);
 }
 html[data-cm="dark"] .hm-head h1,html[data-cm="cognac"] .hm-head h1,html[data-cm="forest"] .hm-head h1{color:var(--gold); text-shadow:none}
+.hm-head h1 em{
+  font-style:normal; font-family:"Jua","Gaegu","BMJUA","Apple SD Gothic Neo",-apple-system,sans-serif;
+  font-weight:400; font-size:1.16em; letter-spacing:-.02em; color:var(--accent);
+  padding:0 2px; text-shadow:0 2px 0 color-mix(in srgb,#fff 40%,transparent);
+}
+html[data-cm="dark"] .hm-head h1 em,html[data-cm="cognac"] .hm-head h1 em,html[data-cm="forest"] .hm-head h1 em{color:#8C6BE8}
 .hm-head p{margin:4px 0 0; font-size:10px; font-weight:850; letter-spacing:.1em; color:var(--mut); text-transform:uppercase}
 
 /* ── 무대 ─────────────────────────────────────────────────── */
 .stage-hero{
   position:relative; border-radius:24px; overflow:hidden; isolation:isolate;
-  aspect-ratio:4/3; max-height:300px; background:#1b120a;
+  height:clamp(258px, 52vh, 348px); background:#1b120a;
   border:1px solid color-mix(in srgb, var(--gold) 34%, transparent);
   box-shadow:0 20px 44px -26px rgba(60,30,0,.75);
 }
@@ -950,10 +959,10 @@ html[data-cm="dark"] .hm-head h1,html[data-cm="cognac"] .hm-head h1,html[data-cm
 }
 .sh-figs{
   position:absolute; left:0; right:0; bottom:0; height:100%; z-index:1;
-  display:flex; align-items:flex-end; justify-content:center; gap:2px; padding:0 2px 2px;
+  display:flex; align-items:flex-end; justify-content:center; gap:2px; padding:0 12px 2px;
 }
 .sh-figs .fig{
-  position:relative; flex:1 1 0; max-width:52%; height:100%;
+  position:relative; flex:1 1 0; max-width:62%; height:100%;
   display:grid; place-items:end center; overflow:visible;
 }
 .sh-figs .fig img.still,.sh-figs .fig video{
@@ -961,14 +970,14 @@ html[data-cm="dark"] .hm-head h1,html[data-cm="cognac"] .hm-head h1,html[data-cm
   filter:drop-shadow(0 10px 14px rgba(20,8,0,.45));
   transform:scale(var(--fs,1)); transform-origin:50% 100%;
 }
-.sh-figs .fig[data-ch="quokka"]{--fs:.93}
+.sh-figs .fig[data-ch="quokka"]{--fs:.9}
 .sh-figs .fig[data-ch="mask"]{--fs:.93}
 .sh-figs .fig[data-ch="snowquokka"]{--fs:.93}
 .sh-figs .fig[data-ch="nagi"]{--fs:1.01}
 .sh-figs .fig[data-ch="miko"]{--fs:.97}
 .sh-figs .fig[data-ch="eden"]{--fs:.96}
 .sh-figs .fig[data-ch="dokkaebi"]{--fs:1.02}
-.sh-figs .fig[data-ch="ebi"]{--fs:1.12}
+.sh-figs .fig[data-ch="ebi"]{--fs:.96}
 .sh-figs .fig[data-ch="redpanda"]{--fs:.95}
 .sh-figs .fig video{display:none}
 .sh-figs .fig.dancing .still{display:none}
@@ -983,19 +992,25 @@ html[data-cm="dark"] .hm-head h1,html[data-cm="cognac"] .hm-head h1,html[data-cm
 .sh-band img:nth-child(4){height:60%; animation-delay:1.2s}
 @keyframes bandSway{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-3px) rotate(1.4deg)}}
 /* 카메라 */
-.stage-hero[data-cam="close"]{--cam-s:1.34; --cam-y:-2%}
-.stage-hero[data-cam="close2"]{--cam-s:2.25; --cam-y:26%}
-.stage-hero[data-cam="full"]{--cam-s:1; --cam-y:0}
-.sh-camtog{
-  position:absolute; left:8px; top:8px; z-index:6; display:flex; gap:2px; padding:3px; border-radius:999px;
-  background:var(--glass); border:1px solid rgba(255,255,255,.18);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-}
-.sh-camtog button{
-  height:24px; padding:0 8px; border-radius:999px; color:rgba(255,255,255,.82);
-  font-size:9.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap;
-}
-.sh-camtog button.on{background:rgba(255,255,255,.9); color:#2b1a0a; box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.stage-hero[data-cam="close"] .sh-cam{transform-origin:50% 26%; --cam-s:1.45; --cam-y:0}
+.stage-hero[data-cam="close2"] .sh-cam{transform-origin:50% 16%; --cam-s:2.45; --cam-y:0}
+.stage-hero[data-cam="full"] .sh-cam{transform-origin:50% 78%; --cam-s:1; --cam-y:0}
+/* 무대 위 컨트롤 바 (무대는 아무것도 가리지 않아요) */
+.stage-bar{display:flex; align-items:center; gap:6px; margin:0 0 9px; min-width:0}
+.cam-seg{display:flex; gap:2px; padding:3px; border-radius:999px; background:var(--surface2);
+  border:1px solid var(--line); flex:0 0 auto}
+.cam-seg button{height:26px; padding:0 8px; border-radius:999px; font-size:9.5px; font-weight:900;
+  letter-spacing:-.03em; color:var(--mut); white-space:nowrap}
+.cam-seg button.on{background:var(--paper); color:var(--ink); box-shadow:0 2px 6px rgba(0,0,0,.10)}
+.stage-bar-r{display:flex; gap:5px; margin-left:auto; min-width:0}
+.mini-pill{display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 11px; border-radius:999px;
+  background:var(--paper); border:1px solid var(--line); box-shadow:var(--sh);
+  font-size:10.5px; font-weight:900; letter-spacing:-.03em; color:var(--ink); white-space:nowrap; max-width:44vw; overflow:hidden}
+.mini-pill b{overflow:hidden; text-overflow:ellipsis}
+.mini-pill .ic{width:13px; height:13px; color:var(--accent); flex:none}
+.mini-pill.accent{background:linear-gradient(150deg,var(--accent),color-mix(in srgb,var(--accent) 74%, #000 26%)); color:#fff; border-color:transparent}
+.mini-pill.accent .ic{color:#fff}
+.mini-pill:active{transform:scale(.97)}
 /* 무대 위 알약들 */
 .sh-pill{
   position:absolute; z-index:6; display:inline-flex; align-items:center; gap:4px;
@@ -1016,10 +1031,22 @@ html[data-cm="dark"] .hm-head h1,html[data-cm="cognac"] .hm-head h1,html[data-cm
 .sh-pill.bl{left:8px; bottom:8px}
 .sh-pill.br{right:8px; bottom:8px}
 
+/* ── 무대 아래 도구 알약 ─────────────────────────────── */
+.hm-tools{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:10px}
+.tool-pill{
+  display:flex; align-items:center; gap:7px; height:46px; padding:0 12px; border-radius:15px;
+  background:var(--paper); border:1px solid var(--line); box-shadow:var(--sh); text-align:left; min-width:0;
+}
+.tool-pill .ic{width:17px; height:17px; color:var(--accent); flex:none}
+.tool-pill b{font-size:12px; font-weight:900; letter-spacing:-.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tool-pill span{font-size:9px; color:var(--mut); font-weight:750; white-space:nowrap; margin-left:auto}
+.tool-pill:active{transform:scale(.98)}
+
 /* ── 2×2 큰 카드 (데일리 · 자유 놀이터) ─────────────────────── */
-.hm-2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+.hm-2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; align-items:stretch}
 .hm-card{
-  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  height:100%; min-height:152px;
   gap:0; padding:14px 10px 12px; border-radius:20px; text-align:center;
   background:var(--paper); border:1px solid var(--line); box-shadow:var(--sh);
   transition:transform .12s ease, box-shadow .2s ease;
@@ -1423,8 +1450,20 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
     <!-- 홈 -->
     <section class="scr" id="scrHome">
       <div class="hm-head">
-        <h1>연호 키즈<br>스튜디오</h1>
+        <h1>연호 <em>키즈</em> 스튜디오</h1>
         <p>KIDS · 귀로 듣는 음악 놀이</p>
+      </div>
+
+      <div class="stage-bar">
+        <div class="cam-seg" id="camTog" role="group" aria-label="무대 카메라">
+          <button type="button" data-cam="close2">아주 가까이</button>
+          <button type="button" data-cam="close">가까이</button>
+          <button type="button" data-cam="full" class="on">무대 전체</button>
+        </div>
+        <div class="stage-bar-r">
+          <button class="mini-pill" id="pickBuddyBtn"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg><b id="heroName">쿼카</b></button>
+          <button class="mini-pill accent" id="duetBtn"><svg class="ic" aria-hidden="true"><use href="#i-duo"/></svg><b id="duetLb">듀엣</b></button>
+        </div>
       </div>
 
       <div class="stage-hero" id="stageHero" data-cam="full">
@@ -1441,20 +1480,13 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
               <video id="heroVid2" autoplay loop muted playsinline preload="auto"></video>
             </div>
           </div>
-          <div class="sh-band" id="heroBand" aria-hidden="true"></div>
         </div>
 
-        <div class="sh-camtog" id="camTog" role="group" aria-label="무대 카메라">
-          <button type="button" data-cam="close2">아주 가까이</button>
-          <button type="button" data-cam="close">가까이</button>
-          <button type="button" data-cam="full" class="on">무대 전체</button>
-        </div>
+      </div>
 
-        <button class="sh-pill tl" id="pickBuddyBtn"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg><b id="heroName">쿼카</b></button>
-        <button class="sh-pill tr" id="duetBtn"><svg class="ic" aria-hidden="true"><use href="#i-duo"/></svg><b id="duetLb">듀엣</b></button>
-        <button class="sh-pill mid" id="heroSayBtn"><span id="heroSay">준비됐어?</span></button>
-        <button class="sh-pill bl" id="profBtn"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b id="heroLv">꼬마 싱어</b></button>
-        <button class="sh-pill br" id="shopBtn"><svg class="ic" aria-hidden="true"><use href="#i-shop"/></svg><b>무대 상점</b></button>
+      <div class="hm-tools">
+        <button class="tool-pill" id="profBtn"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg><b id="heroLv">꼬마 싱어</b><span>내 실력</span></button>
+        <button class="tool-pill" id="shopBtn"><svg class="ic" aria-hidden="true"><use href="#i-shop"/></svg><b>무대 상점</b><span>별로 꾸미기</span></button>
       </div>
 
       <div class="hm-2">
@@ -1825,7 +1857,6 @@ html[data-cm="dark"] .hm-card.daily .tile,html[data-cm="cognac"] .hm-card.daily 
       </div>
       <div class="shop-tabs" id="shopTabs">
         <button type="button" data-t="stage" class="on">무대 배경</button>
-        <button type="button" data-t="band">밴드 멤버</button>
       </div>
       <div class="shop-grid" id="shopGrid"></div>
       <p class="bd-note">★ 쓴 별은 진화·레벨과 따로 세어요. 모은 별 총합은 그대로 남아요.</p>
@@ -2434,7 +2465,7 @@ function paintBuddy(){
   $('#resImg').src = 'assets/buddies/' + b.id + '.webp';
   setStageVideo('heroPic','heroVid', b.id);
   setStageVideo('resBuddy','resVid', b.id);
-  $('#heroSay').textContent = pick(SAY.hi);
+  const sayEl = $('#heroSay'); if (sayEl) sayEl.textContent = pick(SAY.hi);
 }
 let toastT=null;
 function toast(msg){
@@ -3704,7 +3735,8 @@ const STAGES = [
   { id:'hongdae', nm:'홍대 거리',     price:20,  src:'assets/stages/hongdae.webp',  ds:'네온 불빛 무대' },
   { id:'gocheok', nm:'고척돔',        price:35,  src:'assets/stages/gocheok.webp',  ds:'큰 공연장' },
   { id:'haeundae',nm:'해운대',        price:50,  src:'assets/stages/haeundae.webp', ds:'바다 노을' },
-  { id:'mars',    nm:'화성 무대',     price:80,  src:'assets/stages/mars.webp',     ds:'우주 콘서트' }
+  { id:'mars',    nm:'화성 무대',     price:80,  src:'assets/stages/mars.webp',     ds:'우주 콘서트' },
+  { id:'underwater', nm:'바닷속 무대', price:10, src:'assets/stages/underwater.webp', ds:'인어 궁전 공연장' }
 ];
 const BANDS = [
   { id:'guitarist', nm:'기타', price:15 },
@@ -3741,10 +3773,7 @@ function paintStageBg() {
   const st = STAGES.find(s => s.id === state.stage) || STAGES[0];
   const img = $('#heroStage');
   if (img) img.src = st.src;
-  const band = $('#heroBand');
-  if (!band) return;
-  const list = (state.band || []).filter(id => BANDS.some(b => b.id === id));
-  band.innerHTML = list.map(id => '<img src="assets/band/' + id + '.webp" alt="">').join('');
+  // v8 — 밴드 멤버는 화면을 많이 차지해 키즈판에서는 쓰지 않아요
 }
 function paintBuddy() {
   const b = buddyById(state.buddy);
@@ -3767,8 +3796,6 @@ function paintBuddy() {
   setFig('heroPic', 'heroVid', b.id, true);
   setFig('heroPic2', 'heroVid2', b2.id, duo);
   setFig('resBuddy', 'resVid', b.id, true);
-  const say = $('#heroSay');
-  if (say) say.textContent = pick(SHORT_SAY);
   paintStageBg();
 }
 
@@ -3873,7 +3900,7 @@ function paintShop() {
   $('#shopTotalNote').textContent = '모은 별 ' + state.stars + ' · 쓴 별 ' + (state.spent || 0);
   $$('#shopTabs button').forEach(b => b.classList.toggle('on', b.getAttribute('data-t') === shopTab));
   const g = $('#shopGrid');
-  if (shopTab === 'stage') {
+  if (true) {
     g.innerHTML = STAGES.map(s => {
       const owned = (state.owned.stage || []).indexOf(s.id) >= 0 || s.price === 0;
       const on = state.stage === s.id;
@@ -4157,7 +4184,6 @@ function bind() {
   // 무대
   $('#pickBuddyBtn').addEventListener('click', openBuddySheet);
   $('#duetBtn').addEventListener('click', () => { openBuddySheet(); pendingDuo = true; duetPick = state.duet ? [state.buddy, state.buddy2] : []; paintBuddySheet(); });
-  $('#heroSayBtn').addEventListener('click', () => playVoice(state.buddy, true));
   $('#profBtn').addEventListener('click', openProfile);
   $('#shopBtn').addEventListener('click', openShop);
   $$('#camTog button').forEach(b => b.addEventListener('click', () => setCam(b.getAttribute('data-cam'))));
