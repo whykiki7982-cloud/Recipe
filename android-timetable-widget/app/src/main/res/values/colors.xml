@@ -4,7 +4,7 @@
     <color name="card">#1C1A26</color>
     <color name="gold">#D9B26A</color>
     <color name="purple">#A97DF5</color>
-    <color name="icon_bg">#171226</color>
+    <color name="icon_bg">#E45108</color>  <!-- 아이콘 바탕: 가죽 오렌지(에르메스 A안) -->
     <color name="text_main">#F5F2FA</color>
     <color name="text_dim">#8AF5F2FA</color>
 </resources>
