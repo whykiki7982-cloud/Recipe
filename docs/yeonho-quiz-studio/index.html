@@ -5435,7 +5435,10 @@ function bind() {
   });
   const warm = () => { Sound.init(); document.removeEventListener('pointerdown', warm); };
   document.addEventListener('pointerdown', warm, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) Sound.init(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { stopFinale(); }
+    else { Sound.init(); if (!$('#scrDaily').hidden) startFinale(); }
+  });
 }
 
 /* ---------- 시작 ---------- */
