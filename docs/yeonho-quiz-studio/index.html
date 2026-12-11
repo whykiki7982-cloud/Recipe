@@ -959,14 +959,15 @@ html[data-cm="dark"] .hm-head h1 em,html[data-cm="cognac"] .hm-head h1 em,html[d
 }
 .sh-figs{
   position:absolute; left:0; right:0; bottom:0; height:100%; z-index:1;
-  display:flex; align-items:flex-end; justify-content:center; gap:2px; padding:0 12px 2px;
+  display:flex; align-items:flex-end; justify-content:center; gap:2px; padding:0 4px 2px;
 }
 .sh-figs .fig{
-  position:relative; flex:1 1 0; max-width:62%; height:100%;
+  position:relative; flex:1 1 0; max-width:100%; height:100%;
   display:grid; place-items:end center; overflow:visible;
 }
 .sh-figs .fig img.still,.sh-figs .fig video{
-  width:100%; height:100%; object-fit:contain; object-position:50% 100%;
+  position:absolute; left:0; right:0; bottom:0; width:100%; height:100%;
+  object-fit:contain; object-position:50% 100%;
   filter:drop-shadow(0 10px 14px rgba(20,8,0,.45));
   transform:scale(var(--fs,1)); transform-origin:50% 100%;
 }
@@ -979,6 +980,7 @@ html[data-cm="dark"] .hm-head h1 em,html[data-cm="cognac"] .hm-head h1 em,html[d
 .sh-figs .fig[data-ch="dokkaebi"]{--fs:1.02}
 .sh-figs .fig[data-ch="ebi"]{--fs:.96}
 .sh-figs .fig[data-ch="redpanda"]{--fs:.95}
+.sh-figs .fig[data-ch="seal"]{--fs:.95}
 .sh-figs .fig video{display:none}
 .sh-figs .fig.dancing .still{display:none}
 .sh-figs .fig.dancing video{display:block}
@@ -994,6 +996,8 @@ html[data-cm="dark"] .hm-head h1 em,html[data-cm="cognac"] .hm-head h1 em,html[d
 /* 카메라 */
 .stage-hero[data-cam="close"] .sh-cam{transform-origin:50% 26%; --cam-s:1.45; --cam-y:0}
 .stage-hero[data-cam="close2"] .sh-cam{transform-origin:50% 16%; --cam-s:2.45; --cam-y:0}
+/* 머리가 큰 친구(하프물범)는 아주 가까이에서도 정수리가 잘리지 않게 */
+.stage-hero:has(.fig[data-ch="seal"])[data-cam="close2"] .sh-cam{transform-origin:50% 22%; --cam-s:2.05; --cam-y:0}
 .stage-hero[data-cam="full"] .sh-cam{transform-origin:50% 78%; --cam-s:1; --cam-y:0}
 /* 무대 위 컨트롤 바 (무대는 아무것도 가리지 않아요) */
 .stage-bar{display:flex; align-items:center; gap:6px; margin:0 0 9px; min-width:0}
@@ -1922,13 +1926,15 @@ const BUDDIES = [
   { id:'ebi',         name:'이비',        tag:'보랏빛 아이돌', face:'#C7C0FF', c2:'#5A50C8',
     line:'보랏빛으로 반짝반짝, 손을 흔들어 인사해요.' },
   { id:'redpanda',    name:'레서판다',    tag:'복슬복슬 친구', face:'#F0994E', c2:'#B5451E',
-    line:'복슬복슬 꼬리로 박자를 살랑살랑 흔들어요.' }
+    line:'복슬복슬 꼬리로 박자를 살랑살랑 흔들어요.' },
+  { id:'seal',        name:'하프물범',    tag:'몽글몽글 바다 친구', face:'#BEE9F4', c2:'#4E8FB8',
+    line:'바다처럼 몽글몽글, 손 흔들며 노래해요.' }
 ];
 const buddyById = id => BUDDIES.find(b => b.id===id) || BUDDIES[0];
 /* 춤추는 루프 영상 (없는 친구는 정지 그림 + 살랑살랑) */
 const MOTION = {
   quokka:'quokka', mask:'mask', nagi:'nagi', snowquokka:'snowquokka', miko:'miko',
-  eden:'eden', dokkaebi:'dokkaebi', ebi:'ebi', redpanda:'redpanda'
+  eden:'eden', dokkaebi:'dokkaebi', ebi:'ebi', redpanda:'redpanda', seal:'seal'
 };
 const hasMotion = id => !!MOTION[id];
 

@@ -1,6 +1,6 @@
 /* 연호 퀴즈 스튜디오 (키즈) — 캐시 v8 */
-const CACHE = 'yhq-kids-v9';
-const BUD = ['quokka','mask','nagi','snowquokka','miko','eden','dokkaebi','ebi','redpanda'];
+const CACHE = 'yhq-kids-v10';
+const BUD = ['quokka','mask','nagi','snowquokka','miko','eden','dokkaebi','ebi','redpanda','seal'];
 const CORE = [
   './',
   'index.html',
@@ -21,7 +21,7 @@ BUD.forEach(b => {
   CORE.push('assets/buddies/' + b + '.webp', 'assets/buddies/' + b + '-face.webp');
 });
 BUD.forEach(b => {
-  if (b !== 'redpanda') CORE.push('assets/voice/' + b + '.mp3');
+  if (b !== 'redpanda' && b !== 'seal') CORE.push('assets/voice/' + b + '.mp3');
 });
 
 self.addEventListener('install', e => {
