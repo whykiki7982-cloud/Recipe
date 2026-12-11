@@ -1,5 +1,5 @@
-/* 연호 퀴즈 스튜디오 (키즈) — 캐시 v8 */
-const CACHE = 'yhq-kids-v11';
+/* 연호 퀴즈 스튜디오 (키즈) — 캐시 v12 */
+const CACHE = 'yhq-kids-v12';
 const BUD = ['quokka','mask','nagi','snowquokka','miko','eden','dokkaebi','ebi','redpanda','seal'];
 const CORE = [
   './',
