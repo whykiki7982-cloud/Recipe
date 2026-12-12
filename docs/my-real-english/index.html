@@ -1147,7 +1147,7 @@ function renderDeck(){
     var h='<article class="dcard'+(open?" open":"")+'">'
       +'<div class="dcard-h"><span class="tchip sm">'+TAGS[s.t].n+' '+TAGS[s.t].label+'</span>'
       +'<span class="dnum">#'+s.id+'</span>'
-      +'<button class="dok'+(ok?" on":"")+'" data-act="dok" data-id="'+s.id+'" aria-label="익힘 표시">✓</button></div>'
+      +'<button class="dok'+(ok?" on":"")+'" data-act="dok" data-id="'+s.id+'" aria-label="익힘 표시">'+(ok?"✓":"")+'</button></div>'
       +'<div class="den" data-act="dopen" data-id="'+s.id+'">'+esc(s.en)+'</div>'
       +'<div class="dko">'+esc(s.ko)+'</div>';
     if(open){
