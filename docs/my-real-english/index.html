@@ -79,7 +79,12 @@ main{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; pa
 .daynote b{display:block; color:var(--acc); font-size:9px; letter-spacing:.18em; font-weight:700; margin-bottom:5px}
 .todaylist{display:none}
 @media(min-width:520px){
-  .todaylist{display:block; margin:20px 0 4px; border-top:1px solid var(--line); padding-top:12px}
+  .todaylist{display:block; margin:10px 0 0; border-top:1px solid var(--line); padding-top:8px}
+  #v-today .dots{display:none}
+  #v-today .scard{padding:13px 16px 12px; margin:2px 0 11px}
+  #v-today .panel{padding:12px 15px}
+  #v-today .daynote{padding:10px 6px 0}
+  .trow{padding:7px 2px}
 }
 .trow{
   display:flex; align-items:baseline; gap:10px; width:100%; text-align:left; background:transparent;
