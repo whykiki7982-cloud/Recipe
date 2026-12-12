@@ -77,10 +77,20 @@ main{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; pa
 #v-today .foot{margin-top:auto}
 .daynote{margin-top:12px; padding:6px 6px 0; text-align:center; color:var(--dim); font-size:11.5px; line-height:1.65}
 .daynote b{display:block; color:var(--acc); font-size:9px; letter-spacing:.18em; font-weight:700; margin-bottom:5px}
+.rail{margin:16px 0 0; border-top:1px solid var(--line); padding-top:11px}
+.rail-t{font-size:9px; letter-spacing:.16em; color:var(--dim); margin-bottom:8px; display:flex; justify-content:space-between}
+.rail-t span{letter-spacing:.04em}
+.rail-b{display:flex; gap:3px}
+.rstep{
+  flex:1; text-align:center; font-size:9.5px; color:var(--dim); padding:6px 0;
+  border-radius:7px; border:1px solid transparent; white-space:nowrap; overflow:hidden;
+}
+.rstep.on{color:var(--acc); border-color:rgba(192,137,76,.22); background:var(--accSoft)}
 .todaylist{display:none}
 @media(min-width:520px){
   .todaylist{display:block; margin:10px 0 0; border-top:1px solid var(--line); padding-top:8px}
   #v-today .dots{display:none}
+  #v-today .rail{display:none}
   #v-today .scard{padding:13px 16px 12px; margin:2px 0 11px}
   #v-today .panel{padding:12px 15px}
   #v-today .daynote{padding:10px 6px 0}
@@ -506,6 +516,16 @@ var SENT=[
 ];
 
 var DAYS=[[1,2,3,4,5,6],[7,8,9,10,11],[12,13,14,15,16,17],[18,19,20,21,22],[23,24,25,26,27,28],[29,30,33,31,32],[34,35,36,37,38]];
+var STAGES=["도입","부담","시범","장비","듣기","진단","몸","마무리"];
+var STAGE_OF={start:0,ease:1,model:2,mic:3,listen:4,praise:5,emphasis:5,dynamics:7,breath:6,loop:6,wrap:7};
+function railHTML(s){
+  var cur=STAGE_OF[s.t]!==undefined?STAGE_OF[s.t]:0;
+  var h='<div class="rail"><div class="rail-t">그의 레슨 흐름 8단계<span>지금 '+STAGES[cur]+'</span></div><div class="rail-b">';
+  for(var i=0;i<STAGES.length;i++){
+    h+='<span class="rstep'+(i===cur?" on":"")+'">'+STAGES[i]+'</span>';
+  }
+  return h+'</div></div>';
+}
 var DAYNOTE=[
 ["시작 · 곡 선택","수업 첫 30초 — 인사와 곡을 정하는 말"],
 ["부담 제거 · 시범","잘 못해도 된다는 걸 먼저 말하고, 내 목소리를 카피시키기"],
@@ -999,8 +1019,9 @@ function renderToday(){
       +'<div class="stip"><b>발음·어감</b>'+fmt(s.tip)+'</div></div>'
       +dotRow;
   }
-  h+='<div class="panel" id="panel">'+panelHTML(s)+'</div>'
-  +'<div class="daynote"><b>'+(practice?("연습 문장 · #"+s.id):("DAY "+S.day+" · "+DAYNOTE[S.day-1][0]))+'</b>'
+  h+='<div class="panel" id="panel">'+panelHTML(s)+'</div>';
+  if(S.step<=3) h+=railHTML(s);
+  h+='<div class="daynote"><b>'+(practice?("연습 문장 · #"+s.id):("DAY "+S.day+" · "+DAYNOTE[S.day-1][0]))+'</b>'
   +(practice?esc(s.ko):DAYNOTE[S.day-1][1])+'</div>';
   if(!practice){
     h+='<div class="todaylist">';
