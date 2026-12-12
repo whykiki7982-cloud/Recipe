@@ -1,5 +1,5 @@
 /* 리듬 반복 — 네트워크 우선 · 오프라인 캐시 대체 */
-const CACHE = "rhythm-repeat-2026-12-12-3";
+const CACHE = "rhythm-repeat-2026-12-12-4";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

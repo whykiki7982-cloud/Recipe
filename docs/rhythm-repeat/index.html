@@ -102,6 +102,14 @@ header .ttl{font-size:17px;font-weight:700;letter-spacing:-.2px}
 .chip{font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);white-space:nowrap;transition:background .2s,color .2s}
 .chip.listen{background:#FFF3DC;color:#B3730F}
 .chip.tap{background:#E8F5EE;color:#1F7A52}
+/* 재도전(같은 리듬 반복) 상태 */
+.retryStrip{
+  flex:0 0 auto;margin:7px 12px 0;padding:7px 10px;border-radius:11px;text-align:center;
+  font-size:12.5px;font-weight:800;line-height:1.35;letter-spacing:-.2px;
+  background:#FFF6E6;color:#96620F;border:1px solid #F5E2BC;
+}
+.retryStrip.hot{background:#FFF0E2;color:#B94C0B;border-color:#F6CFB0}
+.retryStrip b{font-variant-numeric:tabular-nums}
 .scoreCard{margin:2px 10px 0;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:4px 2px 0;position:relative;overflow:hidden;flex:0 0 auto}
 .scoreCard svg{display:block;width:100%;height:auto}
 .tapArea{flex:1 1 auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 18px 18px;min-height:0}
@@ -119,6 +127,13 @@ header .ttl{font-size:17px;font-weight:700;letter-spacing:-.2px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #result .acc{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.5px}
 #result .acc b{display:block;font-size:36px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+#result .acc .thr{display:block;margin-top:1px;font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:0}
+.resRetry{margin-top:10px;font-size:13px;font-weight:800;line-height:1.4;color:#96620F;letter-spacing:-.2px}
+.resRetry.hot{color:#B94C0B}
+.resRetry.done{color:#1F7A52}
+.resRetry b{font-variant-numeric:tabular-nums}
+.note{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin:7px 0 0}
+.note b{color:var(--blue-deep)}
 #result .chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#6C7888;margin-top:4px}
 #result .chips i{font-style:normal;display:inline-flex;align-items:center;gap:4px}
 #result .chips em{width:7px;height:7px;border-radius:50%;display:inline-block;font-style:normal}
@@ -193,6 +208,7 @@ header .ttl{font-size:17px;font-weight:700;letter-spacing:-.2px}
       <div class="lbl">다음 문제 자동 진행</div>
       <button class="sw on" id="autoSw" aria-label="다음 문제 자동 진행"></button>
     </div>
+    <div class="note">한 번 틀리면 <b>같은 리듬이 다시</b> 나와요 · <b>2번 연속</b> 맞히면 다음 문제로 넘어가요 (정확도 80% 이상이면 성공)</div>
     <div id="stats">아직 기록이 없어요</div>
    </div>
    <div class="foot"><button id="startBtn">시작</button></div>
@@ -205,12 +221,14 @@ header .ttl{font-size:17px;font-weight:700;letter-spacing:-.2px}
       <div class="chip" id="phaseChip">준비</div>
     </div>
     <div class="scoreCard"><svg id="score" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div class="retryStrip" id="retryStrip" hidden></div>
     <div class="tapArea" id="tapArea">
       <div class="ring" id="ring"></div>
       <div class="hint" id="hint">듣고 반복할 준비</div>
       <div id="result" hidden>
-        <div class="acc">정확도<b id="accVal">0%</b></div>
+        <div class="acc">정확도<b id="accVal">0%</b><span class="thr">80% 이상이면 성공</span></div>
         <div class="chips" id="resChips"></div>
+        <div class="resRetry" id="resRetry"></div>
         <button id="nextBtn">다음 문제 →</button>
         <div id="autoNote">잠시 뒤 다음 리듬이 시작돼요</div>
       </div>
@@ -412,27 +430,25 @@ function drawScore(svg, bar, g){
   return { xAt, events, svg, cursor };
 }
 
+/* ── 쉼표 글리프 ───────────────────────────────────────────
+   표준 악보 글리프(SMuFL / Bravura)를 그대로 옮겨 와서 방향이 뒤집힐 수 없게 했습니다.
+   · 4분 쉼표(𝄽)  : 위에서 아래로 내려가는 지그재그
+   · 8분 쉼표(𝄾)  : 둥근 머리가 왼쪽 위 → 짧은 가로획이 오른쪽으로 → 기둥이 왼쪽 아래로
+   · 16분 쉼표(𝄿) : 둥근 머리 두 개가 왼쪽 위에 나란히 → 기둥이 더 길게 왼쪽 아래로
+   글리프 좌표는 1 staff space = 250 unit, y=0 이 가운데 줄(cy)입니다. */
+const REST_GLYPH = {
+  4: { w:271, d:"M78 -38C94 -58 108 -77 121 -98C123 -102 127 -110 127 -112C127 -113 127 -115 126 -116C124 -120 120 -121 115 -121C111 -121 103 -119 99 -118C94 -118 88 -115 83 -115C40 -115 1 -158 1 -211C1 -261 44 -310 117 -366C125 -372 135 -375 143 -375C150 -375 157 -373 158 -369C159 -366 160 -364 160 -362C160 -353 152 -345 144 -338C131 -338 120 -311 118 -302C115 -294 114 -285 114 -276C114 -245 129 -210 161 -204C166 -203 171 -203 177 -203C206 -203 239 -214 255 -220C256 -220 257 -221 258 -221C261 -222 263 -222 265 -222C268 -222 270 -221 270 -218C270 -206 244 -173 233 -161C195 -115 164 -78 164 -22C164 -18 165 -13 165 -9C169 49 205 97 231 138C234 143 235 148 235 153C235 163 231 172 231 172C231 172 83 348 66 365C61 370 54 373 48 373C38 373 28 366 28 352C28 347 29 342 32 336C36 325 93 274 93 202C93 165 78 122 33 75C23 65 19 54 19 46C19 32 29 22 29 22Z" },
+  2: { w:248, d:"M134 107C134 144 104 174 67 174C30 174 0 144 0 107C0 86 12 68 27 56C36 50 45 45 55 43C63 41 72 39 81 39C95 39 109 42 120 46C134 50 143 54 156 61C158 62 160 62 161 62C165 62 166 58 166 53C166 50 166 46 165 42C162 27 90 -172 72 -238C72 -250 95 -251 101 -251C112 -251 126 -249 136 -241C139 -239 237 112 237 112C241 130 246 146 247 151C247 161 237 166 235 167C233 167 230 167 224 163C217 157 167 97 134 97Z" },
+  1: { w:320, d:"M208 111C208 149 178 179 140 179C103 179 72 149 72 111C72 91 84 72 100 60C108 54 118 49 128 46C135 44 143 43 152 43C166 43 182 46 194 50C208 54 217 58 230 65C233 66 235 67 237 67C240 67 242 65 242 60C242 57 241 52 239 45C237 37 193 -101 184 -120C176 -139 149 -151 135 -151C136 -147 136 -144 136 -141C136 -103 105 -73 68 -73C30 -73 0 -103 0 -141C0 -161 12 -180 28 -192C36 -198 45 -203 55 -206C63 -208 71 -209 80 -209C94 -209 110 -206 122 -202C136 -198 142 -195 155 -188C157 -188 159 -190 159 -193C159 -194 158 -195 158 -196L63 -479C63 -480 62 -481 62 -482C62 -490 71 -500 93 -500C122 -500 127 -488 131 -477L247 -96C273 -11 292 56 292 56C292 56 317 144 319 157C319 159 320 160 320 161C320 167 312 171 310 172C305 172 302 170 299 168C292 162 242 102 208 101Z" },
+};
+
 function restGlyph(x, d, g, u){
-  const grp = E("g");
-  const cy = g.cy;
-  if(d >= 4){
-    /* 4분쉼표 — 위 꼬리(Z자) + 아래 고리, 항상 정방향 */
-    grp.appendChild(E("path",{
-      d:`M${x+4.6*u},${cy-17*u} L${x-1.6*u},${cy-7.4*u} L${x+4.2*u},${cy-1.2*u}`,
-      fill:"none",stroke:"#171717","stroke-width":3.9*u,"stroke-linejoin":"miter","stroke-linecap":"butt"
-    }));
-    grp.appendChild(E("path",{
-      d:`M${x+4.2*u},${cy-1.2*u} C${x+0.6*u},${cy+1.4*u} ${x-3.4*u},${cy+4.2*u} ${x-1.8*u},${cy+7.8*u} C${x-0.2*u},${cy+11.4*u} ${x+3.6*u},${cy+12.6*u} ${x+6.4*u},${cy+12*u}`,
-      fill:"none",stroke:"#171717","stroke-width":3.9*u,"stroke-linecap":"round"
-    }));
-    if(d >= 6) grp.appendChild(E("circle",{cx:x+11*u, cy:cy-g.lineGap*0.5, r:g.ry*0.38, fill:"#171717"}));
-    return grp;
-  }
-  const hooks = d === 1 ? 2 : 1;   /* 16분쉼표는 갈고리 두 개 */
-  grp.appendChild(E("circle",{cx:x-2.8*u, cy:cy+4.9*u, r:3.05*u, fill:"#171717"}));
-  grp.appendChild(E("line",{x1:x-1.4*u,y1:cy+3.6*u,x2:x+6.2*u,y2:cy-13.6*u,stroke:"#171717","stroke-width":2.3*u,"stroke-linecap":"round"}));
-  grp.appendChild(E("path",{d:`M${x+6.2*u},${cy-13.6*u} c${-3.6*u},${0.7*u} ${-5.6*u},${3.3*u} ${-4.4*u},${5.8*u}`,fill:"none",stroke:"#171717","stroke-width":2.2*u,"stroke-linecap":"round"}));
-  if(hooks > 1) grp.appendChild(E("path",{d:`M${x+6.2*u},${cy-6.6*u} c${-3.6*u},${0.7*u} ${-5.6*u},${3.3*u} ${-4.4*u},${5.8*u}`,fill:"none",stroke:"#171717","stroke-width":2.2*u,"stroke-linecap":"round"}));
+  const gl = REST_GLYPH[d >= 4 ? 4 : (d === 1 ? 1 : 2)];
+  const k = g.lineGap / 250;
+  const grp = E("g", {class:"rst"});
+  const inner = E("g", {transform:`translate(${(x - gl.w*k/2).toFixed(2)} ${g.cy.toFixed(2)}) scale(${k.toFixed(5)} ${(-k).toFixed(5)})`});
+  inner.appendChild(E("path", {d:gl.d, fill:"#171717"}));
+  grp.appendChild(inner);
   return grp;
 }
 
@@ -543,6 +559,14 @@ function stopSources(){
 let cyc = null, plan = [], tick = null, raf = null, autoTimer = null, resultTimer = null;
 let score = null;             // drawScore 반환값
 let nums = { perfect:0, early:0, late:0, missed:0 };
+
+/* ── 통과 규칙 ────────────────────────────────────────────
+   · 첫 시도에 통과(정확도 80% 이상)하면 → 바로 다음 새 리듬
+   · 한 번이라도 틀리면 → 같은 리듬이 다시 나오고,
+     그 리듬을 2번 연속 통과해야 다음 문제로 넘어갑니다.
+     (중간에 한 번이라도 틀리면 연속 카운트는 0/2로 초기화) */
+const PASS_PCT = 80;
+let trial = { failed:false, streak:0, advance:false };
 
 function buildCycle(bar){
   const spb = 60 / st.bpm;
@@ -708,6 +732,22 @@ function setHint(kind){
   e.innerHTML = HINTS[kind];
 }
 
+/* 재도전 중이면 화면 위쪽에 “같은 리듬 · 연속 성공 n/2” 띠를 보여 줍니다 */
+function renderRetry(){
+  const strip = $("#retryStrip");
+  if(!strip) return;
+  const show = trial.failed && st.playState === "playing";
+  strip.hidden = !show;
+  if(!show) return;
+  if(trial.streak >= 1){
+    strip.className = "retryStrip hot";
+    strip.innerHTML = "🔥 <b>1/2</b> 성공! 이번에도 맞히면 통과!";
+  }else{
+    strip.className = "retryStrip";
+    strip.innerHTML = "🔁 같은 리듬 · <b>2번 연속</b> 맞히면 다음 문제 <b>(0/2)</b>";
+  }
+}
+
 /* ---------- 시작 / 끝 ---------- */
 function beginProblem(reuseBar){
   clearTimeout(autoTimer); clearTimeout(resultTimer);
@@ -715,7 +755,11 @@ function beginProblem(reuseBar){
   st.playState = "playing";
   bounced = new Set();
   nums = {perfect:0, early:0, late:0, missed:0};
-  st.bar = (reuseBar && st.bar) ? st.bar : makeBar();
+  const keep = !!(reuseBar && st.bar);
+  if(!keep){
+    st.bar = makeBar();
+    trial = { failed:false, streak:0, advance:false };
+  }
   score = drawScore($("#score"), st.bar, G_MAIN);
   cyc = buildCycle(st.bar);
   $("#result").hidden = true;
@@ -725,6 +769,7 @@ function beginProblem(reuseBar){
   $("#setup").hidden = true;
   setPhase("준비", "chip");
   setHint("count");
+  renderRetry();
   clearInterval(tick);
   tick = setInterval(dispatch, 25);
   dispatch();
@@ -748,6 +793,35 @@ function finish(){
   const late = cyc.onsets.filter(o => o.res === "late").length;
   const missed = cyc.onsets.filter(o => o.res === "missed").length;
   saveStats(pct);
+
+  /* ── 통과 / 재도전 판정 ── */
+  const passed = pct >= PASS_PCT;
+  let advance;
+  if(!trial.failed){
+    if(passed){ advance = true; }
+    else { trial.failed = true; trial.streak = 0; advance = false; }
+  }else{
+    trial.streak = passed ? Math.min(2, trial.streak + 1) : 0;
+    advance = trial.streak >= 2;
+  }
+  trial.advance = advance;
+
+  const rr = $("#resRetry");
+  if(advance){
+    rr.className = "resRetry done";
+    rr.innerHTML = trial.failed
+      ? "🔥 <b>2/2</b> 연속 성공! 통과 — 다음 새 리듬으로"
+      : "✅ 첫 시도 통과! — 다음 새 리듬으로";
+  }else{
+    rr.className = "resRetry" + (trial.streak >= 1 ? " hot" : "");
+    rr.innerHTML = trial.streak >= 1
+      ? "🔥 <b>1/2</b> 성공! 한 번만 더 맞히면 통과!"
+      : "🔁 재도전 · 2번 연속 성공하면 다음 문제 <b>(0/2)</b>";
+  }
+  $("#nextBtn").textContent = advance ? "다음 문제 →" : "같은 리듬 다시 →";
+  $("#autoNote").textContent = advance ? "잠시 뒤 다음 리듬이 시작돼요" : "잠시 뒤 같은 리듬이 다시 시작돼요";
+  $("#retryStrip").hidden = true;
+
   setPhase("결과", "chip");
   $("#accVal").textContent = pct + "%";
   $("#resChips").innerHTML =
@@ -764,7 +838,7 @@ function finish(){
 
 function nextProblem(){
   clearTimeout(autoTimer); clearTimeout(resultTimer);
-  beginProblem();
+  beginProblem(!trial.advance);      /* 통과면 새 리듬, 아니면 같은 리듬 다시 */
 }
 
 function pauseGame(){
