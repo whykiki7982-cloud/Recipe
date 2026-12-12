@@ -77,6 +77,19 @@ main{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; pa
 #v-today .foot{margin-top:auto}
 .daynote{margin-top:12px; padding:6px 6px 0; text-align:center; color:var(--dim); font-size:11.5px; line-height:1.65}
 .daynote b{display:block; color:var(--acc); font-size:9px; letter-spacing:.18em; font-weight:700; margin-bottom:5px}
+.todaylist{display:none}
+@media(min-width:520px){
+  .todaylist{display:block; margin:20px 0 4px; border-top:1px solid var(--line); padding-top:12px}
+}
+.trow{
+  display:flex; align-items:baseline; gap:10px; width:100%; text-align:left; background:transparent;
+  border:0; border-bottom:1px solid var(--line); padding:9px 2px; color:var(--txt); font-family:var(--sans); cursor:pointer;
+}
+.trow:last-child{border-bottom:0}
+.trow.on{color:var(--acc)}
+.trow .tn{font-size:10px; color:var(--dim); min-width:26px; font-variant-numeric:tabular-nums}
+.trow .te{font-family:var(--serif); font-size:13px; line-height:1.4; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1}
+.trow .tk{font-size:10px; color:var(--dim)}
 .sec-h{font-size:12px; letter-spacing:.06em; color:var(--mut); padding:10px 2px 10px; display:flex; align-items:baseline; gap:7px}
 .sec-h b{color:var(--txt); font-size:13px; letter-spacing:0}
 .mut{color:var(--mut)} .dim{color:var(--dim)}
@@ -983,8 +996,18 @@ function renderToday(){
   }
   h+='<div class="panel" id="panel">'+panelHTML(s)+'</div>'
   +'<div class="daynote"><b>'+(practice?("연습 문장 · #"+s.id):("DAY "+S.day+" · "+DAYNOTE[S.day-1][0]))+'</b>'
-  +(practice?esc(s.ko):DAYNOTE[S.day-1][1])+'</div>'
-  +'<div class="foot" id="foot">'+footHTML(s,allDone)+'</div>';
+  +(practice?esc(s.ko):DAYNOTE[S.day-1][1])+'</div>';
+  if(!practice){
+    h+='<div class="todaylist">';
+    for(var ti=0;ti<t.length;ti++){
+      var ts=byId(t[ti]);
+      h+='<button class="trow'+(ti===S.cur?" on":"")+'" data-act="dot" data-i="'+ti+'">'
+        +'<span class="tn">#'+ts.id+'</span><span class="te">'+esc(ts.en)+'</span>'
+        +'<span class="tk">'+(S.done.ids[ts.id]?"✓":"")+'</span></button>';
+    }
+    h+='</div>';
+  }
+  h+='<div class="foot" id="foot">'+footHTML(s,allDone)+'</div>';
   vToday.innerHTML=h;
   paintRec();
   paintAudio();
