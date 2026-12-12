@@ -75,6 +75,7 @@ main{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; pa
 .view{display:none; padding:0 16px}
 .view.active{display:flex; flex-direction:column; flex:1 0 auto}
 #v-today .foot{margin-top:auto}
+#v-today.q-mode .panel{margin-top:auto}
 .daynote{margin-top:12px; padding:6px 6px 0; text-align:center; color:var(--dim); font-size:11.5px; line-height:1.65}
 .daynote b{display:block; color:var(--acc); font-size:9px; letter-spacing:.18em; font-weight:700; margin-bottom:5px}
 .rail{margin:16px 0 0; border-top:1px solid var(--line); padding-top:11px}
@@ -1034,6 +1035,7 @@ function renderToday(){
     h+='</div>';
   }
   h+='<div class="foot" id="foot">'+footHTML(s,allDone)+'</div>';
+  vToday.className="view"+(vToday.classList.contains("active")?" active":"")+(S.step>=3?" q-mode":"");
   vToday.innerHTML=h;
   paintRec();
   paintAudio();
