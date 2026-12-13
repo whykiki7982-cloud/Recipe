@@ -4,7 +4,7 @@
 「연호 시간표」 웹앱(`docs/lesson-timetable/`)과 **같은 Firebase 실시간 DB**를 읽어서, 웹에서 시간표를 고치면 위젯에도 그대로 나타납니다.
 
 - 웹 시간표: <https://whykiki7982-cloud.github.io/Recipe/lesson-timetable/>
-- 앱 이름: **연호 시간표 위젯** · 패키지 `com.yeonho.timetablewidget` · v1.1.1 (versionCode 3)
+- 앱 이름: **연호 시간표 위젯** · 패키지 `com.yeonho.timetablewidget` · v1.1.2 (versionCode 4)
 
 ## 위젯이 하는 일
 
@@ -16,10 +16,25 @@
 | 오늘 | 오늘 요일은 금색 + 점 |
 | 회비일 | 이름 뒤 숫자로 매월 회비일을 계산해 오늘부터 7일 안이면 **💰** 와 금색 테두리(파란 일정·이미 납부한 달은 제외) |
 | 이름 | `*` 는 **🚗** 로 표시 (저장된 데이터는 건드리지 않음) |
-| 새로고침 | 위젯의 **↻** 버튼 = 즉시, 그 외 15분마다 자동(배터리 절약형 알람) |
+| 새로고침 | 위젯의 **↻** 버튼 = 즉시(부제가 "새로고침 중…" 으로 바뀌고, OS 가 네트워크를 열어 주는 JobScheduler 작업으로 받아 옴), 그 외 15분마다 자동(JobScheduler 주기 작업 + 보조 알람) |
 | 열기 | 위젯의 **↗** 또는 격자표를 누르면 시간표 웹앱이 열림 |
 | 보기 방식 | **주간 격자표(기본)** / 요일별 목록 / 오늘만 — v1.0.0 의 세로 목록도 설정에서 그대로 쓸 수 있음 |
 | 크기 | 4×4 칸 권장(최소 4×3), 가로·세로로 늘리고 줄일 수 있음. 크기가 바뀌면 그 크기에 맞춰 다시 그립니다 |
+
+## v1.1.2 — 동기화 완전 수정
+
+삼성 One UI(Android 14~16)가 홈 화면 위젯처럼 화면에 없는 앱의 **백그라운드 네트워크를 막아**
+↻ 를 눌러도 어제 시간표가 그대로 보이던 문제를 고쳤습니다.
+
+- **JobScheduler** 도입 (`Sync.java` · `SyncService.java`) — `NETWORK_TYPE_ANY` 조건으로 OS 가 네트워크를 열어 준 상태에서 실행.
+  ↻ 를 누르면 **긴급(expedited) + 사용자 시작(user-initiated)** 작업으로 곧바로 실행하고, 실패하면 백오프를 두고 한 번 더 시도.
+- **15분 자동 동기화**를 JobScheduler 주기 작업으로 옮기고, 기존 AlarmManager 알람은 보조로 남김(조용한 `ACTION_PERIODIC`).
+- ↻ 를 누르면 **먼저 부제를 "새로고침 중…"** 으로 바꿔 눌린 느낌을 주고, 끝나면 최근 동기화 시각/오류를 보여 줌.
+- `DataStore.refresh()` **캐시 버스팅** — `?t=<시각>` · `setUseCaches(false)` · `Cache-Control: no-cache, no-store` · `Pragma: no-cache`.
+- 오프라인이면 기다리지 않고 "인터넷 연결 없음" 을 표시(저장 사본은 그대로 유지).
+- `AndroidManifest.xml` 에 `ACTION_REFRESH`·`ACTION_PERIODIC` intent-filter, `SyncService`(BIND_JOB_SERVICE) 등록.
+- 앱 화면에 **「배터리 절전에서 빼기」** 버튼 추가 — 삼성 「잠자기 앱」으로 잠들어 자동 동기화가 멈추는 것을 막는다.
+- 앱 화면 상태줄에 **시간표 데이터 갱신 시각**(DB `updatedAt`)도 표시 — 위젯이 예전 사본인지 바로 알 수 있다.
 
 ## 아이콘
 

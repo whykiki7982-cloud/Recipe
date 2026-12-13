@@ -27,6 +27,7 @@
     <string name="btn_refresh">지금 새로고침</string>
     <string name="btn_open">시간표 열기</string>
     <string name="btn_help">위젯 추가하는 방법</string>
+    <string name="btn_battery">배터리 절전에서 빼기 (자동 새로고침)</string>
 
     <string name="footer">Firebase 시간표를 읽기만 합니다 · 학생 이름·색·회비일(💰)·겹침 분할이 웹 시간표와 똑같이 표시됩니다.\n배경 불투명도 0% 면 배경화면이 그대로 비치고, 글씨·선에는 배경화면 위에서도 읽히도록 살짝 그림자가 들어갑니다.</string>
 </resources>

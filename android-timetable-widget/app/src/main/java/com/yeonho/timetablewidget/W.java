@@ -107,7 +107,16 @@ public final class W {
     public static PendingIntent refreshIntent(Context c) {
         Intent i = new Intent(c, TimetableWidgetProvider.class);
         i.setAction(TimetableWidgetProvider.ACTION_REFRESH);
+        i.setPackage(c.getPackageName());   // 이 앱 안의 리시버로만 (Android 14+ 암시적 브로드캐스트 제한 대비)
         return PendingIntent.getBroadcast(c, 1001, i,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    public static PendingIntent periodicIntent(Context c) {
+        Intent i = new Intent(c, TimetableWidgetProvider.class);
+        i.setAction(TimetableWidgetProvider.ACTION_PERIODIC);
+        i.setPackage(c.getPackageName());
+        return PendingIntent.getBroadcast(c, 1003, i,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
@@ -167,6 +176,13 @@ public final class W {
     // ── 그리기 ─────────────────────────────────────────────
 
     public static RemoteViews build(Context c, int appWidgetId) {
+        return build(c, appWidgetId, null);
+    }
+
+    /**
+     * @param subOverride 부제를 잠깐 바꿔 보여 줄 때 (예: "새로고침 중…"). null 이면 평소대로.
+     */
+    public static RemoteViews build(Context c, int appWidgetId, String subOverride) {
         RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_timetable);
 
         List<Lesson> all = DataStore.cached(c);
@@ -223,7 +239,7 @@ public final class W {
             if (sub.isEmpty()) sub = "오늘 " + todayCount + "개";
             if (!err.isEmpty()) sub += " · " + err;
         }
-        rv.setTextViewText(R.id.header_sub, sub);
+        rv.setTextViewText(R.id.header_sub, subOverride != null ? subOverride : sub);
         rv.setTextViewTextSize(R.id.header_sub, TypedValue.COMPLEX_UNIT_SP, 9.5f * scale(c));
         rv.setTextColor(R.id.header_sub, textDim(c));
 
@@ -294,6 +310,11 @@ public final class W {
 
     /** 모든 위젯을 다시 그린다. (설정 변경 · 동기화 직후) */
     public static void updateAll(Context c) {
+        updateAll(c, null);
+    }
+
+    /** 모든 위젯을 다시 그린다. subOverride 는 부제를 잠깐 바꿔 보여 줄 때("새로고침 중…"). */
+    public static void updateAll(Context c, String subOverride) {
         AppWidgetManager mgr = AppWidgetManager.getInstance(c);
         ComponentName cn = new ComponentName(c, TimetableWidgetProvider.class);
         int[] ids;
@@ -305,7 +326,7 @@ public final class W {
         if (ids == null || ids.length == 0) return;
         for (int id : ids) {
             try {
-                mgr.updateAppWidget(id, build(c, id));
+                mgr.updateAppWidget(id, build(c, id, subOverride));
                 mgr.notifyAppWidgetViewDataChanged(id, R.id.list);
             } catch (Throwable ignored) {
             }

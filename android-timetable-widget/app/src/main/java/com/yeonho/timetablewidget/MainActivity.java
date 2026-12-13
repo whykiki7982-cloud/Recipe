@@ -6,7 +6,9 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -155,6 +157,50 @@ public class MainActivity extends Activity {
         findViewById(R.id.btn_open).setOnClickListener(v -> openWeb());
 
         findViewById(R.id.btn_help).setOnClickListener(v -> showHelp());
+
+        findViewById(R.id.btn_battery).setOnClickListener(v -> askBatteryExempt());
+    }
+
+    /** 삼성 휴대폰에서 앱이 「잠자기 앱」이 되면 15분 자동 동기화가 멈춘다 — 배터리 절전 예외로 빼 둔다. */
+    private void askBatteryExempt() {
+        boolean already = false;
+        try {
+            if (Build.VERSION.SDK_INT >= 23) {
+                android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+                already = pm != null && pm.isIgnoringBatteryOptimizations(getPackageName());
+            }
+        } catch (Throwable ignored) {
+        }
+        if (already) {
+            new AlertDialog.Builder(this)
+                    .setTitle("이미 설정되어 있어요")
+                    .setMessage("이 앱은 배터리 절전 예외로 되어 있습니다.\n15분마다 자동으로 시간표를 맞추고, ↻ 를 누르면 바로 받아 옵니다.")
+                    .setPositiveButton("확인", null)
+                    .show();
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("배터리 절전에서 빼기")
+                .setMessage("삼성 휴대폰이 이 앱을 「잠자기 앱」으로 잠재우면 자동 새로고침이 멈춥니다.\n"
+                        + "다음 화면에서 「허용」을 눌러 주시면 15분 자동 동기화가 끊기지 않습니다.\n\n"
+                        + "(전화·문자·다른 앱 사용에는 영향이 없습니다)")
+                .setPositiveButton("설정 열기", (d, w) -> openBatteryExemptSetting())
+                .setNegativeButton("나중에", null)
+                .show();
+    }
+
+    private void openBatteryExemptSetting() {
+        try {
+            Intent i = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                    Uri.parse("package:" + getPackageName()));
+            startActivity(i);
+            return;
+        } catch (Throwable ignored) {
+        }
+        try {
+            startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+        } catch (Throwable ignored) {
+        }
     }
 
     private void openWeb() {
@@ -170,6 +216,7 @@ public class MainActivity extends Activity {
                 + "3. 목록에서 「연호 시간표 (투명 위젯)」을 찾습니다.\n"
                 + "4. 홈 화면으로 끌어다 놓습니다. (4×3 칸 이상 권장 — 격자표는 세로로 길수록 잘 보입니다)\n\n"
                 + "· 위젯의 ↻ 를 누르면 바로 새로고침합니다. (15분마다 자동으로도 맞춰집니다)\n"
+                + "· ↻ 를 눌러도 예전 시간표가 그대로면, 아래 「배터리 절전에서 빼기」를 한 번만 눌러 주세요.\n"
                 + "· 위젯의 격자표를 누르면 시간표 웹앱이 열립니다.\n"
                 + "· 위젯 가장자리를 끌면 크기를 바꿀 수 있습니다. 이 화면의 설정이 위젯에 바로 적용됩니다.\n"
                 + "· 배경 불투명도 0% 면 배경화면 사진이 그대로 비칩니다. 글씨가 안 보이면 「밝은 배경」으로 바꿔 보세요.";
@@ -426,8 +473,19 @@ public class MainActivity extends Activity {
                     f.get(Calendar.MONTH) + 1, f.get(Calendar.DAY_OF_MONTH),
                     f.get(Calendar.HOUR_OF_DAY), f.get(Calendar.MINUTE));
         }
-        String err = DataStore.lastError(this);
         String text = "마지막 동기화 " + when + " · 수업 " + count + "건";
+
+        // 시간표 데이터 자체가 마지막으로 바뀐 때 (웹에서 고친 시각) — 위젯이 예전 것을 보여 주는지 바로 알 수 있다
+        long dbAt = DataStore.dbUpdatedAt(this);
+        if (dbAt > 0) {
+            Calendar f = Calendar.getInstance(Dues.kst(), Locale.KOREA);
+            f.setTimeInMillis(dbAt);
+            text += "\n시간표 데이터 갱신 " + String.format(Locale.KOREA, "%d/%d %02d:%02d",
+                    f.get(Calendar.MONTH) + 1, f.get(Calendar.DAY_OF_MONTH),
+                    f.get(Calendar.HOUR_OF_DAY), f.get(Calendar.MINUTE));
+        }
+
+        String err = DataStore.lastError(this);
         if (!err.isEmpty()) {
             text += "\n불러오기 실패(" + err + ") — 저장된 시간표를 보여 주고 있습니다.";
         }

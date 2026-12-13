@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- 앱 화면에서 '배터리 절전에서 빼기'를 누를 때만 쓰인다 (자동 새로고침이 잘 돌게) -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <application
         android:allowBackup="true"
@@ -31,6 +33,8 @@
             android:label="@string/widget_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.yeonho.timetablewidget.action.REFRESH" />
+                <action android:name="com.yeonho.timetablewidget.action.PERIODIC" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -42,6 +46,12 @@
             android:name=".TimetableWidgetService"
             android:exported="false"
             android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <!-- JobScheduler 동기화 — OS 가 네트워크를 열어 준 상태로 실행된다 -->
+        <service
+            android:name=".SyncService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- 재부팅하면 알람이 사라지므로 다시 걸어 준다. -->
         <receiver

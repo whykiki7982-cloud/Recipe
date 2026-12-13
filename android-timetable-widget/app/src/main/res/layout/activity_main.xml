@@ -185,6 +185,11 @@
             style="@style/MainButton"
             android:text="@string/btn_help" />
 
+        <Button
+            android:id="@+id/btn_battery"
+            style="@style/MainButton"
+            android:text="@string/btn_battery" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
