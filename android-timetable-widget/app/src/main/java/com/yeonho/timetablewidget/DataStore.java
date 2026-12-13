@@ -45,7 +45,8 @@ public final class DataStore {
     private static final String K_DB_AT = "db_updated_at";
 
     /** 두 곳(위젯 탭 스레드 · JobScheduler 작업)이 동시에 받아 오지 않게 하는 잠금 */
-    private static final Object LOCK = new Object();
+    private static final java.util.concurrent.locks.ReentrantLock LOCK =
+            new java.util.concurrent.locks.ReentrantLock();
     /** 방금 받아 온 사본이 있으면 다시 받지 않는다 (같은 순간 두 번 눌렀을 때) */
     private static final long FRESH_MS = 3000L;
 
@@ -144,7 +145,9 @@ public final class DataStore {
      * 성공하면 true. 실패해도 저장된 사본은 그대로 남는다.
      */
     public static boolean refresh(Context c) {
-        synchronized (LOCK) {
+        // 이미 다른 쪽이 받아 오는 중이면 그쪽이 위젯을 갱신하므로 여기서는 기다리지 않는다
+        if (!LOCK.tryLock()) return true;
+        try {
             // 방금 받아 온 사본이 있으면 그대로 쓴다 (두 갈래 요청이 겹칠 때)
             long okAt = lastOkAt(c);
             if (okAt > 0 && System.currentTimeMillis() - okAt < FRESH_MS) return true;
@@ -208,6 +211,8 @@ public final class DataStore {
             } finally {
                 if (conn != null) conn.disconnect();
             }
+        } finally {
+            LOCK.unlock();
         }
     }
 
