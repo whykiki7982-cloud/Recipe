@@ -1767,6 +1767,38 @@
     return 30;
   }
 
+  // 새 수업 기본값 — 시간대에 따라 색과 수업 길이를 자동으로 정한다.
+  //   보라 구역: 수요일 18:30 이후, 목·금·토요일 15:00 이후 → 보라 중간색 · 30분
+  //   그 밖의 모든 시간대(월·화·일 전체, 수 18:30 전, 목·금·토 15:00 전) → 주황 중간색 · 40분
+  var DEFAULT_PURPLE = '#A97DF5';   // 팔레트 보라 중간색 (기존 기본)
+  var DEFAULT_ORANGE = '#F6835F';   // 팔레트 주황 중간색 (시간표의 기존 주황 일정과 같은 색)
+  function isPurpleSlot(day, startMin) {
+    var d = Number(day), s = Number(startMin);
+    if (isNaN(d) || isNaN(s)) return false;
+    if (d === 2) return s >= 1110;                   // 수요일 18:30 이후
+    if (d === 3 || d === 4 || d === 5) return s >= 900; // 목·금·토 15:00 이후
+    return false;
+  }
+  function defaultColorFor(day, startMin) {
+    return isPurpleSlot(day, startMin) ? DEFAULT_PURPLE : DEFAULT_ORANGE;
+  }
+  function defaultDurFor(day, startMin) {
+    return durByColor(defaultColorFor(day, startMin));
+  }
+
+  // 요일·시작 시간이 바뀌면 아직 손대지 않은 기본 색과 기본 길이를 규칙에 맞춰 따라가게 한다.
+  // (사용자가 팔레트에서 색을 직접 고르면 colorAuto 가 꺼져 더는 건드리지 않는다.)
+  // 기준 요일은 방금 누른 요일(autoDay) —— 여러 요일을 골라도 마지막에 고른 요일을 따른다.
+  function applyAutoColor() {
+    if (!form || !form.isNew || !form.colorAuto) return;
+    var day = form.days.indexOf(form.autoDay) !== -1 ? form.autoDay : form.days[0];
+    var next = defaultColorFor(day, form.s);
+    if (next === form.c) return;
+    var customized = (Number(form.e) - Number(form.s)) !== durByColor(form.c);
+    form.c = next;
+    if (!customized) form.e = form.s + durByColor(form.c);
+  }
+
   // 배경 색상 명도 대비에 맞춘 정확한 글자색 (연살구 #F5EAD6 / 연보라 #E5C2FA 등은 어두운 글씨, 진한 색은 흰 글씨)
   function textForBg(hex) {
     if (!hex || hex === 'none') return '#222222';
@@ -2210,6 +2242,8 @@
       s: cfg.s,
       e: cfg.e,
       c: cfg.c || '#A97DF5',
+      colorAuto: cfg.isNew ? (cfg.colorAuto !== false) : false, // 새 수업은 자동 기본 색, 기존 수업은 절대 덮어쓰지 않는다
+      autoDay: (cfg.days && cfg.days.length) ? cfg.days[0] : 0,   // 자동 색을 정할 기준 요일
       h: cfg.h || null,
       m: cfg.m || '',
       duesPaid: null,          // 이번 달 회비 완료 여부 (수정 창에서 토글)
@@ -3584,7 +3618,7 @@
           var stu = findWait(waitSel);
           if (stu) { placeWaitStudent(stu, d, s); return; }
         }
-        openEdit({ isNew: true, n: '', days: [d], s: s, e: s + 30, c: '#A97DF5', m: '' });
+        openEdit({ isNew: true, n: '', days: [d], s: s, e: s + defaultDurFor(d, s), c: defaultColorFor(d, s), m: '', colorAuto: true });
       }
     };
 
@@ -3606,7 +3640,7 @@
     colsEl.addEventListener('selectstart', function (e) { e.preventDefault(); });
 
     document.getElementById('btnAddFab').onclick = function () {
-      openEdit({ isNew: true, n: '', days: [0], s: 960, e: 990, c: '#A97DF5', m: '' });
+      openEdit({ isNew: true, n: '', days: [0], s: 960, e: 960 + defaultDurFor(0, 960), c: defaultColorFor(0, 960), m: '', colorAuto: true });
     };
 
     document.getElementById('syncPill').onclick = function () {
@@ -3670,6 +3704,8 @@
         if (idx !== -1 && form.days.length > 1) form.days.splice(idx, 1);
         else if (idx === -1) form.days.push(d);
       }
+      form.autoDay = d;   // 방금 고른 요일을 기본 색·시간의 기준으로 삼는다
+      applyAutoColor();
       syncEdit();
     };
 
@@ -3681,12 +3717,14 @@
       var sw = e.target.closest('.sw-btn');
       if (!sw || !form) return;
       form.c = sw.getAttribute('data-hex');
+      form.colorAuto = false;   // 직접 고른 색은 요일·시간이 바뀌어도 그대로 둔다
       form.e = form.s + durByColor(form.c);
       syncEdit();
     };
     document.getElementById('btnNoColor').onclick = function () {
       if (!form) return;
       form.c = 'none';
+      form.colorAuto = false;
       form.e = form.s + durByColor(form.c);
       syncEdit();
     };
@@ -3714,6 +3752,7 @@
       var m = wheelMins();
       if (wheel.mode === 's') {
         form.s = m;
+        if (form.isNew && form.colorAuto) form.c = defaultColorFor(form.autoDay, m);
         form.e = m + durByColor(form.c);
       } else {
         form.e = Math.max(form.s + 10, m);
