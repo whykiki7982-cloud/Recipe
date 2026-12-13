@@ -1,5 +1,5 @@
 /* 정나영 — 정말 나만을 위한 영어 */
-var CACHE = "ny-v1-2026-12-14-1";
+var CACHE = "ny-v1-2026-12-14-2";
 var CORE = ["./", "./index.html", "./app.css", "./app.js", "./data.js", "./manifest.json",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 

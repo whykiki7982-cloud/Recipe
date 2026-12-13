@@ -478,7 +478,7 @@ function renderHome() {
   h += '<div class="rail">';
   STEPS.forEach(function (st) {
     h += '<button class="step" data-act="step" data-n="' + st.n + '"><div class="n">' + st.n + "</div>"
-      + '<div class="nm">' + esc(st.name) + '</div><div class="en">' + esc(st.en) + "</div></button>";
+      + '<div class="nm">' + esc(st.name) + '</div><div class="en">' + esc(st.cue) + "</div></button>";
   });
   h += "</div>";
 
@@ -552,7 +552,7 @@ function renderStudy() {
 
   h += '<div class="study-foot">'
     + '<button class="btn btn-ghost" data-act="prev">‹ 이전</button>'
-    + '<button class="btn" data-act="reveal">정답 보기</button>'
+    + '<button class="btn" data-act="reveal">' + ((QI && QI.type !== "say") ? "듣기" : "정답 보기") + "</button>"
     + '<button class="btn btn-pri" data-act="next">' + ((QI && QI.type === "arrange" && !QI.checked) ? "확인" : (S.cur === ids.length - 1 ? "복습" : "다음 ›")) + "</button>"
     + "</div>";
   if (practice) h += '<div class="hint"><button class="link" data-act="exitp">오늘 코스로 돌아가기</button></div>';
