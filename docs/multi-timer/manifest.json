@@ -1,0 +1,17 @@
+{
+  "name": "⏱️ 멀티 타이머 · 물범이",
+  "short_name": "멀티 타이머",
+  "description": "4분·10분·30분 원터치! 여러 개를 한 번에 쓰는 카운트다운 타이머와 스톱워치",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#8FD8C8",
+  "background_color": "#FFFBF1",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
