@@ -637,7 +637,7 @@ function pop(){
 /* ---------- wake lock ---------- */
 var wakeLock = null;
 function syncWake(){
-  var need = state.timers.some(function(t){ return t.run; });
+  var need = state.timers.some(function(t){ return t.run || t.done; });
   try {
     if(need && "wakeLock" in navigator && !wakeLock){
       navigator.wakeLock.request("screen").then(function(w){
@@ -784,6 +784,7 @@ function syncAlarm(){
     stopRinging();
   }
   renderAlarm();
+  syncWake();
 }
 function startRinging(){
   if(ring.active) return;
