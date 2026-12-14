@@ -2117,6 +2117,71 @@ body.is-mission .v7nav{display:none !important}
 }
 .v7splash__b:active{transform:scale(.98)}
 .v7splash__f{font-size:9.5px; font-weight:800; color:#B0AAC1; margin-top:10px}
+
+/* ================= 📒 오답 노트 (v13.1) ================= */
+.v7ib--wn{position:relative}
+.wnbadge{
+  position:absolute; top:-3px; right:-3px; min-width:16px; height:16px; padding:0 4px;
+  border-radius:999px; background:#F0568F; color:#fff; font-size:9.5px; font-weight:900;
+  font-style:normal; display:grid; place-items:center; line-height:1;
+  box-shadow:0 2px 6px rgba(240,86,143,.45);
+}
+.wnhome{
+  display:flex; align-items:center; gap:10px; width:100%; margin-top:9px; text-align:left;
+  background:linear-gradient(158deg,#FFF8FC,#FBF2FF); border:1px solid #F6E1EE;
+  border-radius:18px; padding:11px 13px; box-shadow:0 6px 16px rgba(38,28,80,.05);
+  transition:transform .12s;
+}
+.wnhome:active{transform:scale(.985)}
+.wnhome__i{font-size:19px; flex:none}
+.wnhome__t{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.wnhome__t b{font-size:12.5px; font-weight:900; color:var(--v7ink); letter-spacing:-.02em}
+.wnhome__t b i{font-style:normal; color:#E2518B}
+.wnhome__t small{font-size:10.5px; font-weight:700; color:#8A81A6}
+.wnhome__g{font-size:16px; font-weight:900; color:#CFC8E2}
+.wnsum{background:#fff; border:1px solid var(--v7line); border-radius:20px; box-shadow:var(--v7sh); padding:14px; margin-bottom:10px}
+.wnsum__n{font-size:13px; font-weight:900; color:var(--v7ink); letter-spacing:-.02em}
+.wnsum__n b{font-size:17px; color:#E2518B}
+.wnsum__s{font-size:10.5px; font-weight:700; color:var(--v7mute); margin-top:4px; line-height:1.6}
+.wnrow{
+  background:#fff; border:1px solid var(--v7line); border-radius:18px; padding:12px 13px;
+  box-shadow:0 5px 14px rgba(38,28,80,.045); margin-bottom:9px;
+}
+.wnrow.is-done{background:#FCFBFE; border-style:dashed}
+.wnrow__top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.wnrow__src{background:var(--soft); color:var(--violet-d); border-radius:999px; padding:2px 8px; font-size:9.5px; font-weight:900}
+.wnrow__try,.wnrow__date{font-size:9.5px; font-weight:800; color:#A39CB8}
+.wnrow__ok{margin-left:auto; font-size:9.5px; font-weight:900; color:#22A98A}
+.wnrow__ko{font-size:14px; font-weight:900; color:var(--v7ink); margin:8px 0 0; line-height:1.45; letter-spacing:-.02em}
+.wnrow__q{font-size:12px; font-weight:800; color:#6E6688; margin-top:3px; line-height:1.5}
+.wnrow__en{font-size:13px; font-weight:800; color:#4A4270; margin-top:6px; line-height:1.55;
+  background:#F8F5FF; border-radius:12px; padding:8px 10px}
+.wnrow__b{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:9px}
+.wnbtn{
+  border:1px solid var(--v7line); background:#fff; border-radius:11px; padding:7px 10px;
+  font-size:11px; font-weight:900; color:var(--v7ink2); letter-spacing:-.02em;
+}
+.wnbtn:active{transform:scale(.96)}
+.wnbtn--key{background:linear-gradient(158deg,#9E7DF5,#7A57DD); color:#fff; border-color:transparent; box-shadow:0 6px 14px rgba(122,87,221,.24)}
+.wnbtn--ex{color:#C0507A; border-color:#F6D6E2; background:#FFF7FA; margin-left:auto}
+.wnbtn--mic{background:#FFF3F8; border-color:#F6D6E2}
+.wnbtn--go{width:100%; margin-top:12px; padding:12px; font-size:12.5px; background:linear-gradient(158deg,#9E7DF5,#7A57DD); color:#fff; border-color:transparent}
+.wnrow__rb{display:flex; align-items:center; gap:6px; margin-top:8px}
+.wnin{
+  flex:1; min-width:0; border:1px solid var(--v7line); border-radius:12px; padding:9px 11px;
+  font-size:13px; font-weight:700; color:var(--v7ink); background:#FDFCFF;
+}
+.wnin:focus{outline:none; border-color:#C9B6F5; box-shadow:0 0 0 3px rgba(139,108,240,.12)}
+.wnrow__fb{margin-top:7px; font-size:11.5px; font-weight:800; line-height:1.55}
+.wnrow__fb.ok{color:#17957B}
+.wnrow__fb.no{color:#C0507A}
+.wnsect{margin:14px 3px 7px; font-size:11.5px; font-weight:900; color:var(--v7ink)}
+.wnsect small{font-size:10px; font-weight:800; color:var(--v7mute); margin-left:4px}
+.wnnone{font-size:11.5px; font-weight:800; color:var(--v7mute); text-align:center; padding:14px 0}
+.wnempty{background:#fff; border:1px solid var(--v7line); border-radius:22px; box-shadow:var(--v7sh); padding:26px 18px; text-align:center}
+.wnempty__i{font-size:30px}
+.wnempty__t{font-size:14px; font-weight:900; color:var(--v7ink); margin-top:6px}
+.wnempty__s{font-size:11px; font-weight:700; color:var(--v7mute); margin-top:6px; line-height:1.65}
 </style>
 <style id="v8css">
 /* ================= v8 · 🎲 블루마블 건물 · 🏡 내 집 · 🗺️ 전면 지도 ================= */
@@ -3324,6 +3389,7 @@ body.is-v13open{overflow:hidden}
       </button>
     </div>
     <div class="v7acts">
+      <button class="v7ib v7ib--wn" id="wnBtn" type="button" data-v7go="wrong" aria-label="오답 노트"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-book"/></svg><i class="wnbadge hide" id="wnBadge">0</i></button>
       <button class="v7ib" id="v7TestBtn" type="button" aria-label="1분 레벨 테스트" title="레벨 측정"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-target"/></svg></button>
       <button class="v7ib" id="muteBtn" type="button" aria-label="효과음 끄기" title="효과음"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-speaker"/></svg></button>
     </div>
@@ -3367,6 +3433,11 @@ body.is-v13open{overflow:hidden}
         </div>
 
         <button class="v7cta" id="v7Cta" type="button" data-m="1">시작하기 →</button>
+        <button class="wnhome hide" id="wnHome" type="button" data-v7go="wrong">
+          <span class="wnhome__i">📒</span>
+          <span class="wnhome__t"><b>오답 노트 <i id="wnHomeN">0</i></b><small>첫 시도에 못 맞힌 문장 다시 풀기</small></span>
+          <span class="wnhome__g">›</span>
+        </button>
       </div>
       <div class="v7edge" id="v7Edge" role="tablist" aria-label="오늘의 7개 미션"></div>
     </div>
@@ -3418,6 +3489,11 @@ body.is-v13open{overflow:hidden}
   <section class="page" id="tab-study">
     <div class="v7sect"><b>전체 학습</b><span>하고 싶은 것만 골라요</span></div>
     <div class="v7hub">
+      <button class="v7hcard" type="button" data-v7go="wrong" style="--tint:#FFF1F7">
+        <span class="v7hcard__i"><span style="font-size:19px">📒</span></span>
+        <span class="v7hcard__tt"><span class="v7hcard__t">오답 노트</span><span class="v7hcard__d">첫 시도에 못 맞힌 문장만 모아 다시 풀기</span></span>
+        <span class="v7hcard__g">›</span>
+      </button>
       <button class="v7hcard" type="button" data-v7go="tiki" style="--tint:#FDEEF6">
         <span class="v7hcard__i"><span style="font-size:19px">🎭</span></span>
         <span class="v7hcard__tt"><span class="v7hcard__t">실전 티키타카</span><span class="v7hcard__d">레슨 대화 5편 · 한 마디씩 주고받기</span></span>
@@ -3461,6 +3537,13 @@ body.is-v13open{overflow:hidden}
   <section class="page" id="tab-stats">
     <div class="v7sect"><b>통계</b><span>내 기록</span></div>
     <div id="v7StatsBody"></div>
+  </section>
+
+  <!-- ================= 📒 오답 노트 ================= -->
+  <section class="page" id="tab-wrong">
+    <div class="v7back"><button type="button" data-v7back="study">← 전체 학습</button><span>📒 오답 노트</span></div>
+    <div id="wnBody"></div>
+    <p class="footnote">음성 인식이 안 됐거나 빈 답은 쌓지 않아요.<br>엉뚱하게 인식된 항목은 <b>✕ 인식 오류 제외</b>로 한 번에 빼면 돼요.</p>
   </section>
 
 
@@ -5504,6 +5587,7 @@ body.is-v13open{overflow:hidden}
       : (quizMode === 'konglish' ? buildKongItems() : buildGrammarItems());
     quiz = { mode: quizMode, items: items, i: 0, score: 0 };
     galleryOpen = false;
+    wnResetSession();
     renderQuestion();
   }
 
@@ -5562,6 +5646,14 @@ body.is-v13open{overflow:hidden}
     if (ok) Snd.pop(); else Snd.fail();
 
     var correct = item.opts.filter(function (o) { return o.ok; })[0];
+    /* 첫 시도에 틀린 문제는 오답 노트로 (언어별로 프롬프트를 나눠 담는다) */
+    if (!ok) {
+      var md = quiz.mode || 'grammar';
+      var pTxt = wnPlain(item.q.htmlQ || item.q.q || '');
+      var pKo = /[가-힣]/.test(pTxt) ? pTxt : '';
+      wnMiss(md, pKo, md === 'grammar' ? item.q.full : (correct ? correct.txt : ''),
+        0, '', pKo ? '' : pTxt);
+    }
     var last = quiz.i === quiz.items.length - 1;
     var withRich = !!item.q.rich;
     $('#fbArea').innerHTML =
@@ -7383,6 +7475,7 @@ body.is-v13open{overflow:hidden}
   }
   function c1Start() {
     c1 = { items: levelPick(BLANK, 10), i: 0, hint: 0, ok: false, solved: 0, listening: false };
+    wnResetSession();
     c1Render();
   }
   function c1Full(it) { return it.en.replace('___', it.ans); }
@@ -7503,6 +7596,8 @@ body.is-v13open{overflow:hidden}
       fb.className = 'c1fb no';
       fb.innerHTML = (fromMic ? '🎙️ <b>' + esc(text) + '</b> — ' : '') +
         '아직이에요. 💡 힌트를 눌러 한 글자씩 봐도 좋아요.';
+      /* 첫 시도에 못 맞힌 문장은 오답 노트로 (음성 인식 실패·빈 답은 위에서 이미 걸러졌다) */
+      wnMiss('c1', it.ko || '', c1Full(it), 0, it.ans || '', it.en || '');
     }
   }
   function c1NextQ() {
@@ -7531,6 +7626,7 @@ body.is-v13open{overflow:hidden}
   }
   function c2Start() {
     c2 = { items: levelPick(LISTEN, 5), i: 0, left: 3, tokens: [], hit: [], done: false, solved: 0, listening: false };
+    wnResetSession();
     c2Render();
   }
   function c2Render() {
@@ -7645,6 +7741,8 @@ body.is-v13open{overflow:hidden}
     fb.className = 'c1fb no';
     fb.innerHTML = (fromMic ? '🎙️ <b>' + esc(text) + '</b> — ' : '') +
       c2.tokens.length + '단어 중 <b>' + got + '개</b>를 잡았어요. 빈칸만 다시 들어 볼까요? 🎧';
+    var cit = c2.items[c2.i];
+    if (cit) wnMiss('c2', cit.ko || '', cit.en || '');
   }
   function c2Reveal(solved) {
     if (!c2 || c2.done) return;
@@ -9054,7 +9152,7 @@ body.is-v13open{overflow:hidden}
   }
 
   /* ---------- 화면 이동 ---------- */
-  var V7_PAGES = { home:'tab-home', map:'tab-map', study:'tab-study', stats:'tab-stats', reflex:'tab-reflex', shadow:'tab-shadow', quiz:'tab-quiz', slang:'tab-slang', accent:'tab-accent', course:'tab-course', tiki:'tab-tiki' };
+  var V7_PAGES = { home:'tab-home', map:'tab-map', study:'tab-study', stats:'tab-stats', reflex:'tab-reflex', shadow:'tab-shadow', quiz:'tab-quiz', slang:'tab-slang', accent:'tab-accent', course:'tab-course', tiki:'tab-tiki', wrong:'tab-wrong' };
   var v7Cur = 'home';
   function v7Go(name) {
     if (!V7_PAGES[name]) name = 'home';
@@ -9064,7 +9162,7 @@ body.is-v13open{overflow:hidden}
     try { if (synth) synth.cancel(); } catch (e) {}
     Object.keys(V7_PAGES).forEach(function (k) { var p = document.getElementById(V7_PAGES[k]); if (p) p.classList.toggle('is-on', k === name); });
     v7Cur = name;
-    var navKey = (name === 'reflex' || name === 'shadow' || name === 'quiz' || name === 'slang' || name === 'accent' || name === 'tiki') ? 'study' : (name === 'course' ? 'home' : name);
+    var navKey = (name === 'reflex' || name === 'shadow' || name === 'quiz' || name === 'slang' || name === 'accent' || name === 'tiki' || name === 'wrong') ? 'study' : (name === 'course' ? 'home' : name);
     Array.prototype.forEach.call(document.querySelectorAll('.v7nv'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-v7tab') === navKey);
     });
@@ -9078,6 +9176,7 @@ body.is-v13open{overflow:hidden}
     else if (name === 'slang') renderSlang();
     else if (name === 'shadow') { renderWeekbar(); renderShadow(); renderSubMode(); }
     else if (name === 'quiz') { renderModeBar(); renderQuizTab(); }
+    else if (name === 'wrong') renderWrong();
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   }
   function renderHome() { v7HomePaint(); }
@@ -9556,6 +9655,7 @@ body.is-v13open{overflow:hidden}
   function v7MissionOpen(n) {
     n = Math.min(V7_M.length, Math.max(1, Number(n) || 1));
     v7AsrTok++; try { csStopRec(); } catch (e) {}
+    wnResetSession();
     v7ms = {
       n: n, items: v7ItemsFor(n), i: 0, solved: 0, hint: 0, mode: 'mic', listening: false,
       ok: false, wrong: '', left: 3, matched: [], revealed: false, pos: 0, filled: [],
@@ -9998,8 +10098,9 @@ body.is-v13open{overflow:hidden}
     });
     return out.slice(0, 3);
   }
-  /* 틀렸거나 정답을 봤을 때: 이번 판 다시 풀기 목록 + 내일 다시(SRS) */
-  function v7MarkMiss() {
+  /* 틀렸거나 정답을 봤을 때: 이번 판 다시 풀기 목록 + 내일 다시(SRS)
+     skipNote=1이면 오답 노트에는 적지는다(정답 보기·기회 소진·빈 답·리듬 게임 미스). */
+  function v7MarkMiss(skipNote) {
     var st = v7ms; if (!st) return;
     var it = st.items[st.i]; if (!it) return;
     st.missCur = 1;
@@ -10007,6 +10108,8 @@ body.is-v13open{overflow:hidden}
     var m = v7SrsMap(), key = v7ItemKey(st.n, it);
     m[key] = { n: st.n, due: v7SrsDay(1), interval: 1, streak: 0, last: dkey(new Date()) };
     save();
+    /* 음성 인식 실패·빈 답·스킵은 오답 노트에서 제외 */
+    if (!skipNote && wnUsable(st.draft)) wnFromMission(st.n, it);
   }
   /* 첫 시도에 맞히면 1일 → 3일 → 7일 → 졸업 */
   function v7SrsOk() {
@@ -10593,7 +10696,7 @@ function v12Bubble(txt, fin) {
     st.correct = !!val && v7Match(val, it.exp);
     st.score = val ? (st.correct ? Math.max(90, v12Score(val, it.exp)) : v12Score(val, it.exp)) : null;
     st.solved++; v7Solved(7, it.id || it.exp); v7SetProg(7, st.solved);
-    if (!st.correct) v7MarkMiss();
+    if (!st.correct) v7MarkMiss(val ? 0 : 1);
     Snd.success();
     if (store.muted) { v9Burst(); }
     else v9CorrectFx(it.line);
@@ -10625,7 +10728,7 @@ function v12Bubble(txt, fin) {
       if (st.left <= 0) { toast('3번 다 들었어요 — 이제 적어 봐요'); return; }
       st.left--;
       speakNow(it.en, 0.88);
-      if (st.left === 0) { st.revealed = true; v7MarkMiss(); }
+      if (st.left === 0) { st.revealed = true; v7MarkMiss(1); }
       v7MsPaint();
       return;
     }
@@ -10742,7 +10845,7 @@ function v12Bubble(txt, fin) {
     v7Solved(st.n, it.id || it.en);
     v7SetProg(st.n, st.solved);
     if (st.correct) { Snd.success(); v9CorrectFx(st.n === 4 ? it.right : it.en); }
-    else { v7MarkMiss(); Snd.pop(); speak(st.n === 4 ? it.right : it.en, 0.92); }
+    else { v7MarkMiss(blind); Snd.pop(); speak(st.n === 4 ? it.right : it.en, 0.92); }
     v7MsPaint();
   }
 
@@ -10771,7 +10874,7 @@ function v12Bubble(txt, fin) {
       if (act === 'listen') { Snd.tap(); v7MsListen(); return; }
       if (act === 'mic' || (act === 'submit' && st.n === 1 && st.mode !== 'type')) { Snd.tap(); v7MsMic(); return; }
       if (act === 'submit') { Snd.tap(); if (st.n === 4 || st.n === 5) v7MsCheck45(); else if (st.n === 6) v7MsSpDone(); else if (st.n === 7) v7MsCheck7(); else v7MsSubmit(); return; }
-      if (act === 'reveal') { Snd.tap(); v7MarkMiss(); if (st.n === 4 || st.n === 5) v7MsCheck45(''); else if (st.n === 6) v7MsSpDone(); else if (st.n === 7) v7MsCheck7(true); return; }
+      if (act === 'reveal') { Snd.tap(); v7MarkMiss(1); if (st.n === 4 || st.n === 5) v7MsCheck45(''); else if (st.n === 6) v7MsSpDone(); else if (st.n === 7) v7MsCheck7(true); return; }
       if (act === 'spstart') { Snd.tap(); v7SpStart(); return; }
       if (act === 'spsec') {
         Snd.tap();
@@ -10824,7 +10927,7 @@ function v12Bubble(txt, fin) {
           v7MsPaint();
         } else {
           st.wrong = v7Why(beat, w);
-          v7MarkMiss();
+          v7MarkMiss(1);
           Snd.fail(); v7MsPaint();
         }
         return;
@@ -11985,6 +12088,276 @@ function v12Bubble(txt, fin) {
     });
     rdLoad();
   })();
+
+  /* ============================================================
+     📒 오답 노트 — 첫 시도에 못 맞힌 문장/문제만 모아 다시 풀기 (v13.1)
+     · 제외 규칙: 음성 인식 실패(no-speech·audio-capture·network·not-allowed·aborted)·
+       빈 결과·영어 단어가 없는 결과는 오답으로 적지 않는다.
+     · 버린 항목은 [✕ 인식 오류 제외] 한 번으로 뺀다.
+     ============================================================ */
+  var WN_SRC = { grammar: '🎯 빈칸·표현', quiz: '🎯 빈칸·표현', ety: '🎭 비유 카드', konglish: '🗣️ 어감 카드', c1: '🎙️ 빈칸 말하기', c2: '🎧 3회 리스닝' };
+  var WN_STEP = { 1: '빈칸 채우기', 2: '3회 리스닝', 3: '리듬 문법', 4: '어감 카드', 5: '곡 한 줄', 6: '5초 말하기', 7: '발성 확인' };
+  var wnShown = {};      /* 정답 펼침 상태 */
+  var wnSession = {};    /* 이번 판에서 이미 적은 문장 — 첫 시도만 기록 */
+  var wnRetryId = '';    /* 지금 다시 풀고 있는 항목 */
+  var wnMicBusy = false;
+
+  function wnList() { if (!Array.isArray(store.wrongNote)) store.wrongNote = []; return store.wrongNote; }
+  function wnFind(id) { var a = wnList(), i; for (i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+  function wnPlain(html) {
+    return String(html == null ? '' : html)
+      .replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function wnKeyOf(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  /* 음성 인식 오류 — 이 경우는 오답 노트에 넣지 않는다 */
+  function wnBadAsr(err) {
+    return err === 'no-speech' || err === 'audio-capture' || err === 'network' ||
+      err === 'not-allowed' || err === 'service-not-allowed' || err === 'aborted' ||
+      err === 'language-not-supported' || err === 'bad-grammar';
+  }
+  /* 빈 결과 · 영어 단어가 하나도 없는 결과도 오답이 아니다 */
+  function wnUsable(txt) { return !!wnKeyOf(txt); }
+
+  /* 첫 시도에 못 맞힌 문장을 적는다. 같은 판에서 다시 틀려도 tries는 한 번만 올라간다. */
+  function wnMiss(src, ko, en, step, alt, q) {
+    var answer = wnPlain(en);
+    if (!wnKeyOf(answer)) return false;
+    var key = src + '|' + (step || 0) + '|' + wnKeyOf(answer);
+    if (wnSession[key]) return false;
+    wnSession[key] = 1;
+    var list = wnList(), hit = null, i, now = Date.now();
+    for (i = 0; i < list.length; i++) if (list[i].key === key) { hit = list[i]; break; }
+    if (hit) {
+      hit.tries = (Number(hit.tries) || 1) + 1;
+      hit.ts = now; hit.solved = false; delete hit.solvedTs;
+      if (ko) hit.ko = wnPlain(ko);
+      if (q) hit.q = wnPlain(q);
+    } else {
+      list.push({ id: 'w' + now.toString(36) + Math.floor(Math.random() * 1296).toString(36),
+        key: key, src: src, step: step || 0, ko: wnPlain(ko), q: wnPlain(q),
+        en: answer, alt: alt ? wnPlain(alt) : '', tries: 1, ts: now, solved: false });
+    }
+    if (list.length > 150) list.splice(0, list.length - 150);
+    save(); wnPaint();
+    return true;
+  }
+  function wnResetSession() { wnSession = {}; }
+
+  /* 오늘의 미션(n단계) 항목 → 프롬프트(ko·q) + 정답(en·alt) */
+  function wnFromMission(n, it) {
+    if (!it) return;
+    var ko = '', q = '', en = '', alt = '';
+    if (n === 1) { ko = it.ko || ''; q = it.en || ''; en = v7FullSay(it); alt = it.ans || ''; }
+    else if (n === 2) { ko = it.ko || ''; en = it.en || ''; }
+    else if (n === 3) { ko = it.ko || ''; en = it.say || ''; }
+    else if (n === 4) { q = it.ask || ''; ko = ''; en = it.right || ''; }
+    else if (n === 5) { ko = it.ko || it.lineKo || ''; en = it.en || it.line || ''; }
+    else if (n === 6) {
+      ko = it.ko || '';
+      en = it.chunks ? (Object.prototype.toString.call(it.chunks) === '[object Array]' ? it.chunks.join(' ') : String(it.chunks)) : (it.en || '');
+      alt = it.key || '';
+    } else { ko = it.lineKo || ''; en = it.line || it.ko || ''; }
+    wnMiss('mission', ko, en, n, alt, q);
+  }
+
+  function wnLabel(it) {
+    if (it.src === 'mission') return '⚡ ' + (WN_STEP[it.step] || '오늘의 미션');
+    return WN_SRC[it.src] || '연습';
+  }
+  function wnWhen(ts) {
+    var d = new Date(Number(ts) || Date.now());
+    return (d.getMonth() + 1) + '/' + d.getDate();
+  }
+  function wnCountOpen() {
+    var a = wnList(), n = 0, i;
+    for (i = 0; i < a.length; i++) if (!a[i].solved) n++;
+    return n;
+  }
+  function wnPaint() {
+    var n = wnCountOpen(), b = document.getElementById('wnBadge');
+    if (b) { b.textContent = n > 99 ? '99+' : String(n); b.classList.toggle('hide', n === 0); }
+    var h = document.getElementById('wnHome');
+    if (h) {
+      h.classList.toggle('hide', n === 0);
+      var hn = document.getElementById('wnHomeN');
+      if (hn) hn.textContent = n;
+    }
+  }
+
+  /* 다시 말한 답이 정답과 같은 문장인가 — 음성 인식 오차를 감안해 단어 비율로 본다 */
+  function wnClose(guess, ans) {
+    var g = crsWords(guess), a = crsWords(ans);
+    if (!g.length || !a.length) return false;
+    if (g.join(' ') === a.join(' ')) return true;
+    var hit = 0, i;
+    for (i = 0; i < a.length; i++) if (g.indexOf(a[i]) >= 0) hit++;
+    if (a.length <= 2) return hit === a.length;
+    return hit >= Math.max(2, Math.ceil(a.length * 0.65));
+  }
+  function wnMatched(guess, it) { return wnClose(guess, it.en) || (it.alt ? wnClose(guess, it.alt) : false); }
+
+  function wnRowHtml(it) {
+    var open = !it.solved;
+    var show = !!wnShown[it.id] || !open;
+    var retrying = wnRetryId === it.id;
+    var html = '<article class="wnrow' + (open ? '' : ' is-done') + '" data-wn="' + it.id + '">' +
+      '<div class="wnrow__top"><span class="wnrow__src">' + wnLabel(it) + '</span>' +
+        '<span class="wnrow__date">' + wnWhen(it.ts) + '</span>' +
+        (Number(it.tries) > 1 ? '<span class="wnrow__try">' + it.tries + '번 만났어요</span>' : '') +
+        (open ? '' : '<span class="wnrow__ok">✓ 다시 맞혔어요</span>') + '</div>' +
+      (it.ko ? '<p class="wnrow__ko">' + esc(it.ko) + '</p>' : '') +
+      (it.q ? '<p class="wnrow__q">' + esc(it.q) + '</p>' : '') +
+      (!it.ko && !it.q ? '<p class="wnrow__ko">' + (it.src === 'c2' ? '🎧 들려준 문장을 받아 적는 문제였어요' : '한 번에 못 맞힌 문장이에요') + '</p>' : '') +
+      (show ? '<p class="wnrow__en">' + esc(it.en) + '</p>' : '') +
+      '<div class="wnrow__b">' +
+        (show
+          ? '<button class="wnbtn" type="button" data-wnhide="' + it.id + '">정답 숨기기</button>' +
+            '<button class="wnbtn" type="button" data-wnplay="' + it.id + '">🔊 듣기</button>'
+          : '<button class="wnbtn" type="button" data-wnshow="' + it.id + '">정답 보기</button>') +
+        (open && !retrying ? '<button class="wnbtn wnbtn--key" type="button" data-wnretry="' + it.id + '">다시 풀기</button>' : '') +
+        '<button class="wnbtn wnbtn--ex" type="button" data-wnex="' + it.id + '">' +
+          (open ? '✕ 인식 오류 제외' : '✕ 지우기') + '</button>' +
+      '</div>' +
+      (retrying
+        ? '<div class="wnrow__rb"><input class="wnin" id="wnin-' + it.id + '" type="text" placeholder="영어로 다시 말해 보세요" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">' +
+            '<button class="wnbtn wnbtn--mic" type="button" data-wnmic="' + it.id + '" aria-label="말로 답하기">🎙️</button>' +
+            '<button class="wnbtn wnbtn--key" type="button" data-wnokb="' + it.id + '">확인</button></div>' +
+          '<p class="wnrow__fb" id="wnfb-' + it.id + '"></p>'
+        : '') +
+      '</article>';
+    return html;
+  }
+
+  function renderWrong() {
+    var host = document.getElementById('wnBody');
+    if (!host) return;
+    var list = wnList(), open = [], done = [], i;
+    for (i = 0; i < list.length; i++) (list[i].solved ? done : open).push(list[i]);
+    open.sort(function (a, b) { return Number(b.ts) - Number(a.ts); });
+    done.sort(function (a, b) { return Number(b.solvedTs || b.ts) - Number(a.solvedTs || a.ts); });
+    if (!list.length) {
+      host.innerHTML = '<div class="wnempty"><p class="wnempty__i">📒</p>' +
+        '<p class="wnempty__t">아직 오답이 없어요</p>' +
+        '<p class="wnempty__s">퀴즈·빈칸 말하기·3회 리스닝에서<br>한 번에 맞히지 못한 문장이 여기 모여요.</p>' +
+        '<button class="wnbtn wnbtn--go" type="button" data-wnquiz="1">🎯 퀴즈 풀러 가기</button></div>';
+      return;
+    }
+    host.innerHTML =
+      '<div class="wnsum"><p class="wnsum__n"><b>' + open.length + '</b>문장' +
+        (done.length ? ' · 다시 맞힌 <b>' + done.length + '</b>' : '') + '</p>' +
+        '<p class="wnsum__s">첫 시도에 못 맞힌 문장만 모았어요. 한국어를 보고 영어로 다시 말하고 [확인]을 누르면 완료로 옮겨져요.</p></div>' +
+      (open.length ? open.map(wnRowHtml).join('') : '<p class="wnnone">아직 못 맞힌 문장은 없어요 🙂</p>') +
+      (done.length
+        ? '<p class="wnsect">다시 맞힌 문장 <small>' + done.length + '</small></p>' + done.map(wnRowHtml).join('') +
+          '<button class="wnbtn" type="button" data-wnclear="1" style="width:100%;margin-top:2px">다시 맞힌 문장 모두 지우기</button>'
+        : '');
+    if (wnRetryId) {
+      setTimeout(function () {
+        var inp = document.getElementById('wnin-' + wnRetryId);
+        if (inp) { try { inp.focus(); } catch (e) {} }
+      }, 60);
+    }
+  }
+
+  function wnCheckRetry(id) {
+    var it = wnFind(id);
+    if (!it) return;
+    var inp = document.getElementById('wnin-' + id);
+    var val = inp ? inp.value : '';
+    if (!wnUsable(val)) { toast('영어로 다시 말해 보세요'); return; }
+    if (!wnMatched(val, it)) {
+      Snd.fail();
+      var fb = document.getElementById('wnfb-' + id);
+      if (fb) {
+        fb.className = 'wnrow__fb no';
+        fb.innerHTML = '아직이에요 — <b>' + esc(val) + '</b>. 위 [정답 보기]로 확인해도 돼요.';
+      }
+      return;
+    }
+    Snd.success();
+    it.solved = true; it.solvedTs = Date.now();
+    save();
+    wnRetryId = ''; wnShown[id] = 1;
+    wnPaint(); renderWrong();
+    toast('✅ 다시 맞혔어요 — 완료로 옮겼어요');
+    try { speakNow(it.en, 0.95); } catch (e) {}
+    addXpOnce('wn:' + it.id, 3);
+  }
+  function wnRetryMic(id, btn) {
+    if (wnMicBusy) { try { csStopRec(); } catch (e) {} return; }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { toast('이 브라우저는 말하기 인식이 안 돼요 — 키보드로 입력해 주세요'); return; }
+    wnMicBusy = true;
+    if (btn) btn.classList.add('is-live');
+    csAsr(function (txt, fin) {
+      var inp = document.getElementById('wnin-' + id);
+      if (inp && txt) inp.value = txt;
+      if (!fin) return;
+      wnMicBusy = false;
+      if (btn) btn.classList.remove('is-live');
+      /* 인식 실패·빈 결과는 오답으로 세지 않고 안내만 한다 */
+      if (!wnUsable(txt)) { toast('잘 안 들렸어요 — 한 번 더 말하거나 ⌨️로 입력해 주세요'); return; }
+      wnCheckRetry(id);
+    }, function () {
+      wnMicBusy = false;
+      if (btn) btn.classList.remove('is-live');
+    }, function (err) {
+      wnMicBusy = false;
+      if (btn) btn.classList.remove('is-live');
+      if (err === 'not-allowed' || err === 'service-not-allowed') toast('마이크 권한을 허락해 주세요 — ⌨️로도 답할 수 있어요', true);
+      else if (err !== 'aborted') toast('잘 안 들렸어요 — 한 번 더 말하거나 ⌨️로 입력해 주세요', true);
+    });
+  }
+  function wnExclude(id) {
+    var list = wnList(), i;
+    for (i = 0; i < list.length; i++) if (list[i].id === id) { list.splice(i, 1); break; }
+    if (wnRetryId === id) wnRetryId = '';
+    save(); wnPaint(); renderWrong();
+    toast('오답 노트에서 뺐어요');
+  }
+  function wnClearDone() {
+    var list = wnList(), i;
+    for (i = list.length - 1; i >= 0; i--) if (list[i].solved) list.splice(i, 1);
+    save(); wnPaint(); renderWrong();
+    toast('다시 맞힌 문장을 지웠어요');
+  }
+
+  (function wireWrong() {
+    var page = document.getElementById('tab-wrong');
+    if (!page) return;
+    page.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var b;
+      if ((b = t.closest('[data-wnshow]'))) { Snd.tap(); wnShown[b.getAttribute('data-wnshow')] = 1; renderWrong(); return; }
+      if ((b = t.closest('[data-wnhide]'))) { Snd.tap(); delete wnShown[b.getAttribute('data-wnhide')]; renderWrong(); return; }
+      if ((b = t.closest('[data-wnplay]'))) {
+        Snd.tap();
+        var p = wnFind(b.getAttribute('data-wnplay'));
+        if (p) { try { speakNow(p.en, 0.95); } catch (e) {} }
+        return;
+      }
+      if ((b = t.closest('[data-wnretry]'))) { Snd.tap(); wnRetryId = b.getAttribute('data-wnretry'); renderWrong(); return; }
+      if ((b = t.closest('[data-wnokb]'))) { Snd.tap(); wnCheckRetry(b.getAttribute('data-wnokb')); return; }
+      if ((b = t.closest('[data-wnmic]'))) { wnRetryMic(b.getAttribute('data-wnmic'), b); return; }
+      if ((b = t.closest('[data-wnex]'))) { Snd.tap(); wnExclude(b.getAttribute('data-wnex')); return; }
+      if (t.closest('[data-wnclear]')) { Snd.tap(); wnClearDone(); return; }
+      if (t.closest('[data-wnquiz]')) { Snd.tap(); v7Go('quiz'); return; }
+    });
+    page.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter') return;
+      var inp = ev.target;
+      if (!inp || !inp.id || inp.id.indexOf('wnin-') !== 0) return;
+      ev.preventDefault();
+      Snd.tap();
+      wnCheckRetry(inp.id.slice(5));
+    });
+  })();
+
+  (function initWrongNote() { wnPaint(); })();
 
 })();
 </script>
