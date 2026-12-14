@@ -12246,8 +12246,9 @@ function v12Bubble(txt, fin) {
       return;
     }
     host.innerHTML =
-      '<div class="wnsum"><p class="wnsum__n"><b>' + open.length + '</b>문장' +
-        (done.length ? ' · 다시 맞힌 <b>' + done.length + '</b>' : '') + '</p>' +
+      '<div class="wnsum"><p class="wnsum__n">' +
+        (open.length ? '<b>' + open.length + '</b>문장' : '다시 맞힌 <b>' + done.length + '</b>문장') +
+        (open.length && done.length ? ' · 다시 맞힌 <b>' + done.length + '</b>' : '') + '</p>' +
         '<p class="wnsum__s">첫 시도에 못 맞힌 문장만 모았어요. 한국어를 보고 영어로 다시 말하고 [확인]을 누르면 완료로 옮겨져요.</p></div>' +
       (open.length ? open.map(wnRowHtml).join('') : '<p class="wnnone">아직 못 맞힌 문장은 없어요 🙂</p>') +
       (done.length
