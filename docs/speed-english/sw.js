@@ -1,7 +1,7 @@
-/* 정나영 — 서비스워커 (v2026-12-14)
+/* 정나영 — 서비스워커 (v2026-12-15)
    캐시를 두지 않고 그대로 네트워크로 보낸다(앱을 고치면 새로고침만으로 바로 반영).
    홈 화면에 추가/앱 설치가 되도록 등록만 담당한다. */
-var SW_VERSION = 'jeongnayeong-2026-12-14';
+var SW_VERSION = 'jeongnayeong-2026-12-15';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(self.clients.claim().then(function () {
