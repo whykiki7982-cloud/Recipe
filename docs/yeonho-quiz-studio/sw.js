@@ -1,5 +1,5 @@
-/* 연호 퀴즈 스튜디오 (키즈) — 캐시 v16 */
-const CACHE = 'yhq-kids-v16';
+/* 연호 퀴즈 스튜디오 (키즈) — 캐시 v17 · 🦭 하프물범 확정 보이스 «뀨우우~ 뀨~!» */
+const CACHE = 'yhq-kids-v17';
 const BUD = ['quokka','mask','nagi','snowquokka','miko','eden','dokkaebi','ebi','redpanda','seal'];
 const CORE = [
   './',
@@ -21,7 +21,8 @@ BUD.forEach(b => {
   CORE.push('assets/buddies/' + b + '.webp', 'assets/buddies/' + b + '-face.webp');
 });
 BUD.forEach(b => {
-  if (b !== 'redpanda' && b !== 'seal') CORE.push('assets/voice/' + b + '.mp3');
+  /* v17 — 하프물범(seal) 확정 보이스가 들어와 미리 받기 목록에 넣었다 (레서판다는 아직 목소리 파일 없음) */
+  if (b !== 'redpanda') CORE.push('assets/voice/' + b + '.mp3');
 });
 
 self.addEventListener('install', e => {
