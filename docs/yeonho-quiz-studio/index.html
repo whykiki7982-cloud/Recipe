@@ -2969,8 +2969,9 @@ function playAudioSpec(spec, silent){
 }
 
 /* ---------- 친구 목소리 ---------- */
-/* 녹음된 목소리가 있는 친구 (레서판다는 아직 목소리가 없어요) */
-const HAS_VOICE = { quokka:1, mask:1, nagi:1, snowquokka:1, miko:1, eden:1, dokkaebi:1, ebi:1 };
+/* 녹음된 목소리가 있는 친구 (레서판다는 아직 목소리가 없어요)
+   v17 — 하프물범(seal) 확정 보이스 «뀨우우~ 뀨~!» 추가 */
+const HAS_VOICE = { quokka:1, mask:1, nagi:1, snowquokka:1, miko:1, eden:1, dokkaebi:1, ebi:1, seal:1 };
 let voiceEl = null;
 function playVoice(id, force){
   if(!state.sound || !HAS_VOICE[id]) return;
