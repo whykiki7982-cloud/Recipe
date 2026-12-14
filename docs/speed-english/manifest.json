@@ -3,6 +3,7 @@
   "short_name": "정나영",
   "description": "선생님 레슨 멘트 84문장과 발성 4단계를 그대로 익히는 영어 — 말하면 미국 50개 주에 불이 켜져요.",
   "lang": "ko",
+  "id": "/Recipe/speed-english/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
