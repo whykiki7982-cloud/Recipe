@@ -3278,7 +3278,7 @@ html.jnyLocking, html.jnyLocking body{overflow:hidden}
 .jnyDots{display:flex; align-items:center; justify-content:center; gap:14px; margin:19px 0 4px}
 .jnyDot{
   width:14px; height:14px; border-radius:50%;
-  background:#F3EEFF; border:2px solid #DCD2F5;
+  background:#F7F2FF; border:2px solid #D7CBF4;
   transition:background .16s, border-color .16s, transform .16s, box-shadow .16s;
 }
 .jnyDot.is-on{background:var(--violet); border-color:var(--violet); transform:scale(1.12); box-shadow:0 0 0 5px rgba(139,108,240,.14)}
@@ -12604,6 +12604,12 @@ if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
   var padEl   = document.getElementById('jnyPad');
   if (!lockEl || !cardEl || !padEl) return;
 
+  /* 잠긴 동안에는 뒤의 앱 본문을 건드릴 수 없게 둔다 */
+  var appEl = document.querySelector('.app');
+  if (appEl) {
+    try { appEl.setAttribute('inert', ''); appEl.setAttribute('aria-hidden', 'true'); } catch (e) {}
+  }
+
   /* 이미 이 기기에서 열어 둔 상태면 아무것도 하지 않는다 */
   if (document.documentElement.className.indexOf('jnyAuth') > -1) return;
 
@@ -12756,6 +12762,9 @@ if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
     try { localStorage.setItem(STORE_KEY, PIN_HASH); } catch (e) {}
     document.documentElement.classList.remove('jnyLocking');
     document.documentElement.classList.add('jnyAuth');
+    if (appEl) {
+      try { appEl.removeAttribute('inert'); appEl.removeAttribute('aria-hidden'); } catch (e) {}
+    }
     setTimeout(function () {
       cardEl.classList.add('is-out');
       lockEl.classList.add('is-out');
