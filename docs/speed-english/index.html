@@ -6,7 +6,7 @@
 <title>정나영 · 정말 나만을 위한 영어</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<meta name="app-build" content="jeongnayeong-speed-2026-12-14">
+<meta name="app-build" content="jeongnayeong-speed-2026-12-16">
 <meta name="theme-color" content="#8B6CF0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3230,8 +3230,152 @@ body.is-v13open{overflow:hidden}
   .v14rip__sp{animation:none !important; opacity:0 !important}
 }
 </style>
+<style>
+/* ================= 🔐 비밀번호 잠금 (v2026-12-16) ================= */
+html.jnyAuth #jnyLock{display:none !important}
+html.jnyLocking, html.jnyLocking body{overflow:hidden}
+#jnyLock{
+  position:fixed; inset:0; z-index:9999;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(620px 400px at 50% -10%, #EFE6FF 0%, rgba(239,230,255,0) 62%),
+    radial-gradient(520px 340px at 106% 16%, #FFE9F4 0%, rgba(255,233,244,0) 60%),
+    radial-gradient(700px 520px at 6% 104%, #E7E0FF 0%, rgba(231,224,255,0) 62%),
+    var(--bg);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  transition:opacity 240ms ease;
+}
+#jnyLock.is-out{opacity:0; pointer-events:none}
+.jnyCard{
+  width:100%; max-width:344px;
+  background:linear-gradient(162deg,#FFFFFF 0%,#FDFAFF 64%,#F9F2FF 100%);
+  border:1px solid #F0EAFB; border-radius:28px;
+  padding:24px 20px 18px;
+  box-shadow:0 24px 54px rgba(74,52,140,.13), 0 2px 0 #fff inset;
+  text-align:center;
+}
+.jnyCard.is-shake{animation:jnyShake .42s cubic-bezier(.36,.07,.19,.97) both}
+.jnyCard.is-out{animation:jnyCardOut .3s ease forwards}
+@keyframes jnyShake{
+  0%,100%{transform:translateX(0)}
+  15%{transform:translateX(-9px)} 32%{transform:translateX(8px)}
+  50%{transform:translateX(-6px)} 68%{transform:translateX(4px)}
+  84%{transform:translateX(-2px)}
+}
+@keyframes jnyCardOut{to{transform:scale(.94); opacity:0}}
+.jnyBadge{
+  width:56px; height:56px; margin:0 auto; border-radius:20px;
+  display:grid; place-items:center;
+  background:linear-gradient(158deg,#F3ECFF,#EADFFF);
+  border:1px solid #E7DDFB; box-shadow:0 10px 22px rgba(107,75,214,.16);
+}
+.jnyBadge svg{width:26px; height:26px}
+.jnyBadge.is-open{background:linear-gradient(158deg,#E7FAF1,#D8F4E8); border-color:#C9EDDD; box-shadow:0 10px 22px rgba(63,199,176,.18)}
+.jnyTitle{font-size:20px; font-weight:900; letter-spacing:-.05em; color:var(--ink); margin-top:13px; line-height:1.2}
+.jnyTitle em{font-style:normal; color:var(--violet)}
+.jnySub{font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:-.01em; margin-top:3px}
+.jnyDots{display:flex; align-items:center; justify-content:center; gap:14px; margin:19px 0 4px}
+.jnyDot{
+  width:14px; height:14px; border-radius:50%;
+  background:#F3EEFF; border:2px solid #DCD2F5;
+  transition:background .16s, border-color .16s, transform .16s, box-shadow .16s;
+}
+.jnyDot.is-on{background:var(--violet); border-color:var(--violet); transform:scale(1.12); box-shadow:0 0 0 5px rgba(139,108,240,.14)}
+.jnyDots.is-bad .jnyDot{background:#FFE3EC; border-color:#F4A2BE}
+.jnyMsg{min-height:17px; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:-.01em; margin-top:6px}
+.jnyMsg.is-bad{color:#D6537F}
+.jnyMsg.is-good{color:#1F9E86}
+.jnyPad{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:14px}
+.jnyKey{
+  height:57px; border-radius:19px;
+  background:#FBF9FF; border:1px solid #EFE9FB;
+  font-size:22px; font-weight:900; letter-spacing:-.02em; color:var(--ink);
+  display:grid; place-items:center;
+  box-shadow:0 2px 0 #F2EDFC, 0 6px 14px rgba(74,52,140,.05);
+  transition:transform .09s, background .14s, box-shadow .14s;
+  -webkit-user-select:none; user-select:none; touch-action:manipulation;
+}
+.jnyKey:active{transform:scale(.95); background:#F3EDFF; box-shadow:0 1px 0 #EDE6FA}
+.jnyKey:focus-visible{outline:2px solid var(--violet); outline-offset:2px}
+.jnyKey--wide{font-size:15px}
+.jnyKey--del{background:#FFF7FB; border-color:#FBE7F1}
+.jnyKey--del:active{background:#FFEDF4}
+.jnyKey--ghost{background:transparent; border:0; box-shadow:none; pointer-events:none}
+.jnyKey--del svg{width:22px; height:22px}
+.jnyFoot{margin-top:13px; font-size:10px; font-weight:800; color:#B6ADCC; line-height:1.55; letter-spacing:-.01em}
+.jnyFoot b{color:#8B7FB0; font-weight:900}
+@media (max-height:640px){
+  .jnyBadge{width:48px; height:48px; border-radius:17px}
+  .jnyTitle{font-size:18px; margin-top:10px}
+  .jnyDots{margin:14px 0 2px}
+  .jnyKey{height:50px; border-radius:17px; font-size:20px}
+  .jnyPad{gap:8px; margin-top:11px}
+  .jnyCard{padding:18px 16px 14px}
+  .jnyFoot{margin-top:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .jnyCard.is-shake{animation:none}
+  #jnyLock{transition:none}
+  .jnyCard.is-out{animation:none}
+}
+</style>
+<script>
+/* 잠금 상태를 첫 페인트 전에 정한다 (잠금 화면 깜빡임 방지) */
+(function () {
+  try {
+    if (localStorage.getItem('jny.auth.v1') === 'c44cd94652a0d4df6c48bb8cdcfc26f231226951195130688416abc8ca0b2f91') {
+      document.documentElement.classList.add('jnyAuth');
+    } else {
+      document.documentElement.classList.add('jnyLocking');
+    }
+  } catch (e) {
+    document.documentElement.classList.add('jnyLocking');
+  }
+})();
+</script>
 </head>
 <body>
+<!-- 🔐 4자리 비밀번호 잠금 -->
+<div id="jnyLock" role="dialog" aria-modal="true" aria-label="비밀번호 입력">
+  <div class="jnyCard" id="jnyCard">
+    <div class="jnyBadge" id="jnyBadge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <rect x="4.6" y="10.3" width="14.8" height="10.2" rx="3.6" fill="#8B6CF0" opacity=".16"/>
+        <rect x="4.6" y="10.3" width="14.8" height="10.2" rx="3.6" stroke="#8B6CF0" stroke-width="1.7"/>
+        <path d="M8.2 10.1V7.7a3.8 3.8 0 0 1 7.6 0v2.4" stroke="#8B6CF0" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="12" cy="15.4" r="1.5" fill="#8B6CF0"/>
+        <path d="M12 16.8v1.9" stroke="#8B6CF0" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="jnyTitle">정나영</div>
+    <div class="jnySub">정말 나만을 위한 영어</div>
+    <div class="jnyDots" id="jnyDots" aria-hidden="true">
+      <span class="jnyDot"></span><span class="jnyDot"></span><span class="jnyDot"></span><span class="jnyDot"></span>
+    </div>
+    <div class="jnyMsg" id="jnyMsg" role="status" aria-live="polite">비밀번호 4자리를 눌러 주세요</div>
+    <div class="jnyPad" id="jnyPad">
+      <button class="jnyKey" type="button" data-jny="1" aria-label="1">1</button>
+      <button class="jnyKey" type="button" data-jny="2" aria-label="2">2</button>
+      <button class="jnyKey" type="button" data-jny="3" aria-label="3">3</button>
+      <button class="jnyKey" type="button" data-jny="4" aria-label="4">4</button>
+      <button class="jnyKey" type="button" data-jny="5" aria-label="5">5</button>
+      <button class="jnyKey" type="button" data-jny="6" aria-label="6">6</button>
+      <button class="jnyKey" type="button" data-jny="7" aria-label="7">7</button>
+      <button class="jnyKey" type="button" data-jny="8" aria-label="8">8</button>
+      <button class="jnyKey" type="button" data-jny="9" aria-label="9">9</button>
+      <button class="jnyKey jnyKey--ghost" type="button" tabindex="-1" aria-hidden="true"></button>
+      <button class="jnyKey" type="button" data-jny="0" aria-label="0">0</button>
+      <button class="jnyKey jnyKey--del" type="button" data-jny-del aria-label="지우기">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9.3 5.2h8.1a2.6 2.6 0 0 1 2.6 2.6v8.4a2.6 2.6 0 0 1-2.6 2.6H9.3L4.1 12.8a1.2 1.2 0 0 1 0-1.6Z" fill="#FFF1F7" stroke="#C2779E" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="m11.4 9.9 4.6 4.6M16 9.9l-4.6 4.6" stroke="#C2779E" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="jnyFoot">한 번 열면 <b>이 기기에서는 다시 묻지 않아요</b></div>
+  </div>
+</div>
 <svg id="v9icons" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
 <symbol id="pi-home" viewBox="0 0 24 24">
   <path d="M4.6 10.9 12 4.4l7.4 6.5v7.2a2.3 2.3 0 0 1-2.3 2.3H6.9a2.3 2.3 0 0 1-2.3-2.3Z" fill="#FFE2EC" stroke="#EF9DB9" stroke-width="1.7" stroke-linejoin="round"/>
@@ -12439,6 +12583,215 @@ function v12Bubble(txt, fin) {
 if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(function () {});
 }
+</script>
+<script>
+/* ================= 🔐 정나영 비밀번호 잠금 (v2026-12-16) =================
+   · 비밀번호는 소스에 평문으로 두지 않고 SHA-256 해시로만 비교한다.
+   · 한 번 통과하면 이 기기·브라우저(localStorage)에 기억해 다시 묻지 않는다. */
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'jny.auth.v1';
+  var PIN_HASH  = 'c44cd94652a0d4df6c48bb8cdcfc26f231226951195130688416abc8ca0b2f91';
+  var HASH_HEAD = 'jny|';
+  var HASH_TAIL = '|v1';
+
+  var lockEl  = document.getElementById('jnyLock');
+  var cardEl  = document.getElementById('jnyCard');
+  var badgeEl = document.getElementById('jnyBadge');
+  var dotsEl  = document.getElementById('jnyDots');
+  var msgEl   = document.getElementById('jnyMsg');
+  var padEl   = document.getElementById('jnyPad');
+  if (!lockEl || !cardEl || !padEl) return;
+
+  /* 이미 이 기기에서 열어 둔 상태면 아무것도 하지 않는다 */
+  if (document.documentElement.className.indexOf('jnyAuth') > -1) return;
+
+  var dots = dotsEl ? dotsEl.querySelectorAll('.jnyDot') : [];
+  var buf = '';
+  var busy = false;
+  var msgTimer = null;
+  var DEFAULT_MSG = '비밀번호 4자리를 눌러 주세요';
+
+  /* ---------- 해시 ---------- */
+  function hexFromBytes(arr) {
+    var out = '';
+    for (var i = 0; i < arr.length; i++) {
+      var b = arr[i].toString(16);
+      out += (b.length === 1 ? '0' : '') + b;
+    }
+    return out;
+  }
+  function sha256Fallback(str) {
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    var maxWord = Math.pow(2, 32), result = '', words = [], bits = str.length * 8, i, j;
+    if (!sha256Fallback.h) {
+      sha256Fallback.h = []; sha256Fallback.k = [];
+      var pc = 0, comp = {};
+      for (var cand = 2; pc < 64; cand++) {
+        if (!comp[cand]) {
+          for (var m = 0; m < 313; m += cand) comp[m] = cand;
+          sha256Fallback.h[pc] = (Math.pow(cand, 0.5) * maxWord) | 0;
+          sha256Fallback.k[pc++] = (Math.pow(cand, 1 / 3) * maxWord) | 0;
+        }
+      }
+    }
+    var hash = sha256Fallback.h.slice(0), k = sha256Fallback.k;
+    str += '\x80';
+    while (str.length % 64 - 56) str += '\x00';
+    for (j = 0; j < str.length; j++) {
+      var c = str.charCodeAt(j);
+      if (c >> 8) return '';
+      words[j >> 2] |= c << (((3 - j) % 4) * 8);
+    }
+    words[words.length] = (bits / maxWord) | 0;
+    words[words.length] = bits;
+    for (var w0 = 0; w0 < words.length; ) {
+      var w = words.slice(w0, w0 += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var t1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i]
+              : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7]
+                 + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(t1 + t2) | 0].concat(hash);
+        hash[4] = (hash[4] + t1) | 0;
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        var by = (hash[i] >> (j * 8)) & 255;
+        result += ((by < 16) ? '0' : '') + by.toString(16);
+      }
+    }
+    return result;
+  }
+  function sha256(str) {
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      try {
+        return window.crypto.subtle
+          .digest('SHA-256', new TextEncoder().encode(str))
+          .then(function (bufArr) { return hexFromBytes(new Uint8Array(bufArr)); })
+          .catch(function () { return sha256Fallback(str); });
+      } catch (e) { /* 아래 폴백 */ }
+    }
+    return Promise.resolve(sha256Fallback(str));
+  }
+
+  /* ---------- 화면 ---------- */
+  function paint() {
+    for (var i = 0; i < dots.length; i++) {
+      if (i < buf.length) dots[i].classList.add('is-on');
+      else dots[i].classList.remove('is-on');
+    }
+  }
+  function setMsg(text, kind) {
+    if (msgTimer) { clearTimeout(msgTimer); msgTimer = null; }
+    if (msgEl) {
+      msgEl.className = 'jnyMsg' + (kind ? ' is-' + kind : '');
+      msgEl.textContent = text;
+    }
+  }
+  function resetMsgSoon(delay) {
+    if (msgTimer) clearTimeout(msgTimer);
+    msgTimer = setTimeout(function () { setMsg(DEFAULT_MSG, ''); }, delay || 1500);
+  }
+
+  function buzz(ms) {
+    try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+  }
+
+  function press(d) {
+    if (busy || buf.length >= 4) return;
+    buzz(8);
+    buf += d;
+    paint();
+    if (buf.length === 4) setTimeout(check, 110);
+  }
+  function del() {
+    if (busy) return;
+    if (!buf.length) return;
+    buf = buf.slice(0, -1);
+    paint();
+  }
+
+  function check() {
+    busy = true;
+    sha256(HASH_HEAD + buf + HASH_TAIL).then(function (hex) {
+      if (hex === PIN_HASH) openApp();
+      else fail();
+    });
+  }
+
+  function fail() {
+    busy = false;
+    buf = '';
+    buzz([26, 70, 26]);
+    if (dotsEl) dotsEl.classList.add('is-bad');
+    setMsg('비밀번호가 맞지 않아요', 'bad');
+    cardEl.classList.remove('is-shake');
+    void cardEl.offsetWidth;
+    cardEl.classList.add('is-shake');
+    setTimeout(function () {
+      paint();
+      if (dotsEl) dotsEl.classList.remove('is-bad');
+    }, 420);
+    resetMsgSoon(1700);
+  }
+
+  function openApp() {
+    busy = true;
+    if (dotsEl) dotsEl.classList.remove('is-bad');
+    paint();
+    if (badgeEl) badgeEl.classList.add('is-open');
+    setMsg('열렸어요', 'good');
+    try { localStorage.setItem(STORE_KEY, PIN_HASH); } catch (e) {}
+    document.documentElement.classList.remove('jnyLocking');
+    document.documentElement.classList.add('jnyAuth');
+    setTimeout(function () {
+      cardEl.classList.add('is-out');
+      lockEl.classList.add('is-out');
+      setTimeout(function () { lockEl.style.display = 'none'; }, 280);
+    }, 200);
+  }
+
+  /* ---------- 입력 ---------- */
+  padEl.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var key = t.closest ? t.closest('[data-jny]') : null;
+    if (key) { ev.preventDefault(); ev.stopPropagation(); press(key.getAttribute('data-jny')); return; }
+    var delKey = t.closest ? t.closest('[data-jny-del]') : null;
+    if (delKey) { ev.preventDefault(); ev.stopPropagation(); del(); return; }
+    ev.stopPropagation();
+  }, true);
+
+  document.addEventListener('keydown', function (ev) {
+    var cls = document.documentElement.className;
+    if (cls.indexOf('jnyAuth') > -1) return;
+    if (ev.key >= '0' && ev.key <= '9' && ev.key.length === 1) {
+      ev.preventDefault(); ev.stopPropagation(); press(ev.key);
+    } else if (ev.key === 'Backspace') {
+      ev.preventDefault(); ev.stopPropagation(); del();
+    }
+  }, true);
+
+  paint();
+  setMsg(DEFAULT_MSG, '');
+
+  /* 테스트·점검용 (비밀번호 재입력 없이 잠금 상태로 되돌리기) */
+  window.jnyLockReset = function () {
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    location.reload();
+  };
+})();
 </script>
 </body>
 </html>
