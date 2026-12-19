@@ -164,6 +164,42 @@ input{font-family:inherit;color:inherit}
 .dial .time.xlong{font-size:29px; letter-spacing:-1px}
 .dial .status{font-size:11.5px; font-weight:800; color:#9A8D7E; letter-spacing:-.2px; min-height:14px}
 
+/* 예상 종료 시각 */
+.eta{
+  position:relative; z-index:2;
+  width:fit-content; max-width:100%;
+  margin:9px auto 0; padding:5px 13px;
+  border-radius:999px; text-align:center;
+  font-size:12.5px; font-weight:800; letter-spacing:-.2px; line-height:1.35;
+  color:#7C6E5E; background:rgba(255,255,255,.8);
+  border:1.5px solid var(--soft);
+  box-shadow:0 2px 0 rgba(0,0,0,.03);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+  transition:background .2s, border-color .2s, color .2s, box-shadow .2s;
+}
+.eta .et{font-weight:900; color:var(--deep); font-variant-numeric:tabular-nums}
+.eta .ei{font-size:12px}
+.eta .tag{
+  display:inline-block; padding:1px 7px 1px; border-radius:999px; margin-right:1px;
+  background:var(--soft); color:var(--deep); font-size:11px; font-weight:900; letter-spacing:-.2px;
+}
+.eta.run{
+  background:var(--deep); color:#fff; border-color:transparent;
+  box-shadow:0 3px 0 rgba(0,0,0,.12), inset 0 1.5px 0 rgba(255,255,255,.25);
+}
+.eta.run .et{color:#fff}
+.eta.paused{
+  background:#fff; color:#8A7B6A; border-style:dashed; border-color:var(--deep);
+}
+.eta.paused .et{color:var(--deep)}
+.eta.idle{background:rgba(255,255,255,.72); color:#8A7B6A}
+.eta.idle .et{color:var(--deep)}
+.eta.muted{color:#A99A86; font-weight:700; font-size:12px}
+.eta.done{
+  background:#FFF4D2; color:#A8700A; border-color:#FFE29A; font-weight:900;
+  box-shadow:0 3px 0 rgba(255,214,120,.35);
+}
+
 /* quick 4·10·30 */
 .quick{position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 0 0}
 .quick button{
@@ -333,6 +369,8 @@ input{font-family:inherit;color:inherit}
 .foot b{color:#A9987F}
 
 @media(max-width:359px){
+  .eta{font-size:11.5px; padding:5px 10px}
+  .eta .tag{font-size:10.5px; padding:1px 6px}
   .hero h1{font-size:22px}
   .mascot{width:104px}
   .seal{width:84px}
@@ -352,10 +390,11 @@ input{font-family:inherit;color:inherit}
     padding:16px 18px 18px;
     display:grid; align-content:start;
     grid-template-columns:198px minmax(0,1fr);
-    grid-template-areas:"top top" "dial quick" "dial fine" "dial controls" "dismiss dismiss";
+    grid-template-areas:"top top" "dial quick" "dial fine" "dial controls" "eta eta" "dismiss dismiss";
     column-gap:16px;
   }
   .card-top{grid-area:top}
+  .eta{grid-area:eta; margin-top:10px}
   .dial{grid-area:dial; width:196px; margin:10px auto 6px; align-self:center}
   .quick{grid-area:quick; margin-top:4px}
   .fine{grid-area:fine}
@@ -699,6 +738,7 @@ function cardHTML(t){
       '<button class="btn-start" data-act="start"><span class="ico">▶</span><span class="lbl">시작</span></button>' +
       '<button class="btn-reset" data-act="reset" aria-label="리셋">↺</button>' +
     '</div>' +
+    '<div class="eta" style="display:none"></div>' +
     '<button class="btn-dismiss" data-act="dismiss">🔔 알람 끄기</button>' +
   '</section>';
 }
@@ -723,6 +763,7 @@ function renderAll(){
       startIco: el.querySelector(".ico"),
       emoji: el.querySelector(".emoji-chip"),
       name: el.querySelector(".card-name"),
+      eta: el.querySelector(".eta"),
       fh: el.querySelector('[data-f="h"]'),
       fm: el.querySelector('[data-f="m"]'),
       fs: el.querySelector('[data-f="s"]')
@@ -769,6 +810,53 @@ function updateCard(t){
   }
   if(el.name.textContent !== t.label) el.name.textContent = t.label;
   if(el.emoji.textContent !== t.emoji) el.emoji.textContent = t.emoji;
+  updateEta(t);
+}
+
+/* 예상 종료 시각(분 단위 반올림) — 오전 9:35 / 오후 2:10 */
+function fmtEta(endMs){
+  var d = new Date(Math.round(endMs / 60000) * 60000);
+  var h = d.getHours(), m = d.getMinutes();
+  var ap = h < 12 ? "오전" : "오후";
+  var hh = h % 12; if(hh === 0) hh = 12;
+  return ap + " " + hh + ":" + pad2(m);
+}
+
+function updateEta(t){
+  var el = t._el;
+  if(!el || !el.eta) return;
+  var box = el.eta;
+  if(t.mode !== "timer"){
+    if(box.style.display !== "none") box.style.display = "none";
+    return;
+  }
+  if(box.style.display === "none") box.style.display = "";
+
+  var cls = "eta", html = "";
+  if(t.done){
+    cls += " done";
+    html = "🎉 완료!";
+  } else if(t.run){
+    cls += " run";
+    html = '<span class="ei" aria-hidden="true">⏰</span> <span class="et">' + fmtEta(t.endAt) + '</span> 끝';
+  } else if(t.remain > 0 && t.remain < t.dur){
+    // 일시정지 — 지금 바로 이어하면 끝나는 시각
+    cls += " paused";
+    html = '<span class="tag">일시정지</span> · 지금 이어하면 <span class="et">' + fmtEta(now() + t.remain) + '</span> 끝';
+  } else {
+    // 대기(초기) — 지금 시작하면 끝나는 시각 (세부 시간에 적은 값도 미리 반영)
+    var typed = el.fh ? readFine(t) : 0;
+    var base = typed > 0 ? typed : (t.remain > 0 ? t.remain : t.dur);
+    if(base > 0){
+      cls += " idle";
+      html = '지금 시작하면 <span class="et">' + fmtEta(now() + base) + '</span> 끝';
+    } else {
+      cls += " muted";
+      html = "시간을 정하면 예상 종료 시각을 알려요";
+    }
+  }
+  if(box.__html !== html){ box.innerHTML = html; box.__html = html; }
+  if(box.className !== cls){ box.className = cls; }
 }
 
 /* stopwatch live update needs re-render of card size? no */
@@ -924,7 +1012,7 @@ function resetTimer(t){
   } else {
     t.run = false; t.swAcc = 0; t.swStart = 0;
   }
-  save(); refresh(t); syncWake(); syncAlarm();
+  save(); fillFine(t); refresh(t); syncWake(); syncAlarm();
   setBubble("새로 시작! 물범이가 응원해요 🌟");
 }
 
@@ -1090,6 +1178,7 @@ function onGridClick(e){
     else v = (v + 60) % 60;
     inp.value = v;
     pop();
+    updateEta(t);
     return;
   }
 
@@ -1140,6 +1229,15 @@ function boot(){
     var add = e.target.closest("#addCard");
     if(add){ addTimer(); return; }
     onGridClick(e);
+  });
+  /* 세부 시간 입력 중에도 대기 타이머의 예상 종료 시각 미리 갱신 */
+  $("grid").addEventListener("input", function(e){
+    var inp = e.target.closest("[data-f]");
+    if(!inp) return;
+    var card = inp.closest(".card");
+    if(!card) return;
+    var t = state.timers.filter(function(x){ return x.id === card.getAttribute("data-id"); })[0];
+    if(t) updateEta(t);
   });
   /* 세부 시간 입력 후 Enter → 바로 시작 */
   $("grid").addEventListener("keydown", function(e){

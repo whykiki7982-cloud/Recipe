@@ -1,5 +1,5 @@
 /* 멀티 타이머 — 네트워크 우선 · 오프라인 캐시 대체 */
-const CACHE = "multi-timer-2026-12-13-1";
+const CACHE = "multi-timer-2026-12-19-1";
 const ASSETS = [
   "./", "./index.html", "./manifest.json",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png",
