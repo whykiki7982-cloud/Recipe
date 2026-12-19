@@ -334,9 +334,8 @@ function distractors(s) {
 }
 function typeFor(s) { return ["say", "blank", "arrange"][s.id % 3]; }
 function initQuiz(s, type) {
-  var q = { id: s.id, type: type };
-  if (type === "say") { q.revealed = false; }
-  else if (type === "blank") {
+  var q = { id: s.id, type: type, revealed: false, graded: null };
+  if (type === "blank") {
     q.options = shuffle([s.key].concat(distractors(s)), s.id * 31);
     q.chosen = null; q.answer = s.key;
     q.initial = s.en.replace(/^[^A-Za-z]+/, "").toLowerCase().indexOf(s.key.toLowerCase()) === 0;
@@ -347,59 +346,94 @@ function initQuiz(s, type) {
   QI = q;
 }
 function ensureQuiz(s) { if (!QI || QI.id !== s.id) initQuiz(s, typeFor(s)); }
+function keyRe(s) { return new RegExp("(" + s.key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "i"); }
 function masked(s) {
-  var re = new RegExp("(" + s.key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "i");
-  return esc(s.en).replace(re, '<span class="blank">＿＿＿</span>');
+  return esc(s.en).replace(keyRe(s), '<span class="blank" aria-label="빈칸"></span>');
+}
+function hlKey(s) {
+  if (!s.key) return esc(s.en);
+  return esc(s.en).replace(keyRe(s), '<span class="kw">$1</span>');
 }
 function optLabel(q, w) { return q.initial ? w.charAt(0).toUpperCase() + w.slice(1) : w.toLowerCase(); }
 function arranged(q) { return q.picked.map(function (i) { return q.tokens[i]; }).join(" "); }
-function quizHTML(s) {
-  ensureQuiz(s);
-  var q = QI;
-  if (q.type === "say") {
-    var h = '<div class="quiz"><div class="qh">한국어 → 영어로 말하기</div><div class="qko" style="font-size:14px;color:var(--txt)">' + esc(s.ko) + "</div>";
-    if (!q.revealed) {
-      h += '<div class="hint">소리 내어 영어로 말해 보세요. 마이크는 누르는 동안만 녹음됩니다.</div>';
-    } else {
-      h += '<div class="qen" style="margin-top:9px">' + esc(s.en) + "</div>"
-        + '<div class="tip" style="margin-top:9px;border-top:0;padding-top:0">' + fmt(s.tip) + "</div>"
-        + '<div style="display:flex;gap:6px;margin-top:10px">'
-        + '<button class="btn sm btn-pri" data-act="grade" data-ok="1" data-id="' + s.id + '">말했어요</button>'
-        + '<button class="btn sm btn-ghost" data-act="grade" data-ok="0" data-id="' + s.id + '">아직</button>'
-        + "</div>";
-    }
-    return h + "</div>";
-  }
+function holdHTML() {
+  return '<button class="hold' + (REC.active ? " on" : "") + '" id="holdBtn" data-hold="1"><span class="d"></span><span id="holdLabel">' + (S.cont ? "눌러서 녹음 시작" : "누르는 동안 녹음") + "</span></button>"
+    + '<div class="lastrec" id="lastRec" data-aid=""></div>';
+}
+function quizResultHTML(s, q) {
   if (q.type === "blank") {
-    var h2 = '<div class="quiz"><div class="qh">빈칸에 들어갈 말</div><div class="qen">' + masked(s) + "</div>"
-      + '<div class="qko">' + esc(s.ko) + "</div><div class=\"qopts\">";
-    q.options.forEach(function (w, i) {
-      var cls = "qopt";
-      if (q.chosen !== null) {
-        if (w.toLowerCase() === q.answer.toLowerCase()) cls += " right";
-        else if (i === q.chosen) cls += " wrong";
-      }
-      h2 += '<button class="' + cls + '" data-act="opt" data-i="' + i + '">' + esc(optLabel(q, w)) + "</button>";
-    });
-    h2 += "</div>";
-    if (q.chosen !== null) {
-      var ok = q.options[q.chosen].toLowerCase() === q.answer.toLowerCase();
-      h2 += '<div class="qres ' + (ok ? "ok" : "no") + '">' + (ok ? "정확해요." : "정답은 <b>" + esc(q.answer) + "</b> — " + esc(s.en)) + "</div>";
-    }
-    return h2 + "</div>";
+    if (q.chosen === null) return '<div class="qres banner">정답은 <b>' + esc(q.answer) + "</b></div>";
+    var ok = q.options[q.chosen].toLowerCase() === q.answer.toLowerCase();
+    return ok ? '<div class="qres banner ok">정확해요.</div>'
+      : '<div class="qres banner no">아쉬워요. 정답은 <b>' + esc(q.answer) + "</b></div>";
   }
-  var h3 = '<div class="quiz"><div class="qh">단어를 순서대로</div><div class="qko" style="font-size:13.5px;color:var(--txt)">' + esc(s.ko) + "</div><div class=\"qline\">";
-  q.picked.forEach(function (ti, pos) { h3 += '<button class="qtok" data-act="unpick" data-p="' + pos + '">' + esc(q.tokens[ti]) + "</button>"; });
-  h3 += '</div><div class="qline">';
-  q.tokens.forEach(function (tok, i) {
-    h3 += '<button class="qtok' + (q.picked.indexOf(i) >= 0 ? " used" : "") + '" data-act="pick" data-i="' + i + '">' + esc(tok) + "</button>";
-  });
-  h3 += "</div>";
-  if (q.checked) {
+  if (q.type === "arrange") {
+    if (!q.checked) return '<div class="qres banner">정답이에요. 위 문장을 다시 들어 보세요.</div>';
     var good = arranged(q) === q.answer.join(" ");
-    h3 += '<div class="qres ' + (good ? "ok" : "no") + '">' + (good ? "완벽해요!" : "정답 — <b>" + esc(s.en) + "</b>") + "</div>";
+    return good ? '<div class="qres banner ok">완벽해요!</div>'
+      : '<div class="qres banner no">아쉬워요. 위 문장을 다시 확인해 보세요.</div>';
   }
-  return h3 + "</div>";
+  return "";
+}
+/* 문제 카드: 아직 정답을 보지 않았으면 한국어와 문제만, 정답을 본 뒤에는 영어·발음·녹음을 보여 줍니다. */
+function studyCardHTML(s) {
+  ensureQuiz(s);
+  var q = QI, rev = !!q.revealed;
+  var h = '<div class="scard' + (rev ? " revealed" : " asking") + '">';
+  h += '<div class="top"><div class="badges">' + tagHTML(s) + nuHTML(s) + '</div><div class="sid">#' + s.id + "</div></div>";
+
+  if (!rev) {
+    if (q.type === "say") {
+      h += '<div class="qtype">한국어 → 영어로 말하기</div>'
+        + '<div class="qmain">' + esc(s.ko) + "</div>"
+        + '<div class="qsub">소리 내어 영어로 말해 보세요. 마이크는 누르는 동안만 녹음됩니다.</div>';
+      h += holdHTML();
+    } else if (q.type === "blank") {
+      h += '<div class="qtype">빈칸에 들어갈 말</div>'
+        + '<div class="qmain en">' + masked(s) + "</div>"
+        + '<div class="qsub">' + esc(s.ko) + "</div>"
+        + '<div class="qopts">';
+      q.options.forEach(function (w, i) {
+        h += '<button class="qopt" data-act="opt" data-i="' + i + '">' + esc(optLabel(q, w)) + "</button>";
+      });
+      h += "</div>";
+    } else {
+      h += '<div class="qtype">단어를 순서대로</div>'
+        + '<div class="qmain">' + esc(s.ko) + "</div>"
+        + '<div class="qline">';
+      q.picked.forEach(function (ti, pos) { h += '<button class="qtok" data-act="unpick" data-p="' + pos + '">' + esc(q.tokens[ti]) + "</button>"; });
+      if (!q.picked.length) h += '<span class="qline-ph">아래 단어를 순서대로 눌러 보세요</span>';
+      h += '</div><div class="qline bank">';
+      q.tokens.forEach(function (tok, i) {
+        h += '<button class="qtok' + (q.picked.indexOf(i) >= 0 ? " used" : "") + '" data-act="pick" data-i="' + i + '">' + esc(tok) + "</button>";
+      });
+      h += "</div>";
+    }
+  } else {
+    var res = quizResultHTML(s, q);
+    if (res) h += res;
+    h += '<div class="en">' + hlKey(s) + "</div>"
+      + '<div class="ko">' + esc(s.ko) + "</div>";
+    if (s.alt) h += '<div class="alt">= ' + esc(s.alt) + "</div>";
+    h += '<div class="audio">'
+      + '<button class="mini" data-act="say" data-r="1">1.0x 듣기</button>'
+      + '<button class="mini" data-act="say" data-r="0.8">0.8x</button>'
+      + '<button class="mini" data-act="say" data-r="0.6">0.6x</button>'
+      + '<button class="mini" data-act="dok1" data-id="' + s.id + '">익힘 표시</button>'
+      + "</div>"
+      + '<div class="tip"><b>발음 · 어감</b>' + fmt(s.tip) + "</div>"
+      + holdHTML();
+    if (q.type === "say") {
+      h += '<div class="grade">'
+        + '<button class="btn sm' + (q.graded === 1 ? " btn-pri" : " btn-ghost") + '" data-act="grade" data-ok="1" data-id="' + s.id + '">말했어요</button>'
+        + '<button class="btn sm' + (q.graded === 0 ? " btn-pri" : " btn-ghost") + '" data-act="grade" data-ok="0" data-id="' + s.id + '">아직</button>'
+        + "</div>";
+      if (q.graded === 1) h += '<div class="qres ok">익힘에 담았어요.</div>';
+      else if (q.graded === 0) h += '<div class="qres no">복습에 담아 둘게요. 다음에 또 나와요.</div>';
+    }
+  }
+  h += "</div>";
+  return h;
 }
 
 /* ---------------- views ---------------- */
@@ -449,7 +483,7 @@ function renderHome() {
   var h = "";
   h += '<div class="hello"><div class="eyebrow">' + esc(dateLine()) + "</div>"
     + "<h1>오늘도, 나만을 위한<br>10분</h1>"
-    + '<div class="row"><span class="streak"><b>' + streak + "일</b> 연속</span>"
+    + '<div class="hello-row"><span class="streak"><b>' + streak + "일</b> 연속</span>"
     + '<span class="tag ' + (dn === total ? "voice" : "ops") + '">' + (dn === total ? "오늘 코스 완료" : "Day " + S.day + " · " + dn + "/" + total + " 익힘") + "</span></div></div>";
 
   h += '<div class="card today">' + ringHTML(dn, total) + '<div class="today-mid">'
@@ -522,47 +556,42 @@ function renderStudy() {
   if (S.cur >= ids.length) S.cur = ids.length - 1;
   if (S.cur < 0) S.cur = 0;
   var s = byId(ids[S.cur]);
+  ensureQuiz(s);
+  var q = QI;
   var dn = doneIn(ids);
+  var tids = todayIds();
   var h = "";
 
   h += '<div class="daybar"><div class="l">' + (practice ? "문장 연습" : "Day " + S.day + " · 오늘 " + ids.length + "문장") + "</div>"
-    + '<div class="r">' + (practice ? '#' + s.id : dn + " / " + ids.length + " 익힘") + "</div></div>";
+    + '<div class="r">' + (practice ? "#" + s.id : dn + " / " + ids.length + " 익힘") + "</div></div>";
   h += '<div class="dots">';
-  ids.forEach(function (id, i) {
-    h += '<span class="dot' + (S.done[id] ? " on" : (i === S.cur ? " cur" : "")) + '"></span>';
+  tids.forEach(function (id, i) {
+    var cls = "dot";
+    if (S.done[id]) cls += " on";
+    else if (practice ? id === s.id : i === S.cur) cls += " cur";
+    h += '<span class="' + cls + '"></span>';
   });
   h += "</div>";
 
-  h += '<div class="scard"><div class="top"><div>' + tagHTML(s) + " " + nuHTML(s) + '</div><div style="font-size:10px;color:var(--dim)">#' + s.id + "</div></div>"
-    + '<div class="en" id="sEn">' + esc(s.en) + "</div>"
-    + '<div class="ko">' + esc(s.ko) + "</div>";
-  if (s.alt) h += '<div class="alt">= ' + esc(s.alt) + "</div>";
-  h += '<div class="audio">'
-    + '<button class="mini" data-act="say" data-r="1">1.0x 듣기</button>'
-    + '<button class="mini" data-act="say" data-r="0.8">0.8x</button>'
-    + '<button class="mini" data-act="say" data-r="0.6">0.6x</button>'
-    + '<button class="mini" data-act="dok1" data-id="' + s.id + '">익힘 표시</button>'
-    + "</div>"
-    + '<div class="tip"><b>발음 · 어감</b>' + fmt(s.tip) + "</div>"
-    + '<button class="hold' + (REC.active ? " on" : "") + '" id="holdBtn" data-hold="1"><span class="d"></span><span id="holdLabel">' + (S.cont ? "눌러서 녹음 시작" : "누르는 동안 녹음") + "</span></button>"
-    + '<div class="lastrec" id="lastRec" data-aid=""></div>'
-    + "</div>";
+  h += studyCardHTML(s);
 
-  h += quizHTML(s);
-
+  var mid = q.revealed ? "듣기" : "정답 보기";
+  var primary = (q.type === "arrange" && !q.revealed) ? "확인" : (S.cur === ids.length - 1 ? "복습" : "다음 ›");
   h += '<div class="study-foot">'
     + '<button class="btn btn-ghost" data-act="prev">‹ 이전</button>'
-    + '<button class="btn" data-act="reveal">' + ((QI && QI.type !== "say") ? "듣기" : "정답 보기") + "</button>"
-    + '<button class="btn btn-pri" data-act="next">' + ((QI && QI.type === "arrange" && !QI.checked) ? "확인" : (S.cur === ids.length - 1 ? "복습" : "다음 ›")) + "</button>"
+    + '<button class="btn" data-act="reveal">' + mid + "</button>"
+    + '<button class="btn btn-pri" data-act="next">' + primary + "</button>"
     + "</div>";
   if (practice) h += '<div class="hint"><button class="link" data-act="exitp">오늘 코스로 돌아가기</button></div>';
   else if (dn === ids.length) h += '<div class="hint">오늘 6문장을 모두 익혔어요. <button class="link" data-act="nextday">Day ' + (S.day + 1) + " 열기</button></div>";
-  h += '<div class="hint">퀴즈는 문장마다 말하기 · 빈칸 · 배열이 돌아가며 나옵니다. 틀린 문장은 복습으로 다시 옵니다.</div>';
+  h += '<div class="hint">문장마다 말하기 · 빈칸 · 배열 퀴즈가 돌아가며 나옵니다. 정답을 보기 전에는 영어 문장이 가려져 있어요. 틀린 문장은 복습으로 다시 옵니다.</div>';
 
   el.innerHTML = h;
   paintLast();
   paintRec();
 }
+
+function scrollStudyTop() { if (root.study) root.study.scrollTop = 0; }
 
 function renderStudyAt() {
   var el = root.study, y = el ? el.scrollTop : 0;
@@ -881,49 +910,66 @@ document.addEventListener("click", function (ev) {
   }
   if (act === "opt") {
     var qs = s || curStudy();
-    if (!QI || !qs) return;
+    if (!QI || !qs || QI.revealed) return;
     QI.chosen = parseInt(t.getAttribute("data-i"), 10);
+    QI.revealed = true;
     var ok = QI.options[QI.chosen].toLowerCase() === QI.answer.toLowerCase();
+    QI.graded = ok ? 1 : 0;
     mark(qs.id, ok); renderStudyAt();
     return;
   }
   if (act === "pick") {
-    if (!QI || !(s || curStudy())) return;
+    if (!QI || QI.revealed || !(s || curStudy())) return;
     var pi = parseInt(t.getAttribute("data-i"), 10);
     if (QI.picked.indexOf(pi) < 0) QI.picked.push(pi);
     renderStudyAt();
     return;
   }
   if (act === "unpick") {
-    if (!QI) return;
+    if (!QI || QI.revealed) return;
     QI.picked.splice(parseInt(t.getAttribute("data-p"), 10), 1);
     renderStudyAt();
     return;
   }
   if (act === "grade") {
     var gs = s || curStudy();
-    if (gs) { mark(gs.id, t.getAttribute("data-ok") === "1"); renderStudyAt(); }
+    if (gs) {
+      var gok = t.getAttribute("data-ok") === "1";
+      mark(gs.id, gok);
+      if (QI) QI.graded = gok ? 1 : 0;
+      renderStudyAt();
+    }
     return;
   }
   if (act === "reveal") {
-    if (QI && QI.type === "say") { QI.revealed = true; renderStudy(); }
-    else { var rs = s || curStudy(); if (rs) speak(rs.en, S.rate); }
+    if (!QI) return;
+    if (!QI.revealed) { QI.revealed = true; renderStudyAt(); return; }
+    var rs = s || curStudy(); if (rs) speak(rs.en, S.rate);
     return;
   }
-  if (act === "prev") { if (S.cur > 0) { S.cur--; QI = null; save(); renderStudy(); } return; }
+  if (act === "prev") { if (S.cur > 0) { S.cur--; QI = null; save(); scrollStudyTop(); renderStudy(); } return; }
   if (act === "next") {
     var ids = S.practice ? [S.practice] : todayIds();
     var ns = s || curStudy();
-    if (QI && QI.type === "arrange" && !QI.checked && ns) {
+    if (QI && QI.type === "arrange" && !QI.revealed && ns) {
       if (!QI.picked.length) { toast("단어를 먼저 골라 주세요"); return; }
-      QI.checked = true;
+      QI.checked = true; QI.revealed = true;
       var good = arranged(QI) === QI.answer.join(" ");
+      QI.graded = good ? 1 : 0;
       mark(ns.id, good); renderStudyAt(); return;
     }
-    if (QI && QI.type === "say" && !QI.revealed) { /* 넘어가기: 정답 보기로 확인 후 채점 */ }
-    if (S.practice) { S.practice = 0; go("study"); return; }
-    if (S.cur < ids.length - 1) { S.cur++; QI = null; save(); renderStudy(); }
-    else toast(doneIn(ids) === ids.length ? "오늘 6문장 완료!" : "마지막 문장이에요");
+    if (S.practice) { S.practice = 0; QI = null; save(); go("study"); return; }
+    if (S.cur < ids.length - 1) { S.cur++; QI = null; save(); renderStudy(); scrollStudyTop(); return; }
+    /* 마지막 문장 → 복습: 아직 안 익힌 문장부터, 다 익혔으면 처음부터 다시 */
+    if (doneIn(ids) === ids.length) {
+      S.cur = 0; QI = null; save(); renderStudy(); scrollStudyTop();
+      toast("6문장 완료! 처음부터 다시 복습해요");
+    } else {
+      var firstTodo = 0;
+      for (var k = 0; k < ids.length; k++) if (!S.done[ids[k]]) { firstTodo = k; break; }
+      S.cur = firstTodo; QI = null; save(); renderStudy(); scrollStudyTop();
+      toast("아직 안 익힌 문장으로 왔어요");
+    }
     return;
   }
   if (act === "nextday") {
