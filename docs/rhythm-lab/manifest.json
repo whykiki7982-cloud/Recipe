@@ -1,7 +1,7 @@
 {
-  "name": "푸딩이표 리듬랩 — 4모드 체험판",
-  "short_name": "리듬랩",
-  "description": "POCKET RADAR · CALL & STEAL · SYLLABLE SNAP · SHADOW BREATH — 푸딩이표 리듬 게임 아이디어 4종 체험판",
+  "name": "SYLLABLE SNAP — 가사 말맛 싱크",
+  "short_name": "말맛",
+  "description": "한국어 가사 말맛으로 익히는 리듬 훈련 — 기초·응용·실전 8패턴 (정박·엇박·싱코페이션·셋잇단·16분·스윙)",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

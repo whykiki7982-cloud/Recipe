@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>푸딩이표 리듬랩 — 4모드 체험판</title>
-<meta name="description" content="연호 스튜디오 리듬랩 체험판 — POCKET RADAR · CALL &amp; STEAL · SYLLABLE SNAP · SHADOW BREATH 4모드">
+<title>SYLLABLE SNAP — 가사 말맛 싱크</title>
+<meta name="description" content="SYLLABLE SNAP — 가사 말맛 싱크 · 한국어 가사 음절을 박자 그리드에 얹어 정박·엇박·싱코페이션·셋잇단·16분·스윙 8패턴으로 말맛을 익히는 리듬 훈련">
 <meta name="theme-color" content="#0a0d12">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,30 +29,24 @@ button:focus-visible{box-shadow:0 0 0 2px rgba(226,190,126,.85)!important;}
 #viewport{position:fixed;inset:0;overflow:hidden;background:#06080b;}
 .stage{position:absolute;left:50%;top:50%;width:390px;height:844px;overflow:hidden;transform:translate(-50%,-50%);transform-origin:center center;border-radius:0;
   background:
-    radial-gradient(118% 60% at 10% -6%, rgba(226,190,126,.15), transparent 60%),
-    radial-gradient(90% 50% at 102% 14%, rgba(66,226,184,.07), transparent 62%),
-    linear-gradient(180deg,#0d1118 0%,#0a0d12 48%,#080a0e 100%);
-  box-shadow:0 0 0 1px rgba(246,241,231,.06), 0 40px 90px rgba(0,0,0,.65);
-}
-body.s2 .stage{
-  background:
-    radial-gradient(118% 60% at 86% -6%, rgba(217,140,102,.17), transparent 60%),
-    radial-gradient(90% 50% at -4% 20%, rgba(226,190,126,.07), transparent 62%),
-    linear-gradient(180deg,#100e10 0%,#0c0c0f 48%,#08090c 100%);
-}
-body.s3 .stage{
-  background:
     radial-gradient(118% 60% at 8% -6%, rgba(66,226,184,.12), transparent 60%),
     radial-gradient(90% 50% at 100% 16%, rgba(226,190,126,.10), transparent 62%),
     linear-gradient(180deg,#0b1114 0%,#0a0e12 48%,#080a0e 100%);
+  box-shadow:0 0 0 1px rgba(246,241,231,.06), 0 40px 90px rgba(0,0,0,.65);
 }
-body.s4 .stage{
+body.g1 .stage{
   background:
-    radial-gradient(118% 60% at 90% -6%, rgba(167,139,250,.15), transparent 60%),
+    radial-gradient(118% 60% at 10% -6%, rgba(226,190,126,.15), transparent 60%),
+    radial-gradient(90% 50% at 102% 14%, rgba(66,226,184,.07), transparent 62%),
+    linear-gradient(180deg,#0d1118 0%,#0a0d12 48%,#080a0e 100%);
+}
+body.g2 .stage{
+  background:
+    radial-gradient(118% 60% at 90% -6%, rgba(167,139,250,.16), transparent 60%),
     radial-gradient(90% 50% at 0% 18%, rgba(66,226,184,.08), transparent 62%),
     linear-gradient(180deg,#0d0f18 0%,#0b0c13 48%,#08090d 100%);
 }
-body.s2{background:#08080a;} body.s3{background:#070a0c;} body.s4{background:#08080d;}
+body.g1{background:#080a0c;} body.g2{background:#08080d;}
 .grid-lines{position:absolute;inset:0;pointer-events:none;opacity:.55;z-index:0;
   background-image:linear-gradient(90deg, rgba(246,241,231,.03) 1px, transparent 1px);
   background-size:78px 100%;
@@ -62,60 +56,121 @@ body.s2{background:#08080a;} body.s3{background:#070a0c;} body.s4{background:#08
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.045;mix-blend-mode:overlay;z-index:7;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
+.homebar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:128px;height:5px;border-radius:3px;background:rgba(246,241,231,.30);z-index:9;pointer-events:none;}
 
-/* ---------- mode tabs (top bar) ---------- */
-.tabs{position:absolute;left:18px;right:18px;top:8px;height:33px;display:flex;gap:6px;z-index:8;}
-.tab{flex:1;height:33px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:700 10.5px/1 var(--ko);letter-spacing:.01em;color:rgba(246,241,231,.58);background:rgba(246,241,231,.045);border:1px solid var(--line);white-space:nowrap;transition:background .2s,color .2s,border-color .2s,box-shadow .2s;}
-.tab .tn{font:700 9px var(--sg);letter-spacing:.04em;opacity:.65;}
-.tab.on{color:#1c1307;border-color:transparent;font-weight:800;}
-.tab.t1.on{background:linear-gradient(160deg,#f4d9a5 0%,#e2be7e 48%,#d18f5e 100%);box-shadow:0 6px 16px rgba(226,190,126,.24), inset 0 1px 0 rgba(255,255,255,.55);}
-.tab.t2.on{background:linear-gradient(160deg,#f4c9ad 0%,#d98c66 50%,#b06a42 100%);box-shadow:0 6px 16px rgba(217,140,102,.24), inset 0 1px 0 rgba(255,255,255,.5);}
-.tab.t3.on{background:linear-gradient(160deg,#a6f5df 0%,#42e2b8 52%,#1fa88a 100%);color:#04211a;box-shadow:0 6px 16px rgba(66,226,184,.22), inset 0 1px 0 rgba(255,255,255,.5);}
-.tab.t4.on{background:linear-gradient(160deg,#d2c2ff 0%,#a78bfa 52%,#7c5fe0 100%);color:#150b30;box-shadow:0 6px 16px rgba(167,139,250,.24), inset 0 1px 0 rgba(255,255,255,.45);}
-.tab.on .tn{opacity:.8;}
+/* ---------- top bar ---------- */
+.topbar{position:absolute;left:14px;right:14px;top:10px;height:34px;display:flex;align-items:center;justify-content:space-between;gap:6px;z-index:8;}
+.pillbtn{position:relative;height:30px;border-radius:15px;padding:0 10px 0 8px;display:inline-flex;align-items:center;gap:4px;font:700 10.5px/1 var(--ko);letter-spacing:.01em;color:rgba(246,241,231,.82);background:rgba(246,241,231,.055);border:1px solid var(--line);white-space:nowrap;flex:none;}
+.pillbtn:after{content:'';position:absolute;inset:-5px -2px;}
+.pillbtn:active{background:rgba(246,241,231,.12);}
+.pillbtn svg{flex:none;}
+.pillbtn .ar{font:700 13px/1 var(--sg);color:var(--gold);margin-right:1px;}
+.pillbtn.muted{color:rgba(246,241,231,.46);}
+.pillbtn.muted .ar{color:rgba(246,241,231,.3);}
+.brand{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;font:600 8.5px/1.15 var(--sg);letter-spacing:.05em;color:rgba(246,241,231,.5);}
+.brand b{font-weight:700;color:rgba(246,241,231,.86);letter-spacing:.07em;}
+.brand i{font-style:normal;margin:0 4px;opacity:.5;}
+.brand em{font:700 9px/1 var(--ko);font-style:normal;letter-spacing:.03em;color:rgba(246,241,231,.66);}
 
-/* ---------- nav ---------- */
-.nav{position:absolute;top:48px;left:20px;right:20px;height:34px;display:flex;align-items:center;justify-content:space-between;z-index:6;}
-.iconbtn{position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(246,241,231,.045);display:grid;place-items:center;}
-.iconbtn:after{content:'';position:absolute;inset:-6px;}
-.iconbtn:active{background:rgba(246,241,231,.1);}
-.brand{font:600 9.5px var(--sg);letter-spacing:.22em;color:rgba(246,241,231,.42);}
+/* ---------- title + chip ---------- */
+.titlerow{position:absolute;left:22px;right:22px;top:52px;height:44px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;z-index:6;}
+.tl{min-width:0;}
+.eyebrow{font:700 10px/1 var(--ko);letter-spacing:.05em;color:var(--gold);display:flex;align-items:center;gap:6px;margin-bottom:6px;white-space:nowrap;}
+.gdot{display:inline-block;width:6px;height:6px;border-radius:50%;flex:none;}
+.gdot.g0{background:var(--mint);box-shadow:0 0 8px rgba(66,226,184,.85);}
+.gdot.g1{background:var(--gold);box-shadow:0 0 8px rgba(226,190,126,.85);}
+.gdot.g2{background:var(--violet);box-shadow:0 0 8px rgba(167,139,250,.85);}
+.title{font:800 21px/1.05 var(--ko);letter-spacing:.01em;color:var(--cream);white-space:nowrap;}
+.tchip{flex:none;font:700 10.5px/1 var(--ko);letter-spacing:.01em;color:rgba(246,241,231,.86);padding:8px 11px;border:1px solid rgba(226,190,126,.36);border-radius:100px;background:linear-gradient(180deg,rgba(226,190,126,.13),rgba(226,190,126,.04));white-space:nowrap;margin-bottom:1px;}
 
-/* ---------- title + bpm row ---------- */
-.titlerow{position:absolute;left:22px;right:22px;top:88px;height:40px;display:flex;align-items:flex-end;justify-content:space-between;z-index:6;}
-.eyebrow{font:700 10px/1 var(--ko);letter-spacing:.06em;color:var(--gold);display:flex;align-items:center;gap:6px;margin-bottom:6px;white-space:nowrap;}
-.eyebrow i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(226,190,126,.8);}
-.title{font:700 22px/1 var(--sg);letter-spacing:.015em;color:var(--cream);white-space:nowrap;}
-.chip-pat{position:relative;font:600 9.5px/1 var(--sg);letter-spacing:.05em;color:var(--muted);padding:8px 10px;border:1px solid var(--line);border-radius:100px;background:rgba(246,241,231,.035);margin-bottom:0;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;}
-.chip-pat:after{content:'';position:absolute;inset:-9px -4px;}
-.chip-pat:active{background:rgba(246,241,231,.1);}
-.chip-pat .cx{font:700 8.5px var(--sg);color:var(--gold);opacity:.8;}
-
-.bpmrow{position:absolute;left:22px;right:22px;top:136px;height:44px;display:flex;gap:8px;z-index:6;}
-.bpm{display:flex;align-items:center;justify-content:space-between;padding:0 6px;width:176px;height:44px;border-radius:22px;background:rgba(246,241,231,.055);border:1px solid var(--line);}
+/* ---------- bpm row ---------- */
+.bpmrow{position:absolute;left:22px;right:22px;top:102px;height:44px;display:flex;gap:8px;z-index:6;}
+.bpm{display:flex;align-items:center;justify-content:space-between;padding:0 6px;width:172px;height:44px;border-radius:22px;background:rgba(246,241,231,.055);border:1px solid var(--line);flex:none;}
 .bpm .adj{position:relative;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:500 18px/1 var(--sg);color:var(--cream);background:rgba(246,241,231,.07);border:1px solid rgba(246,241,231,.08);}
 .bpm .adj:after{content:'';position:absolute;inset:-6px;}
 .bpm .adj:active{background:rgba(226,190,126,.25);}
-.bpm .val{font:700 21px var(--sg);display:flex;align-items:baseline;gap:4px;letter-spacing:.01em;line-height:1;}
-.bpm .val small{font:600 8.5px var(--sg);letter-spacing:.16em;color:var(--gold);}
-.mode{flex:1;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:6px;font:600 11.5px var(--sg);letter-spacing:.05em;color:var(--gold);background:linear-gradient(180deg,rgba(226,190,126,.16),rgba(226,190,126,.055));border:1px solid rgba(226,190,126,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);white-space:nowrap;padding:0 8px;}
-.mode:active{filter:brightness(1.15);}
-.mode .mdot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(226,190,126,.9);flex:none;}
-.mode .mt{font-family:var(--ko);font-weight:700;letter-spacing:.01em;}
-.mode.run{color:var(--cream);background:linear-gradient(180deg,rgba(246,241,231,.11),rgba(246,241,231,.04));border-color:rgba(246,241,231,.28);}
-.mode.run .mdot{background:var(--mint);box-shadow:0 0 9px rgba(66,226,184,.95);animation:blink 1s ease-in-out infinite;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.bpm .val{font:700 20px var(--sg);display:flex;align-items:baseline;gap:4px;letter-spacing:.01em;line-height:1;}
+.bpm .val small{font:600 8.5px var(--sg);letter-spacing:.14em;color:var(--gold);}
+.origbtn{position:relative;flex:1;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:6px;font:700 12px/1 var(--ko);letter-spacing:.02em;color:rgba(246,241,231,.78);background:rgba(246,241,231,.05);border:1px solid var(--line2);white-space:nowrap;padding:0 10px;}
+.origbtn .ar{font:700 14px/1 var(--sg);color:var(--gold);}
+.origbtn.dim{color:rgba(246,241,231,.36);border-color:var(--line);}
+.origbtn.dim .ar{color:rgba(246,241,231,.3);}
+.origbtn:not(.dim){border-color:rgba(226,190,126,.55);background:rgba(226,190,126,.10);color:var(--cream);box-shadow:0 0 18px rgba(226,190,126,.10);}
+.origbtn:active{filter:brightness(1.15);}
 
-/* ---------- generic card ---------- */
-.card{position:absolute;left:18px;right:18px;border-radius:28px;background:linear-gradient(180deg,rgba(20,24,32,.86),rgba(13,16,22,.9));border:1px solid rgba(246,241,231,.085);box-shadow:0 24px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);padding:16px 18px;}
+/* ---------- pattern bar ---------- */
+.patbar{position:absolute;left:18px;right:18px;top:154px;height:40px;display:flex;align-items:center;gap:5px;z-index:6;}
+.parrow{position:relative;width:30px;height:34px;flex:none;border-radius:12px;background:rgba(246,241,231,.05);border:1px solid var(--line);display:grid;place-items:center;font:700 19px/1 var(--sg);color:rgba(246,241,231,.66);padding-bottom:3px;}
+.parrow:after{content:'';position:absolute;inset:-4px -1px;}
+.parrow:active{background:rgba(246,241,231,.12);}
+.pgroups{flex:1;display:flex;gap:7px;align-items:center;}
+.pg{display:flex;gap:4px;align-items:center;}
+.pg.g0{flex:2;} .pg.g1{flex:3;} .pg.g2{flex:3;}
+.pn{position:relative;flex:1;height:34px;border-radius:12px;font:700 12px var(--sg);color:rgba(246,241,231,.62);background:rgba(246,241,231,.04);border:1px solid var(--line);display:grid;place-items:center;}
+.pn:after{content:'';position:absolute;inset:-3px 0;}
+.pn.g0{border-color:rgba(66,226,184,.20);}
+.pn.g1{border-color:rgba(226,190,126,.22);}
+.pn.g2{border-color:rgba(167,139,250,.24);}
+.pn.g0.on{background:linear-gradient(160deg,#a6f5df 0%,#42e2b8 52%,#1fa88a 100%);color:#04211a;border-color:transparent;box-shadow:0 6px 16px rgba(66,226,184,.22), inset 0 1px 0 rgba(255,255,255,.5);}
+.pn.g1.on{background:linear-gradient(160deg,#f4d9a5 0%,#e2be7e 48%,#d18f5e 100%);color:#1c1307;border-color:transparent;box-shadow:0 6px 16px rgba(226,190,126,.24), inset 0 1px 0 rgba(255,255,255,.55);}
+.pn.g2.on{background:linear-gradient(160deg,#d2c2ff 0%,#a78bfa 52%,#7c5fe0 100%);color:#150b30;border-color:transparent;box-shadow:0 6px 16px rgba(167,139,250,.24), inset 0 1px 0 rgba(255,255,255,.45);}
+.pn.done:before{content:'✓';position:absolute;top:-5px;right:-4px;width:13px;height:13px;border-radius:50%;background:var(--mint);color:#04211a;font:800 8px/13px var(--sg);text-align:center;box-shadow:0 0 8px rgba(66,226,184,.6);z-index:1;}
+
+/* ---------- lyric card + grid ---------- */
+.lyriccard{position:absolute;left:18px;right:18px;top:202px;border-radius:26px;background:linear-gradient(180deg,rgba(20,24,32,.86),rgba(13,16,22,.9));border:1px solid rgba(246,241,231,.085);box-shadow:0 24px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);padding:15px 16px 12px;z-index:3;}
 .cardhead{display:flex;align-items:center;justify-content:space-between;height:16px;}
-.micro{font:700 9px var(--sg);letter-spacing:.2em;color:rgba(246,241,231,.46);display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.micro{font:700 9px var(--sg);letter-spacing:.18em;color:rgba(246,241,231,.46);display:flex;align-items:center;gap:6px;white-space:nowrap;}
 .micro.gold{color:var(--gold);}
+.legend{display:flex;gap:10px;align-items:center;}
+.legend span{display:inline-flex;align-items:center;gap:4px;font:600 9.5px var(--ko);color:rgba(246,241,231,.56);letter-spacing:.02em;}
 .dot{display:inline-block;width:5px;height:5px;border-radius:50%;}
 .dot.mint{background:var(--mint);box-shadow:0 0 8px rgba(66,226,184,.8);}
 .dot.gold{background:var(--gold);box-shadow:0 0 8px rgba(226,190,126,.8);}
-.dot.violet{background:var(--violet);box-shadow:0 0 8px rgba(167,139,250,.8);}
-.dot.cognac{background:var(--cognac);box-shadow:0 0 8px rgba(217,140,102,.8);}
+.gridarea{position:relative;margin-top:10px;width:322px;height:200px;}
+.beatband{position:absolute;top:22px;height:154px;border-radius:12px;background:rgba(246,241,231,.022);pointer-events:none;}
+.beatband.on{background:rgba(226,190,126,.045);}
+.vline{position:absolute;top:22px;height:154px;width:1px;pointer-events:none;}
+.vline.beat{background:linear-gradient(180deg, rgba(246,241,231,.30), rgba(246,241,231,.08));}
+.vline.sub{background-image:repeating-linear-gradient(180deg, rgba(246,241,231,.16) 0 4px, transparent 4px 10px);}
+.cl{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none;transition:color .12s, text-shadow .12s;}
+.cl.beat{font:700 13px/1 var(--sg);color:rgba(246,241,231,.9);}
+.cl.beat.sm{font-size:11.5px;}
+.cl.sub{font:600 8.5px/1 var(--sg);letter-spacing:.02em;color:rgba(226,190,126,.62);top:3px;}
+.cl.sub.sm{font-size:7.5px; top:4px;}
+.cl.sub.wide{font-size:7.5px; letter-spacing:0; top:4px;}
+.cl.bp{color:#fff;text-shadow:0 0 12px rgba(226,190,126,.95);}
+.tile{position:absolute;display:grid;place-items:center;font-family:var(--ko);transform:translateX(-50%);transition:left .26s cubic-bezier(.34,1.35,.5,1), background .18s, border-color .18s, color .18s, box-shadow .18s, transform .1s ease, width .18s;padding:0;line-height:1;}
+.tile:active{filter:brightness(1.12);}
+.tile.c8{width:32px;height:36px;border-radius:11px;font-size:16px;}
+.tile.c12{width:23px;height:30px;border-radius:8px;font-size:12.5px;}
+.tile.c16{width:17px;height:26px;border-radius:6px;font-size:11.5px;}
+.tile.q{background:rgba(66,226,184,.14);border:1.5px solid rgba(66,226,184,.62);color:#e2fbf5;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 14px rgba(66,226,184,.10);}
+.tile.e{background:linear-gradient(180deg,#f6dcaa 0%,#e2be7e 52%,#cf995b 100%);border:0;color:#1c1308;font-weight:800;box-shadow:0 7px 20px rgba(226,190,126,.24), inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -5px 9px rgba(120,64,20,.16);}
+.tile.c16.q{border-width:1px;}
+.tile.c12.q{border-width:1.2px;}
+.tile.pop{transform:translateX(-50%) translateY(-7px) scale(1.06);}
+.tile.q.pop{background:rgba(66,226,184,.5);box-shadow:0 0 22px rgba(66,226,184,.6);}
+.tile.e.pop{background:linear-gradient(180deg,#fff0cc 0%,#ffe3a8 52%,#f2bd7a 100%);box-shadow:0 0 24px rgba(226,190,126,.7);}
+.tile.miss{filter:grayscale(.75);opacity:.55;}
+.tile.c8:after{content:'';position:absolute;inset:-4px -1px;}
+.tile.c12:after{content:'';position:absolute;inset:-5px 0;}
+.tile.c16:after{content:'';position:absolute;inset:-6px -1px;}
+.ghost{position:absolute;border:1.4px dashed rgba(246,241,231,.24);background:rgba(246,241,231,.025);transform:translateX(-50%);pointer-events:none;}
+.ghost.c8{width:32px;height:36px;border-radius:11px;}
+.ghost.c12{width:23px;height:30px;border-radius:8px;}
+.ghost.c16{width:17px;height:26px;border-radius:6px;}
+.rest{position:absolute;top:87px;transform:translateX(-50%);width:24px;height:24px;border-radius:7px;border:1.3px dashed rgba(246,241,231,.30);background:rgba(246,241,231,.03);display:grid;place-items:center;font:700 8.5px/1 var(--ko);color:rgba(246,241,231,.5);pointer-events:none;}
+.rest.hide{display:none;}
+.pbar{position:absolute;left:18px;right:18px;top:182px;height:14px;pointer-events:none;}
+.pbar .ptrack{position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px;background:rgba(246,241,231,.12);}
+.pbar .pfill{position:absolute;left:0;top:6px;height:2px;border-radius:1px;width:0%;background:linear-gradient(90deg, rgba(66,226,184,.35), #42e2b8);}
+.pbar .phead{position:absolute;left:0%;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#f6f1e7;box-shadow:0 0 12px rgba(246,241,231,.85);opacity:0;transition:opacity .15s;}
+.pbar.run .phead{opacity:1;}
+.pbar .ptick{position:absolute;top:3px;width:1px;height:8px;background:rgba(246,241,231,.2);}
+.gridfoot{display:flex;align-items:center;gap:7px;margin-top:8px;height:16px;}
+.gf-l{font:700 8.5px var(--ko);letter-spacing:.1em;color:rgba(246,241,231,.4);flex:none;}
+.gf-tag{flex:1;min-width:0;font:700 10px var(--sg);letter-spacing:.03em;color:rgba(246,241,231,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gf-r{font:600 8.5px var(--ko);color:rgba(246,241,231,.38);white-space:nowrap;flex:none;}
 
 /* ---------- EARLY / ON / LATE timing meter ---------- */
 .tmeter{width:260px;}
@@ -138,504 +193,126 @@ body.s2{background:#08080a;} body.s3{background:#070a0c;} body.s4{background:#08
 .tmeter.hide .tm-mark{opacity:0;}
 .tmeter.hide .act{color:rgba(246,241,231,.34);text-shadow:none;}
 
-.homebar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:128px;height:5px;border-radius:3px;background:rgba(246,241,231,.30);z-index:9;pointer-events:none;}
-.screen{position:absolute;inset:0;display:none;z-index:2;}
-.screen.on{display:block;}
-
-/* ================= 01 POCKET RADAR ================= */
-.gaugecard{top:184px;height:352px;display:flex;flex-direction:column;padding:16px 18px 14px;}
-.dialwrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;margin-top:-2px;}
-.dialbox{position:relative;width:318px;height:244px;}
-.dialwrap svg{display:block;}
-.readout{position:absolute;left:0;right:0;top:84px;display:flex;flex-direction:column;align-items:center;pointer-events:none;}
-.avg{display:flex;align-items:baseline;gap:5px;line-height:1;}
-.avg .num{font:700 54px/0.92 var(--sg);letter-spacing:-.01em;color:#fbf4e6;text-shadow:0 4px 26px rgba(226,190,126,.25);}
-.avg .num.empty{color:rgba(246,241,231,.32);text-shadow:none;}
-.avg .unit{font:600 18px var(--sg);color:var(--gold);letter-spacing:.02em;}
-.avgpill{margin-top:10px;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 13px;border-radius:100px;background:rgba(226,190,126,.13);border:1px solid rgba(226,190,126,.42);font:600 11.5px/1 var(--ko);color:rgba(246,241,231,.82);letter-spacing:.01em;white-space:nowrap;}
-.avgpill b{color:var(--gold);font-weight:700;}
-.avgpill .pdot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px rgba(226,190,126,.9);}
-.avgsub{margin-top:7px;font:600 10px/1 var(--ko);color:rgba(246,241,231,.42);letter-spacing:.02em;white-space:nowrap;}
-.zones{display:flex;justify-content:space-between;align-items:center;padding:0 2px;height:18px;font:600 11px/1 var(--ko);letter-spacing:.01em;}
-.zones b{font:600 11px var(--sg);letter-spacing:.02em;}
-.zones .z{display:flex;align-items:baseline;gap:4px;}
-.zones .left{color:var(--mint);}
-.zones .mid{color:var(--cream);}
-.zones .right{color:var(--violet);}
-.zones .mid b{color:var(--gold);}
-
-.chips{position:absolute;left:18px;right:18px;top:552px;height:52px;display:flex;gap:8px;}
-.chip{flex:1;height:52px;border-radius:17px;background:rgba(246,241,231,.045);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;transition:background .18s,box-shadow .18s;}
-.chip .nm{font:600 13px/1 var(--ko);color:rgba(246,241,231,.78);letter-spacing:.02em;}
-.chip .ms{font:600 10px/1 var(--sg);letter-spacing:.02em;}
-.chip.rock .ms{color:var(--mint);}
-.chip.pop .ms{color:var(--gold);}
-.chip.hip .ms{color:var(--violet);}
-.chip.on{background:linear-gradient(158deg,#f4d9a5 0%,#e2be7e 46%,#d18f5e 100%);border-color:transparent;box-shadow:0 10px 28px rgba(226,190,126,.22), inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -6px 12px rgba(120,64,20,.16);}
-.chip.on .nm{color:#1c1307;font-weight:800;}
-.chip.on .ms{color:#5a3410;font-weight:700;}
-.chip.on:after{content:'✓';position:absolute;top:7px;right:9px;font:700 9px var(--sg);color:#4b2b0d;}
-
-.tapzone{position:absolute;left:22px;right:22px;top:622px;height:172px;display:flex;align-items:center;justify-content:space-between;}
-.sidestat{width:66px;display:flex;flex-direction:column;align-items:center;gap:5px;}
-.sidestat .lb{font:700 9px var(--ko);letter-spacing:.16em;color:rgba(246,241,231,.38);}
-.sidestat .vv{font:600 19px/1 var(--sg);letter-spacing:.01em;}
-.sidestat .vv.mint{color:var(--mint);}
-.sidestat .vv.gold{color:var(--gold);}
-.tapbtn{position:relative;width:142px;height:142px;flex:none;}
-.tapbtn .ring{position:absolute;border-radius:50%;pointer-events:none;}
-.tapbtn .r1{inset:-13px;border:1px dashed rgba(226,190,126,.30);}
-.tapbtn .r2{inset:-4px;border:1px solid rgba(226,190,126,.22);}
-.tapcore{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%, #3c3123 0%, #1b1712 46%, #0d0b09 100%);border:2px solid #e2be7e;box-shadow:0 0 0 5px rgba(226,190,126,.07), 0 16px 42px rgba(0,0,0,.55), 0 0 44px rgba(226,190,126,.22), inset 0 2px 2px rgba(255,255,255,.16), inset 0 -12px 24px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden;transition:transform .07s ease, box-shadow .12s ease, border-color .12s ease;}
-.tapcore:before{content:'';position:absolute;left:18%;right:18%;top:8px;height:34%;border-radius:50%;background:linear-gradient(180deg, rgba(255,255,255,.16), transparent);}
-.tapcore .tapword{font:700 32px/1 var(--sg);letter-spacing:.07em;color:#fbf3e2;text-shadow:0 2px 16px rgba(226,190,126,.45);margin-left:.07em;}
-.tapcore .tapbeat{font:600 9px/1 var(--sg);letter-spacing:.24em;color:var(--gold);transition:opacity .15s;}
-.tapcore .tapbeat.dim{opacity:.42;}
-.tapbtn.beat .tapcore{transform:scale(.955);border-color:#ffe6bd;box-shadow:0 0 0 5px rgba(226,190,126,.14), 0 10px 30px rgba(0,0,0,.55), 0 0 62px rgba(226,190,126,.42), inset 0 2px 2px rgba(255,255,255,.2), inset 0 -12px 24px rgba(0,0,0,.5);}
-.tapbtn.tap .tapcore{transform:scale(.93);border-color:#fff0d2;}
-.tapbtn.running .r1{animation:spin 8s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
-
-/* ================= 02 CALL & STEAL ================= */
-.phase{position:absolute;left:22px;right:22px;top:186px;height:30px;display:flex;align-items:center;gap:10px;}
-.ph{display:flex;align-items:center;gap:7px;}
-.ph .pnum{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--sg);background:rgba(246,241,231,.06);border:1px solid rgba(246,241,231,.14);color:rgba(246,241,231,.5);}
-.ph .pl{font:700 11.5px var(--sg);letter-spacing:.09em;display:flex;align-items:baseline;gap:5px;color:rgba(246,241,231,.5);}
-.ph .pl em{font:600 10px var(--ko);font-style:normal;letter-spacing:.02em;}
-.ph.done .pnum{background:rgba(66,226,184,.15);border:1px solid rgba(66,226,184,.6);color:var(--mint);font-size:10px;}
-.ph.done .pl{color:rgba(246,241,231,.66);}
-.ph.done .pl em{color:rgba(246,241,231,.36);}
-.ph.active .pnum{background:linear-gradient(160deg,#f4d9a5,#e2be7e 55%,#d18f5e);color:#1c1307;border-color:transparent;box-shadow:0 0 16px rgba(226,190,126,.45);}
-.ph.active .pl{color:var(--cream);}
-.ph.active .pl em{color:var(--gold);}
-.pline{flex:1;height:1px;background:linear-gradient(90deg, rgba(66,226,184,.55), rgba(226,190,126,.6));position:relative;}
-.pline:after{content:'';position:absolute;right:-1px;top:-2.5px;width:6px;height:6px;border-top:1.2px solid rgba(226,190,126,.8);border-right:1.2px solid rgba(226,190,126,.8);transform:rotate(45deg);}
-
-.deck{position:absolute;left:18px;right:18px;top:228px;height:242px;display:flex;gap:7px;align-items:center;}
-.slot{position:relative;flex:1;min-width:0;height:212px;border-radius:20px;background:linear-gradient(180deg,rgba(246,241,231,.055),rgba(246,241,231,.025));border:1px solid var(--line);padding:10px 6px 9px;display:flex;flex-direction:column;align-items:center;transition:flex-grow .2s, height .2s, border-color .18s, background .18s;}
-.slot .st{width:100%;display:flex;align-items:baseline;justify-content:center;gap:2px;position:relative;height:26px;}
-.slot .bn{font:700 21px/1 var(--sg);color:rgba(246,241,231,.85);}
-.slot .bu{font:600 9px var(--ko);color:rgba(246,241,231,.42);}
-.slot .amp{width:15px;height:15px;border-radius:50%;background:rgba(217,140,102,.22);color:#f3b48f;display:inline-grid;place-items:center;font:700 10px/1 var(--sg);align-self:center;margin-left:2px;flex:none;}
-.slot .ok{position:absolute;right:2px;top:1px;width:14px;height:14px;border-radius:50%;background:rgba(66,226,184,.16);border:1px solid rgba(66,226,184,.55);display:none;place-items:center;font:700 7.5px var(--sg);color:var(--mint);}
-.slot .ok.warnb{background:rgba(217,140,102,.2);border-color:rgba(217,140,102,.75);color:#f3b48f;}
-.slot.ok .ok{display:grid;}
-.slot .wave{flex:1;display:flex;align-items:center;justify-content:center;width:100%;}
-.slot .wave svg{transition:filter .25s, opacity .25s;}
-.slot.sil .wave svg{filter:blur(1.7px);opacity:.34;}
-.slot .cap{font:600 9.5px var(--ko);color:rgba(66,226,184,.75);letter-spacing:.04em;display:none;align-items:center;gap:3px;height:14px;}
-.slot.ok .cap{display:flex;}
-.slot.ok .cap:before{content:'';width:4px;height:4px;border-radius:50%;background:var(--mint);}
-.slot.warn .cap{display:flex;color:rgba(243,180,143,.85);}
-.slot.warn .cap:before{content:'';width:4px;height:4px;border-radius:50%;background:var(--cognac);}
-.slot.live{box-shadow:0 0 0 1.5px rgba(226,190,126,.75), 0 0 22px rgba(226,190,126,.28);border-color:rgba(226,190,126,.7);}
-.slot.warn{background:linear-gradient(180deg,rgba(217,140,102,.15),rgba(246,241,231,.025));border-color:rgba(217,140,102,.68);}
-
-.slot.focus{height:242px;flex:1.34;background:linear-gradient(180deg,rgba(217,140,102,.18),rgba(26,18,14,.72) 70%);border:1.5px solid rgba(217,140,102,.92);box-shadow:0 0 0 4px rgba(217,140,102,.08), 0 14px 36px rgba(217,140,102,.16), inset 0 1px 0 rgba(255,255,255,.10);padding:11px 6px 11px;}
-.slot.focus .st{justify-content:center;gap:4px;height:30px;}
-.slot.focus .bn{font-size:26px;color:#ffe9d9;text-shadow:0 0 18px rgba(217,140,102,.6);}
-.slot.focus .bu{font-size:10px;color:rgba(255,226,205,.8);font-weight:700;}
-.slot.focus .amp{width:20px;height:20px;background:linear-gradient(160deg,#f2c09e,#d98c66);color:#2a1207;font:700 13px/1 var(--sg);box-shadow:0 0 14px rgba(217,140,102,.65);margin-left:2px;}
-.slot.focus .wave{flex:0 1 auto;height:92px;margin-top:2px;}
-.slot.focus .wave svg{filter:none;opacity:1;}
-.slot.focus.sil .wave svg{filter:blur(1.7px);opacity:.34;}
-.slowrow{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:4px;line-height:1;}
-.slowrow .big{display:flex;align-items:baseline;gap:3px;}
-.slowrow .pc{font:700 21px/1 var(--sg);color:#ffd3b6;text-shadow:0 0 16px rgba(217,140,102,.55);}
-.slowrow .sl{font:700 8px/1 var(--sg);letter-spacing:.1em;color:rgba(255,221,201,.7);}
-.slowrow .re{font:600 9.5px/1 var(--ko);color:rgba(246,241,231,.72);margin-top:3px;letter-spacing:.03em;}
-.pips{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:6px;}
-.pdotrow{display:flex;gap:5px;align-items:center;}
-.pip{width:8px;height:8px;border-radius:50%;border:1.4px solid rgba(217,140,102,.75);}
-.pip.on{background:var(--cognac);box-shadow:0 0 10px rgba(217,140,102,.85);border-color:transparent;}
-.ptxt{font:600 8.5px/1 var(--ko);color:rgba(246,241,231,.62);letter-spacing:.02em;white-space:nowrap;}
-
-.fbwrap{position:absolute;left:0;right:0;top:484px;display:flex;justify-content:center;padding:0 16px;}
-.fb{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:100px;background:rgba(217,140,102,.15);border:1px solid rgba(217,140,102,.5);font:600 12.5px/1 var(--ko);color:rgba(246,241,231,.9);letter-spacing:.01em;box-shadow:0 8px 22px rgba(217,140,102,.12);white-space:nowrap;max-width:100%;}
-.fb b{color:#f3b48f;font-weight:700;}
-.fb svg{flex:none;}
-.fb.neutral{background:rgba(246,241,231,.05);border-color:var(--line);box-shadow:none;}
-.fb.neutral b{color:var(--cream);}
-.fb.mint{background:rgba(66,226,184,.12);border-color:rgba(66,226,184,.5);box-shadow:0 8px 22px rgba(66,226,184,.1);}
-.fb.mint b{color:var(--mint);}
-.fb.violet{background:rgba(167,139,250,.13);border-color:rgba(167,139,250,.5);box-shadow:0 8px 22px rgba(167,139,250,.1);}
-.fb.violet b{color:#c4b5fd;}
-.fb .fbic{width:15px;height:15px;display:grid;place-items:center;flex:none;font:700 12px var(--sg);}
-
-.tmwrap{position:absolute;left:0;right:0;top:536px;display:flex;justify-content:center;}
-
-.replaycard{position:absolute;left:18px;right:18px;top:574px;height:64px;border-radius:18px;background:rgba(246,241,231,.04);border:1px solid var(--line);padding:11px 14px 10px;transition:border-color .2s, background .2s;}
-.replaycard.on{border-color:rgba(217,140,102,.45);background:rgba(217,140,102,.07);}
-.replaycard .rrow{display:flex;justify-content:space-between;align-items:center;gap:8px;}
-.replaycard .rl{font:700 9.5px var(--sg);letter-spacing:.15em;color:#eba987;display:flex;align-items:center;gap:6px;white-space:nowrap;}
-.replaycard .rl b{font:700 10px var(--ko);letter-spacing:.02em;color:rgba(246,241,231,.8);}
-.replaycard .rr{font:600 10px var(--ko);color:rgba(246,241,231,.55);white-space:nowrap;}
-.replaybar{position:relative;height:4px;border-radius:2px;background:rgba(246,241,231,.09);margin-top:11px;}
-.replaybar .fill{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:2px;background:linear-gradient(90deg,rgba(217,140,102,.55),#d98c66);}
-.replaybar .knob{position:absolute;left:0%;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);background:#ffe4d2;box-shadow:0 0 12px rgba(217,140,102,.9);opacity:0;}
-.replaycard.on .replaybar .knob{opacity:1;}
-.replaybar .tick{position:absolute;top:-3px;width:1px;height:10px;background:rgba(246,241,231,.14);}
-
-.actrow{position:absolute;left:18px;right:18px;top:662px;height:68px;display:flex;gap:10px;}
-.stealbtn{flex:1;height:68px;border-radius:24px;background:linear-gradient(158deg,#f4d9a5 0%,#e2be7e 44%,#d0955f 100%);color:#1c1307;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 30px rgba(226,190,126,.22), inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -7px 14px rgba(120,64,20,.16);transition:transform .07s ease, filter .15s;}
-.stealbtn:active{transform:scale(.975);filter:brightness(1.06);}
-.stealbtn .w{font:700 24px/1 var(--sg);letter-spacing:.05em;}
-.stealbtn .t{font:700 10.5px/1 var(--sg);letter-spacing:.08em;color:rgba(60,32,8,.66);margin-top:5px;}
-.stealbtn.mint{background:linear-gradient(158deg,#a6f5df 0%,#42e2b8 46%,#e2be7e 100%);box-shadow:0 12px 30px rgba(66,226,184,.22), inset 0 1.5px 0 rgba(255,255,255,.5), inset 0 -7px 14px rgba(6,64,48,.18);}
-.stealbtn.dim{filter:saturate(.55) brightness(.86);}
-.stealbtn.pulse{animation:goldpulse 1.05s ease-in-out infinite;}
-@keyframes goldpulse{0%,100%{box-shadow:0 12px 30px rgba(226,190,126,.22), 0 0 0 0 rgba(226,190,126,.34), inset 0 1.5px 0 rgba(255,255,255,.55);}50%{box-shadow:0 12px 34px rgba(226,190,126,.34), 0 0 0 9px rgba(226,190,126,0), inset 0 1.5px 0 rgba(255,255,255,.55);}}
-.replaybtn{position:relative;width:68px;height:68px;flex:none;border-radius:50%;background:rgba(246,241,231,.05);border:1px solid rgba(226,190,126,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
-.replaybtn:active{background:rgba(226,190,126,.16);}
-.replaybtn span{font:600 8.5px/1 var(--ko);color:rgba(246,241,231,.72);letter-spacing:.02em;}
-.helper{position:absolute;left:0;right:0;top:748px;text-align:center;font:600 10.5px/1 var(--ko);color:rgba(246,241,231,.42);letter-spacing:.01em;padding:0 16px;}
-
-/* ================= 03 SYLLABLE SNAP ================= */
-.lyriccard{top:184px;height:326px;padding:15px 16px 12px;}
-.legend{display:flex;gap:12px;align-items:center;}
-.legend span{display:inline-flex;align-items:center;gap:5px;font:600 9.5px var(--ko);color:rgba(246,241,231,.56);letter-spacing:.02em;}
-.gridarea{position:relative;margin-top:11px;width:322px;height:252px;}
-.beatnum{position:absolute;top:0;width:28px;height:28px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;font:700 12.5px var(--sg);color:rgba(246,241,231,.85);background:rgba(246,241,231,.055);border:1px solid rgba(246,241,231,.16);}
-.beatnum.b1,.beatnum.b3{background:rgba(226,190,126,.10);border-color:rgba(226,190,126,.36);color:var(--gold);}
-.vline{position:absolute;top:34px;width:1px;height:182px;background-image:repeating-linear-gradient(180deg, rgba(246,241,231,.24) 0 5px, transparent 5px 11px);}
-.vline.half{background-image:repeating-linear-gradient(180deg, rgba(226,190,126,.30) 0 3px, transparent 3px 8px);height:182px;top:34px;}
-.rowlab{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;height:14px;pointer-events:none;}
-.rowlab .l{font:700 9px var(--ko);letter-spacing:.1em;display:flex;align-items:center;gap:5px;}
-.rowlab .r{font:600 9px var(--ko);color:rgba(246,241,231,.42);letter-spacing:.02em;}
-.rowlab.onbeat .l{color:var(--mint);}
-.rowlab.offbeat .l{color:var(--gold);}
-.rowlab .numtag{font:600 9px var(--sg);letter-spacing:.06em;opacity:.7;}
-
-.tile{position:absolute;display:grid;place-items:center;font-family:var(--ko);transition:left .24s cubic-bezier(.34,1.35,.5,1), top .24s cubic-bezier(.34,1.35,.5,1), background .2s, border-color .2s, color .2s, box-shadow .2s, width .2s, height .2s;}
-.tile:active{filter:brightness(1.12);}
-.tile.on{width:34px;height:36px;border-radius:10px;background:rgba(66,226,184,.13);border:1.5px solid rgba(66,226,184,.62);color:#e2fbf5;font-weight:700;font-size:15.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 14px rgba(66,226,184,.10);}
-.tile.on:after{content:'';position:absolute;bottom:-8px;left:50%;width:1.5px;height:6px;margin-left:-.75px;background:rgba(66,226,184,.6);}
-.tile.on.hit{background:rgba(66,226,184,.45);box-shadow:0 0 22px rgba(66,226,184,.55);}
-.tile.off{width:38px;height:40px;border-radius:11px;background:linear-gradient(180deg,#f6dcaa 0%,#e2be7e 52%,#cf995b 100%);border:0;color:#1c1308;font-weight:800;font-size:17px;box-shadow:0 7px 20px rgba(226,190,126,.24), inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -5px 9px rgba(120,64,20,.16);}
-.tile.off:before{content:'';position:absolute;top:-5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(226,190,126,.9);}
-.tile.off.hit{background:linear-gradient(180deg,#fff0cc 0%,#ffe3a8 52%,#f2bd7a 100%);box-shadow:0 0 26px rgba(226,190,126,.65);}
-.tile.hitmiss{filter:grayscale(.7);opacity:.6;}
-
-.ghost{position:absolute;width:28px;height:40px;border-radius:9px;border:1.5px dashed rgba(246,241,231,.26);background:rgba(246,241,231,.02);display:grid;place-items:center;color:rgba(246,241,231,.24);font:600 13px var(--sg);pointer-events:none;transition:opacity .2s;}
-.ghost.off{opacity:0;}
-
-.halfarrow{position:absolute;height:16px;pointer-events:none;}
-.halfarrow .ln{position:absolute;left:0;top:11px;height:1.2px;background:linear-gradient(90deg, rgba(226,190,126,.25), rgba(226,190,126,.85));width:39px;}
-.halfarrow .hd{position:absolute;left:34px;top:7.8px;width:7px;height:7px;border-top:1.3px solid rgba(226,190,126,.9);border-right:1.3px solid rgba(226,190,126,.9);transform:rotate(45deg);}
-.halfarrow .lb{position:absolute;left:-2px;top:-1px;font:700 8.5px/1 var(--ko);color:var(--gold);letter-spacing:.02em;background:rgba(14,17,22,.92);padding:1px 3px;white-space:nowrap;}
-.halfarrow .lb.hide{display:none;}
-.halfarrow.hide{display:none;}
-
-.ruler{position:absolute;left:0;top:214px;width:322px;height:36px;pointer-events:none;}
-.ruler .rk{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;}
-.ruler .rh{font:600 10.5px/1 var(--sg);color:rgba(246,241,231,.55);}
-.ruler .rk.amp .rh{color:var(--gold);font-weight:700;}
-.ruler .rd{width:4px;height:4px;border-radius:50%;background:rgba(246,241,231,.28);}
-.ruler .rk.amp .rd{background:var(--gold);box-shadow:0 0 7px rgba(226,190,126,.8);}
-.ruler .bar{position:absolute;left:0;right:0;top:12px;height:1px;background:rgba(246,241,231,.09);}
-
-.hintpill{position:absolute;left:50%;top:524px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:100px;background:rgba(246,241,231,.05);border:1px solid var(--line);font:600 11.5px/1 var(--ko);color:rgba(246,241,231,.82);letter-spacing:.01em;white-space:nowrap;transition:border-color .18s,color .18s,background .18s;}
+/* ---------- hint pill / button / switch / caption ---------- */
+.hintpill{position:absolute;left:50%;top:492px;transform:translateX(-50%);max-width:356px;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:100px;background:rgba(246,241,231,.05);border:1px solid var(--line);font:600 11.5px/1 var(--ko);color:rgba(246,241,231,.82);letter-spacing:.01em;white-space:nowrap;transition:border-color .18s,color .18s,background .18s;z-index:5;}
 .hintpill b{font-weight:800;}
 .hintpill.mint{border-color:rgba(66,226,184,.55);color:var(--mint);background:rgba(66,226,184,.08);}
 .hintpill.early{border-color:rgba(217,140,102,.6);color:#f3b48f;background:rgba(217,140,102,.09);}
 .hintpill.late{border-color:rgba(167,139,250,.6);color:#c4b5fd;background:rgba(167,139,250,.09);}
 .hintpill svg{flex:none;}
-.tmwrap3{position:absolute;left:0;right:0;top:576px;display:flex;justify-content:center;}
+.tmwrap{position:absolute;left:0;right:0;top:540px;display:flex;justify-content:center;z-index:5;}
 
-.listenbtn{position:absolute;left:22px;right:22px;top:636px;height:68px;border-radius:26px;background:linear-gradient(158deg,#f4d9a5 0%,#e2be7e 44%,#d0955f 100%);color:#1c1307;display:flex;align-items:center;justify-content:center;gap:11px;box-shadow:0 12px 30px rgba(226,190,126,.22), inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -7px 14px rgba(120,64,20,.16);transition:transform .07s ease, box-shadow .15s, background .2s;}
+.listenbtn{position:absolute;left:22px;right:22px;top:590px;height:66px;border-radius:26px;background:linear-gradient(158deg,#f4d9a5 0%,#e2be7e 44%,#d0955f 100%);color:#1c1307;display:flex;align-items:center;justify-content:center;gap:11px;box-shadow:0 12px 30px rgba(226,190,126,.22), inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -7px 14px rgba(120,64,20,.16);transition:transform .07s ease, box-shadow .15s, background .2s;z-index:6;}
 .listenbtn:active{transform:scale(.98);}
 .listenbtn .playcirc{width:30px;height:30px;border-radius:50%;background:rgba(40,22,6,.14);display:grid;place-items:center;flex:none;}
-.listenbtn .w{font:700 20px/1 var(--sg);letter-spacing:.055em;white-space:nowrap;}
+.listenbtn .w{font:700 20px/1 var(--sg);letter-spacing:.045em;white-space:nowrap;}
 .listenbtn .w .sl{opacity:.42;margin:0 3px;font-weight:500;}
-.listenbtn .w .k{font-family:var(--ko);font-weight:800;font-size:17px;letter-spacing:.02em;margin-left:3px;opacity:.72;}
+.listenbtn .w .k{font-family:var(--ko);font-weight:800;font-size:16.5px;letter-spacing:.01em;margin-left:4px;opacity:.72;}
 .listenbtn.snap{background:linear-gradient(158deg,#a6f5df 0%,#42e2b8 42%,#e2be7e 100%);color:#04211a;animation:snapglow 1s ease-in-out infinite;}
 @keyframes snapglow{0%,100%{box-shadow:0 12px 30px rgba(66,226,184,.22), 0 0 0 0 rgba(66,226,184,.4), inset 0 1.5px 0 rgba(255,255,255,.5);}50%{box-shadow:0 12px 34px rgba(66,226,184,.36), 0 0 0 10px rgba(66,226,184,0), inset 0 1.5px 0 rgba(255,255,255,.5);}}
 .listenbtn.snap .playcirc{background:rgba(4,40,30,.18);}
+.listenbtn.next{background:linear-gradient(158deg,#a6f5df 0%,#42e2b8 46%,#e2be7e 100%);color:#04211a;box-shadow:0 12px 30px rgba(66,226,184,.22), inset 0 1.5px 0 rgba(255,255,255,.5), inset 0 -7px 14px rgba(6,64,48,.18);}
+.listenbtn.again{background:linear-gradient(158deg,#ffe9c4 0%,#e2be7e 44%,#d0955f 100%);}
 
-.switchrow{position:absolute;left:0;right:0;top:722px;display:flex;align-items:center;justify-content:center;gap:11px;height:32px;}
+.switchrow{position:absolute;left:0;right:0;top:670px;display:flex;align-items:center;justify-content:center;gap:11px;height:32px;z-index:5;}
 .switchrow .sl{font:700 12px var(--ko);color:rgba(246,241,231,.42);transition:color .18s;}
 .switchrow .sr{font:800 12.5px var(--ko);color:rgba(246,241,231,.42);transition:color .18s;}
 .switchrow.on .sr{color:var(--gold);}
-.switchrow.on .sl{color:rgba(246,241,231,.42);}
 .switchrow.off .sl{color:var(--cream);}
-.switchrow.off .sr{color:rgba(246,241,231,.42);}
 .switchrow.mix .sr{color:var(--gold);}
-.switchrow.mix .sl{color:rgba(246,241,231,.55);}
+.switchrow.mix .sl{color:rgba(246,241,231,.62);}
 .switch{position:relative;width:52px;height:30px;border-radius:15px;background:rgba(226,190,126,.20);border:1px solid rgba(226,190,126,.55);box-shadow:inset 0 0 12px rgba(226,190,126,.12);transition:background .2s,border-color .2s;flex:none;}
 .switch:after{content:'';position:absolute;inset:-8px -4px;}
 .switch .knob{position:absolute;top:3px;left:25px;width:22px;height:22px;border-radius:50%;background:linear-gradient(160deg,#f4d9a5,#e2be7e 55%,#cf995b);box-shadow:0 0 12px rgba(226,190,126,.75), inset 0 1px 0 rgba(255,255,255,.6);transition:left .2s cubic-bezier(.34,1.35,.5,1), background .2s;}
 .switch.off{background:rgba(246,241,231,.12);border-color:rgba(246,241,231,.32);box-shadow:none;}
 .switch.off .knob{left:3px;background:linear-gradient(160deg,#fbf6ea,#cfc8ba 60%,#a79f90);box-shadow:0 0 10px rgba(246,241,231,.35), inset 0 1px 0 rgba(255,255,255,.6);}
 .switch.mix .knob{left:14px;}
-.statecap{position:absolute;left:0;right:0;top:760px;text-align:center;font:600 10px/1 var(--ko);color:rgba(246,241,231,.40);letter-spacing:.01em;padding:0 14px;}
+.statecap{position:absolute;left:14px;right:14px;top:712px;text-align:center;font:600 10.5px/1.4 var(--ko);color:rgba(246,241,231,.42);letter-spacing:.01em;z-index:5;}
 .statecap b{color:var(--gold);font-weight:700;}
-
-/* ================= 04 SHADOW BREATH ================= */
-.breathcard{top:184px;height:340px;padding:15px 16px 12px;}
-.breathsync{width:322px;height:282px;margin-top:6px;display:block;overflow:visible;}
-.ringblock{position:absolute;left:22px;right:22px;top:540px;height:130px;display:flex;align-items:center;gap:14px;}
-.holdring{position:relative;width:118px;height:118px;flex:none;}
-.holdring svg{display:block;}
-.holdring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;}
-.holdring .cl{font:700 8px var(--sg);letter-spacing:.22em;color:var(--gold);}
-.holdring .cv{font:700 25px/1 var(--sg);color:var(--cream);letter-spacing:.01em;white-space:nowrap;}
-.holdring .cv small{font:600 10px var(--sg);color:rgba(246,241,231,.5);letter-spacing:0;margin-left:2px;}
-.holdring .cs{font:600 9px var(--ko);color:rgba(246,241,231,.46);}
-.holdinfo{flex:1;display:flex;flex-direction:column;gap:0;min-width:0;}
-.holdinfo .step{font:700 8.5px var(--sg);letter-spacing:.18em;color:var(--gold);display:flex;align-items:center;gap:6px;white-space:nowrap;}
-.holdinfo .step:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(226,190,126,.85);}
-.holdinfo .tl1{font:600 12px/1 var(--ko);color:rgba(246,241,231,.58);margin-top:9px;letter-spacing:.01em;}
-.holdinfo .tl2{font:800 18px/1.15 var(--ko);color:var(--cream);margin-top:4px;letter-spacing:.01em;white-space:nowrap;}
-.holdinfo .sub{font:600 9.5px/1.3 var(--ko);color:rgba(246,241,231,.44);margin-top:6px;letter-spacing:.01em;}
-.holdinfo .tmeter{margin-top:10px;width:212px;}
-
-.holdrow{position:absolute;left:22px;right:22px;top:684px;height:68px;display:flex;gap:10px;}
-.holdbtn{position:relative;flex:1;height:68px;border-radius:34px;background:linear-gradient(112deg,#42e2b8 0%,#93e0bd 44%,#e2be7e 100%);color:#05231b;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 12px 36px rgba(66,226,184,.26), 0 0 0 5px rgba(66,226,184,.08), inset 0 2px 0 rgba(255,255,255,.45), inset 0 -7px 14px rgba(6,64,48,.2);position:relative;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;transition:transform .07s ease, box-shadow .15s, filter .15s;}
-.holdbtn .pulse{width:12px;height:12px;border-radius:50%;background:#05231b;box-shadow:0 0 0 4px rgba(5,35,27,.16);flex:none;}
-.holdbtn .w{font:700 20px/1 var(--sg);letter-spacing:.045em;white-space:nowrap;}
-.holdbtn .holdtag{position:absolute;right:10px;top:-10px;height:20px;padding:0 8px;border-radius:100px;background:#0b1210;border:1px solid rgba(66,226,184,.55);font:700 8px var(--sg);letter-spacing:.14em;color:var(--mint);display:flex;align-items:center;gap:4px;white-space:nowrap;}
-.holdbtn .holdtag .dot{width:4px;height:4px;}
-.holdbtn.holding{transform:scale(.975);box-shadow:0 0 0 7px rgba(66,226,184,.16), 0 14px 44px rgba(66,226,184,.42), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -7px 14px rgba(6,64,48,.2);filter:brightness(1.06);}
-.holdbtn.holding .pulse{animation:pulseb .5s ease-in-out infinite;}
-@keyframes pulseb{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.6}}
-.holdbtn.early{filter:saturate(.8);}
-.micbtn{position:relative;width:68px;height:68px;flex:none;border-radius:50%;background:rgba(246,241,231,.05);border:1px solid rgba(226,190,126,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
-.micbtn:active{background:rgba(226,190,126,.14);}
-.micbtn span{font:600 8.5px/1 var(--ko);color:rgba(246,241,231,.72);}
-.micbtn.on{background:rgba(226,190,126,.18);border-color:rgba(226,190,126,.8);}
-.foot{position:absolute;left:0;right:0;top:766px;text-align:center;font:600 10px/1 var(--ko);color:rgba(246,241,231,.42);letter-spacing:.01em;padding:0 14px;}
+.foot{position:absolute;left:0;right:0;top:786px;text-align:center;font:600 10px/1.3 var(--ko);color:rgba(246,241,231,.34);letter-spacing:.01em;padding:0 14px;z-index:5;}
+.foot b{color:rgba(246,241,231,.58);font-weight:700;}
 </style>
 </head>
-<body class="s1">
+<body class="g0">
 <div id="viewport">
 <div id="stage" class="stage">
   <div class="grid-lines"></div>
 
-  <nav class="tabs" role="tablist" aria-label="모드 선택">
-    <button class="tab t1 on" data-mode="1" role="tab" aria-selected="true"><span class="tn">01</span>레이더</button>
-    <button class="tab t2" data-mode="2" role="tab" aria-selected="false"><span class="tn">02</span>훔치기</button>
-    <button class="tab t3" data-mode="3" role="tab" aria-selected="false"><span class="tn">03</span>말맛</button>
-    <button class="tab t4" data-mode="4" role="tab" aria-selected="false"><span class="tn">04</span>호흡</button>
-  </nav>
+  <header class="topbar">
+    <button class="pillbtn" id="resetBtn" aria-label="초기화"><span class="ar">↺</span>초기화</button>
+    <div class="brand"><b>SYLLABLE SNAP</b><i>·</i><em>가사 말맛 싱크</em></div>
+    <button class="pillbtn mute" id="muteBtn" aria-label="소리 끄기" aria-pressed="false">
+      <svg id="icOn" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.2 6.2H4.6L7.6 3.6V12.4L4.6 9.8H2.2V6.2Z" stroke="#f6f1e7" stroke-opacity=".8" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.4 5.6C11.3 6.4 11.3 9.6 10.4 10.4" stroke="#e2be7e" stroke-width="1.4" stroke-linecap="round"/><path d="M12.4 4C14 5.7 14 10.3 12.4 12" stroke="#e2be7e" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <svg id="icOff" width="15" height="15" viewBox="0 0 16 16" fill="none" style="display:none"><path d="M2.2 6.2H4.6L7.6 3.6V12.4L4.6 9.8H2.2V6.2Z" stroke="#f6f1e7" stroke-opacity=".55" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.4 6.2L14 9.8M14 6.2L10.4 9.8" stroke="#d98c66" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span id="muteLbl">Mute</span>
+    </button>
+  </header>
 
-  <div class="nav">
-    <button class="iconbtn" id="resetBtn" aria-label="이 모드 초기화" title="초기화">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" stroke="#f6f1e7" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/><path d="M3 2.6v2.8h2.8" stroke="#f6f1e7" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <div class="brand">YEONHO STUDIO · RHYTHM LAB</div>
-    <button class="iconbtn" id="muteBtn" aria-label="소리 끄기" aria-pressed="false">
-      <svg id="icOn" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.2 6.2H4.6L7.6 3.6V12.4L4.6 9.8H2.2V6.2Z" stroke="#f6f1e7" stroke-opacity=".8" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.4 5.6C11.3 6.4 11.3 9.6 10.4 10.4" stroke="#e2be7e" stroke-width="1.4" stroke-linecap="round"/><path d="M12.4 4C14 5.7 14 10.3 12.4 12" stroke="#e2be7e" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/></svg>
-      <svg id="icOff" width="16" height="16" viewBox="0 0 16 16" fill="none" style="display:none"><path d="M2.2 6.2H4.6L7.6 3.6V12.4L4.6 9.8H2.2V6.2Z" stroke="#f6f1e7" stroke-opacity=".55" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.4 6.2L14 9.8M14 6.2L10.4 9.8" stroke="#d98c66" stroke-width="1.5" stroke-linecap="round"/></svg>
-    </button>
+  <div class="titlerow">
+    <div class="tl">
+      <div class="eyebrow"><i class="gdot g0" id="gdot"></i><span id="eyebrowT">기초 · 패턴 1</span></div>
+      <div class="title" id="title">“지금 바로”</div>
+    </div>
+    <div class="tchip" id="tchip">4분 정박</div>
   </div>
 
-  <!-- ======================= 01 POCKET RADAR ======================= -->
-  <main class="screen s1 on" id="screen1">
-    <div class="titlerow">
-      <div><div class="eyebrow"><i></i>01 · 그루브 레이더</div><div class="title">POCKET RADAR</div></div>
-      <button class="chip-pat" id="m1-pat"><span id="m1-pat-t">패턴 1 · 4분 정박</span><span class="cx">⇄</span></button>
+  <div class="bpmrow">
+    <div class="bpm">
+      <button class="adj" id="minus" aria-label="BPM 낮추기">−</button>
+      <span class="val"><span id="bpmV">96</span><small>BPM</small></span>
+      <button class="adj" id="plus" aria-label="BPM 높이기">+</button>
     </div>
-    <div class="bpmrow">
-      <div class="bpm">
-        <button class="adj" id="m1-minus" aria-label="BPM 낮추기">−</button>
-        <span class="val"><span id="m1-bpm">92</span><small>BPM</small></span>
-        <button class="adj" id="m1-plus" aria-label="BPM 높이기">+</button>
-      </div>
-      <button class="mode" id="m1-start"><span class="mdot"></span><span class="mt" id="m1-start-t">시작</span></button>
-    </div>
-    <section class="card gaugecard">
-      <div class="cardhead">
-        <span class="micro gold">GROOVE RADAR</span>
-        <span class="micro"><i class="dot mint"></i>최근 8타 궤적</span>
-      </div>
-      <div class="dialwrap">
-        <div class="dialbox">
-          <svg id="m1-dial" width="318" height="244" viewBox="0 0 318 244" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow:visible"></svg>
-          <div class="readout">
-            <div class="avg"><span class="num empty" id="m1-avg">—</span><span class="unit">ms</span></div>
-            <div class="avgpill"><span class="pdot"></span><span id="m1-pill">탭해서 시작</span></div>
-            <div class="avgsub" id="m1-sub">BPM에 맞춰 박을 두드려 보세요</div>
-          </div>
-        </div>
-      </div>
-      <div class="zones">
-        <span class="z left"><b>-30ms</b> 당김</span>
-        <span class="z mid"><b>0ms</b> 정박</span>
-        <span class="z right"><b>+30ms</b> 끎</span>
-      </div>
-    </section>
-    <div class="chips" id="m1-chips">
-      <button class="chip rock" data-g="0"><span class="nm">록</span><span class="ms">-8ms</span></button>
-      <button class="chip pop" data-g="1"><span class="nm">팝</span><span class="ms">0ms</span></button>
-      <button class="chip hip on" data-g="2"><span class="nm">힙합</span><span class="ms">+12ms</span></button>
-    </div>
-    <div class="tapzone">
-      <div class="sidestat"><span class="lb">연속</span><span class="vv mint" id="m1-streak">0타</span></div>
-      <button class="tapbtn" id="m1-tap" aria-label="TAP 박 두드리기">
-        <div class="ring r1"></div><div class="ring r2"></div>
-        <div class="tapcore"><span class="tapword">TAP</span><span class="tapbeat" id="m1-beatlabel">BEAT 1</span></div>
-      </button>
-      <div class="sidestat"><span class="lb">편차</span><span class="vv gold" id="m1-dev">±0ms</span></div>
-    </div>
-  </main>
+    <button class="origbtn dim" id="origBtn" aria-label="원래 리듬으로 되돌리기"><span class="ar">↺</span>원래 리듬</button>
+  </div>
 
-  <!-- ======================= 02 CALL & STEAL ======================= -->
-  <main class="screen s2" id="screen2">
-    <div class="titlerow">
-      <div><div class="eyebrow"><i></i>02 · 한 마디 훔치기</div><div class="title">CALL &amp; STEAL</div></div>
-      <button class="chip-pat" id="m2-pat"><span id="m2-pat-t">패턴 1 · 1·2·3&amp;·4</span><span class="cx">⇄</span></button>
-    </div>
-    <div class="bpmrow">
-      <div class="bpm">
-        <button class="adj" id="m2-minus" aria-label="BPM 낮추기">−</button>
-        <span class="val"><span id="m2-bpm">88</span><small>BPM</small></span>
-        <button class="adj" id="m2-plus" aria-label="BPM 높이기">+</button>
-      </div>
-      <button class="mode" id="m2-start"><span class="mdot"></span><span class="mt" id="m2-start-t">▶ LISTEN → STEAL</span></button>
-    </div>
-    <div class="phase">
-      <div class="ph active" id="m2-ph1"><span class="pnum">1</span><span class="pl">LISTEN <em>듣기</em></span></div>
-      <div class="pline"></div>
-      <div class="ph" id="m2-ph2"><span class="pnum">2</span><span class="pl">STEAL <em>훔치기</em></span></div>
-    </div>
-    <div class="deck" id="m2-deck"></div>
-    <div class="fbwrap"><div class="fb neutral" id="m2-fb"><span class="fbic">♪</span><span id="m2-fb-t">한 마디를 듣고 그대로 훔쳐 보세요</span></div></div>
-    <div class="tmwrap"><div class="tmeter hide" id="m2-tm">
-      <div class="tm-track"><div class="tm-zone early"></div><div class="tm-zone on"></div><div class="tm-zone late"></div><div class="tm-mark" style="left:50%"></div></div>
-      <div class="tm-labels"><span>EARLY</span><span>ON</span><span>LATE</span></div>
-    </div></div>
-    <div class="replaycard" id="m2-replaycard">
-      <div class="rrow">
-        <span class="rl"><svg width="11" height="12" viewBox="0 0 11 12" fill="none"><path d="M1.5 6.5H3.4L5.6 4.5V10.5L3.4 8.5H1.5V6.5Z" stroke="#eba987" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.6 5.2C8.3 5.9 8.3 8.6 7.6 9.3" stroke="#eba987" stroke-width="1.3" stroke-linecap="round"/></svg>SLOW REPLAY <b id="m2-replay-l">· —</b></span>
-        <span class="rr" id="m2-replay-r">틀린 박자만 70% 느리게</span>
-      </div>
-      <div class="replaybar">
-        <div class="fill" id="m2-fill"></div>
-        <div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div>
-        <div class="knob" id="m2-knob"></div>
-      </div>
-    </div>
-    <div class="actrow">
-      <button class="stealbtn" id="m2-steal"><span class="w" id="m2-steal-w">STEAL</span><span class="t" id="m2-steal-t">(TAP)</span></button>
-      <button class="replaybtn" id="m2-replaybtn">
-        <svg width="19" height="19" viewBox="0 0 19 19" fill="none"><path d="M15.6 8.3A6.3 6.3 0 1 0 13.9 13.6" stroke="#e2be7e" stroke-width="1.7" stroke-linecap="round"/><path d="M16 3.6V8.7H10.9" stroke="#e2be7e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>다시 듣기</span>
-      </button>
-    </div>
-    <div class="helper">틀린 반 박자만 70% 느린 소리로 다시 들려줘요</div>
-  </main>
+  <div class="patbar">
+    <button class="parrow" id="prevPat" aria-label="이전 패턴">‹</button>
+    <div class="pgroups" id="pgroups"></div>
+    <button class="parrow" id="nextPat" aria-label="다음 패턴">›</button>
+  </div>
 
-  <!-- ======================= 03 SYLLABLE SNAP ======================= -->
-  <main class="screen s3" id="screen3">
-    <div class="titlerow">
-      <div><div class="eyebrow"><i></i>03 · 가사 말맛 싱크</div><div class="title">SYLLABLE SNAP</div></div>
-      <button class="chip-pat" id="m3-pat"><span id="m3-pat-t">패턴 1 · 지금 바로</span><span class="cx">⇄</span></button>
+  <section class="lyriccard">
+    <div class="cardhead">
+      <span class="micro gold" id="gridtitle">LYRIC GRID · “지금 바로”</span>
+      <span class="legend"><span><i class="dot mint"></i>정박</span><span><i class="dot gold"></i>엇박</span></span>
     </div>
-    <div class="bpmrow">
-      <div class="bpm">
-        <button class="adj" id="m3-minus" aria-label="BPM 낮추기">−</button>
-        <span class="val"><span id="m3-bpm">96</span><small>BPM</small></span>
-        <button class="adj" id="m3-plus" aria-label="BPM 높이기">+</button>
-      </div>
-      <button class="mode" id="m3-start"><span class="mdot"></span><span class="mt" id="m3-start-t">정박 / 엇박 비교</span></button>
+    <div class="gridarea" id="grid"></div>
+    <div class="gridfoot">
+      <span class="gf-l">리듬</span><span class="gf-tag" id="rtag">1 · 2 · 3 · 4</span>
+      <span class="gf-r" id="ginfo">8분 그리드</span>
     </div>
-    <section class="card lyriccard">
-      <div class="cardhead">
-        <span class="micro gold" id="m3-gridtitle">LYRIC GRID · “지금 바로”</span>
-        <span class="legend"><span><i class="dot mint"></i>정박</span><span><i class="dot gold"></i>엇박</span></span>
-      </div>
-      <div class="gridarea" id="m3-grid"></div>
-    </section>
-    <div class="hintpill" id="m3-hint">
-      <svg width="14" height="15" viewBox="0 0 14 15" fill="none"><path d="M5.2 1.8C5.2 1 7 1 7 1.8V7M7 3C7 2.2 8.8 2.2 8.8 3V7.2M8.8 4C8.8 3.2 10.6 3.2 10.6 4V9.5C10.6 12 9 13.5 7 13.5C5 13.5 4.2 12.3 3.4 11L1.4 7.8C1 7.1 2 6.3 2.5 7L3.4 8.2V4.2C3.4 3.4 5.2 3.4 5.2 4.2" stroke="#e2be7e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span id="m3-hint-t">음절 블록을 탭해 박자 칸을 옮겨 보세요</span>
-    </div>
-    <div class="tmwrap3"><div class="tmeter hide" id="m3-tm">
-      <div class="tm-track"><div class="tm-zone early"></div><div class="tm-zone on"></div><div class="tm-zone late"></div><div class="tm-mark" style="left:50%"></div></div>
-      <div class="tm-labels"><span>EARLY</span><span>ON</span><span>LATE</span></div>
-    </div></div>
-    <button class="listenbtn" id="m3-go">
-      <span class="playcirc"><svg width="12" height="13" viewBox="0 0 12 13" fill="none"><path d="M2.2 1.6L10.4 6.5L2.2 11.4V1.6Z" fill="currentColor"/></svg></span>
-      <span class="w" id="m3-golabel">LISTEN<span class="sl">/</span>SNAP<span class="k">따라치기</span></span>
-    </button>
-    <div class="switchrow on" id="m3-switchrow">
-      <span class="sl">정박</span>
-      <button class="switch" id="m3-switch" role="switch" aria-checked="true" aria-label="정박 엇박 전환"><span class="knob"></span></button>
-      <span class="sr">엇박</span>
-    </div>
-    <div class="statecap" id="m3-cap">현재 <b>엇박 모드</b> · 음절이 박보다 반 박(+½) 뒤에 얹혀요</div>
-  </main>
+  </section>
 
-  <!-- ======================= 04 SHADOW BREATH ======================= -->
-  <main class="screen s4" id="screen4">
-    <div class="titlerow">
-      <div><div class="eyebrow"><i></i>04 · 호흡·쉼표 마법</div><div class="title">SHADOW BREATH</div></div>
-      <button class="chip-pat" id="m4-pat"><span id="m4-pat-t">패턴 1 · 3박 컷오프</span><span class="cx">⇄</span></button>
-    </div>
-    <div class="bpmrow">
-      <div class="bpm">
-        <button class="adj" id="m4-minus" aria-label="BPM 낮추기">−</button>
-        <span class="val"><span id="m4-bpm">76</span><small>BPM</small></span>
-        <button class="adj" id="m4-plus" aria-label="BPM 높이기">+</button>
-      </div>
-      <button class="mode" id="m4-mode"><span class="mdot"></span><span class="mt">HOLD &amp; BREATHE</span></button>
-    </div>
-    <section class="card breathcard">
-      <div class="cardhead">
-        <span class="micro gold">BREATH TIMELINE</span>
-        <span class="micro"><i class="dot violet"></i>지속 · 컷오프 · 들숨</span>
-      </div>
-      <div id="m4-timeline"></div>
-    </section>
-    <div class="ringblock">
-      <div class="holdring">
-        <svg width="118" height="118" viewBox="0 0 118 118" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="ringGrad" x1="10" y1="10" x2="108" y2="108" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#42e2b8"/><stop offset=".55" stop-color="#9fe0b9"/><stop offset="1" stop-color="#e2be7e"/>
-            </linearGradient>
-            <filter id="ringBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
-          </defs>
-          <circle cx="59" cy="59" r="57" stroke="#f6f1e7" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 5"/>
-          <circle cx="59" cy="59" r="49" stroke="#f6f1e7" stroke-opacity=".085" stroke-width="8"/>
-          <circle id="m4-ring-glow" cx="59" cy="59" r="49" stroke="url(#ringGrad)" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 308" transform="rotate(-90 59 59)" filter="url(#ringBlur)"/>
-          <circle id="m4-ring-arc" cx="59" cy="59" r="49" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 308" transform="rotate(-90 59 59)"/>
-          <circle id="m4-ring-knob" cx="59" cy="4.6" r="5.2" fill="#f6f1e7" stroke="#42e2b8" stroke-width="2" opacity="0"/>
-          <circle cx="59" cy="59" r="38" stroke="#f6f1e7" stroke-opacity=".05" stroke-width="1"/>
-        </svg>
-        <div class="ctr"><span class="cl" id="m4-ring-l">HOLD</span><span class="cv"><span id="m4-ring-v">0.0</span><small id="m4-ring-small">/ 3.0박</small></span><span class="cs" id="m4-ring-s">눌러서 시작</span></div>
-      </div>
-      <div class="holdinfo">
-        <span class="step" id="m4-step">STEP 1 / 3 · 준비</span>
-        <span class="tl1" id="m4-tl1">HOLD TO SING 누르고 →</span>
-        <span class="tl2" id="m4-tl2">3박에 딱 떼기</span>
-        <span class="sub" id="m4-sub">누르면 1박부터 시작돼요 · 골드 선이 CUTOFF</span>
-        <div class="tmeter hide" id="m4-tm">
-          <div class="tm-track"><div class="tm-zone early"></div><div class="tm-zone on"></div><div class="tm-zone late"></div><div class="tm-mark" style="left:50%"></div></div>
-          <div class="tm-labels"><span>EARLY</span><span>ON</span><span>LATE</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="holdrow">
-      <button class="holdbtn" id="m4-hold">
-        <span class="pulse"></span>
-        <span class="w">HOLD TO SING</span>
-        <span class="holdtag"><i class="dot mint"></i><span id="m4-tag">READY</span></span>
-      </button>
-      <button class="micbtn" id="m4-guide" aria-label="가이드 소리 듣기">
-        <svg width="20" height="21" viewBox="0 0 20 21" fill="none"><path d="M3.2 8H5.6L9 5V16L5.6 13H3.2V8Z" stroke="#e2be7e" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8.2C13 9.2 13 12.2 12 13.2" stroke="#e2be7e" stroke-width="1.5" stroke-linecap="round"/><path d="M14.6 6C16.4 8 16.4 13.4 14.6 15.4" stroke="#e2be7e" stroke-opacity=".65" stroke-width="1.4" stroke-linecap="round"/></svg>
-        <span>가이드</span>
-      </button>
-    </div>
-    <div class="foot" id="m4-foot">누르고 있는 동안 발성이 유지돼요 · 3박 정각, 떼는 순간이 CUTOFF</div>
-  </main>
+  <div class="hintpill" id="hint">
+    <svg width="14" height="15" viewBox="0 0 14 15" fill="none"><path d="M5.2 1.8C5.2 1 7 1 7 1.8V7M7 3C7 2.2 8.8 2.2 8.8 3V7.2M8.8 4C8.8 3.2 10.6 3.2 10.6 4V9.5C10.6 12 9 13.5 7 13.5C5 13.5 4.2 12.3 3.4 11L1.4 7.8C1 7.1 2 6.3 2.5 7L3.4 8.2V4.2C3.4 3.4 5.2 3.4 5.2 4.2" stroke="#e2be7e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="hintT">음절 블록을 탭해 박자 칸을 옮겨 보세요</span>
+  </div>
+
+  <div class="tmwrap"><div class="tmeter hide" id="tm">
+    <div class="tm-track"><div class="tm-zone early"></div><div class="tm-zone on"></div><div class="tm-zone late"></div><div class="tm-mark" style="left:50%"></div></div>
+    <div class="tm-labels"><span>EARLY</span><span>ON</span><span>LATE</span></div>
+  </div></div>
+
+  <button class="listenbtn" id="go">
+    <span class="playcirc"><svg width="12" height="13" viewBox="0 0 12 13" fill="none"><path d="M2.2 1.6L10.4 6.5L2.2 11.4V1.6Z" fill="currentColor"/></svg></span>
+    <span class="w" id="golabel">LISTEN<span class="sl">/</span>SNAP<span class="k">따라치기</span></span>
+  </button>
+
+  <div class="switchrow off" id="switchrow">
+    <span class="sl" id="swL">정박</span>
+    <button class="switch off" id="switch" role="switch" aria-checked="false" aria-label="정박 엇박 전환"><span class="knob"></span></button>
+    <span class="sr" id="swR">엇박</span>
+  </div>
+  <div class="statecap" id="cap"></div>
+  <div class="foot">음절을 탭하면 <b>정박 ↔ 엇박</b>으로 옮겨져요 · PC는 <b>Space</b>로 SNAP</div>
 
   <div class="grain"></div>
   <div class="homebar"></div>
 </div>
 </div>
 <script>
-/* 푸딩이표 리듬랩 — 4모드 체험판 (POCKET RADAR · CALL & STEAL · SYLLABLE SNAP · SHADOW BREATH) */
+/* SYLLABLE SNAP — 가사 말맛 싱크 (단독 리듬앱)
+   기초(1·2) · 응용(3·4·5) · 실전(6·7·8) 8패턴 — 8분/16분/셋잇단/스윙 그리드 */
 (function(){
 'use strict';
 
@@ -667,7 +344,6 @@ function ensureAudio(){
   if (AC.state === 'suspended'){ try{ AC.resume(); }catch(e){} }
   return AC;
 }
-function nowT(){ return AC ? AC.currentTime : performance.now() / 1000; }
 function outLat(){ return AC ? (AC.outputLatency || AC.baseLatency || 0) : 0; }
 function reg(s){ if (TRACK) TRACK.push(s); }
 function stopSrcs(list){ if (!list) return; list.forEach(s => { try{ s.stop(0); }catch(e){} }); }
@@ -691,7 +367,8 @@ function playUi(pitch){
 function playTone(freq, when, dur, peak){
   if (!AC) return;
   when = Math.max(when || 0, AC.currentTime + 0.002);
-  [[freq, peak || 0.24, dur || 0.3], [freq * 2, (peak || 0.24) * 0.26, (dur || 0.3) * 0.5], [freq * 4, (peak || 0.24) * 0.07, (dur || 0.3) * 0.28]].forEach(([fr, pk, d]) => {
+  const pk0 = peak || 0.24, d0 = dur || 0.3;
+  [[freq, pk0, d0], [freq * 2, pk0 * 0.26, d0 * 0.5], [freq * 4, pk0 * 0.07, d0 * 0.28]].forEach(([fr, pk, d]) => {
     const o = AC.createOscillator(), g = AC.createGain();
     o.type = 'sine'; o.frequency.value = fr;
     g.gain.setValueAtTime(0.0001, when);
@@ -701,99 +378,632 @@ function playTone(freq, when, dur, peak){
     o.start(when); o.stop(when + d + 0.03);
   });
 }
-/* 우드블록 메트로놈 */
+/* 우드블록 메트로놈 — 깔끔한 박 소리 */
 function playWood(when, accent, soft){
   if (!AC) return;
   when = Math.max(when || 0, AC.currentTime + 0.002);
-  const f = accent ? 1480 : 1080;
+  const f = accent ? 1420 : 1020;
   const o = AC.createOscillator(), g = AC.createGain();
   o.type = 'triangle';
   o.frequency.setValueAtTime(f, when);
-  o.frequency.exponentialRampToValueAtTime(f * 0.82, when + 0.03);
-  const pk = soft ? 0.10 : (accent ? 0.24 : 0.17);
+  o.frequency.exponentialRampToValueAtTime(f * 0.84, when + 0.03);
+  const pk = soft ? 0.09 : (accent ? 0.22 : 0.15);
   g.gain.setValueAtTime(0.0001, when);
   g.gain.exponentialRampToValueAtTime(pk, when + 0.003);
-  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.075);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.07);
   o.connect(g); g.connect(master); reg(o);
-  o.start(when); o.stop(when + 0.10);
+  o.start(when); o.stop(when + 0.095);
   if (noiseBuf){
     const n = AC.createBufferSource(); n.buffer = noiseBuf; n.loop = true;
-    const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = accent ? 2400 : 1900; bp.Q.value = 2.4;
+    const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = accent ? 2300 : 1800; bp.Q.value = 2.4;
     const ng = AC.createGain();
-    ng.gain.setValueAtTime(soft ? 0.028 : 0.07, when);
-    ng.gain.exponentialRampToValueAtTime(0.0001, when + 0.026);
+    ng.gain.setValueAtTime(soft ? 0.025 : 0.06, when);
+    ng.gain.exponentialRampToValueAtTime(0.0001, when + 0.024);
     n.connect(bp); bp.connect(ng); ng.connect(master); reg(n);
     n.start(when, Math.random() * 0.5); n.stop(when + 0.04);
   }
 }
-/* 소프트 킥 */
-function playKick(when, accent, soft){
-  if (!AC) return;
-  when = Math.max(when || 0, AC.currentTime + 0.002);
-  const o = AC.createOscillator(), g = AC.createGain();
-  o.type = 'sine';
-  o.frequency.setValueAtTime(accent ? 165 : 135, when);
-  o.frequency.exponentialRampToValueAtTime(52, when + 0.09);
-  const pk = soft ? 0.12 : (accent ? 0.36 : 0.27);
-  g.gain.setValueAtTime(0.0001, when);
-  g.gain.exponentialRampToValueAtTime(pk, when + 0.004);
-  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.17);
-  o.connect(g); g.connect(master); reg(o);
-  o.start(when); o.stop(when + 0.2);
-}
-/* 콜 사운드 — 짧은 보컬 촙("밥") */
-function playCall(when, vari){
-  if (!AC) return;
-  when = Math.max(when || 0, AC.currentTime + 0.002);
-  const base = 148 + ((vari || 0) % 4) * 14;
-  const o = AC.createOscillator(); o.type = 'sawtooth';
-  o.frequency.setValueAtTime(base * 1.3, when);
-  o.frequency.exponentialRampToValueAtTime(base * 0.8, when + 0.10);
-  const bp1 = AC.createBiquadFilter(); bp1.type = 'bandpass'; bp1.frequency.value = 760; bp1.Q.value = 3.0;
-  const bp2 = AC.createBiquadFilter(); bp2.type = 'bandpass'; bp2.frequency.value = 1180; bp2.Q.value = 5.0;
-  const mix = AC.createGain(); mix.gain.value = 0.75;
-  const g = AC.createGain();
-  g.gain.setValueAtTime(0.0001, when);
-  g.gain.exponentialRampToValueAtTime(0.46, when + 0.008);
-  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.135);
-  o.connect(bp1); o.connect(bp2); bp1.connect(mix); bp2.connect(mix); mix.connect(g); g.connect(master); reg(o);
-  o.start(when); o.stop(when + 0.17);
-}
-/* 들숨 소리 — 부드러운 공기 */
-function playBreath(when, dur){
-  if (!AC || !noiseBuf) return;
-  dur = Math.max(0.12, dur || 0.3);
-  when = Math.max(when || 0, AC.currentTime + 0.002);
-  const n = AC.createBufferSource(); n.buffer = noiseBuf; n.loop = true;
-  const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
-  bp.frequency.setValueAtTime(520, when);
-  bp.frequency.exponentialRampToValueAtTime(1500, when + dur * 0.8);
-  const g = AC.createGain();
-  g.gain.setValueAtTime(0.0001, when);
-  g.gain.exponentialRampToValueAtTime(0.075, when + dur * 0.55);
-  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
-  n.connect(bp); bp.connect(g); g.connect(master); reg(n);
-  n.start(when, Math.random() * 0.4); n.stop(when + dur + 0.05);
+
+/* ---------------- data ---------------- */
+const GROUPS = [{ key: 'g0', name: '기초' }, { key: 'g1', name: '응용' }, { key: 'g2', name: '실전' }];
+
+/* 그리드 정의 — U = 1박당 칸 수, cols = 한 마디 칸 수 */
+const GRIDS = {
+  eighth:    { type: 'eighth',    cols: 8,  U: 2, name: '8분 그리드',    cls: 'c8',  sub: ['', '&'] },
+  swing:     { type: 'swing',     cols: 8,  U: 2, name: '스윙 그리드',   cls: 'c8',  sub: ['', '&'] },
+  triplet:   { type: 'triplet',   cols: 12, U: 3, name: '셋잇단 그리드', cls: 'c12', sub: ['', 'trip', 'let'] },
+  sixteenth: { type: 'sixteenth', cols: 16, U: 4, name: '16분 그리드',   cls: 'c16', sub: ['', 'e', '&', 'a'] }
+};
+
+/* 8패턴 — 각 패턴 v[0]=원본(기본), v[1]=비교 리듬 */
+const PATS = [
+  { id: 1, g: 0, title: '지금 바로', syls: ['지', '금', '바', '로'], bpm: 96, grid: 'eighth',
+    v: [ { label: '정박', name: '4분 정박', slots: [0, 2, 4, 6] },
+         { label: '엇박', name: '반 박 엇박', slots: [1, 3, 5, 7] } ] },
+  { id: 2, g: 0, title: '어디 가니', syls: ['어', '디', '가', '니'], bpm: 92, grid: 'eighth',
+    v: [ { label: '원본', name: '뒷박 당김', slots: [0, 3, 4, 7] },
+         { label: '정박', name: '4분 정박', slots: [0, 2, 4, 6] } ] },
+  { id: 3, g: 1, title: '오늘 밤에 만나', syls: ['오', '늘', '밤', '에', '만', '나'], bpm: 94, grid: 'eighth',
+    v: [ { label: '원본', name: '8분 + 4분', slots: [0, 1, 2, 4, 5, 6] },
+         { label: '엇박', name: '엇박 반전', slots: [1, 2, 3, 5, 6, 7] } ] },
+  { id: 4, g: 1, title: '너는 몰라 정말', syls: ['너', '는', '몰', '라', '정', '말'], bpm: 90, grid: 'eighth',
+    v: [ { label: '원본', name: '싱코페이션', slots: [0, 1, 3, 5, 6, 7] },
+         { label: '정박', name: '8분 정박', slots: [0, 1, 2, 3, 4, 5] } ] },
+  { id: 5, g: 1, title: '잠깐만 기다려줘', syls: ['잠', '깐', '만', '기', '다', '려', '줘'], bpm: 96, grid: 'eighth',
+    v: [ { label: '원본', name: '빠른 연음 + 쉼표', slots: [0, 1, 2, 4, 5, 6, 7], rest: [3] },
+         { label: '정박', name: '쉼표 없는 정박', slots: [0, 1, 2, 3, 4, 5, 6] } ] },
+  { id: 6, g: 2, title: '다들 집중해 봐', syls: ['다', '들', '집', '중', '해', '봐'], bpm: 88, grid: 'triplet',
+    v: [ { label: '원본', name: '셋잇단 트립렛', slots: [0, 1, 2, 6, 7, 8] },
+         { label: '엇박', name: '엇박 트립렛', slots: [1, 2, 3, 7, 8, 9] } ] },
+  { id: 7, g: 2, title: '나는 절대 안 멈춰', syls: ['나', '는', '절', '대', '안', '멈', '춰'], bpm: 86, grid: 'sixteenth',
+    v: [ { label: '원본', name: '16분 더블타임', slots: [0, 1, 2, 4, 8, 10, 12] },
+         { label: '정박', name: '8분 정박', slots: [0, 2, 4, 6, 8, 10, 12] } ] },
+  { id: 8, g: 2, title: '천천히 따라 와 봐', syls: ['천', '천', '히', '따', '라', '와', '봐'], bpm: 92, grid: 'swing',
+    v: [ { label: '스윙', name: '스윙 58%', slots: [0, 1, 2, 3, 4, 6, 7], swing: 0.58 },
+         { label: '정박', name: '똑바로 8분', slots: [0, 1, 2, 3, 4, 6, 7], swing: 0.5 } ] }
+];
+
+/* 그리드 기하 */
+const GW = 322, GPAD = 18, LANE_TOP = 22, LANE_H = 154, TILE_TOP = 38;
+const TILE_W = { c8: 32, c12: 23, c16: 17 };
+const TILE_H = { c8: 36, c12: 30, c16: 26 };
+function tileTop(cls){ return LANE_TOP + (LANE_H - TILE_H[cls]) / 2; }
+
+/* ---------------- state ---------------- */
+const S = {
+  pat: 0, vari: 0, slots: [], edited: false, bpm: 96,
+  phase: 'idle', token: 0,
+  t0: 0, snapT: 0, bd: 0.625,
+  groups: [], results: [], offs: [], nextG: 0,
+  retrying: false, consec: 0, cleared: false,
+  clearedPats: new Set(),
+  cues: [], srcs: [], timers: []
+};
+
+const el = {};
+function grabEls(){
+  ['resetBtn','muteBtn','icOn','icOff','muteLbl','gdot','eyebrowT','title','tchip','minus','plus','bpmV','origBtn',
+   'prevPat','nextPat','pgroups','grid','gridtitle','rtag','ginfo','hint','hintT','tm','go','golabel','switchrow','swL','swR',
+   'cap','stage','viewport'].forEach(id => { el[id] = document.getElementById(id); });
+  el['switch'] = document.getElementById('switch');
 }
 
-/* ---------------- shared UI helpers ---------------- */
-function setTm(tmEl, ms, verdict){
+function curPat(){ return PATS[S.pat]; }
+function curGrid(){ return GRIDS[curPat().grid]; }
+function curVariant(){ return curPat().v[S.vari]; }
+function curSwing(){ const v = curVariant(); return (v.swing || 0.58); }
+
+function beatPos(slot){
+  const g = curGrid();
+  if (g.type === 'swing'){
+    const sw = curSwing();
+    return Math.floor(slot / 2) + (slot % 2 ? sw : 0);
+  }
+  return slot / g.U;
+}
+function colX(slot){
+  return GPAD + (beatPos(slot) / 4) * (GW - 2 * GPAD);
+}
+function slotLabel(slot){
+  const g = curGrid();
+  const b = Math.floor(slot / g.U) + 1;
+  const k = slot % g.U;
+  if (k === 0) return String(b);
+  if (g.type === 'triplet') return b + (k === 1 ? 'trip' : 'let');
+  return b + g.sub[k];
+}
+/* 탭했을 때 옮겨 갈 반대 칸(정박↔엇박) — 순서를 깨지 않는 [앞 음절, 뒤 음절] 범위 안에서 가장 가까운 칸 */
+function altFor(i){
+  const g = curGrid(), n = S.slots.length, s = S.slots[i];
+  const wantOn = (s % g.U !== 0);
+  const lo = i > 0 ? S.slots[i - 1] : 0;
+  const hi = i < n - 1 ? S.slots[i + 1] : g.cols - 1;
+  let best = -1, bestD = 1e9;
+  for (let t = lo; t <= hi; t++){
+    if (t === s) continue;
+    if (((t % g.U) === 0) !== wantOn) continue;
+    const d = Math.abs(t - s);
+    if (d < bestD || (d === bestD && t < best)){ bestD = d; best = t; }
+  }
+  return best;
+}
+function buildGroups(){
+  const groups = [];
+  for (let i = 0; i < S.slots.length; i++){
+    const s = S.slots[i];
+    const lastG = groups[groups.length - 1];
+    if (lastG && S.slots[lastG[0]] === s) lastG.push(i);
+    else groups.push([i]);
+  }
+  return groups;
+}
+
+/* ---------------- grid DOM ---------------- */
+let tileEls = [], ghostEls = [], restEls = [], beatLabelEls = [];
+
+function buildGrid(){
+  const p = curPat(), g = curGrid(), v = curVariant();
+  const colW = (GW - 2 * GPAD) / g.cols;
+  let h = '';
+  for (let b = 0; b < 4; b++){
+    const x0 = colX(b * g.U) - colW / 2;
+    const x1 = (b < 3) ? (colX((b + 1) * g.U) - colW / 2) : GW;
+    h += `<div class="beatband${(b === 0 || b === 2) ? ' on' : ''}" style="left:${x0.toFixed(1)}px;width:${Math.max(0, x1 - x0).toFixed(1)}px"></div>`;
+  }
+  for (let k = 0; k < g.cols; k++){
+    const x = colX(k);
+    const isBeat = (k % g.U) === 0;
+    h += `<div class="vline ${isBeat ? 'beat' : 'sub'}" style="left:${x.toFixed(1)}px"></div>`;
+    if (isBeat){
+      h += `<span class="cl beat${g.cls === 'c16' ? ' sm' : ''}" data-b="${k / g.U}" style="left:${x.toFixed(1)}px">${k / g.U + 1}</span>`;
+    } else {
+      const sb = g.sub[k % g.U];
+      h += `<span class="cl sub${g.cls === 'c16' ? ' sm' : ''}${sb === 'trip' || sb === 'let' ? ' wide' : ''}" style="left:${x.toFixed(1)}px">${sb}</span>`;
+    }
+  }
+  for (let i = 0; i < p.syls.length; i++) h += `<div class="ghost ${g.cls}"></div>`;
+  (v.rest || []).forEach(s => { h += `<div class="rest" data-rest="${s}" style="left:${colX(s).toFixed(1)}px">쉼</div>`; });
+  for (let i = 0; i < p.syls.length; i++) h += `<button class="tile ${g.cls}" data-i="${i}" aria-label="${p.syls[i]} 음절 옮기기">${p.syls[i]}</button>`;
+  h += `<div class="pbar" id="pbar"><div class="ptrack"></div><div class="pfill" id="pfill"></div><div class="phead" id="phead"></div></div>`;
+  el.grid.innerHTML = h;
+  tileEls = $$('.tile', el.grid);
+  ghostEls = $$('.ghost', el.grid);
+  restEls = $$('.rest', el.grid);
+  beatLabelEls = $$('.cl.beat', el.grid);
+  el.pbar = $('#pbar', el.grid); el.pfill = $('#pfill', el.grid); el.phead = $('#phead', el.grid);
+  tileEls.forEach((t, i) => {
+    t.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; e.preventDefault(); toggleTile(i); });
+    t.addEventListener('click', e => { if (e.detail === 0) toggleTile(i); });
+  });
+}
+
+function updateGrid(){
+  const p = curPat(), g = curGrid();
+  const n = S.slots.length;
+  const counts = {};
+  S.slots.forEach(s => { counts[s] = (counts[s] || 0) + 1; });
+  const seen = {};
+  const occ = new Set(S.slots);
+  for (let i = 0; i < n; i++){
+    const s = S.slots[i];
+    const k = seen[s] || 0; seen[s] = k + 1;
+    const total = counts[s];
+    const t = tileEls[i]; if (!t) continue;
+    const on = (s % g.U) === 0;
+    t.className = `tile ${g.cls} ${on ? 'q' : 'e'}`;
+    const base = TILE_W[g.cls];
+    if (total === 1){
+      t.style.width = base + 'px';
+      t.style.left = colX(s).toFixed(1) + 'px';
+    } else {
+      const w = Math.max(13, Math.round(base * 0.74));
+      t.style.width = w + 'px';
+      const off = (k - (total - 1) / 2) * (w - 1);
+      t.style.left = (colX(s) + off).toFixed(1) + 'px';
+    }
+    t.style.top = tileTop(g.cls) + 'px';
+    t.textContent = p.syls[i];
+  }
+  const restSet = new Set();
+  (curVariant().rest || []).forEach(s => restSet.add(s));
+  for (let i = 0; i < n; i++){
+    const gh = ghostEls[i]; if (!gh) continue;
+    const t = altFor(i);
+    const show = t >= 0 && !occ.has(t) && !restSet.has(t);
+    gh.style.display = show ? '' : 'none';
+    if (show){ gh.style.left = colX(t).toFixed(1) + 'px'; gh.style.top = tileTop(g.cls) + 'px'; }
+  }
+  restEls.forEach(r => r.classList.toggle('hide', occ.has(+r.dataset.rest)));
+  el.rtag.textContent = S.slots.map(slotLabel).join(' · ');
+}
+
+/* ---------------- hints / meter / button ---------------- */
+function setTm(ms, verdict){
+  const tmEl = el.tm;
   const mark = tmEl.querySelector('.tm-mark');
   const labels = $$('.tm-labels span', tmEl);
   labels.forEach(s => s.classList.remove('act'));
-  tmEl.classList.remove('early', 'on', 'late');
-  if (ms === null || ms === undefined || !verdict){
-    tmEl.classList.add('hide');
-    mark.style.left = '50%';
-    return;
-  }
-  tmEl.classList.remove('hide');
+  tmEl.classList.remove('early', 'on', 'late', 'hide');
+  if (ms === null || ms === undefined || !verdict){ tmEl.classList.add('hide'); mark.style.left = '50%'; return; }
   tmEl.classList.add(verdict);
   const pos = clamp(50 + (ms / TM_RANGE) * 50, 2, 98);
   mark.style.left = pos.toFixed(1) + '%';
   const idx = verdict === 'early' ? 0 : (verdict === 'on' ? 1 : 2);
   if (labels[idx]) labels[idx].classList.add('act');
 }
+function setHint(cls, html){
+  el.hint.className = 'hintpill' + (cls ? ' ' + cls : '');
+  el.hintT.innerHTML = html;
+}
+function hintDefault(){ setHint('', '음절 블록을 탭해 박자 칸을 옮겨 보세요'); }
+function setBtn(state){
+  el.go.classList.toggle('snap', state === 'snap');
+  el.go.classList.toggle('next', state === 'done' && S.cleared);
+  el.go.classList.toggle('again', state === 'done' && !S.cleared);
+  const L = el.golabel;
+  if (state === 'idle') L.innerHTML = 'LISTEN<span class="sl">/</span>SNAP<span class="k">따라치기</span>';
+  else if (state === 'listen') L.innerHTML = 'LISTEN<span class="k">듣는 중…</span>';
+  else if (state === 'snap') L.innerHTML = 'SNAP<span class="k">지금 따라 치세요!</span>';
+  else if (state === 'done'){
+    if (S.cleared) L.innerHTML = '다음 패턴 ▶<span class="k">NEXT PATTERN</span>';
+    else L.innerHTML = '다시 도전<span class="k">한 번 더 SNAP</span>';
+  }
+}
+
+function modeCapText(){
+  const g = curGrid(), n = S.slots.length;
+  let on = 0; S.slots.forEach(s => { if (s % g.U === 0) on++; });
+  if (S.edited) return `직접 옮긴 리듬 · 정박 ${on} · 엇박 ${n - on} — <b>↺ 원래 리듬</b>으로 되돌릴 수 있어요`;
+  if (on === n) return `현재 <b>정박 모드</b> · 음절이 박 위에 정확히 얹혀요`;
+  if (on === 0) return `현재 <b>엇박 모드</b> · 음절이 박이 아닌 칸에 얹혀 있어요`;
+  return `현재 <b>섞임 모드</b> · 정박 ${on} · 엇박 ${n - on} — 음절을 누르면 칸이 옮겨져요`;
+}
+function updateCap(){
+  if (S.phase === 'done'){
+    if (S.cleared) el.cap.innerHTML = `클리어! <b>다음 패턴 ▶</b>로 이어서 가 볼까요?`;
+    else if (S.consec > 0) el.cap.innerHTML = `한 번 더! 2연속 맞추면 클리어 · <b>${S.consec}/2</b>`;
+    else el.cap.innerHTML = `한 번 더! 2연속 맞추면 클리어 · <b>0/2</b>`;
+    return;
+  }
+  el.cap.innerHTML = modeCapText();
+}
+
+/* ---------------- pattern bar ---------------- */
+let pnEls = [];
+function buildPatbar(){
+  el.pgroups.innerHTML = '';
+  pnEls = [];
+  [0, 1, 2].forEach(g => {
+    const wrap = document.createElement('div');
+    wrap.className = 'pg g' + g;
+    PATS.forEach((p, i) => {
+      if (p.g !== g) return;
+      const b = document.createElement('button');
+      b.className = 'pn g' + g;
+      b.textContent = p.id;
+      b.setAttribute('aria-label', `패턴 ${p.id} ${p.title}`);
+      b.addEventListener('click', () => { playUi(700); setPattern(i); });
+      wrap.appendChild(b);
+      pnEls[i] = b;
+    });
+    el.pgroups.appendChild(wrap);
+  });
+}
+function markPatbar(){
+  pnEls.forEach((b, i) => {
+    b.classList.toggle('on', i === S.pat);
+    b.classList.toggle('done', S.clearedPats.has(i));
+  });
+}
+
+/* ---------------- refresh ---------------- */
+function refresh(){
+  const p = curPat(), v = curVariant(), g = curGrid();
+  document.body.className = 'g' + p.g;
+  el.gdot.className = 'gdot g' + p.g;
+  el.eyebrowT.textContent = GROUPS[p.g].name + ' · 패턴 ' + p.id;
+  el.title.textContent = '“' + p.title + '”';
+  el.gridtitle.textContent = 'LYRIC GRID · “' + p.title + '”';
+  el.bpmV.textContent = S.bpm;
+  el.ginfo.textContent = g.name;
+  el.swL.textContent = p.v[0].label;
+  el.swR.textContent = p.v[1].label;
+  el.tchip.textContent = S.edited ? '직접 편집' : v.name;
+  el.origBtn.classList.toggle('dim', !S.edited);
+  const mode = S.edited ? 'mix' : (S.vari ? 'on' : 'off');
+  el.switchrow.className = 'switchrow ' + mode;
+  el['switch'].className = 'switch ' + mode;
+  el['switch'].setAttribute('aria-checked', S.vari ? 'true' : 'false');
+  updateGrid();
+  updateCap();
+  markPatbar();
+}
+
+/* ---------------- tile fx / cues ---------------- */
+function flashTile(i, miss){
+  const t = tileEls[i]; if (!t) return;
+  t.classList.remove('pop', 'miss');
+  void t.offsetWidth;
+  t.classList.add(miss ? 'miss' : 'pop');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => { t.classList.remove('pop', 'miss'); }, miss ? 320 : 160);
+}
+function clearTileFx(){
+  tileEls.forEach(t => { t.classList.remove('pop', 'miss'); clearTimeout(t._tm); });
+}
+function pulseBeat(b){
+  const lb = beatLabelEls.find(x => +x.dataset.b === b);
+  if (!lb) return;
+  lb.classList.add('bp');
+  clearTimeout(lb._tm);
+  lb._tm = setTimeout(() => lb.classList.remove('bp'), 150);
+}
+function addCue(t, fn){ S.cues.push({ t, fn, done: false }); }
+function session(){
+  S.token++;
+  S.cues.forEach(c => { c.done = true; }); S.cues = [];
+  S.timers.forEach(id => clearTimeout(id)); S.timers = [];
+  stopSrcs(S.srcs); S.srcs = [];
+  if (el.pbar) el.pbar.classList.remove('run');
+  clearTileFx();
+}
+
+/* ---------------- cycle ---------------- */
+const SCALE = [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25];
+function sylPitch(i, slot){
+  const g = curGrid();
+  let f = SCALE[i % SCALE.length];
+  if (slot % g.U !== 0) f *= 1.0595;   /* 엇박은 반음 살짝 올려 말맛을 살림 */
+  return f;
+}
+
+function startCycle(){
+  if (!ensureAudio()) return;
+  session();
+  const p = curPat(), n = p.syls.length;
+  const bd = 60 / S.bpm;
+  S.bd = bd;
+  S.groups = buildGroups();
+  S.results = new Array(n).fill(null);
+  S.offs = new Array(n).fill(null);
+  S.nextG = 0;
+  S.phase = 'listen';
+  S.cleared = false;
+  setTm(null);
+  setHint('', 'LISTEN · 박과 음절 소리를 잘 들어 보세요');
+  setBtn('listen');
+  updateCap();
+  const t0 = AC.currentTime + 0.30;
+  S.t0 = t0; S.snapT = t0 + 4 * bd;
+  const prev = TRACK; TRACK = S.srcs;
+  for (let b = 0; b < 8; b++){
+    const t = t0 + b * bd;
+    playWood(t, b % 4 === 0, false);
+    addCue(t, () => pulseBeat(b % 4));
+  }
+  S.groups.forEach(gr => {
+    const t = t0 + beatPos(S.slots[gr[0]]) * bd;
+    gr.forEach(i => playTone(sylPitch(i, S.slots[i]), t, 0.30, 0.24));
+    addCue(t, () => gr.forEach(i => flashTile(i)));
+  });
+  TRACK = prev;
+  addCue(S.snapT, enterSnap);
+  addCue(S.snapT + 4 * bd + 0.20, evaluate);
+  if (el.pbar){ el.pbar.classList.add('run'); el.pfill.style.width = '0%'; el.phead.style.left = '0%'; }
+}
+
+function enterSnap(){
+  if (S.phase !== 'listen') return;
+  S.phase = 'snap';
+  S.nextG = 0;
+  const p = curPat();
+  S.results = p.syls.map(() => null);
+  S.offs = p.syls.map(() => null);
+  setTm(null);
+  const first = S.groups[0].map(i => p.syls[i]).join(' ');
+  setHint('', `지금 따라 치세요 · 다음 <b>${first}</b>`);
+  setBtn('snap');
+  updateCap();
+}
+
+function groupTime(gi){
+  return S.snapT + beatPos(S.slots[S.groups[gi][0]]) * S.bd;
+}
+function groupText(gi){
+  const p = curPat();
+  return S.groups[gi].map(i => p.syls[i]).join(' ');
+}
+
+function markMissGroup(gi){
+  const gr = S.groups[gi];
+  gr.forEach(i => {
+    if (!S.results[i]){ S.results[i] = 'miss'; S.offs[i] = null; flashTile(i, true); }
+  });
+  if (S.phase === 'snap'){
+    if (S.groups[gi + 1]) setHint('early', `<b>${groupText(gi)}</b> 놓침 · 다음 <b>${groupText(gi + 1)}</b>`);
+    else setHint('early', `<b>${groupText(gi)}</b> 놓침`);
+  }
+}
+
+function judgeGroup(gi, off){
+  const gr = S.groups[gi];
+  const v = Math.abs(off) <= ON_MS ? 'on' : (off < 0 ? 'early' : 'late');
+  gr.forEach(i => { S.results[i] = v; S.offs[i] = off; flashTile(i); });
+  S.nextG = gi + 1;
+  setTm(off, v);
+  const cls = v === 'on' ? 'mint' : (v === 'early' ? 'early' : 'late');
+  setHint(cls, `<b>${groupText(gi)}</b> · ${v.toUpperCase()} ${fmtSign(off)}ms`);
+  playUi(v === 'on' ? 900 : 640);
+  if (S.nextG < S.groups.length){
+    const nx = S.nextG, txt = groupText(nx), tk = S.token;
+    const id = setTimeout(() => {
+      if (tk === S.token && S.phase === 'snap' && S.nextG === nx) setHint('', `다음 <b>${txt}</b> 차례`);
+    }, 420);
+    S.timers.push(id);
+  }
+}
+
+function tap(){
+  if (S.phase !== 'snap' || !AC) return;
+  const nowA = AC.currentTime - outLat();
+  let gi = S.nextG;
+  if (gi >= S.groups.length) return;
+  const t = groupTime(gi);
+  let off = (nowA - t) * 1000;
+  if (off < -230){
+    setHint('', `아직이에요 · 다음 <b>${groupText(gi)}</b> 차례를 기다려요`);
+    return;
+  }
+  if (gi + 1 < S.groups.length){
+    const tn = groupTime(gi + 1);
+    const offN = (nowA - tn) * 1000;
+    if (Math.abs(offN) <= ON_MS && Math.abs(offN) < Math.abs(off)){
+      markMissGroup(gi);
+      gi = gi + 1; off = offN;
+    }
+  }
+  judgeGroup(gi, off);
+}
+
+function evaluate(){
+  if (S.phase !== 'snap') return;
+  S.phase = 'done';
+  const p = curPat(), n = p.syls.length;
+  for (let i = 0; i < n; i++){ if (!S.results[i]){ S.results[i] = 'miss'; flashTile(i, true); } }
+  const c = { on: 0, early: 0, late: 0, miss: 0 };
+  S.results.forEach(r => { c[r]++; });
+  const vals = S.offs.filter((o, i) => S.results[i] !== 'miss' && o !== null && o !== undefined);
+  const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  const txt = `ON ${c.on} · EARLY ${c.early} · LATE ${c.late}` + (c.miss ? ` · 놓침 ${c.miss}` : '') + (avg !== null ? ` · 평균 ${fmtSign(avg)}ms` : '');
+  const perfect = c.on === n;
+  if (perfect){
+    if (!S.retrying) S.cleared = true;
+    else { S.consec++; if (S.consec >= 2) S.cleared = true; }
+  } else {
+    S.retrying = true; S.consec = 0; S.cleared = false;
+  }
+  if (S.cleared){ S.clearedPats.add(S.pat); markPatbar(); }
+  setHint(perfect ? 'mint' : (c.on > 0 ? '' : 'early'), txt);
+  setBtn('done');
+  updateCap();
+  if (el.pbar) el.pbar.classList.remove('run');
+  if (el.pfill) el.pfill.style.width = '0%';
+  if (el.phead) el.phead.style.left = '0%';
+  if (AC){
+    const prev = TRACK; TRACK = S.srcs;
+    playTone(659.25, AC.currentTime + 0.02, 0.26, 0.12);
+    if (perfect) playTone(987.77, AC.currentTime + 0.12, 0.32, 0.12);
+    TRACK = prev;
+  }
+}
+
+/* ---------------- actions ---------------- */
+function stopToIdle(){
+  session();
+  S.phase = 'idle';
+  S.groups = []; S.results = []; S.offs = []; S.nextG = 0;
+  if (el.pfill) el.pfill.style.width = '0%';
+  if (el.phead) el.phead.style.left = '0%';
+}
+
+function action(){
+  if (!ensureAudio()) return;
+  if (S.phase === 'snap'){ tap(); return; }
+  if (S.phase === 'listen') return;
+  if (S.phase === 'done' && S.cleared){ nextPattern(); return; }
+  startCycle();
+}
+
+function resetChallenge(){ S.retrying = false; S.consec = 0; S.cleared = false; }
+
+function setPattern(i){
+  stopToIdle();
+  S.pat = ((i % PATS.length) + PATS.length) % PATS.length;
+  S.vari = 0;
+  S.bpm = curPat().bpm;
+  S.slots = curVariant().slots.slice();
+  S.edited = false;
+  resetChallenge();
+  buildGrid();
+  refresh();
+  setBtn('idle');
+  hintDefault();
+  setTm(null);
+}
+function nextPattern(){ setPattern(S.pat + 1); }
+
+function toggleVariant(){
+  stopToIdle();
+  S.vari = 1 - S.vari;
+  S.slots = curVariant().slots.slice();
+  S.edited = false;
+  resetChallenge();
+  buildGrid();
+  refresh();
+  setBtn('idle');
+  hintDefault();
+  setTm(null);
+  playUi(S.vari ? 560 : 760);
+}
+
+function toggleTile(i){
+  if (S.phase === 'listen' || S.phase === 'snap') return;
+  if (S.phase === 'done') stopToIdle();
+  const g = curGrid(), s = S.slots[i];
+  const t = altFor(i);
+  if (t < 0){ setHint('early', '여기는 옆에 옮길 자리가 없어요'); return; }
+  S.slots[i] = t;
+  S.edited = S.slots.some((x, k) => x !== curVariant().slots[k]);
+  resetChallenge();
+  refresh();
+  setBtn('idle');
+  setTm(null);
+  const on = (t % g.U) === 0;
+  setHint('', `<b>${curPat().syls[i]}</b> → ${slotLabel(t)} 칸으로 옮겼어요 · ${on ? '정박' : '엇박'}으로 바뀜`);
+  playUi(on ? 560 : 760);
+  if (AC){
+    const prev = TRACK; TRACK = S.srcs;
+    playTone(sylPitch(i, t), AC.currentTime + 0.01, 0.26, 0.2);
+    TRACK = prev;
+  }
+}
+
+function resetOrig(){
+  if (S.phase === 'listen' || S.phase === 'snap') stopToIdle();
+  if (!S.edited && S.phase === 'idle'){ hintDefault(); return; }
+  S.slots = curVariant().slots.slice();
+  S.edited = false;
+  resetChallenge();
+  if (S.phase === 'done') S.phase = 'idle';
+  refresh();
+  setBtn('idle');
+  setTm(null);
+  hintDefault();
+  playUi(640);
+}
+
+function setBpm(v){
+  const nb = clamp(v, 60, 140);
+  if (nb === S.bpm) return;
+  stopToIdle();
+  S.bpm = nb;
+  resetChallenge();
+  refresh();
+  setBtn('idle');
+  setTm(null);
+  hintDefault();
+  playUi(600);
+}
+
+function resetAll(){
+  stopToIdle();
+  S.clearedPats = new Set();
+  S.vari = 0;
+  S.bpm = curPat().bpm;
+  S.slots = curVariant().slots.slice();
+  S.edited = false;
+  resetChallenge();
+  buildGrid();
+  refresh();
+  setBtn('idle');
+  hintDefault();
+  setTm(null);
+  playUi(520);
+}
+
+function toggleMute(){
+  ensureAudio();
+  muted = !muted;
+  if (master) master.gain.value = muted ? 0 : MASTER_VOL;
+  el.icOn.style.display = muted ? 'none' : '';
+  el.icOff.style.display = muted ? '' : 'none';
+  el.muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+  el.muteBtn.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기');
+  el.muteBtn.classList.toggle('muted', muted);
+  if (!muted) playUi(760);
+}
+
+/* ---------------- input helpers ---------------- */
 function onPress(btn, fn){
   btn.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -815,1322 +1025,97 @@ function holdRepeat(btn, fn){
   btn.addEventListener('click', e => { if (e.detail === 0) fn(); });
 }
 
-/* ================================================================
-   MODE 01 — POCKET RADAR
-   ================================================================ */
-const M1_PATS = [
-  { label: '패턴 1 · 4분 정박', req: i => true },
-  { label: '패턴 2 · 2·4 백비트', req: i => (i % 4 === 1 || i % 4 === 3) }
-];
-const M1_GENRES = [{ nm: '록', ms: -8 }, { nm: '팝', ms: 0 }, { nm: '힙합', ms: 12 }];
-const M1 = {
-  bpm: 92, pattern: 0, target: 2, running: false, beatDur: 0.652, t0: 0,
-  schedIdx: 0, schedTimer: null, hist: [], streak: 0, lastOffset: null,
-  tappedAbs: new Set(), missTimers: [], srcs: [], curBeat: -1, subTimer: null
-};
-const M1G = { cx: 159, cy: 176, R: 116, sweepDeg: 110 };
-function m1Pt(r, ms){
-  const phi = (ms / 30) * M1G.sweepDeg * Math.PI / 180;
-  return [M1G.cx + r * Math.sin(phi), M1G.cy - r * Math.cos(phi)];
-}
-function m1Arc(r, ms0, ms1){
-  const a = m1Pt(r, ms0), b = m1Pt(r, ms1);
-  const large = Math.abs(ms1 - ms0) / 30 * M1G.sweepDeg > 180 ? 1 : 0;
-  return `M ${a[0].toFixed(2)} ${a[1].toFixed(2)} A ${r} ${r} 0 ${large} 1 ${b[0].toFixed(2)} ${b[1].toFixed(2)}`;
-}
-function m1BuildDial(){
-  const { cx, cy, R } = M1G;
-  let p = '';
-  p += `<defs>
-    <linearGradient id="gaugeGrad" x1="30" y1="0" x2="288" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#42e2b8"/><stop offset=".36" stop-color="#42e2b8" stop-opacity=".55"/>
-      <stop offset=".5" stop-color="#e2be7e"/><stop offset=".66" stop-color="#e2be7e" stop-opacity=".6"/>
-      <stop offset="1" stop-color="#a78bfa"/>
-    </linearGradient>
-    <radialGradient id="dialGlow" cx="159" cy="150" r="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#e2be7e" stop-opacity=".12"/><stop offset=".7" stop-color="#e2be7e" stop-opacity=".03"/><stop offset="1" stop-color="#e2be7e" stop-opacity="0"/>
-    </radialGradient>
-  </defs>`;
-  p += `<circle cx="159" cy="150" r="128" fill="url(#dialGlow)"/>`;
-  [[68, .05], [92, .07]].forEach(([rr, op]) => {
-    p += `<path d="${m1Arc(rr, -30, 30)}" stroke="#f6f1e7" stroke-opacity="${op}" stroke-width="1"/>`;
-  });
-  p += `<path d="${m1Arc(R, -30, 30)}" stroke="#f6f1e7" stroke-opacity=".085" stroke-width="10" stroke-linecap="round"/>`;
-  p += `<path d="${m1Arc(R, -30, 30)}" stroke="url(#gaugeGrad)" stroke-opacity=".92" stroke-width="4" stroke-linecap="round"/>`;
-  for (let ms = -30; ms <= 30; ms += 5){
-    const major = ms % 10 === 0;
-    const a = m1Pt(R + 8, ms), b = m1Pt(R + (major ? 17 : 13), ms);
-    const col = ms === 0 ? '#e2be7e' : '#f6f1e7';
-    const op = ms === 0 ? .85 : (major ? .34 : .18);
-    const w = ms === 0 ? 1.7 : 1.2;
-    p += `<line x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${b[0].toFixed(2)}" y2="${b[1].toFixed(2)}" stroke="${col}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round"/>`;
-  }
-  [-30, -20, -10, 10, 20, 30].forEach(ms => {
-    const [x, y] = m1Pt(R + 31, ms);
-    const col = ms === -30 ? '#42e2b8' : (ms === 30 ? '#a78bfa' : 'rgba(246,241,231,.52)');
-    const label = ms > 0 ? '+' + ms : String(ms);
-    p += `<text x="${x.toFixed(2)}" y="${(y + 3.5).toFixed(2)}" text-anchor="middle" font-family="Space Grotesk, Pretendard, sans-serif" font-size="10.5" font-weight="500" fill="${col}">${label}</text>`;
-  });
-  p += `<g id="m1-band"></g><g id="m1-dots"></g>`;
-  $('#m1-dial').innerHTML = p;
-}
-function m1DrawBand(){
-  const t = M1_GENRES[M1.target].ms, R = M1G.R;
-  const lo = clamp(t - 4, -30, 30), hi = clamp(t + 4, -30, 30);
-  let s = '';
-  s += `<path d="${m1Arc(R, lo, hi)}" stroke="#e2be7e" stroke-opacity=".22" stroke-width="18" stroke-linecap="round"/>`;
-  s += `<path d="${m1Arc(R, lo, hi)}" stroke="#e2be7e" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 4"/>`;
-  const a = m1Pt(R - 16, t), b = m1Pt(R + 13, t);
-  s += `<line x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${b[0].toFixed(2)}" y2="${b[1].toFixed(2)}" stroke="#e2be7e" stroke-width="2.4" stroke-linecap="round"/>`;
-  $('#m1-band').innerHTML = s;
-}
-function m1Color(v){
-  if (v < -4) return '#42e2b8';
-  if (v <= 10) return '#e2be7e';
-  return '#a78bfa';
-}
-function m1DrawDots(){
-  const R = M1G.R, hist = M1.hist;
-  let s = '';
-  if (hist.length && AC){
-    /* 현재 박 펄스 지점에 짧은 반짝임 */
-  }
-  hist.forEach((raw, i) => {
-    const v = clamp(raw, -30, 30);
-    const [x, y] = m1Pt(R, v);
-    const col = m1Color(v);
-    const latest = i === hist.length - 1;
-    if (latest){
-      s += `<path d="${m1Arc(R, v - 2.6, v)}" stroke="${col}" stroke-opacity=".55" stroke-width="3.2" stroke-linecap="round"/>`;
-      s += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="15" fill="${col}" fill-opacity=".16"/>`;
-      s += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="10.5" stroke="${col}" stroke-opacity=".55" stroke-width="1.4"/>`;
-      s += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="6.4" fill="${col}" stroke="#0b0e13" stroke-width="1.6"/>`;
-      s += `<circle cx="${(x - 1.5).toFixed(2)}" cy="${(y - 1.8).toFixed(2)}" r="1.9" fill="#ffffff" fill-opacity=".75"/>`;
-    } else {
-      const older = hist.length - 1 - i; /* 1..7 */
-      const rad = 3.0 + (7 - older) * 0.12 + i * 0.05;
-      const op = 0.30 + (i / Math.max(1, hist.length - 1)) * 0.5;
-      s += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rad.toFixed(2)}" fill="${col}" fill-opacity="${op.toFixed(2)}" stroke="#0b0e13" stroke-opacity=".85" stroke-width="1.4"/>`;
-    }
-  });
-  if (!hist.length){
-    /* 목표 노치에 작은 링 — 아직 탭 없음 */
-    const [x, y] = m1Pt(R, clamp(M1_GENRES[M1.target].ms, -30, 30));
-    s += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4" fill="none" stroke="#e2be7e" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="2 3"/>`;
-  }
-  $('#m1-dots').innerHTML = s;
-}
-const el = {};
-function grabEls(){
-  ['m1-pat','m1-pat-t','m1-minus','m1-plus','m1-bpm','m1-start','m1-start-t','m1-avg','m1-pill','m1-sub','m1-chips','m1-tap','m1-streak','m1-dev','m1-beatlabel',
-   'm2-pat','m2-pat-t','m2-minus','m2-plus','m2-bpm','m2-start','m2-start-t','m2-ph1','m2-ph2','m2-deck','m2-fb','m2-fb-t','m2-tm','m2-replaycard','m2-replay-l','m2-replay-r','m2-fill','m2-knob','m2-steal','m2-steal-w','m2-steal-t','m2-replaybtn',
-   'm3-pat','m3-pat-t','m3-minus','m3-plus','m3-bpm','m3-start','m3-start-t','m3-gridtitle','m3-grid','m3-hint','m3-hint-t','m3-tm','m3-go','m3-golabel','m3-switchrow','m3-switch','m3-cap',
-   'm4-pat','m4-pat-t','m4-minus','m4-plus','m4-bpm','m4-mode','m4-timeline','m4-ring-glow','m4-ring-arc','m4-ring-knob','m4-ring-l','m4-ring-v','m4-ring-small','m4-ring-s','m4-step','m4-tl1','m4-tl2','m4-sub','m4-tm','m4-hold','m4-tag','m4-guide','m4-foot',
-   'resetBtn','muteBtn','icOn','icOff','stage','viewport'].forEach(id => { el[id] = document.getElementById(id); });
-  el.m2FbIc = el['m2-fb'].querySelector('.fbic');
-  el.screens = $$('.screen');
-  el.tabs = $$('.tab');
-}
-
-/* ---------- mode 1 functions ---------- */
-function m1UpdateStatUI(){
-  el['m1-streak'].textContent = M1.streak + '타';
-}
-function m1UpdateUI(){
-  const h = M1.hist;
-  if (!h.length){
-    el['m1-avg'].textContent = '—';
-    el['m1-avg'].classList.add('empty');
-    el['m1-pill'].textContent = M1.running ? '박에 맞춰 TAP!' : '탭해서 시작';
-    el['m1-sub'].textContent = 'BPM에 맞춰 박을 두드려 보세요';
-    el['m1-streak'].textContent = '0타';
-    el['m1-dev'].textContent = '±0ms';
-    m1DrawDots();
-    return;
-  }
-  const avg = h.reduce((a, b) => a + b, 0) / h.length;
-  const va = h.reduce((a, b) => a + (b - avg) * (b - avg), 0) / h.length;
-  const sd = Math.sqrt(va);
-  el['m1-avg'].textContent = fmtSign(avg);
-  el['m1-avg'].classList.remove('empty');
-  const g = M1_GENRES[M1.target];
-  const d = avg - g.ms;
-  const phrase = Math.abs(d) <= 5 ? `${g.nm} 포켓` : `${g.nm}보다 ${d < 0 ? '빠름' : '늦음'}`;
-  el['m1-pill'].innerHTML = `평균 ${fmtSign(avg)}ms · <b>${phrase}</b>`;
-  const last = M1.lastOffset;
-  if (last === null){
-    el['m1-sub'].textContent = 'BPM에 맞춰 박을 두드려 보세요';
-  } else {
-    const desc = last > 6 ? '살짝 뒤로 끄는 중' : (last < -6 ? '살짝 앞서 치는 중' : '딱 정박에 붙었어요');
-    el['m1-sub'].textContent = `직전 ${fmtSign(last)}ms · ${desc}`;
-  }
-  el['m1-streak'].textContent = M1.streak + '타';
-  el['m1-dev'].textContent = '±' + Math.round(sd) + 'ms';
-  m1DrawDots();
-}
-function m1FlashSub(txt){
-  el['m1-sub'].textContent = txt;
-  clearTimeout(M1.subTimer);
-  M1.subTimer = setTimeout(() => { if (!M1.hist.length || M1.lastOffset !== null) m1UpdateUI(); }, 1100);
-}
-function m1Sched(){
-  if (!M1.running || !AC) return;
-  const prev = TRACK; TRACK = M1.srcs;
-  const ahead = AC.currentTime + 0.16;
-  while (M1.t0 + M1.schedIdx * M1.beatDur < ahead){
-    const i = M1.schedIdx++;
-    const when = M1.t0 + i * M1.beatDur;
-    const bi = i % 4;
-    const req = M1_PATS[M1.pattern].req(i);
-    if (req) playKick(when, bi === 0, false);
-    else playKick(when, false, true);
-    if (req){
-      const delay = Math.max(0, (when + outLat() + 0.34 - AC.currentTime) * 1000);
-      const tk = M1.srcs;
-      const id = setTimeout(() => {
-        if (!M1.running) return;
-        if (!M1.tappedAbs.has(i)){
-          if (M1.streak > 0){ M1.streak = 0; m1UpdateStatUI(); }
-        }
-      }, delay);
-      M1.missTimers.push(id);
-    }
-  }
-  TRACK = prev;
-}
-function m1Start(){
-  if (!ensureAudio()) return;
-  m1Stop(true);
-  M1.running = true;
-  M1.beatDur = 60 / M1.bpm;
-  M1.t0 = AC.currentTime + 0.14;
-  M1.schedIdx = 0;
-  M1.curBeat = -1;
-  M1.tappedAbs = new Set();
-  M1.srcs = [];
-  M1.schedTimer = setInterval(m1Sched, 25);
-  m1Sched();
-  el['m1-start'].classList.add('run');
-  el['m1-start-t'].textContent = '정지';
-  el['m1-tap'].classList.add('running');
-  m1UpdateUI();
-}
-function m1Stop(silent){
-  if (M1.schedTimer){ clearInterval(M1.schedTimer); M1.schedTimer = null; }
-  M1.missTimers.forEach(clearTimeout); M1.missTimers = [];
-  stopSrcs(M1.srcs); M1.srcs = [];
-  const was = M1.running;
-  M1.running = false;
-  el['m1-start'].classList.remove('run');
-  el['m1-start-t'].textContent = '시작';
-  el['m1-tap'].classList.remove('running', 'beat', 'tap');
-  M1.curBeat = -1;
-  if (was && !silent) playUi(520);
-  if (!silent) m1UpdateUI();
-}
-function m1TapHandler(){
-  if (!ensureAudio()) return;
-  if (!M1.running){ m1Start(); return; }
-  const now = AC.currentTime, bd = M1.beatDur;
-  const rel = (now - M1.t0) / bd;
-  const c = Math.floor(rel);
-  let best = null;
-  for (let i = c - 1; i <= c + 1; i++){
-    if (i < 0 || !M1_PATS[M1.pattern].req(i)) continue;
-    const off = (now - (M1.t0 + i * bd + outLat())) * 1000;
-    if (best === null || Math.abs(off) < Math.abs(best.off)) best = { i, off };
-  }
-  if (!best || Math.abs(best.off) > 280){ m1FlashSub('박자 밖이에요 · 다음 박에 맞춰요'); return; }
-  if (M1.tappedAbs.has(best.i)) return;
-  M1.tappedAbs.add(best.i);
-  M1.tappedAbs.forEach(k => { if (k < best.i - 4) M1.tappedAbs.delete(k); });
-  const off = best.off;
-  M1.hist.push(off);
-  if (M1.hist.length > 8) M1.hist.shift();
-  M1.lastOffset = off;
-  if (Math.abs(off) <= 25) M1.streak++; else M1.streak = 0;
-  m1UpdateUI();
-  el['m1-tap'].classList.add('tap');
-  setTimeout(() => el['m1-tap'].classList.remove('tap'), 90);
-  playUi(880);
-  el['m1-beatlabel'].textContent = 'BEAT ' + ((best.i % 4) + 1);
-  el['m1-beatlabel'].classList.remove('dim');
-}
-function m1Tick(){
-  if (!M1.running || !AC) return;
-  const rel = (AC.currentTime - M1.t0) / M1.beatDur;
-  const bi = Math.floor(rel);
-  if (bi >= 0 && bi !== M1.curBeat){
-    M1.curBeat = bi;
-    const num = (bi % 4) + 1;
-    el['m1-beatlabel'].textContent = 'BEAT ' + num;
-    el['m1-beatlabel'].classList.toggle('dim', !M1_PATS[M1.pattern].req(bi));
-    if (M1_PATS[M1.pattern].req(bi)){
-      el['m1-tap'].classList.remove('beat');
-      void el['m1-tap'].offsetWidth;
-      el['m1-tap'].classList.add('beat');
-      setTimeout(() => el['m1-tap'].classList.remove('beat'), 120);
-    }
-  }
-}
-function m1SetGenre(g){
-  M1.target = g;
-  $$('.chip', el['m1-chips']).forEach(c => c.classList.toggle('on', +c.dataset.g === g));
-  m1DrawBand();
-  m1UpdateUI();
-  playUi(680 + g * 70);
-}
-function m1SetPattern(p){
-  M1.pattern = p;
-  el['m1-pat-t'].textContent = M1_PATS[p].label;
-  if (M1.running) m1Stop(true);
-  M1.tappedAbs = new Set(); M1.streak = 0;
-  m1UpdateUI();
-  playUi(720);
-}
-function m1SetBpm(v){
-  const nb = clamp(v, 60, 130);
-  if (nb === M1.bpm) return;
-  if (M1.running) m1Stop(true);
-  M1.bpm = nb;
-  el['m1-bpm'].textContent = nb;
-  playUi(600);
-}
-function m1Reset(){
-  m1Stop(true);
-  M1.hist = []; M1.streak = 0; M1.lastOffset = null; M1.tappedAbs = new Set();
-  el['m1-beatlabel'].textContent = 'BEAT 1';
-  el['m1-beatlabel'].classList.remove('dim');
-  m1UpdateUI();
-}
-
-/* ================================================================
-   MODE 02 — CALL & STEAL
-   ================================================================ */
-const M2_PATS = [
-  { label: '패턴 1 · 1·2·3&·4', onsets: [{ beat: 0, num: 1, amp: false }, { beat: 1, num: 2, amp: false }, { beat: 2.5, num: 3, amp: true }, { beat: 3, num: 4, amp: false }] },
-  { label: '패턴 2 · 1·2&·3·4&', onsets: [{ beat: 0, num: 1, amp: false }, { beat: 1.5, num: 2, amp: true }, { beat: 2, num: 3, amp: false }, { beat: 3.5, num: 4, amp: true }] }
-];
-const WAVES = [
-  [8, 16, 26, 14, 30, 22, 12, 18, 28, 10, 16, 8],
-  [12, 24, 10, 18, 32, 26, 14, 22, 30, 12, 20, 8],
-  [10, 18, 28, 36, 24, 32, 40, 22, 30, 18, 26, 14, 20, 8],
-  [14, 26, 18, 30, 12, 22, 34, 20, 10, 24, 16, 8]
-];
-const WAVE_COL = ['#cfe4de', '#f0e3c9', '#ffd0ae', '#d3cdf2'];
-const M2 = {
-  bpm: 88, pattern: 0, phase: 'idle', focus: false, pending: [], consec: {}, results: {}, offs: {}, judge: [], tapped: {},
-  barStart: 0, beatDur: 0.68, slowDur: 0, replayStart: 0, replayDur: 0, replayCount: 0, token: 0, timers: [], srcs: []
-};
-function m2Wave(idx, focus){
-  const bars = WAVES[idx], n = bars.length, bw = 3.1, vw = 60, vh = 80;
-  const gap = (vw - 4 - n * bw) / (n - 1);
-  let rects = '';
-  for (let i = 0; i < n; i++){
-    const hh = bars[i] * 0.84;
-    const x = 2 + i * (bw + gap), y = (vh - hh) / 2;
-    rects += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${bw}" height="${hh.toFixed(2)}" rx="${(bw / 2).toFixed(2)}" fill="${focus ? 'url(#wgFocus' + idx + ')' : WAVE_COL[idx]}"/>`;
-  }
-  const defs = focus
-    ? `<defs><linearGradient id="wgFocus${idx}" x1="0" y1="0" x2="0" y2="80" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe0c9"/><stop offset="1" stop-color="#d98c66"/></linearGradient></defs>`
-    : '';
-  const w = focus ? 68 : 58, h = focus ? 92 : 86;
-  return `<svg viewBox="0 0 60 80" width="${w}" height="${h}" fill="none" style="overflow:visible">${defs}${rects}</svg>`;
-}
-function m2SlotLabel(s){
-  const o = M2_PATS[M2.pattern].onsets[s];
-  return o.num + '박' + (o.amp ? ' &' : '');
-}
-function m2Session(){
-  M2.token++;
-  M2.timers.forEach(clearTimeout); M2.timers = [];
-  stopSrcs(M2.srcs); M2.srcs = [];
-}
-function m2At(t, fn){
-  const tk = M2.token;
-  const ms = Math.max(0, (t - nowT()) * 1000);
-  const id = setTimeout(() => { if (tk === M2.token) fn(); }, ms);
-  M2.timers.push(id);
-}
-function m2SetFb(cls, ic, html){
-  el['m2-fb'].className = 'fb' + (cls ? ' ' + cls : '');
-  el.m2FbIc.textContent = ic;
-  el['m2-fb-t'].innerHTML = html;
-}
-function m2SetSteps(mode){
-  const p1 = el['m2-ph1'], p2 = el['m2-ph2'];
-  const n1 = p1.querySelector('.pnum'), n2 = p2.querySelector('.pnum');
-  p1.className = 'ph'; p2.className = 'ph';
-  n1.textContent = '1'; n2.textContent = '2';
-  if (mode === 'idle' || mode === 'preview' || mode === 'listen'){
-    p1.classList.add('active');
-  } else if (mode === 'slow' || mode === 'steal'){
-    p1.classList.add('done'); n1.textContent = '✓';
-    p2.classList.add('active');
-  } else if (mode === 'success'){
-    p1.classList.add('done'); n1.textContent = '✓';
-    p2.classList.add('done'); n2.textContent = '✓';
-  }
-}
-function m2SetReplayCard(on, labels, count){
-  el['m2-replaycard'].classList.toggle('on', !!on);
-  if (on){
-    el['m2-replay-l'].textContent = '· ' + labels;
-    el['m2-replay-r'].textContent = `70% 속도 · ${count}번째 재생`;
-  } else {
-    el['m2-replay-l'].textContent = '· —';
-    el['m2-replay-r'].textContent = '틀린 박자만 70% 느리게';
-    el['m2-fill'].style.width = '0%';
-    el['m2-knob'].style.left = '0%';
-  }
-}
-function m2RenderDeck(){
-  const p = M2_PATS[M2.pattern];
-  let html = '';
-  for (let s = 0; s < 4; s++){
-    const o = p.onsets[s];
-    const isPend = M2.focus && M2.pending.indexOf(s) >= 0;
-    const isFocus = isPend && M2.pending[0] === s && M2.phase !== 'success';
-    const isOk = M2.results[s] === 'on';
-    const isWarn = isPend && !isFocus;
-    let sil;
-    if (M2.phase === 'idle' || M2.phase === 'listen' || M2.phase === 'preview') sil = false;
-    else if (M2.phase === 'slow') sil = !isFocus;
-    else sil = true;
-    const ampHtml = o.amp ? '<span class="amp">&amp;</span>' : '';
-    if (isFocus){
-      const c = M2.consec[s] || 0;
-      html += `<div class="slot focus${sil ? ' sil' : ''}" data-s="${s}">
-        <div class="st"><span class="bn">${o.num}</span><span class="bu">박</span>${ampHtml}</div>
-        <div class="wave">${m2Wave(s, true)}</div>
-        <div class="slowrow"><div class="big"><span class="pc">70%</span><span class="sl">SLOW</span></div><span class="re">슬로우 리플레이</span></div>
-        <div class="pips"><div class="pdotrow"><span class="pip${c >= 1 ? ' on' : ''}"></span><span class="pip${c >= 2 ? ' on' : ''}"></span></div><span class="ptxt">${c}/2 연속 정답</span></div>
-      </div>`;
-    } else {
-      const cls = isOk ? ' ok' : (isWarn ? ' warn' : '');
-      const badge = isOk ? '<span class="ok">✓</span>' : (isWarn ? '<span class="ok warnb">!</span>' : '');
-      const cap = isOk ? '<div class="cap">훔침</div>' : (isWarn ? '<div class="cap">다시</div>' : '');
-      html += `<div class="slot${cls}${sil ? ' sil' : ''}" data-s="${s}">
-        <div class="st"><span class="bn">${o.num}</span><span class="bu">박</span>${ampHtml}${badge}</div>
-        <div class="wave">${m2Wave(s, false)}</div>
-        ${cap}
-      </div>`;
-    }
-  }
-  el['m2-deck'].innerHTML = html;
-}
-function m2PulseSlot(s){
-  const sl = el['m2-deck'].querySelector('.slot[data-s="' + s + '"]');
-  if (!sl) return;
-  sl.classList.add('live');
-  setTimeout(() => sl.classList.remove('live'), 170);
-}
-function m2ResetUI(){
-  m2Session();
-  M2.phase = 'idle'; M2.focus = false; M2.pending = []; M2.results = {}; M2.offs = {}; M2.consec = {}; M2.judge = []; M2.tapped = {}; M2.replayCount = 0;
-  m2RenderDeck();
-  m2SetSteps('idle');
-  m2SetFb('neutral', '♪', '한 마디를 듣고 그대로 훔쳐 보세요');
-  setTm(el['m2-tm'], null);
-  m2SetReplayCard(false);
-  el['m2-steal-w'].textContent = 'STEAL';
-  el['m2-steal-t'].textContent = '(TAP)';
-  el['m2-steal'].classList.remove('mint', 'pulse', 'dim');
-  el['m2-start'].classList.remove('run');
-  el['m2-start-t'].textContent = 'LISTEN → STEAL';
-}
-function m2StartCycle(){
-  if (!ensureAudio()) return;
-  m2Session();
-  const bd = 60 / M2.bpm;
-  M2.phase = 'listen'; M2.focus = false; M2.pending = []; M2.results = {}; M2.offs = {}; M2.consec = {}; M2.judge = []; M2.tapped = {}; M2.replayCount = 0; M2.beatDur = bd;
-  m2RenderDeck(); m2SetSteps('listen');
-  el['m2-start'].classList.add('run');
-  el['m2-start-t'].textContent = '듣는 중';
-  el['m2-steal-w'].textContent = 'STEAL'; el['m2-steal-t'].textContent = '(TAP)';
-  el['m2-steal'].classList.remove('pulse', 'dim', 'mint');
-  m2SetReplayCard(false); setTm(el['m2-tm'], null);
-  const t0 = nowT() + 0.22, tCall = t0 + 4 * bd, tSteal = tCall + 4 * bd;
-  const onsets = M2_PATS[M2.pattern].onsets;
-  const prev = TRACK; TRACK = M2.srcs;
-  for (let i = 0; i < 4; i++) playWood(t0 + i * bd, i === 0, false);
-  for (let i = 0; i < 4; i++) playWood(tCall + i * bd, i === 0, true);
-  onsets.forEach((o, i) => playCall(tCall + o.beat * bd, i));
-  TRACK = prev;
-  for (let i = 0; i < 4; i++){
-    m2At(t0 + i * bd, () => { m2SetFb('neutral', '•', `LISTEN 준비 · 카운트 <b>${i + 1}</b> / 4`); });
-  }
-  m2At(tCall, () => { m2SetFb('neutral', '♪', 'LISTEN · 잘 들어 보세요 — 한 마디를 들려줘요'); });
-  onsets.forEach((o, i) => { m2At(tCall + o.beat * bd, () => m2PulseSlot(i)); });
-  m2At(tSteal, () => m2EnterSteal(tSteal, true));
-}
-function m2EnterSteal(tBar, first){
-  const bd = M2.beatDur;
-  M2.phase = 'steal'; M2.barStart = tBar; M2.tapped = {};
-  if (first){ M2.judge = [0, 1, 2, 3]; M2.results = {}; M2.offs = {}; }
-  else { M2.judge = M2.pending.slice(); M2.pending.forEach(s => { delete M2.results[s]; delete M2.offs[s]; }); }
-  m2RenderDeck(); m2SetSteps('steal');
-  el['m2-start-t'].textContent = '훔치는 중';
-  el['m2-steal-w'].textContent = 'STEAL'; el['m2-steal-t'].textContent = '(TAP)';
-  el['m2-steal'].classList.remove('dim', 'mint');
-  el['m2-steal'].classList.add('pulse');
-  m2SetReplayCard(false);
-  m2SetFb('neutral', '!', first ? 'STEAL · 박을 그대로 따라 쳐요' : '다시 훔쳐요 · 틀린 박자를 노려요');
-  const prev = TRACK; TRACK = M2.srcs;
-  for (let i = 0; i < 4; i++) playWood(tBar + i * bd, i === 0, false);
-  TRACK = prev;
-  m2At(tBar + 4 * bd + 0.22, m2Evaluate);
-}
-function m2Tap(){
-  if (!ensureAudio()) return;
-  if (M2.phase === 'success'){ m2NextPattern(true); return; }
-  if (M2.phase === 'idle' || M2.phase === 'preview'){ m2StartCycle(); return; }
-  if (M2.phase !== 'steal') return;
-  const now = AC.currentTime, bd = M2.beatDur;
-  const onsets = M2_PATS[M2.pattern].onsets;
-  let best = null;
-  for (const s of M2.judge){
-    if (M2.tapped[s]) continue;
-    const t = M2.barStart + onsets[s].beat * bd;
-    const off = (now - t - outLat()) * 1000;
-    if (Math.abs(off) <= 230 && (best === null || Math.abs(off) < Math.abs(best.off))) best = { s, off };
-  }
-  if (!best){ m2SetFb('neutral', '·', '박자 밖이에요 · 박에 맞춰 눌러 주세요'); return; }
-  M2.tapped[best.s] = true;
-  const v = Math.abs(best.off) <= ON_MS ? 'on' : (best.off < 0 ? 'early' : 'late');
-  M2.results[best.s] = v; M2.offs[best.s] = best.off;
-  const label = m2SlotLabel(best.s);
-  m2RenderDeck();
-  if (v === 'on') m2SetFb('mint', '✓', `<b>${label}</b> ON · ${fmtSign(best.off)}ms`);
-  else if (v === 'early') m2SetFb('', '◀', `<b>${label}</b> EARLY · ${fmtSign(best.off)}ms`);
-  else m2SetFb('violet', '▶', `<b>${label}</b> LATE · ${fmtSign(best.off)}ms`);
-  setTm(el['m2-tm'], best.off, v);
-  playUi(v === 'on' ? 920 : 660);
-  m2PulseSlot(best.s);
-}
-function m2Evaluate(){
-  if (M2.phase !== 'steal') return;
-  for (const s of M2.judge){ if (!M2.results[s]) M2.results[s] = 'miss'; }
-  const bad = M2.judge.filter(s => M2.results[s] !== 'on');
-  if (!M2.focus){
-    if (bad.length === 0){ M2.pending = []; m2Success(); return; }
-    M2.pending = bad.slice();
-    M2.pending.forEach(s => { M2.consec[s] = 0; M2.results[s] = null; M2.offs[s] = null; });
-    M2.focus = true; M2.replayCount = 0;
-    m2EnterSlow();
-  } else {
-    for (const s of M2.judge){
-      if (M2.results[s] === 'on') M2.consec[s] = (M2.consec[s] || 0) + 1;
-      else M2.consec[s] = 0;
-    }
-    const fixed = M2.pending.filter(s => (M2.consec[s] || 0) >= 2);
-    fixed.forEach(s => { M2.results[s] = 'on'; });
-    M2.pending = M2.pending.filter(s => (M2.consec[s] || 0) < 2);
-    if (M2.pending.length === 0){ m2Success(); return; }
-    M2.pending.forEach(s => { M2.results[s] = null; M2.offs[s] = null; });
-    M2.focus = true;
-    m2EnterSlow();
-  }
-}
-function m2EnterSlow(){
-  const bd0 = 60 / M2.bpm;
-  const sbd = bd0 / 0.7;               /* 70% 속도 */
-  M2.phase = 'slow'; M2.replayCount++;
-  M2.slowDur = sbd;
-  m2RenderDeck(); m2SetSteps('slow');
-  el['m2-start-t'].textContent = '70% 슬로우';
-  el['m2-steal-w'].textContent = 'STEAL'; el['m2-steal-t'].textContent = '(TAP)';
-  el['m2-steal'].classList.remove('pulse'); el['m2-steal'].classList.add('dim');
-  const labels = M2.pending.map(m2SlotLabel).join(' · ');
-  const t0 = nowT() + 0.2, tBar = t0 + sbd, tSteal = tBar + 4 * sbd;
-  M2.replayStart = tBar; M2.replayDur = 4 * sbd;
-  m2SetReplayCard(true, labels, M2.replayCount);
-  m2SetFb('', '↺', `<b>${labels}</b>만 다시 훔쳐요`);
-  const onsets = M2_PATS[M2.pattern].onsets;
-  const prev = TRACK; TRACK = M2.srcs;
-  playWood(t0, false, true);
-  for (let i = 0; i < 4; i++) playWood(tBar + i * sbd, false, true);
-  M2.pending.forEach(s => playCall(tBar + onsets[s].beat * sbd, s));
-  TRACK = prev;
-  M2.pending.forEach(s => { m2At(tBar + onsets[s].beat * sbd, () => m2PulseSlot(s)); });
-  m2At(tBar + 4 * sbd - 0.05, () => setTm(el['m2-tm'], null));
-  m2At(tSteal, () => m2EnterSteal(tSteal, false));
-}
-function m2Success(){
-  M2.phase = 'success'; M2.focus = false; M2.pending = [];
-  M2.timers.forEach(clearTimeout); M2.timers = [];
-  m2RenderDeck(); m2SetSteps('success');
-  el['m2-start'].classList.remove('run');
-  el['m2-start-t'].textContent = '✓ 성공';
-  el['m2-steal-w'].textContent = 'NEXT ▶'; el['m2-steal-t'].textContent = '(다음 패턴)';
-  el['m2-steal'].classList.remove('pulse', 'dim'); el['m2-steal'].classList.add('mint');
-  m2SetReplayCard(false);
-  m2SetFb('mint', '★', '<b>완벽하게 훔쳤어요!</b> · 2연속 정답');
+/* ---------------- tick ---------------- */
+function tick(){
   if (AC){
-    const prev = TRACK; TRACK = M2.srcs;
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, AC.currentTime + 0.04 + i * 0.09, 0.32, 0.16));
-    TRACK = prev;
-  }
-}
-function m2Preview(){
-  m2Session();
-  const bd = 60 / M2.bpm;
-  M2.phase = 'preview'; M2.results = {}; M2.offs = {}; M2.consec = {}; M2.focus = false; M2.pending = []; M2.judge = []; M2.tapped = {}; M2.beatDur = bd;
-  m2RenderDeck(); m2SetSteps('preview');
-  el['m2-start'].classList.add('run');
-  el['m2-start-t'].textContent = '듣는 중';
-  el['m2-steal-w'].textContent = 'STEAL'; el['m2-steal-t'].textContent = '(TAP)';
-  el['m2-steal'].classList.remove('pulse', 'dim', 'mint');
-  m2SetReplayCard(false); setTm(el['m2-tm'], null);
-  const t0 = nowT() + 0.2, tCall = t0 + bd;
-  const onsets = M2_PATS[M2.pattern].onsets;
-  const prev = TRACK; TRACK = M2.srcs;
-  playWood(t0, false, true);
-  for (let i = 0; i < 4; i++) playWood(tCall + i * bd, i === 0, true);
-  onsets.forEach((o, i) => playCall(tCall + o.beat * bd, i));
-  TRACK = prev;
-  m2SetFb('neutral', '♪', 'LISTEN · 미리 듣기 — 그대로 훔쳐 보세요');
-  onsets.forEach((o, i) => { m2At(tCall + o.beat * bd, () => m2PulseSlot(i)); });
-  m2At(tCall + 4 * bd + 0.25, () => { if (M2.phase === 'preview') m2ResetUI(); });
-}
-function m2Replay(){
-  if (!ensureAudio()) return;
-  if (M2.phase === 'idle' || M2.phase === 'success'){ m2Preview(); return; }
-  if (M2.phase === 'slow') return;
-  if (M2.focus && M2.pending.length){
-    m2Session();
-    M2.phase = 'slow';
-    m2EnterSlow();
-    return;
-  }
-  m2StartCycle();
-}
-function m2NextPattern(start){
-  M2.pattern = 1 - M2.pattern;
-  el['m2-pat-t'].textContent = M2_PATS[M2.pattern].label;
-  m2ResetUI();
-  if (start) m2StartCycle();
-  else playUi(720);
-}
-function m2ToggleStart(){
-  if (!ensureAudio()) return;
-  if (M2.phase === 'idle' || M2.phase === 'success'){ m2StartCycle(); }
-  else { m2ResetUI(); }
-}
-function m2SetBpm(v){
-  const nb = clamp(v, 60, 130);
-  if (nb === M2.bpm) return;
-  if (M2.phase !== 'idle' && M2.phase !== 'success'){
-    /* 템포가 바뀌면 진행 중인 마디는 멈추고 idle 로 */
-    const f = M2.focus, pend = M2.pending.slice(), con = Object.assign({}, M2.consec), res = Object.assign({}, M2.results);
-    m2Session(); M2.phase = 'idle';
-    M2.focus = f; M2.pending = pend; M2.consec = con; M2.results = res;
-    m2RenderDeck(); m2SetSteps('idle');
-    el['m2-start'].classList.remove('run'); el['m2-start-t'].textContent = 'LISTEN → STEAL';
-    el['m2-steal'].classList.remove('pulse', 'dim', 'mint');
-    el['m2-steal-w'].textContent = 'STEAL'; el['m2-steal-t'].textContent = '(TAP)';
-    m2SetReplayCard(false); setTm(el['m2-tm'], null);
-    m2SetFb('neutral', '⏸', '템포를 바꿨어요 · 다시 시작하면 처음부터 들어요');
-    M2.focus = false; M2.pending = [];
-    m2RenderDeck();
-  }
-  M2.bpm = nb;
-  el['m2-bpm'].textContent = nb;
-  playUi(600);
-}
-function m2Tick(){
-  if (M2.phase === 'slow' && AC && M2.replayDur > 0){
-    const p = clamp((AC.currentTime - M2.replayStart) / M2.replayDur, 0, 1);
-    el['m2-fill'].style.width = (p * 100).toFixed(1) + '%';
-    el['m2-knob'].style.left = (p * 100).toFixed(1) + '%';
-  }
-}
-
-/* ================================================================
-   MODE 03 — SYLLABLE SNAP
-   ================================================================ */
-const M3_PATS = [
-  { label: '패턴 1 · 지금 바로', title: '“지금 바로”', syls: ['지', '금', '바', '로'] },
-  { label: '패턴 2 · 어디 가니', title: '“어디 가니”', syls: ['어', '디', '가', '니'] }
-];
-const M3_BEATX = [17, 95, 173, 251];
-const M3 = { bpm: 96, pattern: 0, off: [true, true, true, true], phase: 'idle', beatDur: 0.625, snapStart: 0, results: [null, null, null, null], offs: [null, null, null, null], nextI: 0, token: 0, timers: [], srcs: [] };
-const M3_EL = { tiles: [], gos: [], gfs: [], arrows: [] };
-
-function m3BuildGrid(){
-  const g = el['m3-grid'];
-  let html = '';
-  for (let i = 0; i < 4; i++) html += `<div class="vline" style="left:${M3_BEATX[i]}px"></div>`;
-  for (let i = 0; i < 4; i++) html += `<div class="vline half" style="left:${M3_BEATX[i] + 39}px"></div>`;
-  for (let i = 0; i < 4; i++) html += `<div class="beatnum b${i + 1}" style="left:${M3_BEATX[i]}px">${i + 1}</div>`;
-  html += `<div class="rowlab onbeat" style="top:36px"><span class="l">ON BEAT · 정박 <span class="numtag">+0</span></span><span class="r">박 위에 정확히</span></div>`;
-  html += `<div class="rowlab offbeat" style="top:102px"><span class="l">OFF BEAT · 엇박</span><span class="r">빈 칸은 박 자리</span></div>`;
-  for (let i = 0; i < 4; i++) html += `<div class="ghost go" data-i="${i}" style="left:${M3_BEATX[i] - 14}px;top:54px">·</div>`;
-  for (let i = 0; i < 4; i++) html += `<div class="ghost gf" data-i="${i}" style="left:${M3_BEATX[i] - 14}px;top:140px">·</div>`;
-  for (let i = 0; i < 4; i++) html += `<div class="halfarrow" data-i="${i}" style="left:${M3_BEATX[i]}px;top:118px;width:39px"><div class="ln"></div><div class="hd"></div><span class="lb${i === 0 ? '' : ' hide'}">엇박 +½박</span></div>`;
-  for (let i = 0; i < 4; i++) html += `<button class="tile" data-i="${i}" aria-label="음절 박자 칸 옮기기">${M3_PATS[0].syls[i]}</button>`;
-  let ruler = '';
-  for (let i = 0; i < 4; i++){
-    ruler += `<div class="rk" style="left:${M3_BEATX[i]}px"><span class="rh">${i + 1}</span><span class="rd"></span></div>`;
-    ruler += `<div class="rk amp" style="left:${M3_BEATX[i] + 39}px"><span class="rh">&amp;</span><span class="rd"></span></div>`;
-  }
-  html += `<div class="ruler"><div class="bar"></div>${ruler}</div>`;
-  g.innerHTML = html;
-  M3_EL.tiles = $$('.tile', g);
-  M3_EL.gos = $$('.ghost.go', g);
-  M3_EL.gfs = $$('.ghost.gf', g);
-  M3_EL.arrows = $$('.halfarrow', g);
-  M3_EL.tiles.forEach((t, i) => {
-    t.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; e.preventDefault(); m3ToggleTile(i); });
-    t.addEventListener('click', e => { if (e.detail === 0) m3ToggleTile(i); });
-  });
-}
-function m3UpdateGrid(){
-  const p = M3_PATS[M3.pattern];
-  let firstOff = -1;
-  M3.off.forEach((o, i) => { if (o && firstOff < 0) firstOff = i; });
-  M3_EL.tiles.forEach((t, i) => {
-    const o = M3.off[i];
-    t.className = 'tile ' + (o ? 'off' : 'on');
-    t.style.left = (o ? M3_BEATX[i] + 20 : M3_BEATX[i] - 17) + 'px';
-    t.style.top = (o ? 140 : 56) + 'px';
-    t.textContent = p.syls[i];
-    t.setAttribute('aria-pressed', o ? 'true' : 'false');
-  });
-  M3_EL.gos.forEach((gEl, i) => gEl.classList.toggle('off', !M3.off[i]));
-  M3_EL.gfs.forEach((gEl, i) => gEl.classList.toggle('off', M3.off[i]));
-  M3_EL.arrows.forEach((a, i) => {
-    a.classList.toggle('hide', !M3.off[i]);
-    const lb = a.querySelector('.lb');
-    lb.classList.toggle('hide', i !== firstOff);
-  });
-}
-function m3UpdateSwitchUI(){
-  const nOff = M3.off.filter(Boolean).length;
-  const mode = nOff === 4 ? 'on' : (nOff === 0 ? 'off' : 'mix');
-  el['m3-switch'].className = 'switch ' + mode;
-  el['m3-switch'].setAttribute('aria-checked', nOff > 0 ? 'true' : 'false');
-  el['m3-switchrow'].className = 'switchrow ' + mode;
-  if (mode === 'on') el['m3-cap'].innerHTML = '현재 <b>엇박 모드</b> · 음절이 박보다 반 박(+½) 뒤에 얹혀요';
-  else if (mode === 'off') el['m3-cap'].innerHTML = '현재 <b>정박 모드</b> · 음절이 박 위에 정확히 얹혀요';
-  else el['m3-cap'].innerHTML = `현재 <b>섞임 모드</b> · 정박 ${4 - nOff} · 엇박 ${nOff} — 누르는 대로 말맛이 달라져요`;
-}
-function m3HintDefault(){
-  el['m3-hint'].className = 'hintpill';
-  el['m3-hint-t'].textContent = '음절 블록을 탭해 박자 칸을 옮겨 보세요';
-}
-function m3SetHint(cls, html){
-  el['m3-hint'].className = 'hintpill' + (cls ? ' ' + cls : '');
-  el['m3-hint-t'].innerHTML = html;
-}
-function m3SetBtn(state){
-  el['m3-go'].classList.toggle('snap', state === 'snap');
-  const L = el['m3-golabel'];
-  if (state === 'idle') L.innerHTML = 'LISTEN<span class="sl">/</span>SNAP<span class="k">따라치기</span>';
-  else if (state === 'listen') L.innerHTML = 'LISTEN<span class="k">듣는 중…</span>';
-  else if (state === 'snap') L.innerHTML = 'SNAP<span class="k">지금 따라 치세요!</span>';
-  else if (state === 'done') L.innerHTML = 'LISTEN<span class="sl">/</span>SNAP<span class="k">다시 하기</span>';
-}
-function m3Session(){
-  M3.token++;
-  M3.timers.forEach(clearTimeout); M3.timers = [];
-  stopSrcs(M3.srcs); M3.srcs = [];
-}
-function m3At(t, fn){
-  const tk = M3.token;
-  const id = setTimeout(() => { if (tk === M3.token) fn(); }, Math.max(0, (t - nowT()) * 1000));
-  M3.timers.push(id);
-}
-function m3SylTime(i){
-  return M3.snapStart + (i + (M3.off[i] ? 0.5 : 0)) * M3.beatDur;
-}
-function m3FlashTile(i, cls, ms){
-  const t = M3_EL.tiles[i];
-  if (!t) return;
-  t.classList.add(cls);
-  setTimeout(() => t.classList.remove(cls), ms);
-}
-function m3ClearResults(){
-  M3.results = [null, null, null, null]; M3.offs = [null, null, null, null]; M3.nextI = 0;
-  setTm(el['m3-tm'], null);
-  m3HintDefault();
-}
-function m3StopToIdle(){
-  m3Session();
-  M3.phase = 'idle';
-  m3ClearResults();
-  m3SetBtn('idle');
-}
-function m3ToggleSwitch(){
-  if (M3.phase === 'listen' || M3.phase === 'snap') m3StopToIdle();
-  const anyOff = M3.off.some(Boolean);
-  M3.off = M3.off.map(() => !anyOff);
-  m3UpdateGrid(); m3UpdateSwitchUI(); m3ClearResults();
-  playUi(anyOff ? 560 : 760);
-}
-function m3ToggleTile(i){
-  if (M3.phase === 'listen' || M3.phase === 'snap') return;
-  if (M3.phase === 'done') m3StopToIdle();
-  M3.off[i] = !M3.off[i];
-  m3UpdateGrid(); m3UpdateSwitchUI(); m3ClearResults();
-  playUi(M3.off[i] ? 700 : 560);
-}
-function m3StartCycle(){
-  m3Session();
-  const bd = 60 / M3.bpm;
-  M3.beatDur = bd; M3.phase = 'listen';
-  M3.results = [null, null, null, null]; M3.offs = [null, null, null, null]; M3.nextI = 0;
-  setTm(el['m3-tm'], null);
-  m3SetHint('', 'LISTEN · 박과 음절 소리를 잘 들어 보세요');
-  m3SetBtn('listen');
-  const t0 = nowT() + 0.25, tSnap = t0 + 4 * bd;
-  const prev = TRACK; TRACK = M3.srcs;
-  for (let i = 0; i < 4; i++) playWood(t0 + i * bd, i === 0, false);
-  for (let i = 0; i < 4; i++){
-    const t = t0 + (i + (M3.off[i] ? 0.5 : 0)) * bd;
-    playTone([523.25, 587.33, 659.25, 783.99][i], t, 0.30, 0.24);
-  }
-  TRACK = prev;
-  for (let i = 0; i < 4; i++){
-    const t = t0 + (i + (M3.off[i] ? 0.5 : 0)) * bd;
-    m3At(t, () => m3FlashTile(i, 'hit', 170));
-  }
-  m3At(tSnap, () => m3EnterSnap(tSnap));
-}
-function m3EnterSnap(t){
-  M3.phase = 'snap'; M3.snapStart = t; M3.nextI = 0;
-  M3.results = [null, null, null, null]; M3.offs = [null, null, null, null];
-  const bd = M3.beatDur, p = M3_PATS[M3.pattern];
-  m3SetBtn('snap'); setTm(el['m3-tm'], null);
-  m3SetHint('', `지금 따라 치세요 · 다음 <b>${p.syls[0]}</b>`);
-  const prev = TRACK; TRACK = M3.srcs;
-  for (let i = 0; i < 4; i++) playWood(t + i * bd, i === 0, false);
-  TRACK = prev;
-  for (let i = 0; i < 4; i++){
-    const tt = m3SylTime(i);
-    m3At(tt + 0.30, () => {
-      if (M3.phase === 'snap' && M3.nextI === i){
-        M3.results[i] = 'miss';
-        m3FlashTile(i, 'hitmiss', 240);
-        const syl = p.syls[i], nx = i + 1;
-        M3.nextI = nx;
-        if (nx < 4) m3SetHint('early', `<b>${syl}</b> 놓침 · 다음 <b>${p.syls[nx]}</b>`);
-        else m3SetHint('early', `<b>${syl}</b> 놓침`);
+    const now = AC.currentTime;
+    const nowA = now - outLat();
+    if (S.cues.length){
+      for (let k = 0; k < S.cues.length; k++){
+        const c = S.cues[k];
+        if (!c.done && nowA >= c.t){ c.done = true; try{ c.fn(); }catch(e){} }
       }
-    });
+      if (S.cues.every(c => c.done)) S.cues = [];
+    }
+    if (S.phase === 'listen' || S.phase === 'snap'){
+      const st = S.phase === 'listen' ? S.t0 : S.snapT;
+      const pr = clamp((nowA - st) / (4 * S.bd), 0, 1);
+      if (el.pfill) el.pfill.style.width = (pr * 100).toFixed(1) + '%';
+      if (el.phead) el.phead.style.left = (pr * 100).toFixed(1) + '%';
+    }
+    if (S.phase === 'snap'){
+      while (S.nextG < S.groups.length){
+        const t = groupTime(S.nextG);
+        const nx = (S.nextG + 1 < S.groups.length) ? groupTime(S.nextG + 1) : (S.snapT + 4 * S.bd);
+        const lim = clamp((nx - t) * 0.72, 0.09, 0.36);
+        if (nowA > t + lim){ markMissGroup(S.nextG); S.nextG++; }
+        else break;
+      }
+    }
   }
-  m3At(t + 4 * bd + 0.28, m3Evaluate);
-}
-function m3Tap(){
-  const i = M3.nextI;
-  if (i >= 4) return;
-  const now = AC.currentTime;
-  const target = m3SylTime(i);
-  const off = (now - target - outLat()) * 1000;
-  const p = M3_PATS[M3.pattern];
-  const syl = p.syls[i];
-  if (off < -230){ m3SetHint('', `아직이에요 · <b>${syl}</b> 차례를 기다려요`); return; }
-  const v = Math.abs(off) <= ON_MS ? 'on' : (off < 0 ? 'early' : 'late');
-  M3.results[i] = v; M3.offs[i] = off; M3.nextI = i + 1;
-  setTm(el['m3-tm'], off, v);
-  const cls = v === 'on' ? 'mint' : (v === 'early' ? 'early' : 'late');
-  m3SetHint(cls, `<b>${syl}</b> · ${v.toUpperCase()} ${fmtSign(off)}ms · ${M3.off[i] ? '엇박' : '정박'}`);
-  m3FlashTile(i, 'hit', 200);
-  playUi(v === 'on' ? 900 : 640);
-  if (M3.nextI < 4){
-    const nx = M3.nextI, nsyl = p.syls[nx];
-    const tk = M3.token;
-    const id = setTimeout(() => { if (tk === M3.token && M3.phase === 'snap' && M3.nextI === nx) m3SetHint('', `다음 <b>${nsyl}</b> 차례`); }, 480);
-    M3.timers.push(id);
-  }
-}
-function m3Evaluate(){
-  M3.phase = 'done';
-  for (let i = 0; i < 4; i++){ if (!M3.results[i]) M3.results[i] = 'miss'; }
-  const c = { on: 0, early: 0, late: 0, miss: 0 };
-  M3.results.forEach(r => { c[r]++; });
-  const vals = M3.offs.filter((o, i) => M3.results[i] !== 'miss' && o !== null && o !== undefined);
-  const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
-  const txt = `ON ${c.on} · EARLY ${c.early} · LATE ${c.late}` + (c.miss ? ` · 놓침 ${c.miss}` : '') + (avg !== null ? ` · 평균 ${fmtSign(avg)}ms` : '');
-  m3SetHint(c.on === 4 ? 'mint' : '', txt);
-  m3SetBtn('done');
-  if (AC){
-    const prev = TRACK; TRACK = M3.srcs;
-    playTone(659.25, AC.currentTime + 0.03, 0.28, 0.13);
-    if (c.on === 4) playTone(987.77, AC.currentTime + 0.14, 0.34, 0.13);
-    TRACK = prev;
-  }
-}
-function m3Action(){
-  if (!ensureAudio()) return;
-  if (M3.phase === 'idle' || M3.phase === 'done'){ m3StartCycle(); return; }
-  if (M3.phase === 'snap'){ m3Tap(); return; }
-  /* listen 중에는 무시 */
-}
-function m3SetPattern(p){
-  if (M3.phase === 'listen' || M3.phase === 'snap') m3StopToIdle();
-  else if (M3.phase === 'done') m3StopToIdle();
-  M3.pattern = p;
-  const pt = M3_PATS[p];
-  el['m3-pat-t'].textContent = pt.label;
-  el['m3-gridtitle'].textContent = 'LYRIC GRID · ' + pt.title;
-  m3UpdateGrid();
-  m3ClearResults();
-  playUi(720);
-}
-function m3SetBpm(v){
-  const nb = clamp(v, 60, 130);
-  if (nb === M3.bpm) return;
-  if (M3.phase === 'listen' || M3.phase === 'snap') m3StopToIdle();
-  M3.bpm = nb;
-  el['m3-bpm'].textContent = nb;
-  playUi(600);
-}
-function m3Reset(){
-  m3Session();
-  M3.phase = 'idle';
-  M3.off = [true, true, true, true];
-  m3UpdateGrid(); m3UpdateSwitchUI();
-  m3ClearResults();
-  m3SetBtn('idle');
+  requestAnimationFrame(tick);
 }
 
-/* ================================================================
-   MODE 04 — SHADOW BREATH
-   ================================================================ */
-const M4_PATS = [
-  { label: '패턴 1 · 3박 컷오프', cutBeat: 3, bw: 72, inhaleStart: 3.5, inhaleEnd: 4,
-    holdText: 'HOLD · 1~2박', legendHold: '1~2박 유지', legendCut: '3박 정각 떼기', legendInh: '3.5~4박 들숨', restRange: '3.5 ~ 4박',
-    cutTitleSize: 18, cutLineSize: 10.2, cutSub: 'RELEASE AT BEAT 3.0', cutSubSize: 8.2, inhLabelSize: 13.5,
-    ringR: [34, 25, 16], ringGlow: 62, ringInner: 9, restFont: 13.5 },
-  { label: '패턴 2 · 4박 컷오프', cutBeat: 4, bw: 58, inhaleStart: 4.5, inhaleEnd: 5,
-    holdText: 'HOLD · 1~3박', legendHold: '1~3박 유지', legendCut: '4박 정각 떼기', legendInh: '4.5~5박 들숨', restRange: '4.5 ~ 5박',
-    cutTitleSize: 15, cutLineSize: 8.8, cutSub: 'RELEASE AT 4.0', cutSubSize: 7.2, inhLabelSize: 12,
-    ringR: [29, 21.5, 14], ringGlow: 50, ringInner: 8, restFont: 12 }
-];
-const M4 = { bpm: 76, pattern: 0, state: 'idle', beatDur: 0.79, beat1: 0, cutTime: 0, downTime: 0, heldBeats: 0, offsetMs: 0, verdict: '', srcs: [], guideSrcs: [], guide: null, x0: 14, cutX: 0, endX: 302 };
-const RING_C = 2 * Math.PI * 49;
-
-function m4BuildTimeline(){
-  const p = M4_PATS[M4.pattern];
-  const x0 = 14, bw = p.bw, cutBeat = p.cutBeat, endX = 302;
-  const xB = b => x0 + (b - 1) * bw;
-  const cutX = xB(cutBeat), inhS = xB(p.inhaleStart), inhE = xB(p.inhaleEnd);
-  M4.x0 = x0; M4.cutX = cutX; M4.endX = endX;
-  let s = '';
-  s += `<svg class="breathsync" viewBox="0 0 322 282" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">`;
-  s += `<defs>
-    <linearGradient id="holdGrad" x1="14" y1="0" x2="${cutX}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#42e2b8" stop-opacity=".22"/><stop offset=".45" stop-color="#42e2b8" stop-opacity=".62"/><stop offset="1" stop-color="#42e2b8" stop-opacity=".96"/>
-    </linearGradient>
-    <linearGradient id="rayGrad" x1="0" y1="20" x2="0" y2="272" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#e2be7e" stop-opacity=".28"/><stop offset=".28" stop-color="#e2be7e" stop-opacity="1"/><stop offset="1" stop-color="#e2be7e" stop-opacity=".36"/>
-    </linearGradient>
-    <linearGradient id="restGrad" x1="${cutX}" y1="0" x2="302" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#a78bfa" stop-opacity=".11"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".035"/>
-    </linearGradient>
-    <radialGradient id="ringGlow" cx="${(inhS + inhE) / 2}" cy="222" r="${p.ringGlow}" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#a78bfa" stop-opacity=".22"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="glowGold" x="-200%" y="-5%" width="500%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>
-  </defs>`;
-  /* ruler */
-  s += `<line x1="${x0}" y1="34" x2="${endX}" y2="34" stroke="#f6f1e7" stroke-opacity=".14" stroke-width="1"/>`;
-  for (let i = 0; i < 4; i++){
-    const x = xB(i + 1), hot = (i + 1) === cutBeat;
-    const col = hot ? '#e2be7e' : '#f6f1e7';
-    s += `<line x1="${x}" y1="25" x2="${x}" y2="34" stroke="${col}" stroke-opacity="${hot ? '.9' : '.4'}" stroke-width="${hot ? 1.6 : 1.1}"/>`;
-    s += `<text x="${x}" y="17" text-anchor="middle" font-family="Space Grotesk, Pretendard, sans-serif" font-size="11.5" font-weight="${hot ? 700 : 600}" fill="${col}" fill-opacity="${hot ? 1 : .55}">${i + 1}</text>`;
-  }
-  for (let i = 0; i < 4; i++){
-    const hx = x0 + i * bw + bw / 2;
-    s += `<line x1="${hx}" y1="29" x2="${hx}" y2="34" stroke="#f6f1e7" stroke-opacity=".22" stroke-width="1"/>`;
-  }
-  /* HOLD ribbon */
-  s += `<rect x="${x0}" y="56" width="${cutX - x0}" height="76" rx="17" fill="url(#holdGrad)"/>`;
-  s += `<rect x="${x0 + 18}" y="59" width="${cutX - x0 - 36}" height="1.6" rx=".8" fill="#ffffff" fill-opacity=".42"/>`;
-  s += `<text x="28" y="100" font-family="Pretendard, sans-serif" font-weight="800" font-size="${p.bw === 72 ? 27.5 : 25.5}" fill="#04211a" letter-spacing="-0.5">아——</text>`;
-  s += `<text x="29" y="118" font-family="Space Grotesk, Pretendard, sans-serif" font-weight="700" font-size="9.5" letter-spacing="1.2" fill="#04211a" fill-opacity=".86">${p.holdText}</text>`;
-  [18, 26, 14].forEach((hh, i) => {
-    s += `<rect x="${cutX - 26 + i * 5.2}" y="${96 - hh / 2}" width="2.8" height="${hh}" rx="1.4" fill="#04211a" fill-opacity=".62"/>`;
-  });
-  /* rest zone */
-  s += `<rect x="${cutX + 0.5}" y="146" width="${(endX - cutX - 0.5).toFixed(1)}" height="122" rx="18" fill="url(#restGrad)" stroke="#a78bfa" stroke-opacity=".30" stroke-width="1.2" stroke-dasharray="4 5"/>`;
-  /* HOW TO legend */
-  s += `<line x1="20" y1="151" x2="140" y2="151" stroke="#f6f1e7" stroke-opacity=".09" stroke-width="1"/>`;
-  s += `<text x="20" y="168" font-family="Space Grotesk, Pretendard, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.3" fill="#f6f1e7" fill-opacity=".42">HOW TO · 한 마디 호흡</text>`;
-  const legend = [[190, '#42e2b8', 'HOLD', p.legendHold], [212, '#e2be7e', 'CUTOFF', p.legendCut], [234, '#a78bfa', 'INHALE', p.legendInh]];
-  legend.forEach(([ly, lcol, ltag, ltxt]) => {
-    s += `<circle cx="24" cy="${ly - 3}" r="3" fill="${lcol}"/>`;
-    s += `<text x="34" y="${ly}" font-family="Space Grotesk, Pretendard, sans-serif" font-weight="700" font-size="9" letter-spacing="0.9" fill="${lcol}">${ltag}</text>`;
-    s += `<text x="92" y="${ly}" font-family="Pretendard, sans-serif" font-weight="600" font-size="9.5" fill="#f6f1e7" fill-opacity=".78">${ltxt}</text>`;
-  });
-  /* CUTOFF ray */
-  s += `<line x1="${cutX}" y1="24" x2="${cutX}" y2="272" stroke="#e2be7e" stroke-opacity=".55" stroke-width="6" filter="url(#glowGold)"/>`;
-  s += `<line x1="${cutX}" y1="24" x2="${cutX}" y2="272" stroke="url(#rayGrad)" stroke-width="1.8"/>`;
-  s += `<path d="M ${cutX} 19 L ${cutX + 5} 25 L ${cutX} 31 L ${cutX - 5} 25 Z" fill="#e2be7e"/>`;
-  s += `<circle cx="${cutX}" cy="94" r="12" fill="#0f0d0a" stroke="#e2be7e" stroke-width="2.6"/>`;
-  s += `<circle cx="${cutX}" cy="94" r="4.6" fill="#ffe4b8"/>`;
-  s += `<circle cx="${cutX}" cy="94" r="19" stroke="#e2be7e" stroke-opacity=".28" stroke-width="1"/>`;
-  /* callout */
-  const bx = cutX + 14, bwBox = endX - bx;
-  s += `<rect x="${bx}" y="60" width="${bwBox}" height="68" rx="15" fill="#e2be7e" fill-opacity=".10" stroke="#e2be7e" stroke-opacity=".48" stroke-width="1.2"/>`;
-  s += `<text x="${bx + 12}" y="86" font-family="Space Grotesk, Pretendard, sans-serif" font-weight="700" font-size="${p.cutTitleSize}" letter-spacing="1" fill="#f0d29b">CUTOFF!</text>`;
-  s += `<text x="${bx + 12}" y="102" font-family="Pretendard, sans-serif" font-weight="700" font-size="${p.cutLineSize}" fill="#f6f1e7" fill-opacity=".92">${p.cutBeat}박 정각에 딱 떼기</text>`;
-  s += `<text x="${bx + 12}" y="117" font-family="Space Grotesk, Pretendard, sans-serif" font-weight="600" font-size="${p.cutSubSize}" letter-spacing="0.7" fill="#e2be7e" fill-opacity=".72">${p.cutSub}</text>`;
-  /* inhale label */
-  s += `<text x="${cutX + 14}" y="170" font-family="Pretendard, sans-serif" font-weight="700" font-size="${p.restFont}" fill="#cdbcff">쉼표 · 들숨 ↺</text>`;
-  if (p.bw >= 72) s += `<text x="298" y="170" text-anchor="end" font-family="Space Grotesk, Pretendard, sans-serif" font-weight="600" font-size="9.5" fill="#f6f1e7" fill-opacity=".46">${p.restRange}</text>`;
-  /* rings */
-  const rcx = (inhS + inhE) / 2, rcy = 222;
-  s += `<circle cx="${rcx}" cy="${rcy}" r="${p.ringGlow}" fill="url(#ringGlow)"/>`;
-  const ringDefs = [[p.ringR[0], .26, 1.4], [p.ringR[1], .48, 1.6], [p.ringR[2], .78, 1.8]];
-  ringDefs.forEach(([rr, op, w]) => { s += `<circle cx="${rcx}" cy="${rcy}" r="${rr}" stroke="#a78bfa" stroke-opacity="${op}" stroke-width="${w}"/>`; });
-  s += `<circle cx="${rcx}" cy="${rcy}" r="${p.ringInner}" fill="#a78bfa" fill-opacity=".24" stroke="#c4b5fd" stroke-width="1.6"/>`;
-  s += `<path d="M ${rcx - 4} ${rcy + 1.5} C ${rcx - 2} ${rcy - 3.5} ${rcx + 4} ${rcy - 3.5} ${rcx + 4} ${rcy + 1} C ${rcx + 4} ${rcy + 4} ${rcx - 1} ${rcy + 4.5} ${rcx - 3} ${rcy + 2}" stroke="#e6dcff" stroke-width="1.6" stroke-linecap="round"/>`;
-  /* half guides inside rest */
-  [[inhS, String(p.inhaleStart)], [inhE, String(p.inhaleEnd)]].forEach(([gx, lab]) => {
-    s += `<line x1="${gx}" y1="182" x2="${gx}" y2="258" stroke="#a78bfa" stroke-opacity=".38" stroke-width="1" stroke-dasharray="2 4"/>`;
-    s += `<text x="${gx}" y="273" text-anchor="middle" font-family="Space Grotesk, Pretendard, sans-serif" font-size="8.5" font-weight="600" fill="#f6f1e7" fill-opacity=".4">${lab}</text>`;
-  });
-  /* dynamic head + release mark */
-  s += `<g id="m4-head" style="display:none"><line x1="0" y1="22" x2="0" y2="276" stroke="#f6f1e7" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round"/><path d="M 0 16 L 5 23 L 0 30 L -5 23 Z" fill="#f6f1e7"/><circle cx="0" cy="246" r="4.5" fill="#f6f1e7"/></g>`;
-  s += `<g id="m4-relmark" style="display:none"><line x1="0" y1="38" x2="0" y2="142" stroke="#f6f1e7" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="0" cy="44" r="4" fill="#f6f1e7"/></g>`;
-  s += `</svg>`;
-  el['m4-timeline'].innerHTML = s;
-  M4.headEl = document.getElementById('m4-head');
-  M4.relEl = document.getElementById('m4-relmark');
-}
-function m4PlaceHead(beatVal){
-  const p = M4_PATS[M4.pattern];
-  const x = clamp(M4.x0 + (beatVal - 1) * p.bw, M4.x0, M4.endX);
-  if (M4.headEl){ M4.headEl.style.display = ''; M4.headEl.setAttribute('transform', `translate(${x.toFixed(1)},0)`); }
-}
-function m4HideHead(){ if (M4.headEl) M4.headEl.style.display = 'none'; }
-function m4ShowRel(beatVal, verdict){
-  const p = M4_PATS[M4.pattern];
-  const x = clamp(M4.x0 + (beatVal - 1) * p.bw, M4.x0, M4.endX);
-  if (!M4.relEl) return;
-  const col = verdict === 'on' ? '#42e2b8' : (verdict === 'early' ? '#d98c66' : '#a78bfa');
-  M4.relEl.style.display = '';
-  M4.relEl.setAttribute('transform', `translate(${x.toFixed(1)},0)`);
-  const circ = M4.relEl.querySelector('circle');
-  const line = M4.relEl.querySelector('line');
-  circ.setAttribute('fill', col); line.setAttribute('stroke', col);
-}
-function m4HideRel(){ if (M4.relEl) M4.relEl.style.display = 'none'; }
-function m4SetTm(ms, verdict){ setTm(el['m4-tm'], ms, verdict); }
-function m4Ring(prog, showKnob){
-  const pr = clamp(prog, 0, 1);
-  const dash = Math.max(0.001, RING_C * pr).toFixed(2) + ' ' + RING_C.toFixed(2);
-  el['m4-ring-arc'].setAttribute('stroke-dasharray', dash);
-  el['m4-ring-glow'].setAttribute('stroke-dasharray', dash);
-  const ang = (-90 + 360 * pr) * Math.PI / 180;
-  el['m4-ring-knob'].setAttribute('cx', (59 + 49 * Math.cos(ang)).toFixed(2));
-  el['m4-ring-knob'].setAttribute('cy', (59 + 49 * Math.sin(ang)).toFixed(2));
-  el['m4-ring-knob'].setAttribute('opacity', showKnob && pr > 0.01 ? '1' : '0');
-}
-function m4SetRingText(l, v, small, s){
-  el['m4-ring-l'].textContent = l;
-  el['m4-ring-v'].textContent = v;
-  el['m4-ring-small'].textContent = small;
-  el['m4-ring-s'].textContent = s;
-}
-function m4RenderIdle(hint){
-  const p = M4_PATS[M4.pattern];
-  m4Ring(0, false);
-  m4SetRingText('HOLD', '0.0', `/ ${p.cutBeat}.0박`, '눌러서 시작');
-  el['m4-step'].textContent = 'STEP 1 / 3 · 준비';
-  el['m4-tl1'].textContent = 'HOLD TO SING 누르고 →';
-  el['m4-tl2'].textContent = `${p.cutBeat}박에 딱 떼기`;
-  el['m4-sub'].textContent = hint || `누르면 1박부터 시작돼요 · 골드 선이 CUTOFF`;
-  m4SetTm(null);
-  el['m4-tag'].textContent = 'READY';
-  el['m4-hold'].classList.remove('holding', 'early');
-  m4HideHead(); m4HideRel();
-}
-function m4RenderHolding(hb){
-  const p = M4_PATS[M4.pattern];
-  m4Ring(hb / p.cutBeat, true);
-  m4SetRingText('HOLD', hb.toFixed(1), `/ ${p.cutBeat}.0박`, '유지 중');
-  el['m4-step'].textContent = 'STEP 2 / 3 · 발성 중';
-  el['m4-tl1'].textContent = '길게 누르기 →';
-  el['m4-tl2'].textContent = `${p.cutBeat}박에 딱 떼기`;
-  el['m4-sub'].textContent = `골드 선에서 떼면 CUTOFF 성공 · 지금 ${hb.toFixed(1)}박째`;
-  const off = (AC.currentTime - M4.cutTime - outLat()) * 1000;
-  const v = off < -ON_MS ? 'early' : (off <= ON_MS ? 'on' : 'late');
-  m4SetTm(clamp(off, -400, 400), v);
-  m4PlaceHead(hb);
-}
-function m4RenderResult(){
-  const p = M4_PATS[M4.pattern];
-  const hb = M4.heldBeats, off = M4.offsetMs, v = M4.verdict;
-  m4Ring(hb / p.cutBeat, true);
-  m4SetRingText('CUTOFF', fmtSign(off), 'ms', v === 'on' ? 'ON · 정확해요' : (v === 'early' ? 'EARLY · 빨라요' : 'LATE · 늦어요'));
-  el['m4-step'].textContent = 'STEP 3 / 3 · 결과';
-  el['m4-tl1'].textContent = `지속 ${hb.toFixed(1)}박 · ${v.toUpperCase()}`;
-  el['m4-tl2'].textContent = `${p.cutBeat}박 정각 CUTOFF!`;
-  el['m4-sub'].textContent = `컷오프 오차 ${fmtSign(off)}ms · ${v === 'on' ? '딱 맞았어요!' : (v === 'early' ? '골드 선보다 조금 일러요' : '골드 선을 조금 넘겼어요')}`;
-  m4SetTm(off, v);
-  el['m4-tag'].textContent = 'DONE';
-  el['m4-hold'].classList.remove('holding');
-  m4HideHead();
-  m4ShowRel(hb, v);
-}
-function m4Down(){
-  if (!ensureAudio()) return;
-  if (M4.state === 'holding') return;
-  const p = M4_PATS[M4.pattern];
-  m4StopGuide();
-  M4.beatDur = 60 / M4.bpm;
-  M4.beat1 = AC.currentTime + 0.02;
-  M4.cutTime = M4.beat1 + (p.cutBeat - 1) * M4.beatDur;
-  M4.downTime = AC.currentTime;
-  M4.state = 'holding';
-  M4.srcs = [];
-  const prev = TRACK; TRACK = M4.srcs;
-  for (let i = 1; i <= 4; i++){
-    const t = M4.beat1 + (i - 1) * M4.beatDur;
-    playWood(t, i === p.cutBeat, i === 1);
-  }
-  playBreath(M4.beat1 + (p.inhaleStart - 1) * M4.beatDur, (p.inhaleEnd - p.inhaleStart) * M4.beatDur * 0.95);
-  TRACK = prev;
-  el['m4-hold'].classList.add('holding');
-  el['m4-tag'].textContent = 'HOLDING';
-  m4HideRel();
-  m4RenderHolding(1);
-}
-function m4Up(){
-  if (M4.state !== 'holding') return;
-  const now = AC.currentTime;
-  const p = M4_PATS[M4.pattern];
-  if (now - M4.downTime < 0.15){
-    /* 너무 짧은 탭 → 길게 누르라고 안내 */
-    stopSrcs(M4.srcs); M4.srcs = [];
-    M4.state = 'idle';
-    m4RenderIdle('길게 누르고 유지한 뒤, 골드 선에서 떼요');
-    return;
-  }
-  const hb = Math.max(1, (now - M4.beat1) / M4.beatDur + 1);
-  const off = (now - M4.cutTime - outLat()) * 1000;
-  const v = Math.abs(off) <= ON_MS ? 'on' : (off < 0 ? 'early' : 'late');
-  M4.state = 'result'; M4.heldBeats = hb; M4.offsetMs = off; M4.verdict = v;
-  stopSrcs(M4.srcs); M4.srcs = [];
-  m4RenderResult();
-  playUi(v === 'on' ? 980 : 660);
-}
-function m4StopGuide(){
-  stopSrcs(M4.guideSrcs); M4.guideSrcs = []; M4.guide = null;
-  el['m4-guide'].classList.remove('on');
-  if (M4.state !== 'holding') m4HideHead();
-}
-function m4GuidePlay(){
-  if (!ensureAudio()) return;
-  if (M4.state === 'holding') return;
-  const p = M4_PATS[M4.pattern];
-  m4StopGuide();
-  if (M4.state === 'result'){ M4.state = 'idle'; m4RenderIdle(); }
-  const bd = 60 / M4.bpm; M4.beatDur = bd;
-  const t0 = AC.currentTime + 0.15;
-  M4.guideSrcs = [];
-  const prev = TRACK; TRACK = M4.guideSrcs;
-  for (let i = 1; i <= 4; i++) playWood(t0 + (i - 1) * bd, i === p.cutBeat, i === 1);
-  playBreath(t0 + (p.inhaleStart - 1) * bd, (p.inhaleEnd - p.inhaleStart) * bd * 0.95);
-  TRACK = prev;
-  M4.guide = { t0, endBeat: p.inhaleEnd };
-  el['m4-guide'].classList.add('on');
-  const ms = (p.inhaleEnd) * bd * 1000 + 300;
-  setTimeout(() => el['m4-guide'].classList.remove('on'), ms);
-}
-function m4Tick(){
-  if (!AC) return;
-  if (M4.state === 'holding'){
-    const hb = Math.max(1, (AC.currentTime - M4.beat1) / M4.beatDur + 1);
-    M4.heldBeats = hb;
-    m4RenderHolding(hb);
-  } else if (M4.guide){
-    const b = (AC.currentTime - M4.guide.t0) / M4.beatDur + 1;
-    if (b >= M4.guide.endBeat + 0.2){ m4HideHead(); M4.guide = null; }
-    else m4PlaceHead(b);
-  }
-}
-function m4SetPattern(p){
-  if (M4.state === 'holding') return;
-  m4StopGuide();
-  M4.pattern = p;
-  M4.state = 'idle';
-  el['m4-pat-t'].textContent = M4_PATS[p].label;
-  el['m4-foot'].textContent = `누르고 있는 동안 발성이 유지돼요 · ${M4_PATS[p].cutBeat}박 정각, 떼는 순간이 CUTOFF`;
-  m4BuildTimeline();
-  m4RenderIdle();
-  playUi(720);
-}
-function m4SetBpm(v){
-  if (M4.state === 'holding') return;
-  const nb = clamp(v, 60, 130);
-  if (nb === M4.bpm) return;
-  M4.bpm = nb;
-  el['m4-bpm'].textContent = nb;
-  playUi(600);
-}
-function m4Reset(){
-  if (M4.state === 'holding') stopSrcs(M4.srcs);
-  M4.srcs = [];
-  m4StopGuide();
-  M4.state = 'idle';
-  m4RenderIdle();
-}
-
-/* ================================================================
-   APP — tabs, mute, reset, rAF, init
-   ================================================================ */
-const APP = { mode: 1 };
-function stopCurrent(){
-  if (APP.mode === 1) m1Stop(true);
-  else if (APP.mode === 2) m2ResetUI();
-  else if (APP.mode === 3) m3Reset();
-  else if (APP.mode === 4) m4Reset();
-}
-function switchMode(m){
-  if (m === APP.mode) return;
-  stopCurrent();
-  APP.mode = m;
-  document.body.className = 's' + m;
-  el.screens.forEach(s => s.classList.toggle('on', s.id === 'screen' + m));
-  el.tabs.forEach(t => {
-    const on = +t.dataset.mode === m;
-    t.classList.toggle('on', on);
-    t.setAttribute('aria-selected', on ? 'true' : 'false');
-  });
-  if (AC) playUi(660 + m * 40);
-}
-function toggleMute(){
-  ensureAudio();
-  muted = !muted;
-  if (master) master.gain.value = muted ? 0 : MASTER_VOL;
-  el.icOn.style.display = muted ? 'none' : '';
-  el.icOff.style.display = muted ? '' : 'none';
-  el.muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
-  el.muteBtn.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기');
-  if (!muted) playUi(760);
-}
+/* ---------------- fit ---------------- */
 function fitStage(){
   const vw = window.innerWidth, vh = window.innerHeight;
   const s = Math.min(vw / 390, vh / 844, 1.25);
   el.stage.style.transform = `translate(-50%,-50%) scale(${s.toFixed(4)})`;
 }
-function resetCurrent(){
-  if (APP.mode === 1){ m1Reset(); }
-  else if (APP.mode === 2){ m2ResetUI(); }
-  else if (APP.mode === 3){ m3Reset(); }
-  else if (APP.mode === 4){ m4Reset(); }
-  if (AC) playUi(520);
-}
 
-function initMode1(){
-  m1BuildDial(); m1DrawBand();
-  el['m1-pat'].addEventListener('click', () => m1SetPattern(1 - M1.pattern));
-  holdRepeat(el['m1-minus'], () => m1SetBpm(M1.bpm - 1));
-  holdRepeat(el['m1-plus'], () => m1SetBpm(M1.bpm + 1));
-  el['m1-start'].addEventListener('click', () => { if (!ensureAudio()) return; if (M1.running) m1Stop(); else m1Start(); });
-  $$('.chip', el['m1-chips']).forEach(c => c.addEventListener('click', () => m1SetGenre(+c.dataset.g)));
-  el['m1-tap'].addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    e.preventDefault(); m1TapHandler();
-  });
-  el['m1-tap'].addEventListener('click', e => { if (e.detail === 0) m1TapHandler(); });
-  m1UpdateUI();
-}
-
-function initMode2(){
-  el['m2-pat-t'].textContent = M2_PATS[M2.pattern].label;
-  el['m2-pat'].addEventListener('click', () => m2NextPattern(false));
-  holdRepeat(el['m2-minus'], () => m2SetBpm(M2.bpm - 1));
-  holdRepeat(el['m2-plus'], () => m2SetBpm(M2.bpm + 1));
-  el['m2-start'].addEventListener('click', m2ToggleStart);
-  onPress(el['m2-steal'], m2Tap);
-  el['m2-replaybtn'].addEventListener('click', m2Replay);
-  m2ResetUI();
-}
-
-function initMode3(){
-  el['m3-pat-t'].textContent = M3_PATS[M3.pattern].label;
-  el['m3-gridtitle'].textContent = 'LYRIC GRID · ' + M3_PATS[M3.pattern].title;
-  m3BuildGrid(); m3UpdateGrid(); m3UpdateSwitchUI();
-  el['m3-pat'].addEventListener('click', () => m3SetPattern(1 - M3.pattern));
-  holdRepeat(el['m3-minus'], () => m3SetBpm(M3.bpm - 1));
-  holdRepeat(el['m3-plus'], () => m3SetBpm(M3.bpm + 1));
-  el['m3-switch'].addEventListener('click', m3ToggleSwitch);
-  onPress(el['m3-go'], m3Action);
-  m3ClearResults(); m3SetBtn('idle');
-}
-
-function initMode4(){
-  el['m4-pat-t'].textContent = M4_PATS[M4.pattern].label;
-  el['m4-foot'].textContent = `누르고 있는 동안 발성이 유지돼요 · ${M4_PATS[M4.pattern].cutBeat}박 정각, 떼는 순간이 CUTOFF`;
-  m4BuildTimeline();
-  m4RenderIdle();
-  el['m4-pat'].addEventListener('click', () => m4SetPattern(1 - M4.pattern));
-  holdRepeat(el['m4-minus'], () => m4SetBpm(M4.bpm - 1));
-  holdRepeat(el['m4-plus'], () => m4SetBpm(M4.bpm + 1));
-  const hb = el['m4-hold'];
-  hb.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    e.preventDefault();
-    try { hb.setPointerCapture(e.pointerId); } catch(err){}
-    m4Down();
-  });
-  const up = e => { if (e) e.preventDefault(); m4Up(); };
-  hb.addEventListener('pointerup', up);
-  hb.addEventListener('pointercancel', up);
-  hb.addEventListener('lostpointercapture', () => { if (M4.state === 'holding') m4Up(); });
-  hb.addEventListener('contextmenu', e => e.preventDefault());
-  hb.addEventListener('click', e => { if (e.detail === 0) { m4Down(); setTimeout(() => m4Up(), 200); } });
-  el['m4-guide'].addEventListener('click', m4GuidePlay);
-  window.addEventListener('keydown', e => {
-    if (e.code === 'Space' && APP.mode === 4){
-      const tag = (e.target && e.target.tagName) || '';
-      if (/INPUT|TEXTAREA/.test(tag)) return;
-      e.preventDefault();
-      if (!e.repeat) m4Down();
-    }
-  });
-  window.addEventListener('keyup', e => {
-    if (e.code === 'Space' && APP.mode === 4){ e.preventDefault(); m4Up(); }
-  });
-}
-
-function frame(){
-  const m = APP.mode;
-  if (m === 1) m1Tick();
-  else if (m === 2) m2Tick();
-  else if (m === 4) m4Tick();
-  requestAnimationFrame(frame);
-}
-
+/* ---------------- init ---------------- */
 function init(){
   grabEls();
   fitStage();
   window.addEventListener('resize', fitStage);
   window.addEventListener('orientationchange', () => setTimeout(fitStage, 60));
   document.addEventListener('pointerdown', () => { ensureAudio(); }, { capture: true, passive: true });
-  el.tabs.forEach(t => t.addEventListener('click', () => switchMode(+t.dataset.mode)));
+
+  buildPatbar();
+  S.pat = 0; S.vari = 0; S.bpm = PATS[0].bpm; S.slots = PATS[0].v[0].slots.slice();
+  buildGrid();
+  refresh();
+  setBtn('idle');
+  hintDefault();
+  setTm(null);
+
+  el['switch'].addEventListener('click', toggleVariant);
+  holdRepeat(el.minus, () => setBpm(S.bpm - 1));
+  holdRepeat(el.plus, () => setBpm(S.bpm + 1));
+  onPress(el.go, action);
+  el.origBtn.addEventListener('click', resetOrig);
+  el.resetBtn.addEventListener('click', resetAll);
   el.muteBtn.addEventListener('click', toggleMute);
-  el.resetBtn.addEventListener('click', resetCurrent);
-  initMode1(); initMode2(); initMode3(); initMode4();
-  requestAnimationFrame(frame);
+  el.prevPat.addEventListener('click', () => { playUi(680); setPattern(S.pat - 1); });
+  el.nextPat.addEventListener('click', () => { playUi(720); setPattern(S.pat + 1); });
+  window.addEventListener('keydown', e => {
+    if (e.code !== 'Space') return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA/.test(tag)) return;
+    e.preventDefault();
+    if (!e.repeat) action();
+  });
+
+  requestAnimationFrame(tick);
   if ('serviceWorker' in navigator && location.protocol === 'https:'){
     navigator.serviceWorker.register('./sw.js').catch(function(){});
   }
 
   /* 검수·디버그용 읽기 전용 상태 훅 */
-  window.__rhythmLab = {
+  window.__snap = {
     audio(){ return AC ? { time: AC.currentTime, out: outLat(), state: AC.state } : null; },
-    mode(){ return APP.mode; },
-    m1(){ return { running: M1.running, bpm: M1.bpm, pattern: M1.pattern, beatDur: M1.beatDur, t0: M1.t0, hist: M1.hist.slice(), streak: M1.streak, target: M1.target }; },
-    m2(){ return { phase: M2.phase, bpm: M2.bpm, pattern: M2.pattern, beatDur: M2.beatDur, barStart: M2.barStart, pending: M2.pending.slice(), results: Object.assign({}, M2.results), consec: Object.assign({}, M2.consec), focus: M2.focus, replayCount: M2.replayCount, judge: M2.judge.slice() }; },
-    m3(){ return { phase: M3.phase, bpm: M3.bpm, pattern: M3.pattern, off: M3.off.slice(), beatDur: M3.beatDur, snapStart: M3.snapStart, nextI: M3.nextI, results: M3.results.slice() }; },
-    m4(){ return { state: M4.state, bpm: M4.bpm, pattern: M4.pattern, beatDur: M4.beatDur, beat1: M4.beat1, cutTime: M4.cutTime, heldBeats: M4.heldBeats, offsetMs: M4.offsetMs, verdict: M4.verdict }; }
+    s(){
+      return {
+        pat: S.pat, vari: S.vari, bpm: S.bpm, phase: S.phase, grid: curGrid().type, cols: curGrid().cols,
+        slots: S.slots.slice(), edited: S.edited, t0: S.t0, snapT: S.snapT, bd: S.bd, nextG: S.nextG,
+        groups: S.groups.map(g => g.slice()), results: S.results.slice(), offs: S.offs.slice(),
+        cleared: S.cleared, consec: S.consec, retrying: S.retrying, clearedPats: Array.from(S.clearedPats),
+        beatPos: S.slots.map(s => beatPos(s)), target: S.groups.map((g, i) => S.snapT + beatPos(S.slots[g[0]]) * S.bd)
+      };
+    },
+    alt(i){ return altFor(i); },
+    slotLabel(slot){ return slotLabel(slot); },
+    tileX(i){ return tileEls[i] ? parseFloat(tileEls[i].style.left) : null; }
   };
 }
 
