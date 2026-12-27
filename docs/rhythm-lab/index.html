@@ -813,7 +813,15 @@ function judgeGroup(gi, off){
   setTm(off, v);
   const cls = v === 'on' ? 'mint' : (v === 'early' ? 'early' : 'late');
   setHint(cls, `<b>${groupText(gi)}</b> · ${v.toUpperCase()} ${fmtSign(off)}ms`);
-  playUi(v === 'on' ? 900 : 640);
+  /* SNAP 탭 소리 — 원곡(LISTEN)과 같은 음절 멜로디 마림바 음.
+     ON: 원곡과 같은 음정·맑게(0.26/0.28) · EARLY/LATE: 같은 음정, 살짝 작고 짧게(0.17/0.16).
+     같은 칸에 겹친 음절(gr.length > 1)은 둘 다 울려 화음처럼 처리. */
+  if (AC){
+    const when = AC.currentTime + 0.004;
+    const peak = v === 'on' ? 0.26 : 0.17;
+    const dur = v === 'on' ? 0.28 : 0.16;
+    gr.forEach(i => playTone(sylPitch(i, S.slots[i]), when, dur, peak));
+  }
   if (S.nextG < S.groups.length){
     const nx = S.nextG, txt = groupText(nx), tk = S.token;
     const id = setTimeout(() => {

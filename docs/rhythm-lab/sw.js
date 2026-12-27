@@ -1,5 +1,5 @@
 /* SYLLABLE SNAP — 가사 말맛 싱크 · 네트워크 우선 · 오프라인 캐시 대체 */
-const CACHE = 'rhythm-lab-2026-12-27-2';
+const CACHE = 'rhythm-lab-2026-12-27-3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './fonts/fonts.css', './fonts/SpaceGrotesk.woff2', './fonts/Pretendard-Regular.woff2', './fonts/Pretendard-SemiBold.woff2', './fonts/Pretendard-Bold.woff2', './fonts/Pretendard-ExtraBold.woff2'];
 
