@@ -2119,6 +2119,9 @@ function init(){
   el.resetBtn.addEventListener('click', resetCurrent);
   initMode1(); initMode2(); initMode3(); initMode4();
   requestAnimationFrame(frame);
+  if ('serviceWorker' in navigator && location.protocol === 'https:'){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  }
 
   /* 검수·디버그용 읽기 전용 상태 훅 */
   window.__rhythmLab = {
